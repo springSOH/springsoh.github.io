@@ -1,0 +1,163 @@
+/* Spring of Hope Choir BRICOSS: desktop public-site header, v3.
+   Shared across pages that already load soh-public-v81.js. Visual rules only.
+   No application shell, admin or member dashboard selectors. */
+
+/* A genuine standalone bell icon. Keep the existing unread count and click handler. */
+.soh81-header .soh81-actions button.soh-ux-bell,
+.soh81-header .soh81-actions .soh-ux-bell {
+  position: relative !important;
+  box-sizing: border-box !important;
+  display: inline-flex !important;
+  flex: 0 0 40px !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 40px !important;
+  min-width: 40px !important;
+  max-width: 40px !important;
+  height: 42px !important;
+  min-height: 42px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: #fff !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  cursor: pointer;
+}
+.soh81-header .soh81-actions .soh-ux-bell svg {
+  display: block;
+  width: 22px !important;
+  height: 22px !important;
+  fill: none;
+  stroke: currentColor;
+}
+.soh81-header .soh81-actions .soh-ux-bell:hover,
+.soh81-header .soh81-actions .soh-ux-bell:focus,
+.soh81-header .soh81-actions .soh-ux-bell:active {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.soh81-header .soh81-actions .soh-ux-bell:focus-visible {
+  outline: 2px solid #f1bd39 !important;
+  outline-offset: 1px !important;
+}
+.soh81-header .soh81-actions .soh-ux-bell .soh-ux-count {
+  position: absolute;
+  top: -1px !important;
+  right: -4px !important;
+  min-width: 17px;
+  height: 17px;
+  font-size: 10px;
+}
+
+/* Website header, not the app's own header/bottom navigation. */
+@media (min-width: 1161px) {
+  .soh81-header .soh81-shell.soh81-headrow {
+    box-sizing: border-box !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+  }
+  .soh81-header .soh81-actions {
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 8px !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+  }
+  .soh81-header .soh81-actions > * { margin: 0 !important; }
+  .soh81-header .soh81-actions .soh81-search {
+    box-sizing: border-box !important;
+    display: inline-flex !important;
+    flex: 0 1 155px !important;
+    align-items: center !important;
+    gap: 7px !important;
+    width: 155px !important;
+    min-width: 125px !important;
+    max-width: 155px !important;
+    height: 42px !important;
+    min-height: 42px !important;
+    padding: 0 11px !important;
+    border-radius: 10px !important;
+    white-space: nowrap !important;
+    font-size: 12px !important;
+    overflow: hidden !important;
+  }
+  .soh81-header .soh81-actions .soh81-search > span:last-child {
+    min-width: 0 !important;
+    overflow: hidden !important;
+    white-space: nowrap !important;
+    text-overflow: ellipsis !important;
+    font-size: 12px !important;
+  }
+  .soh81-header .soh81-actions .soh81-action {
+    box-sizing: border-box !important;
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: 42px !important;
+    min-height: 42px !important;
+    padding: 0 13px !important;
+    border-radius: 10px !important;
+    white-space: nowrap !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+    text-decoration: none !important;
+  }
+  .soh81-header .soh81-brand { min-width: 0 !important; }
+  .soh81-header .soh81-nav { min-width: 0 !important; }
+}
+/* On genuinely wide desktops everything stays on one line. */
+@media (min-width: 1510px) {
+  .soh81-header .soh81-shell.soh81-headrow {
+    flex-wrap: nowrap !important;
+    justify-content: space-between !important;
+  }
+  .soh81-header .soh81-brand { flex: 0 1 370px !important; }
+  .soh81-header .soh81-nav {
+    display: flex !important;
+    flex: 0 1 auto !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: clamp(7px, .65vw, 14px) !important;
+  }
+  .soh81-header .soh81-nav > a { white-space: nowrap !important; }
+  .soh81-header .soh81-actions { flex: 0 0 auto !important; }
+}
+/* A clean, intentional two-row header if there is not enough horizontal space. */
+@media (min-width: 1161px) and (max-width: 1509px) {
+  .soh81-header .soh81-shell.soh81-headrow {
+    flex-wrap: wrap !important;
+    justify-content: space-between !important;
+    row-gap: 6px !important;
+    padding-top: 9px !important;
+    padding-bottom: 9px !important;
+  }
+  .soh81-header .soh81-brand { flex: 1 1 290px !important; }
+  .soh81-header .soh81-actions { flex: 0 1 auto !important; }
+  .soh81-header .soh81-nav {
+    order: 3 !important;
+    flex: 1 1 100% !important;
+    display: flex !important;
+    justify-content: center !important;
+    gap: 16px !important;
+  }
+}
+/* Preserve existing phone styling; only keep the bell independent of any oval. */
+@media (max-width: 1160px) {
+  .soh81-header .soh81-actions .soh-ux-bell { flex-basis: 40px !important; }
+}

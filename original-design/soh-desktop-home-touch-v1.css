@@ -1,0 +1,20 @@
+/* Small app-inspired adjustments to the EXISTING desktop public homepage.
+   Intentionally leaves homepage structure, navigation, sections and content alone. */
+@media screen and (min-width:900px){
+body.v63-page:has(.soh83-home-main){background:#f5f8f5}
+.soh83-home-main{background:#f5f8f5}
+.soh83-home-hero{width:min(1540px,calc(100% - 36px));margin:14px auto 0;border-radius:20px;overflow:hidden}
+.soh83-home-hero-bg{background-position:center 36%}
+.soh83-feature-grid,.soh83-secondary-grid{gap:20px}
+:is(.soh83-card,.soh83-charity-latest,.soh83-yahweh-card,.soh83-inspiration){border-radius:20px}
+:is(.soh83-card,.soh83-charity-latest){border:1px solid #dce8e1;box-shadow:0 10px 28px rgba(7,61,43,.07)}
+.soh83-yahweh-card{box-shadow:0 12px 30px rgba(7,61,43,.09)}
+.soh83-section-head h2{color:#073f30}
+.soh83-release-grid a{border-radius:14px;transition:transform .18s ease}
+.soh83-release-grid a:hover{transform:translateY(-2px)}
+.soh83-release-grid img{border-radius:13px}
+.soh83-cta{border-radius:18px}
+.soh83-cta a,.soh83-btn{border-radius:12px}
+.soh83-cta a:focus-visible,.soh83-btn:focus-visible{outline:3px solid #efc34a;outline-offset:3px}
+}
+@media(prefers-reduced-motion:reduce){.soh83-release-grid a{transition:none!important;transform:none!important}}
