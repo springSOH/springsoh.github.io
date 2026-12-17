@@ -5,7 +5,7 @@ service cloud.firestore {
       return request.auth != null && request.auth.token.firebase.sign_in_provider == 'anonymous';
     }
     function validSong(songId) {
-      return songId in ["abadde-yesu", "atalina-kibi", "ensi-tekungulwa", "ninda-bulinzi", "tonta", "mungalozo", "nsakanya", "jehovah", "webale", "nina-gwe", "abaami", "waali", "bright-comprehensive-maddu", "nga-yesu", "olwazi", "bogere", "era-kale", "yahweh", "ndabirawa", "pearl-of-africa-uganda"];
+      return songId is string && songId.size() <= 150 && songId.matches('[a-z0-9-]*[a-z0-9][a-z0-9-]*');
     }
     function commentPath(songId, commentId) {
       return /databases/$(database)/documents/songComments/$(songId)/comments/$(commentId);
