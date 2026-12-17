@@ -28,7 +28,7 @@ service cloud.firestore {
         && d.name is string && d.name.size() >= 2 && d.name.size() <= 40
         && d.text is string && d.text.size() >= 1 && d.text.size() <= 800
         && d.parentId is string && d.parentId.size() <= 100 && parentOkay(songId,d.parentId)
-        && d.status == 'pending' && d.authorId == request.auth.uid && d.likes == 0 && d.createdAt == request.time
+        && d.status == 'approved' && d.authorId == request.auth.uid && d.likes == 0 && d.createdAt == request.time
         && existsAfter(ratePath(request.auth.uid))
         && getAfter(ratePath(request.auth.uid)).data.at == request.time
         && getAfter(ratePath(request.auth.uid)).data.songId == songId
@@ -39,7 +39,7 @@ service cloud.firestore {
       return guest() && uid == request.auth.uid && d.keys().hasAll(['at','songId','commentId']) && d.keys().hasOnly(['at','songId','commentId'])
         && d.at == request.time && d.songId is string && validSong(d.songId) && d.commentId is string && d.commentId.size() <= 100
         && existsAfter(commentPath(d.songId,d.commentId)) && getAfter(commentPath(d.songId,d.commentId)).data.authorId == uid
-        && getAfter(commentPath(d.songId,d.commentId)).data.createdAt == request.time && getAfter(commentPath(d.songId,d.commentId)).data.status == 'pending';
+        && getAfter(commentPath(d.songId,d.commentId)).data.createdAt == request.time && getAfter(commentPath(d.songId,d.commentId)).data.status == 'approved';
     }
     function onlyLikeCount(songId, commentId) {
       let p = likePath(songId,commentId,request.auth.uid);
@@ -52,7 +52,7 @@ service cloud.firestore {
       allow get, list: if validSong(songId) && resource.data.status == 'approved';
       allow create: if validSubmission(songId,commentId);
       allow update: if guest() && onlyLikeCount(songId,commentId);
-      // No client may publish, hide, edit text or delete a comment. Firebase console moderators use IAM.
+      // Guests can create published comments but cannot change status, edit text or delete a comment. Firebase console moderators use IAM.
       allow delete: if false;
       match /likes/{uid} {
         allow get: if guest() && uid == request.auth.uid && approved(songId,commentId);
