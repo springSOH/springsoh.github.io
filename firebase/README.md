@@ -1,6 +1,6 @@
 # Spring of Hope Choir — guest comments (v1)
 
-This is a **pre-deployment** implementation. The current live GitHub Pages branch must not be replaced until a dedicated Firebase project is configured and the security rules have been tested. `original-design/guest-comment-config.mjs` exports `null` intentionally.
+This is a **pre-deployment** implementation. The current live GitHub Pages branch must not be replaced until a dedicated Firebase project is configured and the security rules have been tested. `original-design/guest-comment-config.mjs` now contains the public configuration for the dedicated SOH Website Comments project. The development branch is configured, but it is not yet deployed to the live site. Live REST tests confirmed public queries for all three index patterns, anonymous guest authentication, pending submission, and rejection of guest reads of pending comments, approval, and deletion. Approval, reactions, replies, and browser SDK tests remain pending.
 
 ## Backend setup
 
