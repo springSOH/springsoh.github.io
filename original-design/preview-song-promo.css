@@ -1,0 +1,73 @@
+/* One promotional screen at the beginning of a song page.
+   YouTube's original player remains fully visible and free of overlays. */
+body.soh-entry-promo-open{overflow:hidden!important}
+.soh-entry-promo,.soh-entry-promo *{box-sizing:border-box}
+.soh-entry-promo{position:fixed;inset:0;z-index:2147483640;display:flex;align-items:center;justify-content:center;overflow-y:auto;background:#00251b;color:white;font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
+.soh-entry-promo-stage{position:relative;width:100%;min-height:100%;display:flex;align-items:center;justify-content:center;padding:65px 16px 28px;isolation:isolate}
+.soh-entry-promo-bg{position:fixed;inset:-15%;width:130%;height:130%;object-fit:cover;filter:blur(24px) brightness(.22);z-index:-2}
+.soh-entry-promo-dim{position:fixed;inset:0;background:radial-gradient(circle at center,rgba(24,95,70,.55),rgba(0,27,19,.96) 90%);z-index:-1}
+.soh-entry-promo-brand{position:absolute;top:max(12px,env(safe-area-inset-top));left:16px;right:16px;color:#f6d580;letter-spacing:.1em;font-size:11px;font-weight:800}
+.soh-entry-promo-content{width:min(760px,100%);margin:auto;display:flex;flex-direction:column;gap:13px;align-items:center;text-align:center}
+.soh-entry-promo-label{font-size:12px;letter-spacing:.17em;font-weight:800;color:#f2c45d;margin:0}
+.soh-entry-promo-title{color:white!important;font-size:clamp(28px,5vw,52px);line-height:1.1;font-weight:800;margin:0 0 6px}
+.soh-entry-promo-video{display:block;width:min(740px,100%);aspect-ratio:16/9;min-height:200px;height:auto;border:1px solid rgba(255,255,255,.3);border-radius:15px;background:#0a1817;box-shadow:0 12px 40px #0008}
+.soh-entry-promo-cover{width:min(285px,58vw);max-height:42vh;aspect-ratio:1;object-fit:cover;border-radius:16px;border:1px solid #ffffff55;box-shadow:0 12px 42px #0007}
+.soh-entry-promo-note{font-size:14px;line-height:1.5;color:#e0f0ec;margin:0;max-width:650px}
+.soh-entry-promo-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+.soh-entry-promo-explore,.soh-entry-promo-skip{min-height:45px;min-width:145px;border-radius:11px;padding:12px 18px;font:700 14px/1.3 system-ui,-apple-system,sans-serif;text-decoration:none;cursor:pointer}
+.soh-entry-promo-explore{background:#e9b43c;color:#092b21!important;border:1px solid #e9b43c}
+.soh-entry-promo-skip{background:white;color:#093b2d;border:1px solid #b3ddd0}
+.soh-entry-promo-skip:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:520px){
+  .soh-entry-promo{height:100dvh;max-height:100dvh;overflow-y:auto;overscroll-behavior:contain}
+  .soh-entry-promo-stage{min-height:100dvh;padding:calc(44px + env(safe-area-inset-top,0px)) 12px calc(14px + env(safe-area-inset-bottom,0px));justify-content:flex-start}
+  .soh-entry-promo-content{gap:clamp(5px,1.5vh,10px);margin:auto;width:100%;min-width:0}
+  .soh-entry-promo-label{font-size:10px;letter-spacing:.13em}
+  .soh-entry-promo-title{font-size:clamp(23px,7vw,32px);margin:0;overflow-wrap:anywhere}
+  .soh-entry-promo-video{width:100%;min-height:0;height:auto;aspect-ratio:16/9;border-radius:10px}
+  .soh-entry-promo-cover{width:min(54vw,190px);max-height:32dvh}
+  .soh-entry-promo-note{font-size:11px;line-height:1.35;margin:0}
+  .soh-entry-promo-actions{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:3;width:100%;margin-top:6px;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px;background:rgba(0,38,28,.92);border-radius:12px}
+  .soh-entry-promo-explore,.soh-entry-promo-skip{width:100%;min-width:0;min-height:44px;display:flex;align-items:center;justify-content:center;padding:9px 6px;font-size:12px;overflow-wrap:anywhere}
+  .soh-entry-promo-sound{min-height:40px;padding:8px 12px;font-size:12px}
+  .soh-entry-promo-brand{font-size:9px;letter-spacing:.07em}
+}
+@media(max-width:350px){
+  .soh-entry-promo-actions{grid-template-columns:1fr 1fr}
+  .soh-entry-promo-note{font-size:10px}
+  .soh-entry-promo-sound{font-size:11px}
+}
+@media(max-height:560px){
+  .soh-entry-promo-stage{justify-content:flex-start}
+  .soh-entry-promo-content{margin:auto}
+  .soh-entry-promo-title{font-size:clamp(22px,4vh,32px)}
+}
+
+
+/* Manual sound control for browsers that restrict audible autoplay. */
+.soh-entry-promo-sound{border:1px solid rgba(255,255,255,.55);background:rgba(0,48,37,.9);color:#fff;border-radius:10px;padding:10px 17px;min-height:42px;font:700 14px/1.4 system-ui,-apple-system,sans-serif;cursor:pointer}
+.soh-entry-promo-sound:focus-visible{outline:3px solid #f2c45d;outline-offset:3px}
+
+.soh-entry-promo-skip:focus-visible,.soh-entry-promo-explore:focus-visible{outline:3px solid #f2c45d;outline-offset:2px}
+
+/* 10-second preview and mobile-only changes. No close X exists in this dialog. */
+.soh-entry-promo .soh-entry-promo-close,.soh-entry-promo .soh-entry-ad-close{display:none!important}
+.soh-entry-promo-video{position:relative;overflow:hidden}
+.soh-entry-promo-video iframe{display:block;width:100%!important;height:100%!important;aspect-ratio:16/9;border:0;border-radius:inherit}
+.soh-entry-promo-sound[hidden]{display:none!important}
+.soh-entry-promo-skip:disabled{opacity:.8;cursor:wait}
+@media(max-width:520px){
+.soh-entry-promo-stage{min-height:100dvh;padding-top:calc(35px + env(safe-area-inset-top,0px));padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));}
+.soh-entry-promo-content{width:100%;max-width:520px;gap:8px}
+.soh-entry-promo-title{font-size:clamp(22px,6vw,30px)}
+.soh-entry-promo-video{width:100%;aspect-ratio:16/9;min-height:0}
+.soh-entry-promo-actions{display:flex;flex-direction:column;position:sticky;bottom:6px;width:100%;padding:6px;gap:7px}
+.soh-entry-promo-explore,.soh-entry-promo-skip{width:100%;min-height:43px}
+}
+@media(max-height:620px) and (orientation:landscape){
+.soh-entry-promo-stage{padding-top:32px}
+.soh-entry-promo-video{width:min(60vw,500px)}
+.soh-entry-promo-actions{position:static;flex-direction:row}
+}
+
+.soh-entry-promo-title{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}.soh-entry-promo-video-slot{width:100%;height:100%}.soh-entry-promo-video iframe{display:block;width:100%!important;height:100%!important;position:absolute;inset:0}.soh-entry-promo-content p{margin:0}.soh-entry-promo-stage{background:radial-gradient(ellipse at center,#193c30,#061f17 85%)}
