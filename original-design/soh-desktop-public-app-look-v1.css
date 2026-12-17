@@ -1,0 +1,79 @@
+/* Spring of Hope Choir BRICOSS — desktop public-page visual harmony.
+   Intentionally never loaded on the admin/member portals, app screens or auth pages.
+   The installer adds this stylesheet only to designated public HTML pages.
+   Desktop-only; keeps each existing page's controls and server interactions intact. */
+@media screen and (min-width:900px){
+:root{--soh-desktop-green:#064a37;--soh-desktop-deep:#063e30;--soh-desktop-gold:#edbd36;--soh-desktop-cream:#fffdf8;--soh-desktop-bg:#f5f8f5;--soh-desktop-line:#dce8e1;--soh-desktop-muted:#627b70;--soh-desktop-shadow:0 10px 28px rgba(7,61,43,.075)}
+html{scroll-padding-top:22px}
+body{background:var(--soh-desktop-bg);color:#153d30}
+/* Keep the established website header and navigation, simply match the app palette. */
+:is(.v63-header,.v67-header){box-shadow:0 6px 18px rgba(0,35,25,.09)}
+:is(.v63-nav,.v67-nav) a{transition:color .18s ease,background-color .18s ease,transform .18s ease}
+:is(.v63-nav,.v67-nav) a:hover{color:#f2c74d}
+/* Make public-page headings and content blocks feel related to app cards. */
+:is(.v63-section,.v66-events-shell,.v67-media-main,.v70-main,.v69-booking-main,.v69-track-main,.soh82-main,.soh83-charity-main,.faq65-main,.album-page-main,.soh87-join-wrap,.soh81-live-page,.soh-track-main){max-width:1360px;margin-left:auto;margin-right:auto}
+:is(.v63-section,.v67-section,.soh83-charity-section,.about13-section,.faq65-main,.album-page-main){scroll-margin-top:26px}
+:is(.v63-heading h2,.v67-section h2,.v66-events-shell h2,.v70-main h2,.v69-booking-main h2,.soh82-main h2,.faq65-main h2,.album-page-main h2,.soh83-charity-main h2){color:var(--soh-desktop-deep);font-family:Georgia,'Times New Roman',serif;letter-spacing:-.025em}
+:is(.v63-card,.v63-album-card,.v63-side-card,.v66-event-card,.v67-card,.v70-card,.v69-card,.soh82-card,.soh83-charity-card,.faq65-card,.album-card,.album-page-main .card,.soh87-card,.v15-track-card){border-radius:18px;border-color:var(--soh-desktop-line);box-shadow:var(--soh-desktop-shadow)}
+:is(.v63-card,.v63-album-card,.v66-event-card,.v67-card,.v70-card,.album-card){transition:transform .18s ease,box-shadow .18s ease}
+:is(.v63-card,.v63-album-card,.v66-event-card,.v67-card,.v70-card,.album-card):hover{transform:translateY(-2px);box-shadow:0 16px 32px rgba(7,61,43,.12)}
+/* Spacious wide-screen hero blocks without converting the desktop website into a phone view. */
+:is(.v66-events-hero,.v69-booking-hero,.v70-hero,.faq65-hero,.soh83-charity-hero,.about13-hero,.soh-track-hero,.page-hero.compact-hero){width:min(1360px,calc(100% - 48px));margin:22px auto 20px;border-radius:22px;overflow:hidden}
+:is(.v66-events-hero,.v69-booking-hero,.v70-hero,.faq65-hero,.soh83-charity-hero,.about13-hero,.soh-track-hero,.page-hero.compact-hero) h1{letter-spacing:-.03em}
+/* Music library: match app colours while leaving category navigation, song/album links and sliders functional. */
+.soh-music-categories{border-radius:16px;width:min(1360px,calc(100% - 48px));margin:18px auto;box-shadow:0 4px 18px rgba(7,61,43,.04)}
+.soh-music-categories-inner{gap:10px}
+.soh-music-categories-inner a{border-radius:999px}
+.soh-landscape-slider{width:min(1360px,calc(100% - 48px));margin:18px auto 24px;border-radius:22px;overflow:hidden}
+.v63-section{width:min(1360px,calc(100% - 48px));margin-bottom:26px}
+:is(.v63-album-card,.v63-side-card,.v63-featured-song){overflow:hidden}
+.v63-song-row{border-radius:12px}
+/* Events: retain event posters, filters, card links and action buttons. */
+.v66-events-shell{width:min(1360px,calc(100% - 48px))}
+.v66-events-grid{gap:20px}
+.v66-event-card{overflow:hidden}
+.v66-event-card img{object-fit:cover}
+.v66-event-cta{border-radius:20px;overflow:hidden}
+/* Media gallery: cover art and video cards align with app tiles. */
+.soh-media-stage{width:min(1360px,calc(100% - 48px));margin:20px auto;border-radius:22px;overflow:hidden}
+.v67-media-main{width:min(1360px,calc(100% - 48px))}
+.v67-media-tabs{border-radius:14px}
+.v67-media-main :is(img,iframe,video){max-width:100%}
+.v67-media-main :is(.v67-media-card,.v67-video-card,.v67-photo-card){border-radius:16px;overflow:hidden}
+/* Albums and tracks: retain players and engagement/download controls. */
+.album-page-main{width:min(1200px,calc(100% - 48px))}
+.album-page-main :is(.album-card,.song-card,.album-song){border-radius:16px}
+.song-player-section{max-width:1200px;margin-left:auto;margin-right:auto}
+.soh-full-song{width:min(1200px,calc(100% - 48px));margin-left:auto;margin-right:auto}
+.soh-album-hero,.soh-album-content{border-radius:18px}
+/* Booking/join/donations: keep existing forms, validations and payment scripts. */
+:is(.v69-booking-main,.v69-track-main,.soh82-main,.soh87-join-wrap,.soh-track-main){width:min(1200px,calc(100% - 48px))}
+:is(.v69-form-card,.v69-track-search,.soh87-card,.soh82-donation-grid,.soh82-main form,.v70-main form){border-radius:18px}
+:is(.v69-booking-main,.soh82-main,.soh87-join-wrap,.v70-main,.v15-school-main) :is(input,textarea,select){max-width:100%}
+:is(.v69-booking-main,.soh82-main,.soh87-join-wrap,.v70-main) :is(input,select,textarea):focus-visible{outline:2px solid #b98c15;outline-offset:2px}
+/* Community, charity, about and live pages. */
+.v70-main{width:min(1260px,calc(100% - 48px));margin-bottom:34px}
+.soh83-charity-main{width:min(1360px,calc(100% - 48px))}
+.soh81-live-page{width:min(1360px,calc(100% - 48px))}
+.about13-section{max-width:1260px;margin-left:auto;margin-right:auto}
+:is(.about13-glance,.about13-overview,.about13-timeline,.about13-contact,.faq65-main){max-width:1260px;margin-left:auto;margin-right:auto}
+/* App download page: desktop stays an inviting, two-column landing page rather than a narrow app mockup. */
+body:has(.download-area) :is(.shell,.hero){max-width:1320px;margin-left:auto;margin-right:auto}
+body:has(.download-area) :is(.app-panel,.download-area,.help-box,.download-stats){border-radius:20px}
+body:has(.download-area) :is(.download-area,.app-panel){box-shadow:var(--soh-desktop-shadow)}
+/* Buttons remain accessible; avoid styling hidden dialogs, modal controls or native player controls. */
+:is(.v63-section,.v66-events-shell,.v69-booking-main,.v70-main,.soh82-main,.soh87-join-wrap) :is(a,button):focus-visible{outline:3px solid var(--soh-desktop-gold);outline-offset:3px}
+/* Our school admission pages keep their separate BRICOSS identity. */
+body.bricoss-app-page{background:#f5f8fc}
+body.bricoss-app-page .bricoss-main{max-width:1160px;margin:0 auto}
+body.bricoss-app-page .bricoss-card{border-radius:18px}
+.v15-school-main{max-width:1200px;margin-left:auto;margin-right:auto}
+.v15-school-main .v15-track-card{border-radius:18px}
+/* No scrollbars or content clipped by artificially fixed heights. */
+:is(.v63-section,.v66-events-shell,.v67-media-main,.v70-main,.v69-booking-main,.soh82-main,.soh87-join-wrap,.album-page-main){min-width:0}
+}
+@media screen and (min-width:900px) and (max-width:1199px){
+:is(.v63-section,.v66-events-shell,.v67-media-main,.v70-main,.v69-booking-main,.v69-track-main,.soh82-main,.soh83-charity-main,.album-page-main,.soh87-join-wrap,.soh81-live-page){width:calc(100% - 36px)}
+.soh-music-categories,.soh-landscape-slider,.soh-media-stage{width:calc(100% - 36px)}
+}
+@media(prefers-reduced-motion:reduce){:is(.v63-card,.v63-album-card,.v66-event-card,.v67-card,.v70-card,.album-card){transition:none!important;transform:none!important}}

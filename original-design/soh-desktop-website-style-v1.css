@@ -1,0 +1,18 @@
+/* Public desktop Music and Events only. Does not modify the homepage or admin/member pages. */
+@media(min-width:900px){
+body.soh-stream-music{background:#f5f8f5!important;color:#123e31!important}
+body.soh-stream-music .v63-header{background:#053f30!important;border-bottom:1px solid rgba(255,255,255,.09)!important}
+body.soh-stream-music .v63-brand,body.soh-stream-music .v63-nav a{color:#fff}
+body.soh-stream-music .v63-nav a.active{color:#ffcc54!important}
+body.soh-stream-music .soh-music-categories{background:#eaf2ee!important;border-bottom-color:#d4e3da!important}
+body.soh-stream-music .soh-music-categories-inner a{background:#fff!important;border-color:#d9e7df!important;color:#064330!important}
+body.soh-stream-music .soh-music-categories-inner a:hover{background:#daf1e3!important}
+body.soh-stream-music :is(.v63-card,.v63-album-card,.v63-side-card){background:#fff!important;color:#103d30!important;border-color:#dce8e1!important;box-shadow:0 10px 26px rgba(0,55,32,.06)!important}
+body.soh-stream-music :is(.v63-card h2,.v63-card h3,.v63-album-card h3,.v63-heading h2){color:#073f31!important}
+body.soh-stream-music :is(.v63-card p,.v63-heading span,.v63-album-card small){color:#5f766b!important}
+body.soh-stream-music .v63-song-row{border-color:#e0e9e3!important}
+body.soh-stream-music .v63-footer{margin-top:30px}
+body.v66-events-page .v66-events-hero{border-radius:0 0 22px 22px;max-width:1600px;margin:auto}
+body.v66-events-page .v66-events-shell{background:#f5f8f5}
+body.v66-events-page :is(.v66-event-card,.v66-events-toolbar,.v66-event-cta){border-radius:18px}
+}

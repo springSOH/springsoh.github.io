@@ -1,0 +1,360 @@
+/* V66 — unified album layout with GREEN dominant styling and selective white cards.
+   Keeps the improved one-column mobile song arrangement.
+*/
+
+.album-page-main{
+  background:
+    radial-gradient(circle at 90% 0%,rgba(232,181,60,.10),transparent 23rem),
+    linear-gradient(160deg,#043a2d 0%,#07513c 50%,#033126 100%);
+  padding:28px 0 44px;
+}
+
+.album-back-link{
+  color:#fff!important;
+}
+
+.album-page-main .album-view-head{
+  align-items:flex-start;
+  margin-bottom:18px;
+  background:linear-gradient(145deg,#0a5a43,#064434);
+  border:1px solid rgba(255,255,255,.13);
+  border-radius:20px;
+  padding:18px;
+  box-shadow:0 12px 30px rgba(0,0,0,.16);
+}
+
+.album-page-main .album-view-head img{
+  width:180px;
+  height:180px;
+  border-radius:18px;
+  object-fit:cover;
+  box-shadow:0 12px 28px rgba(0,0,0,.20);
+}
+
+.album-page-main .album-view-head h2{
+  font-size:44px;
+  margin-top:8px;
+  color:#fff;
+}
+
+.album-page-main .album-view-head p{color:#cee2da}
+.album-page-main .album-view-head .eyebrow{color:#ffd86f!important}
+
+/* About panel is white: one deliberate bright surface */
+.v64-album-about{
+  background:#fff;
+  border:1px solid #e1e8e4;
+  border-radius:16px;
+  padding:20px 22px;
+  margin:0 0 18px;
+  box-shadow:0 8px 24px rgba(0,0,0,.10);
+}
+
+.v64-album-about h3{
+  margin:0 0 8px;
+  font:700 25px Georgia,serif;
+  color:#06452f;
+}
+
+.v64-album-about p{
+  margin:0;
+  color:#55665f;
+  line-height:1.65;
+  max-width:920px;
+}
+
+.v64-album-meta{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:12px;
+}
+
+.v64-album-meta span{
+  background:#eef6f2;
+  color:#07583d;
+  border-radius:999px;
+  padding:7px 11px;
+  font-size:12px;
+  font-weight:800;
+}
+
+.v64-song-open-hint{
+  font-size:12px;
+  color:#d5e7df;
+  margin:0 0 14px;
+}
+
+/* Desktop cards alternate white and green for a richer visual rhythm */
+.album-song-list.v64-song-grid{
+  background:transparent;
+  border:0;
+  border-radius:0;
+  overflow:visible;
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:18px;
+}
+
+.v64-song-card{
+  min-width:0;
+  background:#fff;
+  border:1px solid #dfe8e3;
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:0 8px 22px rgba(0,0,0,.11);
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+
+.v64-song-card:nth-child(even){
+  background:linear-gradient(145deg,#0a5a43,#064434);
+  border-color:rgba(255,255,255,.13);
+}
+
+.v64-song-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 14px 32px rgba(0,0,0,.18);
+}
+
+.v64-song-card .v64-song-art{
+  display:block;
+  position:relative;
+  aspect-ratio:1/1;
+  overflow:hidden;
+  background:#eef4f1;
+}
+
+.v64-song-card .v64-song-art img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  border-radius:0;
+  transition:transform .2s ease;
+}
+
+.v64-song-card:hover .v64-song-art img{transform:scale(1.025)}
+
+.v64-song-card .v64-song-body{padding:13px 14px 15px}
+
+.v64-song-card .v64-album-pill{
+  display:inline-flex;
+  background:#ecf6f1;
+  color:#086045;
+  border-radius:999px;
+  padding:5px 9px;
+  font-size:10px;
+  font-weight:900;
+  margin-bottom:7px;
+}
+
+.v64-song-card:nth-child(even) .v64-album-pill{
+  background:rgba(255,255,255,.12);
+  color:#ffd86f;
+}
+
+.v64-song-card .v64-song-title{
+  display:block;
+  color:#102c23;
+  text-decoration:none;
+  font-size:17px;
+  font-weight:900;
+  line-height:1.25;
+  margin:0 0 5px;
+}
+
+.v64-song-card:nth-child(even) .v64-song-title{color:#fff}
+.v64-song-card .v64-song-title:hover{color:#086045}
+.v64-song-card:nth-child(even) .v64-song-title:hover{color:#ffd86f}
+
+.v64-song-card small{display:block;color:#718079;font-size:12px}
+.v64-song-card:nth-child(even) small{color:#c7ddd4}
+
+.v64-song-number{
+  position:absolute;
+  top:9px;
+  left:9px;
+  z-index:2;
+  background:rgba(3,52,40,.91);
+  color:#fff;
+  border-radius:999px;
+  padding:5px 8px;
+  font-size:10px;
+  font-weight:900;
+  backdrop-filter:blur(4px);
+}
+
+/* Player: white content card on green background */
+.song-player-section{
+  background:linear-gradient(160deg,#043a2d,#033126);
+}
+.song-player-card{
+  background:#fff;
+  color:#17382e;
+  border:1px solid #dfe8e3;
+  box-shadow:0 12px 34px rgba(0,0,0,.14);
+}
+.song-player-card h2,
+.song-player-card h3{color:#17382e}
+.song-player-card p{color:#64766f}
+
+#lyricsToggle{
+  color:#fff!important;
+  background:#07583d!important;
+  border-color:#07583d!important;
+}
+
+.v64-pick-views{
+  display:block!important;
+  margin-top:3px!important;
+  color:#73827b!important;
+  font-size:11px!important;
+  font-weight:700;
+}
+
+@media(max-width:980px){
+  .album-song-list.v64-song-grid{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+}
+
+/* Mobile app layout:
+   green page, WHITE song rows with green accents.
+   This is the cleaner arrangement for Abadde Yesu and all other albums. */
+@media(max-width:700px){
+  .album-page-main{
+    padding:16px 0 28px;
+  }
+
+  .album-page-main .container{
+    width:min(100% - 22px,1180px);
+  }
+
+  .album-page-main .album-view-head{
+    gap:14px;
+    padding:13px;
+    margin-bottom:12px;
+    border-radius:17px;
+  }
+
+  .album-page-main .album-view-head img{
+    width:104px;
+    height:104px;
+    border-radius:14px;
+    flex:0 0 auto;
+  }
+
+  .album-page-main .album-view-head h2{
+    font-size:28px;
+    margin:5px 0 4px;
+    line-height:1.05;
+  }
+
+  .v64-album-about{
+    padding:15px;
+    margin-bottom:10px;
+    border-radius:16px;
+  }
+
+  .v64-album-about h3{font-size:20px}
+  .v64-album-about p{font-size:13px;line-height:1.55}
+  .v64-song-open-hint{margin:0 2px 11px}
+
+  .album-song-list.v64-song-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:9px;
+  }
+
+  .v64-song-card,
+  .v64-song-card:nth-child(even){
+    display:grid;
+    grid-template-columns:82px minmax(0,1fr);
+    align-items:center;
+    min-height:82px;
+    background:#fff;
+    border:1px solid #e0e7e3;
+    border-radius:15px;
+    box-shadow:0 6px 18px rgba(0,0,0,.09);
+  }
+
+  .v64-song-card:hover{
+    transform:none;
+    box-shadow:0 6px 18px rgba(0,0,0,.09);
+  }
+
+  .v64-song-card .v64-song-art{
+    width:82px;
+    height:82px;
+    aspect-ratio:1;
+    border-radius:0;
+    align-self:stretch;
+  }
+
+  .v64-song-card .v64-song-art img{
+    width:82px;
+    height:82px;
+    object-fit:cover;
+  }
+
+  .v64-song-card .v64-song-body{
+    min-width:0;
+    padding:10px 13px;
+  }
+
+  .v64-song-card .v64-album-pill,
+  .v64-song-card:nth-child(even) .v64-album-pill{
+    margin-bottom:5px;
+    padding:4px 8px;
+    font-size:9px;
+    background:#eef6f2;
+    color:#086045;
+  }
+
+  .v64-song-card .v64-song-title,
+  .v64-song-card:nth-child(even) .v64-song-title{
+    color:#102c23;
+    font-size:15px;
+    margin-bottom:3px;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+
+  .v64-song-card small,
+  .v64-song-card:nth-child(even) small{
+    color:#718079;
+    font-size:11px;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+
+  .v64-song-number{
+    top:6px;
+    left:6px;
+    padding:4px 6px;
+    font-size:9px;
+  }
+}
+
+@media(max-width:430px){
+  .album-page-main .album-view-head img{
+    width:92px;
+    height:92px;
+  }
+
+  .album-page-main .album-view-head h2{font-size:25px}
+
+  .v64-song-card,
+  .v64-song-card:nth-child(even){
+    grid-template-columns:76px minmax(0,1fr);
+    min-height:76px;
+  }
+
+  .v64-song-card .v64-song-art,
+  .v64-song-card .v64-song-art img{
+    width:76px;
+    height:76px;
+  }
+}

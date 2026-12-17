@@ -1,0 +1,25 @@
+/* Keep public website responsive and aligned to the app’s green/gold palette.
+   Scoped strictly to Music and Events. Does not change existing navigation, player or editors. */
+body.soh-stream-music{background:#fffdf8!important;color:#063e30!important}
+body.soh-stream-music .v63-header{background:#034332!important}
+body.soh-stream-music .v63-nav a.active{color:#f7c956!important}
+body.soh-stream-music .v63-nav a.active::after{background:#f7c956!important}
+body.soh-stream-music .v63-nav .book{background:#f1c247;color:#08382d!important}
+body.soh-stream-music .soh-music-categories{background:#f8f5ec!important;border-color:#eadfcd}
+body.soh-stream-music .soh-music-categories-inner a{background:white;color:#003b2b;border-color:#e8dcc9}
+body.soh-stream-music .soh-music-categories-inner a.active{background:#00553e;border-color:#00553e;color:white}
+body.soh-stream-music .soh-slide-arrow,body.soh-stream-music .soh-btn-primary{background:#005740!important;border-color:#005740!important}
+body.soh-stream-music .soh-slide-dots button.active{background:#f6c848!important}
+body.soh-stream-music .v63-card,body.soh-stream-music .v63-album-card,body.soh-stream-music .v63-side-card{background:#fff!important;color:#0b4032!important;border:1px solid #e4e6df!important;box-shadow:0 8px 22px #0f3e2910!important}
+body.soh-stream-music .v63-heading h2,body.soh-stream-music .v63-side-card h3,body.soh-stream-music .v63-featured-song h2{color:#003d30!important;font-family:Georgia,serif!important}
+body.soh-stream-music .v63-heading h2:after{background:#ecc14b!important}
+body.soh-stream-music .v63-song-row,body.soh-stream-music .v63-side-item{border-color:#e5e8df!important;color:#003d2f!important}
+body.soh-stream-music .v63-song-row small,body.soh-stream-music .v63-heading span,body.soh-stream-music .v63-album-card small{color:#526c64!important}
+body.soh-stream-music .v63-song-row .go,body.soh-stream-music .v63-play{background:#edc44d!important;color:#063a2e!important}
+body.soh-stream-music .v63-song-search{background:#fff!important;color:#033b2d!important;border-color:#dce7dd!important}
+body.soh-stream-music .v63-footer{background:#063b2e!important}
+body.v66-events-page{background:#fffdf8!important;color:#083c30}
+body.v66-events-page .v66-events-hero{background-color:#073f31}
+body.v66-events-page .v66-event-card{border-radius:17px;box-shadow:0 8px 25px #0f3e2813;border-color:#e6e4d9;background:#fff;overflow:hidden}
+body.v66-events-page .v66-events-grid{gap:20px}
+@media(max-width:760px){body.soh-stream-music .soh-slide-content{width:80%;padding:5px;left:10%}body.soh-stream-music .soh-slide-artwork{opacity:.6}}
