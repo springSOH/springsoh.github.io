@@ -1,0 +1,76 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function guest() {
+      return request.auth != null && request.auth.token.firebase.sign_in_provider == 'anonymous';
+    }
+    function validSong(songId) {
+      return songId in ["abadde-yesu", "atalina-kibi", "ensi-tekungulwa", "ninda-bulinzi", "tonta", "mungalozo", "nsakanya", "jehovah", "webale", "nina-gwe", "abaami", "waali", "bright-comprehensive-maddu", "nga-yesu", "olwazi", "bogere", "era-kale", "yahweh", "ndabirawa", "pearl-of-africa-uganda"];
+    }
+    function commentPath(songId, commentId) {
+      return /databases/$(database)/documents/songComments/$(songId)/comments/$(commentId);
+    }
+    function ratePath(uid) {
+      return /databases/$(database)/documents/guestCommentRate/$(uid);
+    }
+    function likePath(songId, commentId, uid) {
+      return /databases/$(database)/documents/songComments/$(songId)/comments/$(commentId)/likes/$(uid);
+    }
+    function approved(songId, commentId) {
+      return exists(commentPath(songId, commentId)) && get(commentPath(songId, commentId)).data.status == 'approved';
+    }
+    function parentOkay(songId, parentId) {
+      return parentId == '' || (approved(songId, parentId) && get(commentPath(songId, parentId)).data.parentId == '');
+    }
+    function validSubmission(songId, commentId) {
+      let d = request.resource.data;
+      return guest() && validSong(songId) && d.keys().hasAll(['name','text','parentId','status','authorId','likes','createdAt']) && d.keys().hasOnly(['name','text','parentId','status','authorId','likes','createdAt'])
+        && d.name is string && d.name.size() >= 2 && d.name.size() <= 40
+        && d.text is string && d.text.size() >= 1 && d.text.size() <= 800
+        && d.parentId is string && d.parentId.size() <= 100 && parentOkay(songId,d.parentId)
+        && d.status == 'pending' && d.authorId == request.auth.uid && d.likes == 0 && d.createdAt == request.time
+        && existsAfter(ratePath(request.auth.uid))
+        && getAfter(ratePath(request.auth.uid)).data.at == request.time
+        && getAfter(ratePath(request.auth.uid)).data.songId == songId
+        && getAfter(ratePath(request.auth.uid)).data.commentId == commentId;
+    }
+    function validRate(uid) {
+      let d = request.resource.data;
+      return guest() && uid == request.auth.uid && d.keys().hasAll(['at','songId','commentId']) && d.keys().hasOnly(['at','songId','commentId'])
+        && d.at == request.time && d.songId is string && validSong(d.songId) && d.commentId is string && d.commentId.size() <= 100
+        && existsAfter(commentPath(d.songId,d.commentId)) && getAfter(commentPath(d.songId,d.commentId)).data.authorId == uid
+        && getAfter(commentPath(d.songId,d.commentId)).data.createdAt == request.time && getAfter(commentPath(d.songId,d.commentId)).data.status == 'pending';
+    }
+    function onlyLikeCount(songId, commentId) {
+      let p = likePath(songId,commentId,request.auth.uid);
+      return guest() && validSong(songId) && resource.data.status == 'approved'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likes']) && request.resource.data.likes is int && request.resource.data.likes >= 0
+        && ((!exists(p) && existsAfter(p) && request.resource.data.likes == resource.data.likes + 1)
+         || (exists(p) && !existsAfter(p) && request.resource.data.likes == resource.data.likes - 1));
+    }
+    match /songComments/{songId}/comments/{commentId} {
+      allow get, list: if validSong(songId) && resource.data.status == 'approved';
+      allow create: if validSubmission(songId,commentId);
+      allow update: if guest() && onlyLikeCount(songId,commentId);
+      // No client may publish, hide, edit text or delete a comment. Firebase console moderators use IAM.
+      allow delete: if false;
+      match /likes/{uid} {
+        allow get: if guest() && uid == request.auth.uid && approved(songId,commentId);
+        allow list: if false;
+        allow create: if guest() && validSong(songId) && uid == request.auth.uid && approved(songId,commentId)
+          && request.resource.data.keys().hasOnly(['at']) && request.resource.data.at == request.time
+          && getAfter(commentPath(songId,commentId)).data.likes == get(commentPath(songId,commentId)).data.likes + 1;
+        allow delete: if guest() && validSong(songId) && uid == request.auth.uid && approved(songId,commentId)
+          && getAfter(commentPath(songId,commentId)).data.likes == get(commentPath(songId,commentId)).data.likes - 1;
+        allow update: if false;
+      }
+    }
+    match /guestCommentRate/{uid} {
+      allow create: if validRate(uid);
+      allow update: if validRate(uid) && request.time >= resource.data.at + duration.value(30,'s');
+      allow read, delete: if false;
+    }
+    // This rule set belongs in a dedicated comments project. No additional data is exposed.
+    match /{document=**} { allow read, write: if false; }
+  }
+}
