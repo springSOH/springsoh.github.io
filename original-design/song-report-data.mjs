@@ -3,6 +3,18 @@ export const CATEGORIES = Object.freeze({
   audio: 'Audio not playing', video: 'Video not playing', lyrics: 'Incorrect lyrics',
   download: 'Download not working', details: 'Incorrect song details', other: 'Other problem'
 });
+export const INQUIRY_CATEGORIES = Object.freeze({
+  'missing-song': 'Missing song', 'lyrics-request': 'Request lyrics',
+  'song-correction': 'Correct song information', 'music-other': 'Other music inquiry'
+});
+export function validateMusicInquiry({category, description, songTitle='', name='', contact=''}) {
+  const data={category,description:String(description??'').trim(),songTitle:String(songTitle??'').trim(),name:String(name??'').trim(),contact:String(contact??'').trim()};
+  if(!Object.hasOwn(INQUIRY_CATEGORIES,category))return {error:'Choose an inquiry type.'};
+  if(!data.description||data.description.length>500)return {error:'Write an inquiry of 1–500 characters.'};
+  if(data.songTitle.length>100||data.name.length>80||data.contact.length>254)return {error:'Please shorten your song title, name or contact details.'};
+  if(category==='music-other')data.songTitle='';
+  return data;
+}
 export const REPORT_STATUSES = Object.freeze({
   pending: 'Pending', reviewing: 'Under review', resolved: 'Resolved', dismissed: 'Dismissed'
 });
@@ -41,6 +53,21 @@ export async function submitSongReport(song,{category,description,email}) {
   const rate=F.doc(db,'guestReportRate',user.uid);
   const batch=F.writeBatch(db);
   batch.set(report,{...data,songId:songKey(song.title),songTitle:song.title,album:song.album,authorId:user.uid,status:'pending',createdAt:F.serverTimestamp()});
+  batch.set(rate,{at:F.serverTimestamp(),reportId:report.id});
+  await batch.commit();
+  return report.id;
+}
+export async function submitMusicInquiry(input) {
+  const data=validateMusicInquiry(input);
+  if(data.error)throw Error(data.error);
+  if(!clientPromise)clientPromise=firebaseClient().catch(e=>{clientPromise=null;throw e;});
+  const {auth,db,U,F}=await clientPromise;
+  if(auth.currentUser&&!auth.currentUser.isAnonymous)await U.signOut(auth);
+  const user=auth.currentUser||(await U.signInAnonymously(auth)).user;
+  const report=F.doc(F.collection(db,'songReports'));
+  const rate=F.doc(db,'guestReportRate',user.uid);
+  const batch=F.writeBatch(db);
+  batch.set(report,{...data,type:'musicInquiry',authorId:user.uid,status:'pending',createdAt:F.serverTimestamp()});
   batch.set(rate,{at:F.serverTimestamp(),reportId:report.id});
   await batch.commit();
   return report.id;

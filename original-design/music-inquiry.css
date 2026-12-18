@@ -1,0 +1,29 @@
+/* Full-width music support band. Retains the Spring of Hope green-and-gold music page style. */
+.soh-music-support-v2{background:#084b38;color:#fff;padding:56px 0 58px;width:100%}
+.soh-music-support-v2 *{box-sizing:border-box}
+.soh-music-support-v2 .soh-music-support-inner{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:48px;align-items:center}
+.soh-music-support-intro{min-width:0}
+.soh-music-support-kicker{display:block;font:750 12px/1.4 system-ui,sans-serif;letter-spacing:1.8px;text-transform:uppercase;color:#f2bd38;margin:0 0 10px}
+.soh-music-support-v2 h2{color:white;font:700 clamp(32px,4vw,52px)/1.07 Georgia,"Times New Roman",serif;margin:0 0 20px;letter-spacing:-.65px}
+.soh-music-support-v2 .soh-music-support-intro p{font:400 15px/1.65 system-ui,sans-serif;color:#f2f8f4;margin:0 0 15px;max-width:490px}
+.soh-music-support-v2 .soh-music-support-private{display:flex;align-items:center;gap:7px;color:#d3e8dc!important;font-size:12px!important;margin:0!important}
+.soh-music-support-form{min-width:0;margin:0}
+.soh-music-support-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.soh-music-support-field{margin-bottom:12px;min-width:0}
+.soh-music-support-form label{display:block;color:#eef7ef;margin:0 0 5px;font:600 12px/1.35 system-ui,sans-serif}
+.soh-music-support-form label span{color:#cfe3d7;font-weight:400}
+.soh-music-support-v2 input,.soh-music-support-v2 select,.soh-music-support-v2 textarea{width:100%;display:block;min-height:46px;padding:13px 14px;border:1px solid #e4ece6;border-radius:8px;background:#fff;color:#1a4a3a;font:400 15px/1.45 system-ui,sans-serif}
+.soh-music-support-v2 input::placeholder,.soh-music-support-v2 textarea::placeholder{color:#7b8981}
+.soh-music-support-v2 textarea{min-height:98px;resize:vertical}
+.soh-music-support-count{color:#d7e9df;text-align:right;margin:4px 0 0;font:400 11px/1.4 system-ui,sans-serif}
+.soh-music-support-v2 .soh-music-support-submit{width:100%;display:flex;align-items:center;justify-content:center;min-height:48px;padding:11px 14px;border:0;border-radius:8px;background:#f0b421;color:#123b2b;font:750 14px/1.4 system-ui,sans-serif;cursor:pointer}
+.soh-music-support-v2 .soh-music-support-submit:hover:not(:disabled){background:#f6c742}
+.soh-music-support-v2 .soh-music-support-submit:disabled{opacity:.65;cursor:wait}
+.soh-music-support-v2 :focus-visible{outline:3px solid #f3c34c;outline-offset:3px}
+.soh-music-support-status{margin:10px 0 0;padding:10px 13px;border-radius:7px;background:#ffffff19;color:white;font:400 13px/1.5 system-ui,sans-serif}
+.soh-music-support-status[data-state="error"]{background:#fff0db;color:#633b0c}
+.soh-music-support-status[data-state="success"]{background:#e5f4e6;color:#134c32}
+.soh-music-support-v2 [hidden]{display:none!important}
+@media(max-width:850px){.soh-music-support-v2{padding:36px 0}.soh-music-support-v2 .soh-music-support-inner{gap:26px}}
+@media(max-width:600px){.soh-music-support-v2 .soh-music-support-inner{grid-template-columns:1fr;gap:22px}.soh-music-support-v2 h2{font-size:35px;margin-bottom:12px}.soh-music-support-v2 .soh-music-support-intro p{max-width:none}.soh-music-support-v2 input,.soh-music-support-v2 select,.soh-music-support-v2 textarea{font-size:16px}.soh-music-support-fields{gap:9px}}
+@media(max-width:360px){.soh-music-support-fields{grid-template-columns:1fr;gap:0}}

@@ -83,16 +83,29 @@ service cloud.firestore {
     function reportRatePath(uid) {
       return /databases/$(database)/documents/guestReportRate/$(uid);
     }
-    function validReport(reportId) {
-      let d = request.resource.data;
+    function validSongReportFields(d) {
       let fields = ['category','description','email','songId','songTitle','album','authorId','status','createdAt'];
-      return guest() && d.keys().hasAll(fields) && d.keys().hasOnly(fields)
+      return d.keys().hasAll(fields) && d.keys().hasOnly(fields)
         && d.category in ['audio','video','lyrics','download','details','other']
-        && d.description is string && d.description.size() > 0 && d.description.size() <= 500
         && d.email is string && d.email.size() <= 254
         && validSong(d.songId)
         && d.songTitle is string && d.songTitle.size() > 0 && d.songTitle.size() <= 150
-        && d.album is string && d.album.size() > 0 && d.album.size() <= 150
+        && d.album is string && d.album.size() > 0 && d.album.size() <= 150;
+    }
+    function validMusicInquiryFields(d) {
+      let fields = ['type','category','description','songTitle','name','contact','authorId','status','createdAt'];
+      return d.keys().hasAll(fields) && d.keys().hasOnly(fields)
+        && d.type == 'musicInquiry'
+        && d.category in ['missing-song','lyrics-request','song-correction','music-other']
+        && d.songTitle is string && d.songTitle.size() <= 100
+        && (d.category != 'music-other' || d.songTitle == '')
+        && d.name is string && d.name.size() <= 80
+        && d.contact is string && d.contact.size() <= 254;
+    }
+    function validReport(reportId) {
+      let d = request.resource.data;
+      return guest() && (validSongReportFields(d) || validMusicInquiryFields(d))
+        && d.description is string && d.description.size() > 0 && d.description.size() <= 500
         && d.authorId == request.auth.uid && d.status == 'pending' && d.createdAt == request.time
         && existsAfter(reportRatePath(request.auth.uid))
         && getAfter(reportRatePath(request.auth.uid)).data.at == request.time
