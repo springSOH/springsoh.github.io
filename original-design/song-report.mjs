@@ -1,4 +1,4 @@
-import {CATEGORIES, validateReport, submitSongReport, ADMIN_EMAIL} from './song-report-data.mjs?v=1';
+import {CATEGORIES, validateReport, submitSongReport} from './song-report-data.mjs?v=1';
 
 const el=(tag,cls,text)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node;};
 const svg=(path)=>{const node=document.createElementNS('http://www.w3.org/2000/svg','svg');node.setAttribute('viewBox','0 0 24 24');node.setAttribute('fill','none');node.setAttribute('stroke','currentColor');node.setAttribute('stroke-width','1.8');node.setAttribute('stroke-linecap','round');node.setAttribute('stroke-linejoin','round');node.setAttribute('aria-hidden','true');const p=document.createElementNS(node.namespaceURI,'path');p.setAttribute('d',path);node.append(p);return node;};
@@ -13,7 +13,7 @@ export function mountSongReport(root,song,send=submitSongReport){
   const header=el('header','soh-report-header'),flag=el('span','soh-report-flag');flag.append(svg(FLAG));
   const title=el('h2','', 'Report a problem');title.id='soh-report-title';
   const close=button('soh-report-close','×');close.setAttribute('aria-label','Close report form');header.append(flag,title,close);
-  const summary=el('div','soh-report-song'),cover=el('img');cover.src=song.cover;cover.alt=song.title+' artwork';const songInfo=el('div');songInfo.append(el('strong','',song.title),el('span','',song.album+' · Spring of Hope Choir'));summary.append(cover,songInfo);
+  const summary=el('div','soh-report-song'),cover=el('img');cover.src=song.cover||'assets/logo.webp';cover.alt=song.title+' artwork';cover.addEventListener('error',()=>{if(!cover.dataset.fallback){cover.dataset.fallback='1';cover.src='assets/logo.webp';}});const songInfo=el('div');songInfo.append(el('strong','',song.title),el('span','',song.album+' · Spring of Hope Choir'));summary.append(cover,songInfo);
   const form=el('form','soh-report-form'),fieldset=el('fieldset','soh-report-categories'),legend=el('legend','','What is the problem?');legend.append(el('span','soh-report-required',' *'));fieldset.append(legend);
   const grid=el('div','soh-report-grid');
   for(const [value,label] of Object.entries(CATEGORIES)){const card=el('label','soh-report-choice'),radio=el('input');radio.type='radio';radio.name='report-category';radio.value=value;radio.required=true;card.append(radio,el('span','',label));grid.append(card);}
@@ -25,14 +25,13 @@ export function mountSongReport(root,song,send=submitSongReport){
   const email=el('input');email.type='email';email.id='soh-report-email';email.maxLength=254;email.autocomplete='email';email.placeholder='For follow-up, if needed';
   const privacy=el('p','soh-report-privacy');privacy.append(svg(LOCK),el('span','','Only the choir team can view your submitted report. Avoid sharing sensitive personal details.'));
   const message=el('p','soh-report-message');message.setAttribute('role','status');message.setAttribute('aria-live','polite');message.hidden=true;
-  const fallback=el('a','soh-report-email-fallback','Send by email instead');fallback.hidden=true;
   const actions=el('div','soh-report-actions'),cancel=button('soh-report-cancel','Cancel'),submit=button('soh-report-submit');submit.type='submit';submit.append(svg(SEND),el('span','','Send report'));actions.append(cancel,submit);
-  form.append(fieldset,descLabel,description,counter,emailLabel,email,privacy,message,fallback,actions);
+  form.append(fieldset,descLabel,description,counter,emailLabel,email,privacy,message,actions);
   const done=el('section','soh-report-success');done.hidden=true;const check=el('span','soh-report-success-icon');check.append(svg(CHECK));const doneButton=button('soh-report-submit','Done');done.append(check,el('h3','','Report received!'),el('p','','Thank you for helping us improve our music platform. The choir team will review your report.'),doneButton);
   d.append(header,summary,form,done);root.append(d);
   let busy=false, sent=false, lastSent=0;
   const setMessage=(text)=>{message.textContent=text;message.hidden=!text;};
-  function reset(){form.reset();counter.textContent='0/500';setMessage('');fallback.hidden=true;form.hidden=false;done.hidden=true;sent=false;}
+  function reset(){form.reset();counter.textContent='0/500';setMessage('');form.hidden=false;done.hidden=true;sent=false;}
   function shut(){if(!busy)d.close();}
   close.addEventListener('click',shut);cancel.addEventListener('click',shut);doneButton.addEventListener('click',shut);
   d.addEventListener('cancel',e=>{if(busy)e.preventDefault();});
@@ -40,19 +39,16 @@ export function mountSongReport(root,song,send=submitSongReport){
   d.addEventListener('close',()=>{document.documentElement.classList.remove('soh-report-open');trigger.focus();});
   trigger.addEventListener('click',()=>{if(sent)reset();document.documentElement.classList.add('soh-report-open');d.showModal();});
   description.addEventListener('input',()=>{counter.textContent=description.value.length+'/500';});
-  form.addEventListener('input',()=>{if(!busy){setMessage('');fallback.hidden=true;}});
+  form.addEventListener('input',()=>{if(!busy){setMessage('');}});
   form.addEventListener('submit',async e=>{
     e.preventDefault();if(busy)return;const category=form.querySelector('input[name="report-category"]:checked')?.value||'';
     const data=validateReport(category,description.value,email.value);if(data.error){setMessage(data.error);return;}
     if(Date.now()-lastSent<60000){setMessage('Please wait one minute before sending another report.');return;}
-    busy=true;setMessage('');fallback.hidden=true;fieldset.disabled=true;description.disabled=true;email.disabled=true;submit.disabled=true;cancel.disabled=true;close.disabled=true;submit.querySelector('span').textContent='Sending…';
+    busy=true;setMessage('');fieldset.disabled=true;description.disabled=true;email.disabled=true;submit.disabled=true;cancel.disabled=true;close.disabled=true;submit.querySelector('span').textContent='Sending…';
     try{
       await send(song,data);lastSent=Date.now();sent=true;form.hidden=true;done.hidden=false;doneButton.focus();
     }catch{
-      setMessage('Your report has not been confirmed. Try again later, or send it by email instead. Your message is still here.');
-      const url=new URL('soh-web-song.html?song='+encodeURIComponent(song.title),location.href).href;
-      const body=['Song: '+song.title,'Album: '+song.album,'Problem: '+CATEGORIES[data.category],'Page: '+url,'',data.description,data.email?'\nContact: '+data.email:''].join('\n');
-      fallback.href='mailto:'+ADMIN_EMAIL+'?subject='+encodeURIComponent('Song problem: '+song.title)+'&body='+encodeURIComponent(body);fallback.hidden=false;
+      setMessage('Your report has not been sent. Please try again in a moment. Your message is still here.');
     }finally{busy=false;fieldset.disabled=false;description.disabled=false;email.disabled=false;submit.disabled=false;cancel.disabled=false;close.disabled=false;submit.querySelector('span').textContent='Send report';}
   });
   return d;

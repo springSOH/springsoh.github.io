@@ -33,7 +33,6 @@
 .soh-report-dialog button:disabled{opacity:.6;cursor:wait}
 .soh-report-dialog :focus-visible{outline:2px solid #167a50;outline-offset:3px}
 .soh-report-message{background:#fcf1e0;color:#714513;border-radius:8px;padding:10px;font-size:12px;margin:14px 0 0}
-.soh-report-email-fallback{display:inline-block;color:#07523c;text-decoration:underline;margin:10px 0 0;font-weight:650}
 .soh-report-success{text-align:center;padding:20px 12px 6px}
 .soh-report-success-icon{display:grid;place-items:center;width:66px;height:66px;border-radius:50%;background:#e7f4e2;margin:auto;color:#07543b}
 .soh-report-success-icon svg{width:33px;height:33px}

@@ -2,7 +2,7 @@
 const catalog=window.SOH_CATALOG,root=document.getElementById("albumDetail"),name=document.body.dataset.album;if(!catalog||!root)return;
 const album=catalog.albums.find(a=>a.name===name);if(!album)return;
 const tracks=catalog.songs.filter(s=>s.album===name),params=new URLSearchParams(location.search),requested=params.get("play")||params.get("song");
-const songUrl=t=>"soh-web-song.html?song="+encodeURIComponent(t);
+const songUrl=t=>"soh-web-song.html?song="+encodeURIComponent(t)+"&report=2";
 if(requested&&tracks.some(s=>s.title.toLowerCase()===requested.toLowerCase())){location.replace(songUrl(tracks.find(s=>s.title.toLowerCase()===requested.toLowerCase()).title));return;}
 const count=tracks.length+" "+(tracks.length===1?"song":"songs");
 root.querySelector(".album-view-head p").textContent=count;root.querySelector(".v64-album-meta span").textContent=count;

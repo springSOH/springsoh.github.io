@@ -3,7 +3,7 @@
 const C=window.SOH_CATALOG;if(!C)return;
 const $=(s,r=document)=>r.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const byTitle=t=>C.songs.find(s=>s.title.toLowerCase()===String(t||"").toLowerCase());
-const songUrl=s=>"soh-web-song.html?song="+encodeURIComponent(s.title);
+const songUrl=s=>"soh-web-song.html?song="+encodeURIComponent(s.title)+"&report=2";
 const albumUrl=a=>"album-"+a.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+".html";
 const image=(s,attrs="")=>`<img src="${esc(s.cover)}" alt="${esc(s.title||s.name)} artwork" ${attrs}>`;
 const getLocal=key=>{try{const data=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(data)?data:[]}catch{return[]}};
@@ -37,7 +37,82 @@ if(!s){root.innerHTML='<h2>Song not found</h2><p>Choose a song from the <a href=
 document.title=s.title+" | Spring of Hope Choir BRICOSS";
 const id=youtubeId(s.youtube),hasVideo=/^[\w-]{11}$/.test(id),album=C.albums.some(a=>a.name===s.album)?albumUrl(s.album):"music.html#all-songs";
 const videoFrame=(videoId,title,promo=false)=>`<iframe class="${promo?"":"song-video-frame"}" src="https://www.youtube-nocookie.com/embed/${videoId}?${promo?"autoplay=1&mute=1&playsinline=1&rel=0":"playsinline=1&rel=0"}" title="${esc(title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
-const mail=(subject,body="")=>"mailto:springofhopechoirbricoss@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+
+// The report dialog is bundled with this shared page for all catalogue songs.
+const mountSharedSongReport=(()=>{
+const CATEGORIES = Object.freeze({
+  audio: 'Audio not playing', video: 'Video not playing', lyrics: 'Incorrect lyrics',
+  download: 'Download not working', details: 'Incorrect song details', other: 'Other problem'
+});
+function validEmail(email) {
+  return !email || (email.length<=254 && /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(email));
+}
+function validateReport(category, description, email='') {
+  const text=String(description).trim(), contact=String(email).trim();
+  if (!Object.hasOwn(CATEGORIES,category)) return {error:'Choose the type of problem.'};
+  if (!text || text.length>500) return {error:'Describe the problem in 1–500 characters.'};
+  if (!validEmail(contact)) return {error:'Enter a valid email address or leave it blank.'};
+  return {category,description:text,email:contact};
+}
+const submitSongReport=async(song,data)=>(await import('./song-report-data.mjs?v=1')).submitSongReport(song,data);
+
+const el=(tag,cls,text)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node;};
+const svg=(path)=>{const node=document.createElementNS('http://www.w3.org/2000/svg','svg');node.setAttribute('viewBox','0 0 24 24');node.setAttribute('fill','none');node.setAttribute('stroke','currentColor');node.setAttribute('stroke-width','1.8');node.setAttribute('stroke-linecap','round');node.setAttribute('stroke-linejoin','round');node.setAttribute('aria-hidden','true');const p=document.createElementNS(node.namespaceURI,'path');p.setAttribute('d',path);node.append(p);return node;};
+const FLAG='M4 22V3m0 1c5-4 10 4 16 0v12c-6 4-11-4-16 0';
+const LOCK='M5 11h14v10H5z M8 11V7a4 4 0 0 1 8 0v4m-4 4v2';
+const SEND='m22 2-7 20-4-9-9-4 20-7ZM11 13 22 2';
+const CHECK='m5 12 5 5L20 7';
+const button=(cls,text)=>{const b=el('button',cls,text);b.type='button';return b;};
+function mountSongReport(root,song,send=submitSongReport){
+  const trigger=root.querySelector('[data-report-song]');if(!trigger)return;
+  const d=el('dialog','soh-report-dialog');d.setAttribute('aria-labelledby','soh-report-title');
+  const header=el('header','soh-report-header'),flag=el('span','soh-report-flag');flag.append(svg(FLAG));
+  const title=el('h2','', 'Report a problem');title.id='soh-report-title';
+  const close=button('soh-report-close','×');close.setAttribute('aria-label','Close report form');header.append(flag,title,close);
+  const summary=el('div','soh-report-song'),cover=el('img');cover.src=song.cover||'assets/logo.webp';cover.alt=song.title+' artwork';cover.addEventListener('error',()=>{if(!cover.dataset.fallback){cover.dataset.fallback='1';cover.src='assets/logo.webp';}});const songInfo=el('div');songInfo.append(el('strong','',song.title),el('span','',song.album+' · Spring of Hope Choir'));summary.append(cover,songInfo);
+  const form=el('form','soh-report-form'),fieldset=el('fieldset','soh-report-categories'),legend=el('legend','','What is the problem?');legend.append(el('span','soh-report-required',' *'));fieldset.append(legend);
+  const grid=el('div','soh-report-grid');
+  for(const [value,label] of Object.entries(CATEGORIES)){const card=el('label','soh-report-choice'),radio=el('input');radio.type='radio';radio.name='report-category';radio.value=value;radio.required=true;card.append(radio,el('span','',label));grid.append(card);}
+  fieldset.append(grid);
+  const descLabel=el('label','soh-report-label','Describe the problem');descLabel.htmlFor='soh-report-description';descLabel.append(el('span','soh-report-required',' *'));
+  const description=el('textarea');description.id='soh-report-description';description.required=true;description.maxLength=500;description.rows=3;description.placeholder='Tell us what needs to be corrected…';
+  const counter=el('small','soh-report-counter','0/500');
+  const emailLabel=el('label','soh-report-label','Email address (optional)');emailLabel.htmlFor='soh-report-email';
+  const email=el('input');email.type='email';email.id='soh-report-email';email.maxLength=254;email.autocomplete='email';email.placeholder='For follow-up, if needed';
+  const privacy=el('p','soh-report-privacy');privacy.append(svg(LOCK),el('span','','Only the choir team can view your submitted report. Avoid sharing sensitive personal details.'));
+  const message=el('p','soh-report-message');message.setAttribute('role','status');message.setAttribute('aria-live','polite');message.hidden=true;
+  const actions=el('div','soh-report-actions'),cancel=button('soh-report-cancel','Cancel'),submit=button('soh-report-submit');submit.type='submit';submit.append(svg(SEND),el('span','','Send report'));actions.append(cancel,submit);
+  form.append(fieldset,descLabel,description,counter,emailLabel,email,privacy,message,actions);
+  const done=el('section','soh-report-success');done.hidden=true;const check=el('span','soh-report-success-icon');check.append(svg(CHECK));const doneButton=button('soh-report-submit','Done');done.append(check,el('h3','','Report received!'),el('p','','Thank you for helping us improve our music platform. The choir team will review your report.'),doneButton);
+  d.append(header,summary,form,done);root.append(d);
+  let busy=false, sent=false, lastSent=0;
+  const setMessage=(text)=>{message.textContent=text;message.hidden=!text;};
+  function reset(){form.reset();counter.textContent='0/500';setMessage('');form.hidden=false;done.hidden=true;sent=false;}
+  function shut(){if(!busy)d.close();}
+  close.addEventListener('click',shut);cancel.addEventListener('click',shut);doneButton.addEventListener('click',shut);
+  d.addEventListener('cancel',e=>{if(busy)e.preventDefault();});
+  d.addEventListener('click',e=>{if(e.target!==d)return;const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)shut();});
+  d.addEventListener('close',()=>{document.documentElement.classList.remove('soh-report-open');trigger.focus();});
+  trigger.addEventListener('click',()=>{if(sent)reset();document.documentElement.classList.add('soh-report-open');d.showModal();});
+  description.addEventListener('input',()=>{counter.textContent=description.value.length+'/500';});
+  form.addEventListener('input',()=>{if(!busy){setMessage('');}});
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();if(busy)return;const category=form.querySelector('input[name="report-category"]:checked')?.value||'';
+    const data=validateReport(category,description.value,email.value);if(data.error){setMessage(data.error);return;}
+    if(Date.now()-lastSent<60000){setMessage('Please wait one minute before sending another report.');return;}
+    busy=true;setMessage('');fieldset.disabled=true;description.disabled=true;email.disabled=true;submit.disabled=true;cancel.disabled=true;close.disabled=true;submit.querySelector('span').textContent='Sending…';
+    try{
+      await send(song,data);lastSent=Date.now();sent=true;form.hidden=true;done.hidden=false;doneButton.focus();
+    }catch{
+      setMessage('Your report has not been sent. Please try again in a moment. Your message is still here.');
+    }finally{busy=false;fieldset.disabled=false;description.disabled=false;email.disabled=false;submit.disabled=false;cancel.disabled=false;close.disabled=false;submit.querySelector('span').textContent='Send report';}
+  });
+  return d;
+}
+
+return mountSongReport;
+})();
+
 function showSong(){
 const related=C.songs.filter(x=>x.album===s.album&&x.title!==s.title);
 const realBanner=s.title.toLowerCase()==="yahweh";
@@ -52,9 +127,9 @@ ${(s.audio||s.listen||s.howwe)?`<section class="song-audio-section" aria-label="
 <section class="song-section-box song-disclosure soh-discussion-section" id="song-comment"><div class="song-section-heading"><span class="song-section-icon">${icon("comment")}</span><div class="song-section-copy"><h2>Comments <span id="publicCommentHeading" class="guest-comment-total"></span></h2><p class="song-preview-help" id="guestCommentPreview">Public discussion</p></div><button type="button" id="commentToggle" aria-controls="commentPanel" aria-expanded="true">Hide comments ⌃</button></div><div id="commentPanel"><div class="guest-comments" id="guestComments"><div class="guest-comment-list-toolbar"><div><label for="guestCommentSort">Sort by</label><select id="guestCommentSort" disabled><option value="newest">Newest first</option><option value="liked">Most liked</option></select></div><button type="button" id="guestCommentRefresh" disabled>Refresh</button></div><div id="guestCommentComposer"></div><p id="guestCommentStatus" class="guest-comment-status" role="status" aria-live="polite">Connecting to comments…</p><div id="guestCommentList" class="guest-comment-list"></div><button type="button" id="guestCommentMore" class="guest-comment-more" hidden>Load more comments</button></div></div></section>
 ${related.length?`<section class="song-keep-listening"><h2>More from ${esc(s.album)}</h2><div class="song-related-grid">${related.map(x=>`<a class="song-related" href="${esc(songUrl(x))}">${image(x,'loading="lazy"')}<b>${esc(x.title)}</b><small>${esc(x.album)}</small></a>`).join("")}</div></section>`:""}
 <section class="song-section-box song-support"><h2>🎁 Support Spring of Hope Choir</h2><p>Stream, watch and follow us on official platforms.</p><div class="song-support-links"><a href="https://www.youtube.com/@SpringOfHopechoir_BRICOSS?sub_confirmation=1" target="_blank" rel="noopener noreferrer"><strong class="yt">▶</strong><span>YouTube<small>Watch &amp; Subscribe</small></span></a><a href="https://www.tiktok.com/@springofhopechoirbricoss" target="_blank" rel="noopener noreferrer"><strong class="tt">♪</strong><span>TikTok<small>Follow us</small></span></a><a href="https://play.mdundo.com/artist/337148/Spring-Of-Hope-Choir-BRICOSS" target="_blank" rel="noopener noreferrer"><strong class="md">♫</strong><span>Mdundo<small>Listen to music</small></span></a></div></section>
-<button type="button" class="song-report" data-report-song disabled>⚑ Report a problem with this song</button>
+<button type="button" class="song-report" data-report-song>⚑ Report a problem with this song</button>
 <dialog class="song-download-dialog" id="downloadDialog"><header><h2>Download this song</h2><form method="dialog"><button aria-label="Close" type="submit">×</button></form></header><p>Select an available format.</p>${s.audio?`<a href="${esc(s.audio)}" data-download-format="audioDownloads" target="_blank" rel="noopener noreferrer">♫ Download Audio ↓</a>`:'<div class="unavailable">Audio download not available</div>'}<div class="unavailable">Video download not connected yet</div></dialog>`;
-bindReactions(root,s);bindAudio(root);import("./song-report.mjs?v=1").then(m=>{m.mountSongReport(root,s);$("[data-report-song]",root).disabled=false;}).catch(()=>{const b=$("[data-report-song]",root);b.disabled=false;b.addEventListener("click",()=>{location.href=mail("Report a problem with "+s.title,"Please describe the problem: ");});});import("./guest-comments.mjs?v=3").then(m=>m.mountGuestComments(root,s.title)).catch(()=>{const el=$("#guestCommentStatus",root);if(el)el.textContent="Comments are temporarily unavailable. Please try again later.";});
+mountSharedSongReport(root,s);bindReactions(root,s);bindAudio(root);import("./guest-comments.mjs?v=3").then(m=>m.mountGuestComments(root,s.title)).catch(()=>{const el=$("#guestCommentStatus",root);if(el)el.textContent="Comments are temporarily unavailable. Please try again later.";});
 const toggleLyrics=()=>{const panel=$("#lyricsPanel"),button=$("#lyricsToggle");panel.hidden=!panel.hidden;button.textContent=panel.hidden?"Show lyrics ⌄":"Hide lyrics ⌃";button.setAttribute("aria-expanded",String(!panel.hidden));};
 $("#lyricsToggle").addEventListener("click",toggleLyrics);$("#commentToggle").addEventListener("click",()=>{const p=$("#commentPanel"),b=$("#commentToggle");p.hidden=!p.hidden;b.textContent=p.hidden?"See all ⌄":"Hide comments ⌃";b.setAttribute("aria-expanded",String(!p.hidden))});
 $("#songDownload").addEventListener("click",()=>$("#downloadDialog").showModal());

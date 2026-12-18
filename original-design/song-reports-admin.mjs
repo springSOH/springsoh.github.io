@@ -14,7 +14,7 @@ function render(){
  if(!visible.length)list.append(make('p','report-empty','No matching reports.'));
  for(const row of visible){
   const article=make('article','report-item'),header=make('div','report-item-header'),titleWrap=make('div'),title=make('a','report-title',row.songTitle||row.songId);
-  title.href='soh-web-song.html?song='+encodeURIComponent(row.songTitle||'');
+  title.href='soh-web-song.html?song='+encodeURIComponent(row.songTitle||'')+'&report=2';
   titleWrap.append(title,make('p','report-meta',(row.album||'')+' · '+date(row.createdAt)));
   const badge=make('span','report-badge',REPORT_STATUSES[row.status]||'Unknown');badge.dataset.status=row.status;header.append(titleWrap,badge);
   const kind=make('strong','report-kind',CATEGORIES[row.category]||'Other problem'),description=make('p','report-description',row.description||'');
