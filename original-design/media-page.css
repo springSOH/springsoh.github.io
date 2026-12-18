@@ -20,8 +20,8 @@ body.soh-media-stream{background:#090a0c;color:#f6f6f7;}
 body.soh-media-stream .v67-media-main{padding-top:22px;}
 body.soh-media-stream .v67-media-tabs{display:flex;gap:9px;overflow-x:auto;scrollbar-width:thin;margin-bottom:28px;flex-wrap:nowrap;}
 body.soh-media-stream .v67-media-tabs a{flex:none;background:#26272a;border:1px solid #35373b;color:#fff;border-radius:99px;font-size:13px;padding:12px 15px;white-space:nowrap;}
-body.soh-media-stream .v67-media-tabs a:hover,body.soh-media-stream .v67-media-tabs a:focus-visible{background:#ea001e;border-color:#ea001e;}
-body.soh-media-stream .v67-media-tabs a:first-child{background:#ea001e;border-color:#ea001e;}
+body.soh-media-stream .v67-media-tabs a:hover,body.soh-media-stream .v67-media-tabs a:focus-visible{border-color:#ea001e;outline-offset:2px;}
+body.soh-media-stream .v67-media-tabs a[aria-selected="true"]{background:#ea001e;border-color:#ea001e;}
 body.soh-media-stream .v67-section-head h2,body.soh-media-stream .v67-cta h3{color:#fff;font-family:'Segoe UI',Arial,sans-serif;font-weight:900;}
 body.soh-media-stream .v67-section-head h2:after{background:#ee0921;}
 body.soh-media-stream .v67-section-head p{color:#bfc0c5;}
@@ -111,3 +111,23 @@ body.soh-media-stream{margin:0; min-width:0; background:#0d0e10!important;color:
 /* Remove inherited generic section spacing so the original hero proportions are preserved. */
 .soh-media-stream .soh-media-stage{padding:0!important}
 .soh-media-stream .v67-media-main>section[aria-labelledby="platformTitle"]{padding:0!important;margin:0!important;background:none!important;border:0!important;box-shadow:none!important}
+
+/* Each media tab controls one in-page panel. */
+.soh-media-stream .v67-media-main>[role="tabpanel"][hidden]{display:none!important}
+.soh-media-stream .v67-media-tabs{margin-bottom:30px;scroll-margin-top:95px}
+.soh-media-stream .v67-media-main>[role="tabpanel"]{margin:0!important;min-width:0}
+.soh-media-stream .media-section-link{color:#ff7282;text-decoration:none;font-weight:800;flex-shrink:0;font-size:14px}
+.soh-media-stream .media-section-link:hover{text-decoration:underline}
+.soh-media-stream .media-event-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.soh-media-stream .media-event-card{padding:16px;background:#191a1e;border:1px solid #34363a;border-radius:12px;display:flex;gap:14px;align-items:flex-start;min-width:0}
+.soh-media-stream .media-event-card img{width:84px;height:84px;object-fit:cover;border-radius:8px;flex-shrink:0}
+.soh-media-stream .media-event-card h3{font-size:17px;color:#fff;margin:3px 0 7px}
+.soh-media-stream .media-event-card p{font-size:13px;color:#bfc0c5;margin:4px 0}
+.soh-media-stream .media-event-status{font-size:11px;color:#ff7282;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.soh-media-stream .media-event-status.upcoming{color:#89daa1}
+.soh-media-stream .media-all-song-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+.soh-media-stream .media-all-song-list a:hover{background:#34353a}
+@media(max-width:950px){.soh-media-stream .media-event-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.soh-media-stream .media-event-grid,.soh-media-stream .media-all-song-list{grid-template-columns:1fr}.soh-media-stream .v67-section-head{align-items:flex-start;flex-wrap:wrap}.soh-media-stream .v67-media-tabs{margin-bottom:22px}}
+
+.soh-media-stream .v67-media-tabs a:focus-visible{outline:2px solid #ff7282;outline-offset:-3px}

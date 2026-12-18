@@ -1,5 +1,45 @@
 (()=>{'use strict';
 const $=s=>document.querySelector(s);
+
+/* In-page category navigation; links remain shareable and browser history works. */
+const tabBar=$('.v67-media-tabs');
+const tabs=[...tabBar.querySelectorAll('[role="tab"]')];
+const panels=new Map(tabs.map(tab=>[tab.getAttribute('aria-controls'),document.getElementById(tab.getAttribute('aria-controls'))]));
+const knownPanel=id=>id==='shorts'?'playlists':panels.has(id)?id:null;
+const hashPanel=()=>knownPanel(location.hash.slice(1));
+function activatePanel(id,{updateURL=false,scroll=false,focus=false}={}){
+  if(!panels.has(id))return;
+  for(const tab of tabs){
+    const active=tab.getAttribute('aria-controls')===id;
+    tab.setAttribute('aria-selected',String(active));tab.tabIndex=active?0:-1;
+    panels.get(tab.getAttribute('aria-controls')).hidden=!active;
+    if(active&&focus){tab.focus({preventScroll:true});tab.scrollIntoView({block:'nearest',inline:'nearest'});}
+  }
+  if(updateURL){
+    const url=new URL(location.href);url.hash=id;url.searchParams.delete('gallery');url.searchParams.delete('playlist');
+    if(url.href!==location.href)history.pushState(null,'',url);
+  }
+  if(scroll)requestAnimationFrame(()=>tabBar.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
+}
+for(const tab of tabs)tab.addEventListener('click',e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;
+  e.preventDefault();activatePanel(tab.getAttribute('aria-controls'),{updateURL:true});
+});
+tabBar.addEventListener('keydown',e=>{
+  const i=tabs.indexOf(e.target);if(i<0)return;
+  const step={'ArrowLeft':-1,'ArrowRight':1}[e.key];
+  let next=step!==undefined?(i+step+tabs.length)%tabs.length:e.key==='Home'?0:e.key==='End'?tabs.length-1:-1;
+  if(next<0)return;e.preventDefault();activatePanel(tabs[next].getAttribute('aria-controls'),{updateURL:true,focus:true});
+});
+for(const link of document.querySelectorAll('.soh-media-stage a[href^="#"]')){
+  const id=knownPanel(link.hash.slice(1));if(!id)continue;
+  link.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;e.preventDefault();activatePanel(id,{updateURL:true,scroll:true});});
+}
+function restoreFromHash(){const id=hashPanel();if(id||!location.hash)activatePanel(id||'videos');}
+window.addEventListener('hashchange',restoreFromHash);
+window.addEventListener('popstate',restoreFromHash);
+activatePanel(hashPanel()||'videos');
+
 const archive=window.SOH_MEDIA_ARCHIVE;
 const songs=(window.SOH_CATALOG?.songs||[]).filter(s=>s.title&&s.published!==false&&s.isPublished!==false&&s.hidden!==true&&!['draft','private','unpublished','hidden','coming-soon'].includes(String(s.status||'').toLowerCase())&&(!s.date||s.date<=new Date().toISOString().slice(0,10)));
 const songPage=s=>'soh-web-song.html?song='+encodeURIComponent(s.title)+'&report=2';
@@ -31,6 +71,30 @@ const playlists=archive.playlists.filter(p=>p.active!==false).map(p=>({...p,entr
 function openPlaylist(p){$('#mediaPlaylistTitle').textContent=p.title;$('#mediaPlaylistDescription').textContent=p.description;const list=$('#mediaPlaylistList');list.replaceChildren();for(const s of p.entries){const a=el('a');a.href=songPage(s);const label=el('span');label.append(el('strong','',s.title),el('small','',s.album));a.append(image(s.cover,''),label,el('span','media-playlist-arrow','▶'));list.append(a)}showDialog(playlistDialog)}
 for(const p of playlists){const fallback=p.entries[0]?.cover||'assets/logo.webp';$('#mediaPlaylistGrid').append(cardButton('media-playlist-card',p.title,p.description,fallback,p.entries.length+' songs · Open playlist',()=>openPlaylist(p)))}
 for(const dialog of [galleryDialog,playlistDialog]){dialog.querySelector('.media-close').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});}
-const query=new URLSearchParams(location.search);const playlist=playlists.find(p=>p.id===query.get('playlist'));if(playlist){$('#playlists').scrollIntoView();openPlaylist(playlist)}
-const gallery=galleryData.find(g=>g.id===query.get('gallery'));if(gallery){$('#photo-gallery').scrollIntoView();openGallery(gallery)}
+
+/* Use the same catalogues as the Music and Events pages. */
+const allSongList=$('#mediaAllSongList');
+for(const s of [...songs].sort((a,b)=>(b.date||'').localeCompare(a.date||''))){
+  const a=el('a');a.href=songPage(s);const label=el('span');
+  label.append(el('strong','',s.title),el('small','',s.album||'Single'));
+  a.append(image(s.cover,''),label,el('span','media-playlist-arrow','▶'));allSongList.append(a);
+}
+if(!songs.length)allSongList.append(el('div','soh-media-empty','No published songs are listed yet.'));
+const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Kampala',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).reduce((a,p)=>(a[p.type]=p.value,a),{});
+const day=today.year+'-'+today.month+'-'+today.day;
+const isPast=e=>/^\d{4}-\d{2}-\d{2}$/.test(e.date||'')&&e.date<day;
+const events=(window.SOH_EVENTS||[]).filter(e=>e.published!==false&&!['cancelled','canceled','draft','private','unpublished','hidden'].includes(String(e.status).toLowerCase())).sort((a,b)=>Number(isPast(a))-Number(isPast(b))||(isPast(a)?String(b.date||'').localeCompare(String(a.date||'')):String(a.date||'').localeCompare(String(b.date||''))));
+const eventGrid=$('#mediaEventGrid');
+for(const e of events){
+  const item=el('article','media-event-card');const info=el('div');
+  const date=new Date((e.date||'')+'T12:00:00+03:00');
+  const dateText=Number.isNaN(date.getTime())?'Date to be announced':new Intl.DateTimeFormat('en-GB',{dateStyle:'medium',timeZone:'Africa/Kampala'}).format(date);
+  info.append(el('span','media-event-status'+(isPast(e)?'':' upcoming'),isPast(e)?'Archived announcement':'Upcoming event'),el('h3','',e.title),el('p','',dateText),el('p','',[e.venue,e.location].filter(Boolean).join(' · ')));
+  if(e.image)item.append(image(e.image,''));
+  item.append(info);eventGrid.append(item);
+}
+if(!events.length)eventGrid.append(el('div','soh-media-empty','No published choir events are listed yet.'));
+
+const query=new URLSearchParams(location.search);const playlist=playlists.find(p=>p.id===query.get('playlist'));if(playlist){activatePanel('playlists',{scroll:true});openPlaylist(playlist)}
+const gallery=galleryData.find(g=>g.id===query.get('gallery'));if(gallery){activatePanel('photo-gallery',{scroll:true});openGallery(gallery)}
 })();
