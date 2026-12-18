@@ -4,7 +4,7 @@ const C=window.SOH_CATALOG;if(!C)return;
 const $=(s,r=document)=>r.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const byTitle=t=>C.songs.find(s=>s.title.toLowerCase()===String(t||"").toLowerCase());
 const songUrl=s=>"soh-web-song.html?song="+encodeURIComponent(s.title);
-const albumUrl=a=>"music.html?album="+encodeURIComponent(a)+"#all-songs";
+const albumUrl=a=>"album-"+a.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+".html";
 const image=(s,attrs="")=>`<img src="${esc(s.cover)}" alt="${esc(s.title||s.name)} artwork" ${attrs}>`;
 const getLocal=key=>{try{const data=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(data)?data:[]}catch{return[]}};
 function toggle(key,title){const a=new Set(getLocal(key));const has=a.has(title);has?a.delete(title):a.add(title);try{localStorage.setItem(key,JSON.stringify([...a]));return !has}catch{return null}}
