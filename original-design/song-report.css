@@ -1,0 +1,45 @@
+/* Song feedback: accessible dialog, original SOH visual palette. */
+.soh-report-open{overflow:hidden}
+.soh-report-dialog{box-sizing:border-box;width:min(560px,calc(100% - 28px));max-width:none;max-height:calc(100dvh - 28px);padding:26px;border:0;border-radius:18px;background:#fff;color:#123e2e;box-shadow:0 22px 75px #02291c45;overflow:auto;overscroll-behavior:contain;font:14px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;position:fixed;inset:0;margin:auto;z-index:1000}
+.soh-report-dialog::backdrop{background:#142f28bd;backdrop-filter:blur(3px)}
+.soh-report-dialog *{box-sizing:border-box}
+.soh-report-dialog [hidden]{display:none!important}
+.soh-report-dialog svg{width:19px;height:19px;flex-shrink:0}
+.soh-report-header{display:flex;align-items:center;gap:13px;margin-bottom:18px}
+.soh-report-header h2{font:700 27px/1.15 Georgia,"Times New Roman",serif;color:#084632;margin:0;flex:1}
+.soh-report-flag{width:43px;height:43px;background:#e2f0dd;color:#06543b;border-radius:50%;display:grid;place-items:center;flex-shrink:0}
+.soh-report-flag svg{width:23px;height:23px}
+.soh-report-close{font-size:27px;line-height:1;width:34px;height:34px;border:0;border-radius:50%;color:#07543b;background:#f1f6ef;cursor:pointer;flex-shrink:0}
+.soh-report-song{display:flex;gap:13px;align-items:center;background:#eaf2e6;border-radius:12px;padding:12px;margin-bottom:18px}
+.soh-report-song img{width:68px;height:68px;border-radius:8px;object-fit:cover;flex-shrink:0}
+.soh-report-song strong{display:block;font:700 21px/1.25 Georgia,serif;color:#093f2e}
+.soh-report-song span{display:block;font-size:12px;color:#56685d;margin-top:3px}
+.soh-report-form{display:block;margin:0}
+.soh-report-categories{padding:0;border:0;margin:0 0 16px;min-width:0}
+.soh-report-categories legend,.soh-report-label{font-size:14px;line-height:1.4;font-weight:700;color:#123f2e;display:block;margin:0 0 8px}
+.soh-report-required{color:#a7342a}
+.soh-report-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.soh-report-choice{display:flex;align-items:center;gap:9px;cursor:pointer;border:1px solid #d2dcd6;border-radius:9px;padding:10px 11px;color:#26362e;min-height:44px;line-height:1.25}
+.soh-report-choice input{width:16px;height:16px;flex-shrink:0;margin:0;accent-color:#126144}
+.soh-report-choice:has(input:checked){border-color:#17764c;background:#edf6e9;color:#0a5238;font-weight:600}
+.soh-report-dialog textarea,.soh-report-dialog input[type=email]{width:100%;background:white;padding:11px 12px;border:1px solid #cdd8d0;border-radius:9px;color:#163c31;font:inherit;margin:0;outline-offset:2px}
+.soh-report-dialog textarea{min-height:86px;resize:vertical;display:block}
+.soh-report-counter{display:block;text-align:right;color:#65736a;margin:4px 0 13px;font-size:11px}
+.soh-report-privacy{display:flex;align-items:center;gap:8px;color:#365d49;font-size:12px;background:#edf5e9;border-radius:9px;padding:10px;margin:15px 0;line-height:1.45}
+.soh-report-actions{display:grid;grid-template-columns:1fr 2fr;gap:12px;margin-top:14px}
+.soh-report-cancel,.soh-report-submit{min-height:45px;display:flex;justify-content:center;align-items:center;gap:8px;border-radius:9px;padding:10px 16px;cursor:pointer;font:700 14px/1.3 system-ui;border:1px solid #0a573e}
+.soh-report-cancel{background:#fff;color:#0a573e}
+.soh-report-submit{background:#07523c;color:#fff}
+.soh-report-dialog button:disabled{opacity:.6;cursor:wait}
+.soh-report-dialog :focus-visible{outline:2px solid #167a50;outline-offset:3px}
+.soh-report-message{background:#fcf1e0;color:#714513;border-radius:8px;padding:10px;font-size:12px;margin:14px 0 0}
+.soh-report-email-fallback{display:inline-block;color:#07523c;text-decoration:underline;margin:10px 0 0;font-weight:650}
+.soh-report-success{text-align:center;padding:20px 12px 6px}
+.soh-report-success-icon{display:grid;place-items:center;width:66px;height:66px;border-radius:50%;background:#e7f4e2;margin:auto;color:#07543b}
+.soh-report-success-icon svg{width:33px;height:33px}
+.soh-report-success h3{font:700 26px/1.2 Georgia,serif;color:#084632}
+.soh-report-success p{color:#53685c;max-width:350px;margin:10px auto 22px}
+.soh-report-success .soh-report-submit{width:100%}
+button.song-report{color:#0b4b37;cursor:pointer;font:600 13px system-ui;min-height:44px;width:100%}
+@media(max-width:480px){.soh-report-dialog{padding:19px;width:calc(100% - 20px);max-height:calc(100dvh - 20px);border-radius:14px}.soh-report-header h2{font-size:23px}.soh-report-flag{width:36px;height:36px}.soh-report-grid{grid-template-columns:1fr}.soh-report-song img{width:56px;height:56px}.soh-report-choice{min-height:40px;padding:9px 11px}.soh-report-song strong{font-size:19px}.soh-report-actions{gap:8px}}
+@media(min-width:360px) and (max-width:480px){.soh-report-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.soh-report-choice{font-size:12px;min-height:46px;padding:9px 8px;gap:6px}.soh-report-header{margin-bottom:13px}.soh-report-song{margin-bottom:14px}}

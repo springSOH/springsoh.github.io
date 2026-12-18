@@ -70,7 +70,60 @@ service cloud.firestore {
       allow update: if validRate(uid) && request.time >= resource.data.at + duration.value(30,'s');
       allow read, delete: if false;
     }
+    // Private song problem reports. No public or anonymous reads.
+    function reportAdmin() {
+      return request.auth != null
+        && request.auth.token.firebase.sign_in_provider == 'google.com'
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == 'springofhopechoirbricoss@gmail.com';
+    }
+    function reportPath(reportId) {
+      return /databases/$(database)/documents/songReports/$(reportId);
+    }
+    function reportRatePath(uid) {
+      return /databases/$(database)/documents/guestReportRate/$(uid);
+    }
+    function validReport(reportId) {
+      let d = request.resource.data;
+      let fields = ['category','description','email','songId','songTitle','album','authorId','status','createdAt'];
+      return guest() && d.keys().hasAll(fields) && d.keys().hasOnly(fields)
+        && d.category in ['audio','video','lyrics','download','details','other']
+        && d.description is string && d.description.size() > 0 && d.description.size() <= 500
+        && d.email is string && d.email.size() <= 254
+        && validSong(d.songId)
+        && d.songTitle is string && d.songTitle.size() > 0 && d.songTitle.size() <= 150
+        && d.album is string && d.album.size() > 0 && d.album.size() <= 150
+        && d.authorId == request.auth.uid && d.status == 'pending' && d.createdAt == request.time
+        && existsAfter(reportRatePath(request.auth.uid))
+        && getAfter(reportRatePath(request.auth.uid)).data.at == request.time
+        && getAfter(reportRatePath(request.auth.uid)).data.reportId == reportId;
+    }
+    function validReportRate(uid) {
+      let d = request.resource.data;
+      return guest() && uid == request.auth.uid
+        && d.keys().hasAll(['at','reportId']) && d.keys().hasOnly(['at','reportId'])
+        && d.at == request.time && d.reportId is string && d.reportId.matches('[A-Za-z0-9]{20}')
+        && existsAfter(reportPath(d.reportId))
+        && getAfter(reportPath(d.reportId)).data.authorId == uid
+        && getAfter(reportPath(d.reportId)).data.createdAt == request.time
+        && getAfter(reportPath(d.reportId)).data.status == 'pending';
+    }
+    match /songReports/{reportId} {
+      allow create: if reportId.matches('[A-Za-z0-9]{20}') && validReport(reportId);
+      allow get, list: if reportAdmin();
+      allow update: if reportAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','reviewedAt'])
+        && request.resource.data.status in ['pending','reviewing','resolved','dismissed']
+        && request.resource.data.reviewedAt == request.time;
+      allow delete: if reportAdmin();
+    }
+    match /guestReportRate/{uid} {
+      allow create: if validReportRate(uid);
+      allow update: if validReportRate(uid) && request.time >= resource.data.at + duration.value(60,'s');
+      allow read, delete: if false;
+    }
     // This rule set belongs in a dedicated comments project. No additional data is exposed.
     match /{document=**} { allow read, write: if false; }
   }
 }
+
