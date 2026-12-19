@@ -1,7 +1,7 @@
 {
   "mode": "video",
-  "videoUrl": "",
-  "posterUrl": "https://i.ytimg.com/vi/6q_RKQmFnBI/maxresdefault.jpg",
+  "videoUrl": "https://res.cloudinary.com/hbhqooj1/video/upload/du_25,ac_none,c_limit,w_1280,q_auto:good,vc_h264/Jehova_By_Spring_of_Hope_choir_BRICOSS_720P_HD.mp4",
+  "posterUrl": "https://res.cloudinary.com/hbhqooj1/video/upload/so_3,c_limit,w_1280,q_auto/Jehova_By_Spring_of_Hope_choir_BRICOSS_720P_HD.jpg",
   "fade": 0.93,
   "autoplay": true
 }
