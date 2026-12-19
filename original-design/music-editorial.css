@@ -80,6 +80,6 @@ body.soh-stream-music.soh-music-editorial #main .v63-cta.green .v63-btn{backgrou
 .soh-music-editorial #featured-release .soh-feature-panel{align-items:start;grid-template-columns:minmax(0,2.13fr) minmax(0,1fr);gap:26px}
 .soh-music-editorial #featured-release .soh-feature-main{align-self:start;min-height:0!important;margin:0!important;padding:0!important;justify-content:start}
 .soh-music-editorial #featured-release .soh-feature-sidebar{align-self:stretch}
-body.soh-stream-music.soh-music-editorial #main #music-showcase{margin:24px auto 0!important}
+body.soh-stream-music.soh-music-editorial #main #music-showcase{margin:0 auto 20px!important}
 @media(max-width:900px){.soh-music-editorial #featured-release .soh-feature-panel{grid-template-columns:minmax(0,1fr)}.soh-music-editorial #featured-release .soh-feature-sidebar{border-left:0;border-top:1px solid var(--music-line);padding:20px 0 0}}
 @media(max-width:600px){.soh-music-editorial .music-page-intro{padding:22px 0 16px}.soh-music-editorial .music-page-intro h1{font-size:40px}}
