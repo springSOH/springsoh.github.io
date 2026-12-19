@@ -49,8 +49,21 @@ const icons={'YouTube':['▶','#e5001d'],'TikTok':['♪','#101014'],'Facebook':[
 const platforms=[...archive.platforms,{title:'WhatsApp',description:'Join the choir group',link:'https://chat.whatsapp.com/L7pwKLh89t63piaUSo8TVe?s=cl&p=a&mlu=4&ilr=4&iam=2'},{title:'X',description:'Choir news & updates',link:'https://x.com/springofhope01'},{title:'Telegram',description:'Join our community',link:'https://t.me/springofhopechoir'}];
 for(const p of platforms){const a=el('a','v67-platform');a.href=p.link;a.target='_blank';a.rel='noopener noreferrer';const [symbol,color]=icons[p.title]||['↗','#444'];const icon=el('span','media-platform-icon',symbol);icon.style.setProperty('--platform-color',color);icon.setAttribute('aria-hidden','true');const label=el('span');label.append(el('b','',p.title),el('small','',p.description));a.append(icon,label);$('#v68PlatformGrid').append(a)}
 const videos=songs.filter(s=>/^https:\/\/(?:www\.)?(?:youtube\.com|youtu\.be)\//i.test(s.youtube||'')).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
-for(const s of videos){const card=el('article','soh-media-video-card'),visual=el('a','visual');visual.href=songPage(s);visual.setAttribute('aria-label','Watch '+s.title);const clip=s.youtube.match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);const img=image(clip?'https://i.ytimg.com/vi/'+clip[1]+'/hqdefault.jpg':s.cover,s.title);if(clip)img.onerror=()=>{img.onerror=null;img.src=s.cover||'assets/logo.webp'};const play=el('span','play-icon','▶');play.setAttribute('aria-hidden','true');visual.append(img,play);const body=el('div','body'),action=el('a','action','▶ Open Song Page');action.href=songPage(s);body.append(el('h3','',s.title),el('p','','Official music video · '+s.album),action);card.append(visual,body);$('#sohMusicVideoGrid').append(card)}
-if(!videos.length)$('#sohMusicVideoGrid').append(el('div','soh-media-empty','No music videos have been published yet.'));
+function videoThumbnail(s){const clip=s.youtube.match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);const img=image(clip?'https://i.ytimg.com/vi/'+clip[1]+'/hqdefault.jpg':s.cover,s.title);if(clip)img.onerror=()=>{img.onerror=null;img.src=s.cover||'assets/logo.webp'};return img}
+const featured=videos[0],feature=$('#mediaFeaturedVideo');
+if(feature&&featured){
+ const visual=el('a','media-feature-visual');visual.href=songPage(featured)+'#video';visual.setAttribute('aria-label','Watch '+featured.title);visual.append(videoThumbnail(featured),el('span','media-feature-play','▶'));
+ const copy=el('div','media-feature-copy');copy.append(el('small','','Featured Music Video'),el('h2','',featured.title),el('p','media-feature-kind','Official music video'));
+ if(featured.description)copy.append(el('p','',featured.description));
+ const actions=el('div','media-feature-actions'),watch=el('a','media-feature-primary','▶ Watch Video'),detail=el('a','media-feature-secondary','♫ Song Page');watch.href=songPage(featured)+'#video';detail.href=songPage(featured);actions.append(watch,detail);copy.append(actions);feature.append(visual,copy);feature.hidden=false;
+}
+const grid=$('#sohMusicVideoGrid'),search=$('#mediaVideoSearch');
+function renderVideos(){
+ const q=(search?.value||'').trim().toLowerCase();const matches=videos.filter(s=>(s.title+' '+(s.album||'')).toLowerCase().includes(q));grid.replaceChildren();
+ for(const s of matches){const card=el('article','soh-media-video-card'),visual=el('a','visual');visual.href=songPage(s);visual.setAttribute('aria-label','Watch '+s.title);const play=el('span','play-icon','▶');play.setAttribute('aria-hidden','true');visual.append(videoThumbnail(s),play);const body=el('div','body'),action=el('a','action','Open song page ↗');action.href=songPage(s);body.append(el('h3','',s.title),el('p','','Official music video · '+(s.album||'Single')),action);card.append(visual,body);grid.append(card)}
+ if(!matches.length)grid.append(el('div','soh-media-empty',q?'No videos match your search.':'No music videos have been published yet.'));
+}
+search?.addEventListener('input',renderVideos);renderVideos();
 const find=title=>songs.find(s=>s.title.toLowerCase()===title.toLowerCase())||({'Boogere':'Bogere','Bright Comprehensive':'Bright Comprehensive Maddu'}[title]&&songs.find(s=>s.title===({'Boogere':'Bogere','Bright Comprehensive':'Bright Comprehensive Maddu'}[title])));
 const galleryData=[
 {id:'choir-family',title:'Choir Family',description:'Photographs from the choir’s journey.',photos:[['assets/choir.jpg','Spring of Hope Choir BRICOSS'],['assets/about.webp','A choir ministry moment']]},
