@@ -62,8 +62,12 @@ body.soh-cinematic-preview .soh-editorial-content .soh83-card,body.soh-cinematic
 body.soh-cinematic-preview .soh-editorial-content .soh-v3-web-latest-card{display:grid!important;grid-template-columns:1fr!important;gap:12px!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;min-width:0}
 body.soh-cinematic-preview .soh-editorial-content .soh-v3-web-latest-card .soh83-yahweh-art,.soh-editorial-about-photo{display:block;overflow:hidden;position:relative;aspect-ratio:16/8.4;width:100%;border-radius:12px;background:#eee8da}
 body.soh-cinematic-preview .soh-editorial-content .soh83-yahweh-art img,.soh-editorial-about-photo img{display:block;width:100%;height:100%;object-fit:cover;box-shadow:none!important;border-radius:0!important}
-#latest-release-preview{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none}
-#latest-release-preview.is-playing{opacity:1}
+.soh-editorial-content .soh83-yahweh-art{min-height:200px;cursor:default}
+.soh-editorial-poster,.soh-editorial-youtube{display:block;position:absolute;inset:0}
+.soh-editorial-poster[hidden],.soh-editorial-youtube[hidden]{display:none!important}
+.soh-editorial-youtube iframe{display:block;border:0;width:100%;height:100%;background:#101010}
+.soh-editorial-content .soh83-v3-web-description[hidden],.soh-editorial-content .soh-v3-web-description[hidden]{display:none!important}
+.soh-editorial-content .soh-v3-web-latest-card{cursor:default!important}
 .soh-editorial-content .soh83-yahweh-copy h2{font:700 clamp(25px,2.7vw,40px)/1.1 Georgia,serif!important}
 .soh-editorial-content .soh83-eyebrow{color:#9b6900;font-size:12px;letter-spacing:.11em}
 .soh-editorial-content .soh83-yahweh-copy h3{margin-bottom:8px!important}
@@ -103,15 +107,14 @@ body.soh-cinematic-preview .v63-footer{background:#06432f!important}
 <div class="soh-cinematic-values"><span><i aria-hidden="true">♫</i> Gospel Music</span><span><i aria-hidden="true">♧</i> Youth Talent</span><span><i aria-hidden="true">♡</i> Ministry &amp; Outreach</span><span><i aria-hidden="true">✿</i> Stronger Communities</span></div>
 
 <div class="soh-editorial-content"><section class="soh83-home-section soh-editorial-lead" data-soh-edit-key="home.featured"><article class="soh-editorial-feature"><div class="soh-v3-web-latest-title"><h2>Our Latest Release</h2><a href="music.html">View all →</a></div><div class="soh83-yahweh-card soh-v3-web-latest-card" data-latest-song="Pearl of Africa Uganda">
-    <a class="soh-latest-web-hit" id="sohWebLatestCardLink" href="soh-web-song.html?song=Pearl%20of%20Africa%20Uganda&amp;report=2" tabindex="-1" aria-label="Open Pearl of Africa Uganda song page"></a>
-    <a class="soh83-yahweh-art" href="soh-web-song.html?song=Pearl%20of%20Africa%20Uganda&amp;report=2" aria-label="Open Pearl of Africa Uganda song page"><img src="https://i.ytimg.com/vi/6q_RKQmFnBI/hqdefault.jpg" alt="Pearl of Africa Uganda — official music video thumbnail" width="480" height="360"/><video id="latest-release-preview" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-preview-src=""></video><span class="soh-latest-web-play" aria-hidden="true">▶</span></a>
+    <div class="soh83-yahweh-art"><a class="soh-editorial-poster" href="soh-web-song.html?song=Pearl%20of%20Africa%20Uganda&amp;report=2" aria-label="Open Pearl of Africa Uganda song page"><img src="https://i.ytimg.com/vi/6q_RKQmFnBI/hqdefault.jpg" alt="Pearl of Africa Uganda — official music video thumbnail" width="480" height="360"/><span class="soh-latest-web-play" aria-hidden="true">▶</span></a><div class="soh-editorial-youtube" hidden></div></div>
     <div class="soh83-yahweh-copy">
       <div class="soh83-eyebrow">SPRING OF HOPE CHOIR BRICOSS</div>
       <h2>Pearl of Africa Uganda</h2>
       <h3>Spring of Hope Choir BRICOSS</h3>
       <p class="soh-v3-web-meta">♫ Song <span class="soh-v3-web-date">▣ <time datetime="2026-10-09">9 Oct 2026</time></span></p>
       <p class="soh-v3-web-description">A song of national pride, beauty and hope for Uganda.</p>
-      <div class="soh83-inline-actions"><a class="soh83-btn gold" href="https://www.youtube.com/watch?v=6q_RKQmFnBI">▶ Watch Now</a><a class="soh83-btn dark" href="https://music.apple.com/us/album/pearl-of-africa-uganda-single/6830475223">♫ Listen</a></div>
+      <div class="soh83-inline-actions"><a class="soh83-btn gold" href="soh-web-song.html?song=Pearl%20of%20Africa%20Uganda&amp;report=2">▶ Watch Now</a><a class="soh83-btn dark" href="https://music.apple.com/us/album/pearl-of-africa-uganda-single/6830475223">♫ Listen</a></div>
     </div>
   </div></article><article class="soh-editorial-about" data-soh-edit-key="home.about"><div class="soh83-section-head"><h2>Who We Are</h2></div><a class="soh-editorial-about-photo" href="about.html"><img src="assets/about.webp" alt="Spring of Hope Choir BRICOSS" loading="lazy" width="1050" height="700"></a><p>Spring of Hope Choir BRICOSS is a gospel choir based at Bright Comprehensive Secondary School in Maddu, Gomba District, Uganda. Through worship, gospel music and ministry, we use our God-given talents to inspire faith, encourage communities and share a message of hope.</p><a class="soh83-btn gold" href="about.html">Read More →</a></article></section>
 <section class="soh83-home-section soh-editorial-releases"><div class="soh83-card" data-soh-edit-key="home.latestReleases"><div class="soh83-section-head"><h2>Latest Releases</h2><a href="music.html">View All →</a></div><div class="soh83-release-grid"><a href="soh-web-song.html?song=Pearl%20of%20Africa%20Uganda&amp;report=2"><img src="https://m.media-amazon.com/images/I/61xFk5tYGsL._SX354_SY354_BL0_QL100_.jpg" alt="Pearl of Africa Uganda cover artwork" loading="lazy" width="360" height="360"/><strong>Pearl of Africa Uganda</strong><small>Single</small></a><a href="soh-web-song.html?song=Ndabirawa&amp;report=2"><img src="https://m.media-amazon.com/images/I/51WVXXRRFFL._SX472_SY472_BL0_QL100_.jpg" alt="Ndabirawa cover artwork" loading="lazy" width="360" height="360"/><strong>Ndabirawa</strong><small>Single · Audio</small></a><a href="soh-web-song.html?song=Yahweh&amp;report=2"><img src="assets/yahweh.jpeg" alt="Yahweh cover artwork" loading="lazy" width="360" height="360"/><strong>Yahweh</strong><small>Newer Releases</small></a><a href="soh-web-song.html?song=Era%20Kale&amp;report=2"><img src="assets/era-kale.jpg" alt="Era Kale cover artwork" loading="lazy" width="360" height="360"/><strong>Era Kale</strong><small>Newer Releases</small></a></div></div></section>
@@ -124,7 +127,7 @@ body.soh-cinematic-preview .v63-footer{background:#06432f!important}
 
 <section class="soh83-home-section soh83-cta-row"><div class="soh83-cta gold"><span>📣</span><div><h3>Invite / Book the Choir</h3><p>Let us minister at your church, event or programme.</p></div><a href="https://springofhopechoir.site/booking.html">Get In Touch →</a></div><div class="soh83-cta green"><span>♥</span><div><h3>Support Our Ministry</h3><p>Partner with us to keep the music and mission going.</p></div><a href="https://springofhopechoir.site/support.html">Donate &amp; Support →</a></div></section>
 </div></main><div class="soh-cinematic-motion-settings"><button type="button" id="motion-control" hidden>Reduce background motion</button></div>
-<footer class="v63-footer"><div class="v63-shell"><div class="v63-footer-grid"><div><img alt="" class="v63-footer-logo" src="assets/logo.webp"/><h3>SPRING OF HOPE<br/>CHOIR BRICOSS</h3><b style="color:#f2b423">READY TO SERVE</b><p>A gospel choir based at Bright Comprehensive Secondary School, Maddu, Gomba District, Uganda. Sharing worship, praise and messages of hope through music and ministry.</p></div><div><h4>Explore</h4><a href="music.html">Music</a><a href="events.html">Events</a><a href="about.html">About</a><a href="https://springofhopechoir.site/community.html">Community</a></div><div><h4>Take part</h4><a href="https://springofhopechoir.site/booking.html">Book the Choir</a><a href="https://springofhopechoir.site/join-choir.html">Join the Choir</a><a href="https://springofhopechoir.site/support.html">Support the Ministry</a><a href="https://springofhopechoir.site/faq.html">FAQ</a></div><div><h4>Contact</h4><a href="tel:+256779793746">+256 779 793746</a><a href="tel:+256776676833">+256 776 676833</a><a href="https://wa.me/256755875051" rel="noopener" target="_blank">WhatsApp 0755875051</a><a href="mailto:springofhopechoirbricoss@gmail.com">springofhopechoirbricoss@gmail.com</a></div></div><div class="v63-footer-bottom"><span>© 2026 Spring of Hope Choir BRICOSS.</span><a href="song-reports-admin.html">Music Support · Admin</a><span>Maddu, Gomba District, Uganda</span></div></div></footer><p class="migration-preview-note" role="note">Design migration preview. Live catalogue, events, accounts, booking and support remain on the official website during migration.</p><a id="sohWhatsappSupport" class="soh-wa-support" href="https://wa.me/256755875051" target="_blank" rel="noopener noreferrer" aria-label="Chat with Spring of Hope Choir on WhatsApp"><span class="soh-wa-support-label">WhatsApp Support</span><span class="soh-wa-support-btn" aria-hidden="true"><svg viewBox="0 0 32 32" role="img"><path d="M19.11 17.2c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.47 0 1.45 1.07 2.85 1.22 3.05.15.2 2.1 3.2 5.08 4.49.71.3 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.08-.13-.28-.2-.58-.35zM16.03 3.2c-7.08 0-12.84 5.74-12.84 12.8 0 2.26.59 4.47 1.72 6.41L3.1 29l6.75-1.77a12.9 12.9 0 0 0 6.18 1.57h.01c7.08 0 12.84-5.74 12.84-12.8 0-3.42-1.34-6.64-3.76-9.06A12.77 12.77 0 0 0 16.03 3.2zm0 23.43h-.01a10.72 10.72 0 0 1-5.47-1.5l-.39-.23-4.01 1.05 1.07-3.9-.25-.4a10.63 10.63 0 0 1-1.63-5.65c0-5.88 4.8-10.66 10.7-10.66 2.86 0 5.55 1.11 7.57 3.13a10.6 10.6 0 0 1 3.14 7.53c0 5.88-4.8 10.66-10.72 10.66z"/></svg></span></a><a class="soh-chat-button" href="https://springofhopechoir.site/faq.html" aria-label="FAQ and Q&amp;A support">❓ <span>FAQ &amp; Q&amp;A Support</span></a><div class="soh-ux-backdrop" id="previewModal" hidden><section class="soh-ux-modal" role="dialog" aria-modal="true" aria-labelledby="previewTitle"><button type="button" class="soh-ux-close" aria-label="Close">×</button><div class="soh-ux-content" id="previewModalContent"><div class="soh-ux-kicker">SPRING OF HOPE CHOIR BRICOSS</div><div class="soh-ux-promo-head"><img src="assets/logo.webp" alt="Spring of Hope Choir"><div><h2 id="previewTitle" class="soh-ux-title">Take our music with you</h2><div class="soh-ux-promo-sub">Spring of Hope Choir BRICOSS • Ready to Serve</div></div></div><p>Listen to choir songs, watch videos, follow events and stay connected with our ministry using the Spring of Hope Choir app.</p><div class="soh-ux-actions"><a class="soh-ux-btn gold" href="https://springofhopechoir.site/get-our-app.html">Get Our App</a></div></div></section></div><script src="original-design/music-catalog.js?v=1" defer></script><script src="original-design/preview-nav.js?v=7" defer></script><script>
+<footer class="v63-footer"><div class="v63-shell"><div class="v63-footer-grid"><div><img alt="" class="v63-footer-logo" src="assets/logo.webp"/><h3>SPRING OF HOPE<br/>CHOIR BRICOSS</h3><b style="color:#f2b423">READY TO SERVE</b><p>A gospel choir based at Bright Comprehensive Secondary School, Maddu, Gomba District, Uganda. Sharing worship, praise and messages of hope through music and ministry.</p></div><div><h4>Explore</h4><a href="music.html">Music</a><a href="events.html">Events</a><a href="about.html">About</a><a href="https://springofhopechoir.site/community.html">Community</a></div><div><h4>Take part</h4><a href="https://springofhopechoir.site/booking.html">Book the Choir</a><a href="https://springofhopechoir.site/join-choir.html">Join the Choir</a><a href="https://springofhopechoir.site/support.html">Support the Ministry</a><a href="https://springofhopechoir.site/faq.html">FAQ</a></div><div><h4>Contact</h4><a href="tel:+256779793746">+256 779 793746</a><a href="tel:+256776676833">+256 776 676833</a><a href="https://wa.me/256755875051" rel="noopener" target="_blank">WhatsApp 0755875051</a><a href="mailto:springofhopechoirbricoss@gmail.com">springofhopechoirbricoss@gmail.com</a></div></div><div class="v63-footer-bottom"><span>© 2026 Spring of Hope Choir BRICOSS.</span><a href="song-reports-admin.html">Music Support · Admin</a><span>Maddu, Gomba District, Uganda</span></div></div></footer><p class="migration-preview-note" role="note">Design migration preview. Live catalogue, events, accounts, booking and support remain on the official website during migration.</p><a id="sohWhatsappSupport" class="soh-wa-support" href="https://wa.me/256755875051" target="_blank" rel="noopener noreferrer" aria-label="Chat with Spring of Hope Choir on WhatsApp"><span class="soh-wa-support-label">WhatsApp Support</span><span class="soh-wa-support-btn" aria-hidden="true"><svg viewBox="0 0 32 32" role="img"><path d="M19.11 17.2c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.47 0 1.45 1.07 2.85 1.22 3.05.15.2 2.1 3.2 5.08 4.49.71.3 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.08-.13-.28-.2-.58-.35zM16.03 3.2c-7.08 0-12.84 5.74-12.84 12.8 0 2.26.59 4.47 1.72 6.41L3.1 29l6.75-1.77a12.9 12.9 0 0 0 6.18 1.57h.01c7.08 0 12.84-5.74 12.84-12.8 0-3.42-1.34-6.64-3.76-9.06A12.77 12.77 0 0 0 16.03 3.2zm0 23.43h-.01a10.72 10.72 0 0 1-5.47-1.5l-.39-.23-4.01 1.05 1.07-3.9-.25-.4a10.63 10.63 0 0 1-1.63-5.65c0-5.88 4.8-10.66 10.7-10.66 2.86 0 5.55 1.11 7.57 3.13a10.6 10.6 0 0 1 3.14 7.53c0 5.88-4.8 10.66-10.72 10.66z"/></svg></span></a><a class="soh-chat-button" href="https://springofhopechoir.site/faq.html" aria-label="FAQ and Q&amp;A support">❓ <span>FAQ &amp; Q&amp;A Support</span></a><div class="soh-ux-backdrop" id="previewModal" hidden><section class="soh-ux-modal" role="dialog" aria-modal="true" aria-labelledby="previewTitle"><button type="button" class="soh-ux-close" aria-label="Close">×</button><div class="soh-ux-content" id="previewModalContent"><div class="soh-ux-kicker">SPRING OF HOPE CHOIR BRICOSS</div><div class="soh-ux-promo-head"><img src="assets/logo.webp" alt="Spring of Hope Choir"><div><h2 id="previewTitle" class="soh-ux-title">Take our music with you</h2><div class="soh-ux-promo-sub">Spring of Hope Choir BRICOSS • Ready to Serve</div></div></div><p>Listen to choir songs, watch videos, follow events and stay connected with our ministry using the Spring of Hope Choir app.</p><div class="soh-ux-actions"><a class="soh-ux-btn gold" href="https://springofhopechoir.site/get-our-app.html">Get Our App</a></div></div></section></div><script src="original-design/music-catalog.js?v=6" defer></script><script src="original-design/preview-nav.js?v=7" defer></script><script>
 (function(){
 const hero=document.getElementById('hero'),media=document.getElementById('hero-media'),poster=document.getElementById('hero-poster'),video=document.getElementById('hero-video'),control=document.getElementById('motion-control');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -158,23 +161,58 @@ if(document.readyState==='complete')initialize();else window.addEventListener('l
 })();
 </script>
 <script>
-/* Non-interactive, silent preview of the actual song. The parent link remains clickable. */
+/* Pick the most recent released song that has a valid YouTube video and release date. */
 (function(){
- const v=document.getElementById('latest-release-preview'); if(!v)return;
- const motion=matchMedia('(prefers-reduced-motion: reduce)');
- const connection=navigator.connection;
- let visible=false,source='',started=false,userPaused=false;
- function sync(){if(!source||!visible||userPaused||document.hidden||motion.matches||connection?.saveData||/^(slow-2g|2g)$/.test(connection?.effectiveType||'')){v.pause();return;}if(!started){v.src=source;started=true;}v.muted=true;v.loop=true;v.play().catch(()=>{});}
- v.addEventListener('playing',()=>v.classList.add('is-playing'));
- v.addEventListener('error',()=>v.classList.remove('is-playing'));
- const observer='IntersectionObserver' in window?new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync()},{threshold:.2}):null;
- if(observer)observer.observe(v);else visible=true;
- document.addEventListener('visibilitychange',sync);motion.addEventListener('change',sync);
- document.getElementById('motion-control')?.addEventListener('click',()=>{userPaused=!!document.getElementById('hero-video')?.paused;sync();});
- function setSource(value){try{const u=new URL(value,location.href);if(value&&u.protocol==='https:'&&/\.(mp4|webm)$/i.test(u.pathname)){source=u.href;sync();}}catch{}}
- setSource(v.dataset.previewSrc);
- fetch('homepage-background.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(c=>{if(c?.latestReleaseVideoUrl)setSource(c.latestReleaseVideoUrl)}).catch(()=>{});
+ function youtubeId(value){
+   try{
+     const u=new URL(value),host=u.hostname.toLowerCase();
+     if(u.protocol!=='https:')return '';
+     let id='';
+     if(host==='youtu.be')id=u.pathname.split('/')[1]||'';
+     else if(['youtube.com','www.youtube.com','m.youtube.com','www.youtube-nocookie.com','youtube-nocookie.com'].includes(host)){
+       id=u.searchParams.get('v')||(/^\/(?:embed|shorts|live)\/([\w-]+)/.exec(u.pathname)||[])[1]||'';
+     }
+     return /^[\w-]{11}$/.test(id)?id:'';
+   }catch{return '';}
+ }
+ function pick(songs, today){
+   return songs.filter(s=>s&&s.release===true&&typeof s.title==='string'&&typeof s.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s.date)&&!Number.isNaN(Date.parse(s.date))&&s.date<=today&&youtubeId(s.youtube))
+     .sort((a,b)=>b.date.localeCompare(a.date))[0];
+ }
+ function init(){
+   const card=document.querySelector('.soh-editorial-feature .soh-v3-web-latest-card');
+   if(!card)return;
+   const art=card.querySelector('.soh83-yahweh-art'), poster=art.querySelector('a'), image=poster.querySelector('img');
+   const playerHost=art.querySelector('.soh-editorial-youtube');
+   const fallback={title:'Pearl of Africa Uganda',date:'2026-10-09',youtube:'https://www.youtube.com/watch?v=6q_RKQmFnBI',listen:'https://music.apple.com/us/album/pearl-of-africa-uganda-single/6830475223',description:'A song of national pride, beauty and hope for Uganda.'};
+   const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Kampala',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).filter(p=>p.type!=='literal').reduce((v,p)=>(v[p.type]=p.value,v),{});
+   const song=pick(window.SOH_CATALOG?.songs||[],today.year+'-'+today.month+'-'+today.day)||fallback;
+   const id=youtubeId(song.youtube),songPath='soh-web-song.html?song='+encodeURIComponent(song.title)+'&report=2';
+   card.dataset.latestSong=song.title;
+   poster.href=songPath;poster.setAttribute('aria-label','Open '+song.title+' song page');
+   image.src='https://i.ytimg.com/vi/'+id+'/hqdefault.jpg';image.alt=song.title+' — official music video thumbnail';
+   card.querySelector('.soh83-yahweh-copy h2').textContent=song.title;
+   const date=card.querySelector('time');date.dateTime=song.date;date.textContent=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(song.date+'T00:00:00Z'));
+   const desc=card.querySelector('.soh-v3-web-description');desc.textContent=song.description||'';desc.hidden=!song.description;
+   const watch=card.querySelector('.soh83-inline-actions .gold');watch.href=songPath;
+   const listen=card.querySelector('.soh83-inline-actions .dark');
+   try{const u=new URL(song.listen||song.audio||'');listen.href=u.protocol==='https:'?u.href:songPath}catch{listen.href=songPath}
+   const motion=matchMedia('(prefers-reduced-motion: reduce)'),network=navigator.connection;
+   let mounted=false;
+   function mount(){
+     if(mounted)return;mounted=true;
+     const autoplay=!motion.matches&&!network?.saveData&&!/^(slow-2g|2g)$/.test(network?.effectiveType||'');
+     const player=document.createElement('iframe');
+     player.title=song.title+' — official YouTube video';
+     player.src='https://www.youtube.com/embed/'+id+'?autoplay='+(autoplay?'1':'0')+'&mute=1&playsinline=1&loop=1&playlist='+id+'&controls=1&rel=0';
+     player.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';player.allowFullscreen=true;player.referrerPolicy='strict-origin-when-cross-origin';
+     playerHost.appendChild(player);playerHost.hidden=false;poster.hidden=true;
+   }
+   if('IntersectionObserver' in window){
+     const observer=new IntersectionObserver(entries=>{if(entries[0].isIntersecting){observer.disconnect();mount()}},{threshold:.5});observer.observe(art);
+   }else mount();
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
 </script>
 </body></html>
-
