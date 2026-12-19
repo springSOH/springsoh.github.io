@@ -19,28 +19,93 @@
 <link rel="stylesheet" href="original-design/soh-public-ux-v1.css">
 <link rel="stylesheet" href="original-design/preview.css">
 <link rel="stylesheet" href="original-design/about-page.css?v=1">
-<link rel="stylesheet" href="original-design/shared-footer.css?v=1"></head><body id="soh-page-top" class="v63-page soh-about-page">
+<link rel="stylesheet" href="original-design/shared-footer.css?v=1"><style id="about-editorial-light">
+/* About editorial layout: lighter warm cream, original content and shared site shell. */
+body.soh-about-page.soh-about-editorial{--about-cream:#faf6eb;--about-ink:#103f30;--about-gold:#eebd38;--about-line:#d9c9a5;--about-width:min(1480px,calc(100% - 100px));background:var(--about-cream)!important;color:var(--about-ink)!important}
+.soh-about-editorial .about13-info{display:none}
+body.soh-about-editorial #about-main{background:var(--about-cream)!important;overflow:visible!important;color:var(--about-ink)}
+body.soh-about-editorial #about-main .container{width:var(--about-width)!important;max-width:none!important;padding:0!important;margin:0 auto!important}
+body.soh-about-editorial #about-main :is(.about13-overview,.about13-glance,.about13-section,.about13-contact,.about13-timeline){width:100%!important;max-width:none!important;margin:0!important}
+body.soh-about-editorial #about-main :is(h1,h2,h3){font-family:Georgia,'Times New Roman',serif!important;font-weight:700;letter-spacing:-.025em;color:var(--about-ink)}
+body.soh-about-editorial #about-main h2{font-size:clamp(28px,3vw,42px);line-height:1.12;margin:0 0 16px}
+body.soh-about-editorial #about-main .about13-kicker{font-size:11px;letter-spacing:.09em;margin-bottom:8px;color:#805c12}
+body.soh-about-editorial #about-main p{font-size:16px;line-height:1.7;color:#344a3e}
+body.soh-about-editorial #about-main .about-editorial-hero{padding:35px 0 24px!important;background:transparent!important}
+body.soh-about-editorial #about-main .about-editorial-hero .about13-two{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center}
+body.soh-about-editorial #about-main .about13-photo img{border-radius:9px!important;box-shadow:none!important;aspect-ratio:3/2;object-fit:cover}
+.soh-about-editorial .about-editorial-intro{border-left:2px solid #c89b35;padding-left:clamp(20px,2.5vw,38px);min-width:0}
+.soh-about-editorial .about-editorial-label{font-size:13px;font-weight:750;color:#805c12;text-transform:uppercase;letter-spacing:.08em;margin-bottom:7px}
+body.soh-about-editorial #about-main h1{font-size:clamp(36px,4vw,62px);line-height:1.03;margin:0 0 9px;overflow-wrap:anywhere}
+body.soh-about-editorial #about-main .about-editorial-motto{font:italic 700 clamp(24px,2.5vw,36px)/1.2 Georgia,serif;color:#9a6c0d;margin:0 0 17px}
+.soh-about-editorial .about-editorial-buttons,.soh-about-editorial .contact13-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+body.soh-about-editorial #about-main .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:6px;padding:10px 18px;font-size:14px;font-weight:750;text-decoration:none}
+body.soh-about-editorial #about-main .btn.gold{background:var(--about-gold)!important;color:var(--about-ink)!important;border:1px solid var(--about-gold)!important}
+body.soh-about-editorial #about-main .about-outline{background:transparent!important;color:var(--about-ink)!important;border:1px solid var(--about-ink)!important}
+body.soh-about-editorial #about-main .about13-glance{background:#f2ead6!important;border-bottom:1px solid var(--about-line);padding:15px 0!important}
+.soh-about-editorial .about13-glance-grid{gap:0}
+.soh-about-editorial .about13-glance-grid div{border-right:1px solid var(--about-line);padding:10px 6px;display:flex;flex-direction:column-reverse;gap:4px}
+.soh-about-editorial .about13-glance-grid div:last-child{border:0}
+.soh-about-editorial .about13-glance-grid strong{font:700 19px/1.2 Georgia,serif}
+.soh-about-editorial .about13-glance-grid span{color:#755a22;font-weight:650}
+.soh-about-editorial .about-editorial-story{display:grid;grid-template-columns:minmax(160px,218px) minmax(0,1fr);gap:clamp(24px,3.5vw,52px);width:var(--about-width);margin:32px auto 40px;align-items:start}
+.soh-about-editorial .about-editorial-sidebar{position:sticky;top:24px;border-right:1px solid var(--about-line);padding:6px 16px 12px 0;max-height:calc(100vh - 48px);overflow-y:auto}
+body.soh-about-editorial #about-main .about-editorial-sidebar h2{font-size:25px;margin:0 0 13px}
+.soh-about-editorial .about-editorial-sidebar a{display:block;color:var(--about-ink);font-size:14px;line-height:1.4;font-weight:650;padding:8px 8px;border-left:3px solid transparent;border-radius:0 5px 5px 0;text-decoration:none}
+.soh-about-editorial .about-editorial-sidebar a:hover,.soh-about-editorial .about-editorial-sidebar a:focus-visible,.soh-about-editorial .about-editorial-sidebar a[aria-current="location"]{background:#f1e4c6;border-left-color:#d6a42b}
+.soh-about-editorial .about-editorial-sidebar .about-back-top{margin-top:12px;color:#805c12}
+.soh-about-editorial .about-editorial-body{min-width:0}
+body.soh-about-editorial #about-main .about-editorial-body .container{width:100%!important}
+body.soh-about-editorial #about-main .about-editorial-body>.about13-section{padding:0 0 28px!important;background:transparent!important;border-bottom:1px solid var(--about-line);border-radius:0!important;margin-bottom:28px!important}
+body.soh-about-editorial #about-main .about-editorial-body>.about13-section:last-child{border:0;margin-bottom:0!important;padding-bottom:0!important}
+body.soh-about-editorial #about-main .about13-timeline{background:linear-gradient(110deg,#0b503c,#063729)!important;padding:24px!important;border-radius:9px!important;margin-bottom:28px!important;color:#fff}
+body.soh-about-editorial #about-main .about13-timeline h2{color:#fff8e8!important;font-size:clamp(25px,2.5vw,36px)}
+body.soh-about-editorial #about-main .about13-timeline .about13-kicker,body.soh-about-editorial #about-main .about13-purpose .about13-kicker{color:var(--about-gold)!important}
+body.soh-about-editorial #about-main .timeline13{grid-template-columns:repeat(5,minmax(0,1fr));gap:13px;margin-top:24px;position:relative}
+body.soh-about-editorial #about-main .timeline13:before{content:"";position:absolute;left:9%;right:9%;top:6px;height:2px;background:var(--about-gold)}
+body.soh-about-editorial #about-main .timeline13 article{background:transparent!important;border:0!important;border-radius:0!important;position:relative;padding:22px 0 0!important;text-align:center;min-width:0}
+body.soh-about-editorial #about-main .timeline13 article:before{content:"";position:absolute;top:0;left:calc(50% - 7px);width:14px;height:14px;border-radius:50%;background:var(--about-gold)}
+body.soh-about-editorial #about-main .timeline13 span{color:var(--about-gold);font-size:12px}
+body.soh-about-editorial #about-main .timeline13 h3{color:#fff8e8!important;font-size:18px;margin:7px 0}
+body.soh-about-editorial #about-main .timeline13 p{color:#e4ede2!important;font-size:12px;line-height:1.5;margin:0}
+body.soh-about-editorial #about-main .about13-music-grid{grid-template-columns:minmax(0,1fr) minmax(0,.43fr);gap:30px;align-items:start}
+body.soh-about-editorial #about-main .about13-album{background:transparent!important;border:0!important;padding:0!important;border-radius:0!important}
+body.soh-about-editorial #about-main .about13-album img{border-radius:7px}
+body.soh-about-editorial #about-main .about13-album h3{font-size:25px}
+body.soh-about-editorial #about-main .about13-purpose{background:linear-gradient(115deg,#0a523d,#06372c)!important;padding:33px 0!important}
+body.soh-about-editorial #about-main .about13-purpose h2{color:#fff8e8!important}
+body.soh-about-editorial #about-main .about13-purpose p{color:#ecf0e8!important;max-width:100%;margin-bottom:0}
+body.soh-about-editorial #about-main .about13-purpose>.container{display:grid;grid-template-columns:1fr 1.35fr;gap:0 38px;align-items:center}
+.soh-about-editorial .about13-purpose .about13-kicker{grid-column:1;align-self:end}
+.soh-about-editorial .about13-purpose h2{grid-column:1;align-self:start;margin:0!important}
+.soh-about-editorial .about13-purpose p{grid-column:2;grid-row:1/3;border-left:1px solid #c4a14d;padding-left:30px}
+body.soh-about-editorial #about-main .about13-section{padding:35px 0!important;background:transparent!important}
+body.soh-about-editorial #about-main .about13-splitcards{gap:35px}
+body.soh-about-editorial #about-main .about13-splitcards article{background:transparent!important;border:0!important;border-radius:0!important;padding:0!important}
+body.soh-about-editorial #about-main .about13-splitcards article+article{border-left:1px solid var(--about-line)!important;padding-left:35px!important}
+body.soh-about-editorial #about-main .about13-inspiration{padding:35px 0!important;background:#f3ead9!important}
+body.soh-about-editorial #about-main .about13-inspiration p{max-width:950px;margin:auto}
+body.soh-about-editorial #about-main .about13-quote{color:#9a6c0d;margin-top:14px}
+body.soh-about-editorial #about-main .about13-contact{padding:35px 0 45px!important;background:transparent!important}
+body.soh-about-editorial #about-main .contact13-grid{gap:0;margin-top:23px}
+body.soh-about-editorial #about-main .contact13-card{background:transparent!important;border:0!important;border-right:1px solid var(--about-line)!important;border-radius:0!important;padding:12px 18px!important;min-width:0;box-shadow:none!important}
+body.soh-about-editorial #about-main .contact13-card:first-child{padding-left:0!important}
+body.soh-about-editorial #about-main .contact13-card:last-child{border:0!important}
+body.soh-about-editorial #about-main .contact13-card p{font-size:13px;overflow-wrap:anywhere}
+body.soh-about-editorial #about-main .contact13-card h3{font-size:21px}
+body.soh-about-editorial #about-main .contact13-card:hover{transform:none;background:#f1e7d0!important}
+.soh-about-editorial #about-main [id]{scroll-margin-top:110px}
+@media(max-width:1100px){body.soh-about-page.soh-about-editorial{--about-width:calc(100% - 48px)}.soh-about-editorial .about-editorial-story{grid-template-columns:minmax(140px,180px) minmax(0,1fr);gap:24px}body.soh-about-editorial #about-main .timeline13{grid-template-columns:repeat(3,minmax(0,1fr))}body.soh-about-editorial #about-main .timeline13:before{display:none}body.soh-about-editorial #about-main .contact13-grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:15px}}
+@media(max-width:800px){body.soh-about-page.soh-about-editorial{--about-width:calc(100% - 32px)}body.soh-about-editorial #about-main .about-editorial-hero .about13-two{grid-template-columns:1fr;gap:22px}.soh-about-editorial .about-editorial-intro{padding-left:17px}.soh-about-editorial .about-editorial-story{grid-template-columns:1fr;gap:20px;margin:22px auto 28px}.soh-about-editorial .about-editorial-sidebar{position:static;border:0;border-bottom:1px solid var(--about-line);padding:0 0 15px;max-height:none;overflow:visible}.soh-about-editorial .about-editorial-sidebar nav{display:flex;flex-wrap:wrap;gap:4px}.soh-about-editorial .about-editorial-sidebar h2{width:100%}.soh-about-editorial .about-editorial-sidebar a{font-size:12px;padding:6px}.soh-about-editorial .about-editorial-sidebar .about-back-top{display:none}body.soh-about-editorial #about-main .about13-purpose>.container{display:block}.soh-about-editorial .about13-purpose p{border:0;padding:0}body.soh-about-editorial #about-main .about13-music-grid{grid-template-columns:minmax(0,1fr) minmax(0,.6fr)}body.soh-about-editorial #about-main .about13-splitcards{grid-template-columns:1fr;gap:24px}body.soh-about-editorial #about-main .about13-splitcards article+article{border-left:0!important;border-top:1px solid var(--about-line)!important;padding:24px 0 0!important}}
+@media(max-width:560px){body.soh-about-editorial #about-main .timeline13{grid-template-columns:1fr;gap:18px}body.soh-about-editorial #about-main .timeline13 article{text-align:left;padding:0 0 0 22px!important}body.soh-about-editorial #about-main .timeline13 article:before{top:4px;left:0;width:10px;height:10px}body.soh-about-editorial #about-main .about13-music-grid{grid-template-columns:1fr}body.soh-about-editorial #about-main .about13-album{max-width:320px}body.soh-about-editorial #about-main .contact13-grid{grid-template-columns:1fr;gap:0}body.soh-about-editorial #about-main .contact13-card{padding:15px 0!important;border-right:0!important;border-bottom:1px solid var(--about-line)!important}body.soh-about-editorial #about-main .about13-glance-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.soh-about-editorial .about13-glance-grid div:nth-child(even){border-right:0}}
+</style></head><body id="soh-page-top" class="v63-page soh-about-page soh-about-editorial">
 <a class="about-skip" href="#about-main">Skip to About</a>
 <div class="soh81-topbar"><div class="soh81-shell"><div class="soh81-contact"><a href="tel:+256779793746">☎ &nbsp;Call: +256 779 793746</a><span class="sep"></span><a href="mailto:springofhopechoirbricoss@gmail.com">✉ &nbsp;springofhopechoirbricoss@gmail.com</a></div><div class="soh81-social-wrap"><div class="socials"><a href="https://www.facebook.com/Spring.Of.Hope.Choir.BRICOSS/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">f</a><a href="https://www.youtube.com/@SpringOfHopechoir_BRICOSS" target="_blank" rel="noopener noreferrer" aria-label="YouTube">▶</a><a href="https://www.instagram.com/springofhopechoirbricoss/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">◎</a><a href="https://www.tiktok.com/@springofhopechoirbricoss" target="_blank" rel="noopener noreferrer" aria-label="TikTok">♪</a><a href="https://wa.me/256755875051" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">◉</a></div><span class="sep"></span><em>Serving through music • Building a hopeful community</em></div></div></div><header class="soh81-header"><div class="soh81-shell soh81-headrow"><a class="soh81-brand" href="index.html"><img src="assets/logo.webp" alt="Spring of Hope Choir logo"><span><strong>SPRING OF HOPE CHOIR <b class="soh81-soh">(S.O.H)</b></strong><small>Ready to Serve</small></span></a><nav class="soh81-nav"><a class="" href="index.html">Home</a><a class="" href="music.html">Music</a><a class="" href="events.html">Events</a><a class="" href="media.html">Media</a><a class="active" aria-current="page" href="about.html">About</a><a class="" href="charity.html">Charity</a><div class="soh81-more"><button type="button">More⌄</button><div class="soh81-more-menu"><a href="https://springofhopechoir.site/join.html">Join the Choir</a><a href="https://springofhopechoir.site/support.html">Support / Donate</a><a href="https://springofhopechoir.site/community.html">Community / Testimonials</a><a href="https://springofhopechoir.site/faq.html">FAQ & Q&amp;A</a><a href="https://springofhopechoir.site/booking-track.html">Track Booking</a><a href="https://springofhopechoir.site/member-login.html">Member Login</a></div></div></nav><div class="soh81-actions"><button class="soh-ux-bell" id="previewBell" type="button" aria-label="Latest choir updates"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 9h18c0-1-3-2-3-9M10 21h4"/></svg><span class="soh-ux-count" hidden></span></button><button class="soh81-search soh-search-toggle" type="button"><span>⌕</span><span>Search songs, events, news...</span></button><a class="soh81-action" href="https://springofhopechoir.site/booking.html">Book the Choir</a><button class="soh81-action" id="soh81InstallApp" type="button">Get our App</button></div><button class="soh81-mobile-btn" id="soh81MenuBtn" aria-label="Open menu">☰</button></div><div class="soh81-mobile-panel" id="soh81MobilePanel" aria-hidden="true"><div class="soh81-mobile-primary"><a href="index.html">Home</a><a href="music.html">Music</a><a href="events.html">Events</a><a href="media.html">Media</a><a aria-current="page" href="about.html">About</a><a href="charity.html">Charity</a><button class="soh-search-toggle">Search</button></div><button class="soh81-mobile-more-toggle" id="soh81MobileMore" type="button" aria-expanded="false"><span>More</span><b>⌄</b></button><div class="soh81-mobile-more-list" id="soh81MobileMoreList"><a href="https://springofhopechoir.site/join.html">Join the Choir</a><a href="https://springofhopechoir.site/support.html">Support / Donate</a><a href="https://springofhopechoir.site/community.html">Community / Testimonials</a><a href="https://springofhopechoir.site/faq.html">FAQ &amp; Q&amp;A</a><a href="https://springofhopechoir.site/booking-track.html">Track Booking</a><a href="https://springofhopechoir.site/member-login.html">Member Login</a></div><div class="soh81-mobile-actions"><a class="gold" href="https://springofhopechoir.site/booking.html">Book the Choir</a><button class="gold" id="soh81InstallAppMobile">Get our App</button></div></div></header>
 <div class="about13-info"><div><span>Spring of Hope Choir BRICOSS · Ready to Serve</span><span><a href="tel:+256779793746">Call: +256 779 793746</a><span aria-hidden="true"> · </span><a href="mailto:springofhopechoirbricoss@gmail.com">springofhopechoirbricoss@gmail.com</a></span></div></div>
 <main id="about-main">
-<section class="about13-hero">
-<div class="container">
-<div class="about13-kicker">ABOUT</div>
-<h1>Spring Of Hope Choir Bricoss <span>(SOH)</span></h1>
-<p>Ready to Serve.</p>
-</div>
-</section>
-<section class="about13-overview">
-<div class="container about13-two">
-<div>
-<div class="about13-kicker green">FORMATION AND OVERVIEW</div>
-<h2>Who We Are</h2>
-<p>Spring of Hope is a Ugandan choir formed at Bright Comprehensive Secondary School in Maddu - Gomba in 2023. Commonly referred to as SOH, the choir comprises students aged 13 to 19 years who are dedicated to praise, worship, and creating motivational and educational music. The choir's mission is to spread the good news of Jesus Christ and uplift the community through their musical talents.</p>
-</div>
+<section class="about13-overview about-editorial-hero" id="who-we-are" aria-labelledby="about-title"><div class="container about13-two">
 <div class="about13-photo"><img alt="Spring of Hope Choir BRICOSS" src="assets/about.webp" width="1050" height="700" fetchpriority="high"/></div>
-</div>
-</section>
+<div class="about-editorial-intro"><div class="about-editorial-label">About Us · Who We Are</div><h1 id="about-title">Spring of Hope Choir BRICOSS</h1><p class="about-editorial-motto">Ready to Serve</p><p>Spring of Hope is a Ugandan choir formed at Bright Comprehensive Secondary School in Maddu - Gomba in 2023. Commonly referred to as SOH, the choir comprises students aged 13 to 19 years who are dedicated to praise, worship, and creating motivational and educational music. The choir's mission is to spread the good news of Jesus Christ and uplift the community through their musical talents.</p><div class="about-editorial-buttons"><a class="btn gold" href="music.html">Explore Our Music</a><a class="btn about-outline" href="https://springofhopechoir.site/booking.html">Book the Choir</a></div></div>
+</div></section>
 <section class="about13-glance">
 <div class="container">
 <div class="about13-glance-grid">
@@ -52,7 +117,7 @@
 </div>
 </div>
 </section>
-<section class="about13-section">
+<div class="about-editorial-story"><aside class="about-editorial-sidebar"><nav aria-label="On this page"><h2>On this page</h2><a href="#who-we-are">Who We Are</a><a href="#history">History</a><a href="#milestones">Milestones</a><a href="#performances">Major Performances</a><a href="#musical-journey">Musical Journey</a><a href="#mission">Aims &amp; Mission</a><a href="#community-engagement">Community Engagement</a><a href="#future-aspirations">Future Aspirations</a><a href="#inspiration">Hope, Faith &amp; Resilience</a><a href="#contact">Contact</a><a class="about-back-top" href="#soh-page-top">↑ Back to top</a></nav></aside><div class="about-editorial-body"><section class="about13-section" id="history">
 <div class="container about13-narrow">
 <div class="about13-kicker green">OUR STORY</div>
 <h2>History</h2>
@@ -60,7 +125,7 @@
 <p>In pursuit of professional growth and visibility, the choir signed a record deal with Smart Chord Records, led by CEO and producer Jacob Beats, based in Kampala, Uganda. This partnership provided them with the resources and expertise necessary to produce high-quality music and gain broader exposure.</p>
 </div>
 </section>
-<section class="about13-timeline">
+<section class="about13-timeline" id="milestones">
 <div class="container">
 <div class="about13-kicker gold">OUR JOURNEY</div>
 <h2>Milestones That Shaped SOH</h2>
@@ -73,7 +138,7 @@
 </div>
 </div>
 </section>
-<section class="about13-section about13-soft">
+<section class="about13-section about13-soft" id="performances">
 <div class="container about13-narrow">
 <div class="about13-kicker green">MAJOR PERFORMANCES AND BREAKTHROUGHS</div>
 <h2>Taking the Message Beyond the Choir</h2>
@@ -81,7 +146,7 @@
 <p>Following their performance, the choir gained popularity on various social media platforms, where they shared videos of their rehearsals and performances, thereby connecting with fans and supporters globally. The engagement on social media helped propel their music to international audiences, enhancing their reputation as an emerging choir with a strong mission.</p>
 </div>
 </section>
-<section class="about13-section">
+<section class="about13-section" id="musical-journey">
 <div class="container">
 <div class="about13-kicker green">MUSIC BACKGROUND AND DISCOGRAPHY</div>
 <h2>Where the Musical Journey Began</h2>
@@ -98,7 +163,8 @@
 </div>
 </div>
 </section>
-<section class="about13-purpose">
+</div></div>
+<section class="about13-purpose" id="mission">
 <div class="container">
 <div class="about13-kicker gold">AIMS AND MISSION</div>
 <h2>Music With a Purpose</h2>
@@ -107,11 +173,11 @@
 </section>
 <section class="about13-section">
 <div class="container about13-splitcards">
-<article><div class="about13-kicker green">COMMUNITY ENGAGEMENT AND IMPACT</div><h2>Serving Through Music</h2><p>In addition to their musical endeavors, Spring of Hope is committed to community engagement. They often participate in local events, church functions, and outreach programs aimed at promoting spiritual growth and moral values among young people. Their performances are not only about music but also serve as platforms for addressing important social issues, encouraging unity, and fostering a sense of community among their peers.</p></article>
-<article><div class="about13-kicker green">FUTURE ASPIRATIONS</div><h2>Looking Ahead</h2><p>As a choir, Spring of Hope is focused on expanding its reach and influence. They aim to collaborate with other artists and choirs both locally and internationally, further diversifying their music and message. Additionally, they hope to produce more albums in the future, showcasing a range of musical styles while staying true to their core mission of spreading hope and faith through music.</p></article>
+<article id="community-engagement"><div class="about13-kicker green">COMMUNITY ENGAGEMENT AND IMPACT</div><h2>Serving Through Music</h2><p>In addition to their musical endeavors, Spring of Hope is committed to community engagement. They often participate in local events, church functions, and outreach programs aimed at promoting spiritual growth and moral values among young people. Their performances are not only about music but also serve as platforms for addressing important social issues, encouraging unity, and fostering a sense of community among their peers.</p></article>
+<article id="future-aspirations"><div class="about13-kicker green">FUTURE ASPIRATIONS</div><h2>Looking Ahead</h2><p>As a choir, Spring of Hope is focused on expanding its reach and influence. They aim to collaborate with other artists and choirs both locally and internationally, further diversifying their music and message. Additionally, they hope to produce more albums in the future, showcasing a range of musical styles while staying true to their core mission of spreading hope and faith through music.</p></article>
 </div>
 </section>
-<section class="about13-inspiration">
+<section class="about13-inspiration" id="inspiration">
 <div class="container about13-narrow">
 <div class="about13-kicker gold">A MESSAGE OF INSPIRATION</div>
 <h2>Hope. Faith. Resilience.</h2>
