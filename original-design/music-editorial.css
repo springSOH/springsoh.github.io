@@ -1,0 +1,68 @@
+/* Music editorial layout; the shared header and footer are not changed. */
+body.soh-stream-music.soh-music-editorial{--music-ink:#103f30;--music-gold:#edbd35;--music-cream:#f8f3e8;--music-line:#d9d0b7;--music-width:min(1480px,calc(100% - 100px));background:var(--music-cream)!important;color:var(--music-ink)!important}
+.soh-music-editorial #main{background:var(--music-cream)!important}
+.soh-music-editorial .preview-music-strip{display:none}
+.soh-music-editorial .music-page-intro{width:var(--music-width);margin:0 auto;padding:36px 0 24px}
+.soh-music-editorial .music-page-intro h1{font:700 clamp(44px,5vw,78px)/1.03 Georgia,serif;color:var(--music-ink);margin:0 0 10px;letter-spacing:-1.7px}
+.soh-music-editorial .music-page-intro p{margin:0;font-size:17px;line-height:1.55;color:#53675c}
+body.soh-stream-music.soh-music-editorial #music-showcase{width:var(--music-width)!important;max-width:none!important;margin:0 auto 20px!important;border-radius:10px!important;height:clamp(340px,25vw,450px);background:#073e2e!important;min-height:340px}
+.soh-music-editorial #music-showcase .soh-slide-overlay{background:linear-gradient(90deg,#092f24f5 0%,#0a3a2bdf 34%,#133a2d50 70%,#082d2455),linear-gradient(0deg,#092b22b0,transparent 38%)}
+.soh-music-editorial #music-showcase .soh-slide-content{left:7%;width:56%;padding:12px 12px 12px 0;top:50%;bottom:auto;transform:translateY(-50%);text-align:left}
+.soh-music-editorial #music-showcase .soh-slide-artwork{right:7%;width:39%;height:88%;top:6%;border-radius:6px;opacity:1}
+.soh-music-editorial #music-showcase .soh-slide-eyebrow{background:none!important;color:#f3cc58!important;padding:0;letter-spacing:.15em}
+.soh-music-editorial #music-showcase h2{font:700 clamp(34px,4.6vw,72px)/1.02 Georgia,serif;color:white!important;margin:12px 0 15px;letter-spacing:-1px;overflow-wrap:anywhere}
+.soh-music-editorial #music-showcase .soh-slide-title-link:hover h2{text-decoration:underline;text-decoration-color:#edbd35;text-underline-offset:5px}
+.soh-music-editorial #music-showcase .soh-slide-meta span+span:before{color:#edbd35}
+body.soh-stream-music.soh-music-editorial #music-showcase .soh-btn-primary{background:var(--music-gold)!important;color:#103f30!important;border-color:var(--music-gold)!important}
+.soh-music-editorial #music-showcase .soh-btn-secondary{background:#063b2c66!important;color:white!important;border-color:#ffffff99!important}
+body.soh-stream-music.soh-music-editorial #main .soh-music-categories{width:var(--music-width)!important;max-width:none!important;margin:0 auto!important;border:0!important;border-bottom:1px solid var(--music-line)!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;padding:0}
+.soh-music-editorial #main .soh-music-categories-inner{width:100%;gap:0;display:flex;justify-content:space-between;overflow-x:auto}
+body.soh-stream-music.soh-music-editorial #main .soh-music-categories-inner a{color:var(--music-ink)!important;background:transparent!important;border:0!important;border-bottom:3px solid transparent!important;border-radius:0!important;font-size:14px;padding:16px 20px;font-weight:700;white-space:nowrap}
+body.soh-stream-music.soh-music-editorial #main .soh-music-categories-inner a.active{background:var(--music-ink)!important;color:white!important;border-bottom-color:var(--music-gold)!important}
+body.soh-stream-music.soh-music-editorial #main .soh-music-categories-inner a:not(.active):hover{background:#e8e3d5!important}
+.soh-music-editorial #main [data-music-pane][hidden]{display:none!important}
+body.soh-stream-music.soh-music-editorial #main .v63-section{max-width:none!important;width:var(--music-width)!important;margin:0 auto!important;padding:30px 0!important}
+.soh-music-editorial #main .v63-section .v63-shell,.soh-music-editorial #music-support .v63-shell{max-width:none!important;width:100%!important;margin:0 auto!important;padding:0!important}
+.soh-music-editorial #music-support .v63-shell{width:var(--music-width)!important}
+body.soh-stream-music.soh-music-editorial #main [data-music-pane] .v63-card,body.soh-stream-music.soh-music-editorial #main [data-music-pane] .v63-album-card,.soh-music-editorial #featured-release .soh-feature-panel{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;transform:none!important}
+.soh-music-editorial #main .v63-heading{margin:0 0 20px!important;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0!important}
+.soh-music-editorial #main .v63-heading h2{font:700 clamp(27px,3vw,43px)/1.1 Georgia,serif!important;margin:0!important;color:var(--music-ink)!important}
+.soh-music-editorial #main .v63-heading h2:after{display:none!important}
+.soh-music-editorial #main .v63-albums{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px!important}
+.soh-music-editorial #main .v63-album-card img{border-radius:7px!important}
+.soh-music-editorial #main .v63-album-card h3{font:700 19px/1.15 Georgia,serif!important;margin:11px 0 4px!important}
+.soh-music-editorial #main .v63-album-card small{padding:0!important}
+.soh-music-editorial #all-songs .preview-filter-bar{margin:0 0 8px}
+.soh-music-editorial #all-songs #v63SongList{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(var(--song-rows,10),auto);grid-auto-flow:column;gap:0 40px;padding:0!important}
+body.soh-stream-music.soh-music-editorial #all-songs .v63-song-row{display:grid!important;grid-template-columns:54px minmax(0,1fr) 38px!important;align-items:center;gap:13px;border:0!important;border-bottom:1px solid var(--music-line)!important;border-radius:0!important;box-shadow:none!important;padding:12px 0!important;margin:0!important;background:transparent!important;min-width:0;color:var(--music-ink)!important}
+body.soh-stream-music.soh-music-editorial #all-songs .v63-song-row:hover{background:#ebe8dd!important}
+.soh-music-editorial #all-songs .v63-song-row img{width:54px!important;height:54px!important;object-fit:cover;border-radius:5px!important}
+.soh-music-editorial #all-songs .v63-song-row b{font:700 18px/1.18 Georgia,serif;overflow-wrap:anywhere}
+.soh-music-editorial #all-songs .v63-song-row small{display:block;margin-top:3px;font-size:12px}
+.soh-music-editorial #all-songs .album-name,.soh-music-editorial #all-songs .song-arrow{display:none!important}
+.soh-music-editorial #all-songs .v63-song-row .go{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--music-gold)!important}
+.soh-music-editorial #all-songs .v63-song-search{width:min(330px,100%);border-radius:6px!important;padding:10px 14px!important}
+.soh-music-editorial #featured-release{border-top:1px solid var(--music-line)}
+.soh-music-editorial #featured-release .soh-feature-sidebar{border-color:var(--music-line)}
+.soh-music-editorial .music-video-grid,.soh-music-editorial .music-event-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:25px}
+.soh-music-editorial .music-video-card,.soh-music-editorial .music-event-card{color:var(--music-ink);text-decoration:none;display:block;min-width:0}
+.soh-music-editorial .music-video-thumb{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:7px;background:#103f30}
+.soh-music-editorial .music-video-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.soh-music-editorial .music-video-thumb span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#0a362cbd;color:#fff;border:1px solid #fff8;width:46px;height:46px;border-radius:50%;display:grid;place-items:center}
+.soh-music-editorial .music-video-card h3,.soh-music-editorial .music-event-card h3{font:700 20px/1.2 Georgia,serif;margin:10px 0 5px;color:inherit}
+.soh-music-editorial .music-video-card:hover h3,.soh-music-editorial .music-event-card:hover h3{text-decoration:underline}
+.soh-music-editorial .music-event-card{border-bottom:1px solid var(--music-line);padding-bottom:15px}
+.soh-music-editorial .music-event-card img{width:100%;height:200px;object-fit:contain;background:#eee9df;border-radius:7px}
+.soh-music-editorial .music-event-card small{display:block;color:#866417;margin-top:10px;font-weight:700}
+.soh-music-editorial .music-event-card p,.soh-music-editorial .music-video-card small{color:#54675c}
+.soh-music-editorial .music-empty{padding:18px 0;font-size:16px!important;line-height:1.6}
+.soh-music-editorial .music-empty a,.soh-music-editorial .music-text-link{color:#07583c;text-decoration:underline}
+body.soh-stream-music.soh-music-editorial #main .v63-cta.gold{background:var(--music-gold)!important;color:#103f30!important}
+body.soh-stream-music.soh-music-editorial #main .v63-cta.green{background:#0b513d!important;color:white!important}
+body.soh-stream-music.soh-music-editorial #main .v63-cta.gold .v63-btn{background:#0b513d!important;color:white!important}
+body.soh-stream-music.soh-music-editorial #main .v63-cta.green .v63-btn{background:var(--music-gold)!important;color:#103f30!important}
+.soh-music-editorial #main .v63-cta.gold :is(h3,p){color:#103f30!important}
+.soh-music-editorial #main .v63-cta.green :is(h3,p){color:white!important}
+.soh-music-editorial .preview-music-updates{margin-top:0}
+@media(max-width:900px){body.soh-stream-music.soh-music-editorial{--music-width:calc(100% - 36px)}.soh-music-editorial #main .soh-music-categories-inner{justify-content:flex-start}.soh-music-editorial #main .v63-albums{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px!important}.soh-music-editorial #all-songs #v63SongList{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row}.soh-music-editorial .music-video-grid,.soh-music-editorial .music-event-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}}
+@media(max-width:600px){.soh-music-editorial .music-page-intro{padding:25px 0 18px}.soh-music-editorial .music-page-intro p{font-size:15px}body.soh-stream-music.soh-music-editorial #music-showcase{height:405px;min-height:405px}.soh-music-editorial #music-showcase .soh-slide-content{left:6%;top:auto;bottom:59px;transform:none;width:88%;padding:0}.soh-music-editorial #music-showcase .soh-slide-artwork{top:2%;right:6%;width:57%;height:61%;opacity:.9}.soh-music-editorial #music-showcase .soh-slide-overlay{background:linear-gradient(0deg,#082e22 0%,#082e22e8 36%,#082e2244 74%,#082e2222)}.soh-music-editorial #music-showcase h2{font-size:36px}.soh-music-editorial #music-showcase .soh-slide-content p{font-size:13px}.soh-music-editorial #main .v63-heading{flex-wrap:wrap}.soh-music-editorial #all-songs .v63-song-search{width:100%}.soh-music-editorial .music-video-grid,.soh-music-editorial .music-event-grid{grid-template-columns:1fr}.soh-music-editorial #main .v63-cta-grid{grid-template-columns:1fr!important}.soh-music-editorial #main .v63-heading span{font-size:13px}}
