@@ -12,6 +12,46 @@ function sohPost(data,timeout=35000){
  });
 }
 async function sohHealth(){const r=await sohPost({action:"choirHealth"});if(r.integrationVersion!=="3")throw new Error("The application service is not yet ready.");}
+/* Confirmed status reports; never display applicant details returned by a lookup. */
+const sohReportEscape=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sohReferencePattern=/^SOH-JOIN-\d{8}-[A-F0-9]{20}$/;
+function sohStatusInfo(status){
+ const statuses={
+  'Received':{label:'Received — awaiting review',title:'Your application has been received',message:'The choir office has received your application. The leadership will review your details and confirm school eligibility before making a decision.',next:'No action is required at this time. Please check back for updates.',tone:'pending',step:0},
+  'Under review':{label:'Under review',title:'Your application is under review',message:'The choir leadership is assessing your membership application.',next:'Please wait for an update. The choir office may contact you if further information is needed.',tone:'pending',step:1},
+  'More information required':{label:'More information required',title:'Further information is needed',message:'The choir leadership requires more information before a decision can be made.',next:'Contact the choir office using the link below and quote your application reference.',tone:'pending',step:1},
+  'Accepted':{label:'Accepted',title:'Your choir application has been accepted',message:'The choir leadership has approved your application for membership.',next:'Contact the choir office for your next steps, including rehearsal and membership instructions.',tone:'success',step:2},
+  'Not approved':{label:'Not approved',title:'A membership decision has been made',message:'Your choir application has not been approved.',next:'Contact the choir office if you need clarification about the decision.',tone:'neutral',step:2}
+ };return statuses[status]||{label:'Status being processed',title:'Your application status is being processed',message:'A confirmed status is not available at the moment.',next:'Please check again later or contact the choir office.',tone:'neutral',step:-1};
+}
+function sohReportDate(ref){
+ if(!sohReferencePattern.test(ref))return '';
+ const m=ref.match(/^SOH-JOIN-(\d{4})(\d{2})(\d{2})-/);
+ const date=new Date(Date.UTC(+m[1],+m[2]-1,+m[3]));
+ return isNaN(date.getTime())?'':date.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+}
+function sohReceipt(host,r,phone){
+ const e=sohReportEscape,info=sohStatusInfo(r.status);
+ host.innerHTML='<div class="soh-report-receipt"><div class="soh-report-brand"><img src="assets/logo.webp" alt="Spring of Hope Choir logo"><div><strong>SPRING OF HOPE CHOIR BRICOSS</strong><span>Ready to Serve</span></div></div><div class="soh-report-body"><div class="soh-report-icon" aria-hidden="true">✓</div><h2 tabindex="-1">Application submitted successfully!</h2><p class="soh-report-intro">Thank you for applying to join Spring of Hope Choir BRICOSS. Your application has been received by the choir office for review.</p><div class="soh-report-details"><div class="soh-report-reference"><div><span class="soh-report-label">APPLICATION REFERENCE NUMBER</span><strong>'+e(r.reference)+'</strong></div><button type="button" class="soh-report-copy">Copy reference</button></div><div><span class="soh-report-label">REGISTERED PHONE NUMBER</span><strong>'+e(phone)+'</strong></div><div class="soh-report-status-row"><span class="soh-report-label">APPLICATION STATUS</span><span class="soh-report-pill '+info.tone+'">'+e(info.label)+'</span></div></div><p>Please keep your reference number and registered phone number. You will need both to track your choir application.</p><div class="soh-report-advice">Successful submission does not guarantee membership. The choir leadership will review your application and confirm school eligibility before making a decision.</div><a class="soh-report-action" href="application-track.html">Track my application</a><a class="soh-report-home" href="index.html">Return to homepage</a></div></div>';
+ const heading=host.querySelector('h2');heading.focus({preventScroll:true});heading.scrollIntoView({block:'center',behavior:'smooth'});
+ const copy=host.querySelector('.soh-report-copy');copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(r.reference);copy.textContent='Copied';}catch(_){const range=document.createRange();range.selectNodeContents(host.querySelector('.soh-report-reference strong'));const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);copy.textContent='Select and copy';}});
+ document.querySelectorAll('#joinStepper [data-step]').forEach(x=>{x.classList.remove('active');x.classList.add('done');});
+}
+function sohTimeline(step){
+ document.querySelectorAll('.rec-timeline li').forEach((li,i)=>{
+  li.classList.toggle('soh-timeline-complete',step>=0&&i<step);
+  li.classList.toggle('soh-timeline-current',i===step);
+  if(i===step)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current');
+ });
+}
+function sohTrackingReport(out,r){
+ if(!sohReferencePattern.test(r.reference||''))throw new Error('The application reference could not be confirmed. Please try again.');
+ const e=sohReportEscape,info=sohStatusInfo(r.status),date=sohReportDate(r.reference);
+ out.className='soh-report-tracking';
+ out.innerHTML='<div class="soh-report-result-head"><span class="soh-report-pill '+info.tone+'">'+e(info.label)+'</span><h3>'+e(info.title)+'</h3><p>'+e(info.message)+'</p></div><div class="soh-report-details"><div><span class="soh-report-label">APPLICATION REFERENCE</span><strong>'+e(r.reference)+'</strong></div>'+(date?'<div><span class="soh-report-label">SUBMISSION DATE</span><strong>'+e(date)+'</strong></div>':'')+'</div><div class="soh-report-next"><strong>What happens next?</strong><p>'+e(info.next)+'</p><a href="mailto:springofhopechoirbricoss@gmail.com">Contact the choir office</a></div>';
+ sohTimeline(info.step);
+}
+
 (()=>{
 'use strict';
 const host=document.getElementById('joinFlow'); if(!host)return;
@@ -93,7 +133,7 @@ async function submit(){
   const r=await sohPost({action:'choirSubmit',...stateFields(),isBricoss:state.isBricoss,schoolApplicationReference:state.schoolApplicationReference,schoolApplicantPhone:state.schoolApplicantPhone,musicInterest:state.musicInterest,reason:state.reason,commitment:state.commitment,mission:state.mission,truthful:state.truthful,choirConsent:true,requestId:submissionId},120000);
   if(!/^SOH-JOIN-\d{8}-[A-F0-9]{20}$/.test(r.reference||''))throw new Error('The choir application receipt could not be confirmed. Contact the choir before creating a new application.');
   const phone=state.phone;try{sessionStorage.removeItem(JOURNEY_KEY);}catch(_){}
-  host.innerHTML='<div class="soh87-success"><div class="icon">✓</div><h2>Choir application submitted successfully!</h2><p>Your application has been sent to the Spring of Hope Choir BRICOSS office.</p><div class="soh87-note"><strong>Application reference:</strong><br>'+esc(r.reference)+'<br><strong>Registered phone:</strong> '+esc(phone)+'<br><strong>Status:</strong> '+esc(r.status)+'</div><p>Keep your reference and phone number to track the application. Submission is not confirmation of membership.</p><a class="soh87-btn primary" href="application-track.html">Track my application</a></div>';
+  sohReceipt(host,r,phone);
  }catch(e){showMsg(msg,e.message,true);}finally{busy=false;btn.disabled=false;btn.textContent='Submit Application';}
 }
 restoreJourney();
@@ -102,11 +142,18 @@ resumeSchool();
 })();
 (function(){
  const form=document.getElementById('v70AppTrackForm');if(!form)return;
- const out=document.getElementById('v70AppResult'),btn=form.querySelector('button[type=submit]');
+ const out=document.getElementById('v70AppResult'),btn=form.querySelector('button[type=submit]'),
+ ref=form.elements.reference,phone=form.elements.phone;
+ function reset(){out.replaceChildren();out.className='';sohTimeline(-1);ref.setCustomValidity('');phone.setCustomValidity('');}
+ ref.addEventListener('input',reset);phone.addEventListener('input',reset);
  form.addEventListener('submit',async e=>{
-  e.preventDefault();if(btn.disabled)return;btn.disabled=true;btn.textContent='Checking status…';out.textContent='Connecting securely…';
-  try{await sohHealth();const r=await sohPost({action:'choirTrack',reference:form.elements.reference.value.trim().toUpperCase(),phone:form.elements.phone.value.trim()});out.replaceChildren();const title=document.createElement('strong');title.textContent='Application status: '+r.status;const p=document.createElement('p');p.textContent='Reference: '+r.reference;out.append(title,p);out.className='soh87-note';}
-  catch(error){out.textContent=error.message;out.className='soh87-note error';}
-  finally{btn.disabled=false;btn.textContent='Check Status →';}
+  e.preventDefault();if(btn.disabled)return;
+  const code=ref.value.trim().toUpperCase(),number=phone.value.trim(),digits=number.replace(/\D/g,'');
+  if(!sohReferencePattern.test(code)){ref.setCustomValidity('Enter the full SOH-JOIN application reference from your receipt.');ref.reportValidity();return;}
+  if(!/^[+\d\s()-]+$/.test(number)||digits.length<7||digits.length>15){phone.setCustomValidity('Enter the registered phone number, for example a 10-digit Ugandan number.');phone.reportValidity();return;}
+  btn.disabled=true;ref.disabled=true;phone.disabled=true;btn.textContent='Checking status…';out.className='soh-report-loading';out.textContent='Checking your application securely…';sohTimeline(-1);
+  try{await sohHealth();const r=await sohPost({action:'choirTrack',reference:code,phone:number});if(r.reference!==code)throw new Error('The application reference could not be confirmed. Please try again.');sohTrackingReport(out,r);}
+  catch(error){out.textContent=error.message;out.className='soh-report-error';sohTimeline(-1);}
+  finally{btn.disabled=false;ref.disabled=false;phone.disabled=false;btn.textContent='Check Status →';}
  });
 })();
