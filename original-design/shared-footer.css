@@ -25,3 +25,14 @@ footer.soh-site-footer{box-sizing:border-box;background:#06432f!important;color:
 .soh-site-footer .soh-foot-top{border:1px solid #edd58480;padding:6px 12px!important;border-radius:6px;white-space:nowrap;color:#f6d87a!important}
 @media(max-width:1050px){.soh-site-footer .soh-foot-grid{grid-template-columns:1fr 1fr;gap:26px 32px}.soh-site-footer .soh-foot-column+.soh-foot-column{border:0;padding:0}}
 @media(max-width:560px){.soh-site-footer .soh-foot-shell{padding:27px 20px 20px}.soh-site-footer .soh-foot-grid{grid-template-columns:1fr 1fr;gap:25px 16px}.soh-site-footer .soh-foot-column:first-child,.soh-site-footer .soh-foot-column:last-child{grid-column:1/-1}.soh-site-footer .soh-foot-bottom{align-items:flex-start;flex-direction:column;margin-top:24px}.soh-site-footer .soh-foot-brand img{width:64px;height:64px;flex-basis:64px}}
+
+/* One subscription entry point; the Community form handles all consent and delivery. */
+.soh-updates-strip{background:#092f25!important;color:#fff!important;margin:0!important;padding:26px clamp(20px,4vw,64px)!important;clear:both;width:100%;box-sizing:border-box;font:15px/1.5 Arial,sans-serif}
+.soh-updates-inner{max-width:1450px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,340px);gap:18px 42px;align-items:center}
+.soh-updates-strip h2{font:700 23px/1.2 Arial,sans-serif!important;color:#fff!important;margin:0 0 7px!important}
+.soh-updates-strip p{color:#e1efe7!important;margin:0 0 7px!important;max-width:none!important}
+.soh-updates-strip small{color:#c0d4c9!important;font-size:12px}
+.soh-updates-strip a.soh-updates-cta{display:flex!important;justify-content:center;align-items:center;gap:12px;background:#eeb83b!important;color:#103e2f!important;font:700 15px/1.3 Arial,sans-serif!important;text-decoration:none!important;border-radius:9px;padding:15px 20px!important;margin:0!important;min-height:48px;box-sizing:border-box;border:1px solid #f5cd63}
+.soh-updates-strip a.soh-updates-cta:hover{background:#f7ca56!important}
+.soh-updates-strip a.soh-updates-cta:focus-visible{outline:2px solid white;outline-offset:4px}
+@media(max-width:650px){.soh-updates-inner{grid-template-columns:1fr;gap:16px}.soh-updates-strip{padding:24px 20px!important}}
