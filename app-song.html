@@ -1,83 +1,1320 @@
+
 <!DOCTYPE html>
-<html lang="en"><head>
-<!-- SOH_FROSTED_STARTUP_V1: tiny critical style must load before the older page styles -->
-<style id="soh-frosted-startup-style">
-#soh-startup-overlay{position:fixed!important;inset:0!important;z-index:2147483647!important;display:grid!important;place-items:center!important;padding:18px!important;box-sizing:border-box!important;background:rgba(237,244,240,.33)!important;-webkit-backdrop-filter:blur(18px) saturate(115%)!important;backdrop-filter:blur(18px) saturate(115%)!important;font-family:system-ui,-apple-system,'Segoe UI',Arial,sans-serif!important;color:#102f29!important;opacity:1;transition:opacity .3s ease,visibility .3s ease!important}
-#soh-startup-overlay.soh-startup-ready{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
-#soh-startup-overlay .soh-startup-card{width:min(100%,390px);display:flex;align-items:center;flex-direction:column;text-align:center;gap:12px;padding:32px 24px;border-radius:23px;background:rgba(255,255,255,.48);border:1px solid rgba(255,255,255,.69);box-shadow:0 20px 55px rgba(7,42,31,.15);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-sizing:border-box}
-#soh-startup-overlay .soh-startup-wheel{width:112px;height:112px;position:relative;display:grid;place-items:center;flex:none}
-#soh-startup-overlay .soh-startup-wheel:before{content:'';position:absolute;inset:0;border-radius:50%;border:5px solid rgba(16,83,63,.13);border-top-color:#eab32e;border-right-color:#eab32e;animation:soh-startup-spin 1s linear infinite}
-#soh-startup-overlay .soh-startup-wheel img{width:86px!important;height:86px!important;object-fit:contain!important;border-radius:50%;background:white;display:block!important;box-shadow:0 2px 9px rgba(0,0,0,.10)}
-#soh-startup-overlay .soh-startup-title{font-size:clamp(17px,3.5vw,22px);line-height:1.3;font-weight:750;margin:6px 0 0!important;color:#123e32!important}
-#soh-startup-overlay .soh-startup-name{font-size:12px;letter-spacing:.06em;font-weight:800;color:#9b7617!important;margin:0!important}
-#soh-startup-overlay .soh-startup-motto{font-size:14px;font-style:italic;color:#305b50!important;margin:0!important}
-#soh-startup-overlay .soh-startup-note{font-size:12px;color:#305b50!important;margin:3px 0!important}
-#soh-startup-overlay .soh-startup-retry{border:0;background:#eab32e;color:#0c3128;border-radius:99px;font-weight:750;padding:10px 18px;cursor:pointer;font-size:14px}
-#soh-startup-overlay .soh-startup-retry[hidden]{display:none!important}
-@keyframes soh-startup-spin{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){#soh-startup-overlay .soh-startup-wheel:before{animation-duration:3s}#soh-startup-overlay{transition:none!important}}
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#043c30">
+<title>Song Detail | Spring of Hope Choir BRICOSS</title>
+<link rel="icon" href="/favicon.ico">
+
+<style>
+:root {
+    --green: #043c30;
+    --gold: #bd8b20;
+    --background: #fbfaf5;
+    --white: #fffefa;
+    --border: #ebe9e0;
+    --muted: #68736e;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--green);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+button, input, textarea {
+    font: inherit;
+}
+
+button, a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.app {
+    width: 100%;
+    max-width: 720px;
+    margin: auto;
+    min-height: 100vh;
+    background: var(--white);
+}
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: grid;
+    grid-template-columns: 44px 1fr 44px;
+    align-items: center;
+    min-height: 58px;
+    padding: 8px 12px;
+    background: var(--green);
+    color: white;
+}
+
+.header h1 {
+    font-family: Georgia, serif;
+    font-size: 23px;
+    text-align: center;
+    margin: 0;
+}
+
+.back-button {
+    border: 0;
+    background: transparent;
+    color: white;
+    font-size: 26px;
+}
+
+main {
+    padding: 12px 12px calc(95px + env(safe-area-inset-bottom));
+}
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    border-radius: 13px;
+    aspect-ratio: 2.4;
+    background: var(--green);
+}
+
+.hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.song-information {
+    padding: 9px 5px 12px;
+}
+
+.song-information h2 {
+    margin: 0 0 4px;
+    font-family: Georgia, serif;
+    font-size: clamp(30px, 8vw, 44px);
+    line-height: 1.1;
+}
+
+.artist {
+    font-size: 16px;
+    margin: 0 0 5px;
+}
+
+.metadata {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.video {
+    position: relative;
+    aspect-ratio: 3.5;
+    overflow: hidden;
+    background: var(--green);
+    border-radius: 12px;
+    margin-bottom: 10px;
+}
+
+.video img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.video.playing {
+    aspect-ratio: 16 / 9;
+}
+
+.video iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.video-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: grid;
+    place-items: center;
+    width: 60px;
+    height: 60px;
+    background: #0006;
+    color: white;
+    border: 4px solid white;
+    border-radius: 50%;
+    font-size: 26px;
+}
+
+.video-caption {
+    position: absolute;
+    left: 10px;
+    bottom: 9px;
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    text-shadow: 0 1px 5px black;
+}
+
+.audio-player {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    background: #eff5ee;
+    border-radius: 12px;
+    padding: 10px;
+    margin-bottom: 9px;
+}
+
+.audio-cover {
+    width: 68px;
+    height: 68px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.audio-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.audio-content strong {
+    display: block;
+    font-size: 15px;
+}
+
+.audio-content small {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+.audio-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.audio-controls button {
+    border: 0;
+    background: transparent;
+    color: var(--green);
+    padding: 0;
+    font-size: 17px;
+}
+
+.audio-controls .audio-play {
+    width: 43px;
+    height: 43px;
+    border-radius: 50%;
+    background: var(--green);
+    color: white;
+    font-size: 19px;
+}
+
+.progress {
+    width: 100%;
+    height: 4px;
+    accent-color: var(--green);
+    margin: 12px 0 4px;
+}
+
+.audio-time {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.actions {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    margin-bottom: 9px;
+}
+
+.action {
+    min-width: 0;
+    min-height: 69px;
+    border: 1px solid var(--border);
+    background: var(--white);
+    border-radius: 12px;
+    color: var(--green);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 8px 2px;
+    font-size: 12px;
+}
+
+.action svg {
+    width: 25px;
+    height: 25px;
+}
+
+.action.selected {
+    color: var(--gold);
+}
+
+.statistics {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 5px;
+    margin-bottom: 9px;
+}
+
+.stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    padding: 10px 2px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    background: var(--white);
+    gap: 5px;
+}
+
+.stat-icon {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+}
+
+.stat-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.stat strong {
+    font-size: 14px;
+}
+
+.stat small {
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.stat-green {
+    color: #087455;
+    background: #e0f3e9;
+}
+
+.stat-gold {
+    color: #bf8b19;
+    background: #fff1d1;
+}
+
+.stat-purple {
+    color: #8650be;
+    background: #f0e7fa;
+}
+
+.stat-blue {
+    color: #197caf;
+    background: #e1f1fb;
+}
+
+.stat-red {
+    color: #d55f49;
+    background: #fce8e0;
+}
+
+.panel {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--white);
+    padding: 12px;
+    margin-bottom: 9px;
+}
+
+.panel-heading {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.panel-heading svg {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+}
+
+.panel-heading h3 {
+    font-size: 15px;
+    margin: 0;
+    flex: 1;
+}
+
+.text-button {
+    border: 0;
+    background: transparent;
+    color: var(--gold);
+    font-size: 12px;
+    padding: 4px 0;
+}
+
+.panel-description {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 7px 0 0 31px;
+}
+
+.lyrics-preview {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+.lyrics-full {
+    white-space: pre-wrap;
+    font-size: 14px;
+    line-height: 1.8;
+    color: #41554b;
+    padding: 12px 5px;
+}
+
+.platforms {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    margin-top: 10px;
+}
+
+.platform {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 5px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    min-width: 0;
+}
+
+.platform-logo {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 29px;
+    height: 29px;
+    border-radius: 7px;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.platform strong {
+    font-size: 11px;
+    display: block;
+}
+
+.platform small {
+    font-size: 9px;
+    color: var(--muted);
+    display: block;
+    margin-top: 3px;
+}
+
+.youtube {
+    background: #ff0000;
+}
+
+.tiktok {
+    background: #111;
+}
+
+.mdundo {
+    background: #f7941d;
+}
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 720px;
+    background: var(--green);
+    color: #c2d6ce;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    padding: 9px 4px calc(9px + env(safe-area-inset-bottom));
+    z-index: 200;
+}
+
+.bottom-nav a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    font-size: 11px;
+}
+
+.bottom-nav svg {
+    width: 23px;
+    height: 23px;
+}
+
+.bottom-nav .active {
+    color: #f2c34e;
+    font-weight: bold;
+}
+
+dialog {
+    width: calc(100% - 30px);
+    max-width: 420px;
+    border: 0;
+    border-radius: 17px;
+    padding: 22px;
+    color: var(--green);
+    background: var(--white);
+}
+
+dialog::backdrop {
+    background: #0007;
+}
+
+.dialog-option {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: #eff5ee;
+    color: var(--green);
+    margin-top: 10px;
+    text-align: left;
+}
+
+.close-dialog {
+    float: right;
+    border: 0;
+    background: transparent;
+    font-size: 24px;
+    color: var(--green);
+}
+
+.notice {
+    font-size: 12px;
+    text-align: center;
+    color: var(--muted);
+    padding: 5px;
+}
+
+.report-link {
+    display: block;
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    padding: 12px;
+}
+
+@media (max-width: 380px) {
+    main {
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+
+    .audio-controls {
+        gap: 6px;
+    }
+
+    .audio-cover {
+        width: 54px;
+        height: 54px;
+    }
+
+    .platform small {
+        font-size: 8px;
+    }
+}
 </style>
-<noscript><style>#soh-startup-overlay{display:none!important}</style></noscript>
-<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><title>Song | Spring of Hope Choir</title><meta content="#033428" name="theme-color"/><link href="/app-restored/app-shell-v3.css" rel="stylesheet"/> <link href="/app-restored/app-share-v1.css" rel="stylesheet"/>
-<link href="/app-restored/soh-events-mockup-v3.css" rel="stylesheet"/><link href="/favicon.ico" rel="icon"/>  <link rel="stylesheet" href="/app-restored/soh-app-event-live-v1.css">
-<style id="soh-v3-unified-public-navigation">/* SOH_V3_HOME_PHASE1 */
-body.sohapp-body nav.soh-v3-public-nav{position:fixed!important;left:0!important;right:0!important;bottom:0!important;width:100%!important;max-width:none!important;transform:none!important;z-index:1000!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;align-items:stretch!important;min-height:68px!important;height:calc(68px + env(safe-area-inset-bottom))!important;padding:5px 9px calc(6px + env(safe-area-inset-bottom))!important;background:linear-gradient(110deg,#003a2d,#00543f)!important;border:0!important;border-radius:0!important;box-shadow:0 -3px 14px rgba(0,30,20,.14)!important}
-body.sohapp-body nav.soh-v3-public-nav>a{display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;gap:5px!important;padding:4px 2px!important;margin:0!important;background:transparent!important;border:0!important;border-radius:13px!important;color:#dae9e2!important;text-decoration:none!important;font:500 11px Arial,sans-serif!important;min-width:0!important}
-body.sohapp-body nav.soh-v3-public-nav>a.active{background:#003a2e!important;color:#ffcf4b!important;font-weight:800!important}
-body.sohapp-body nav.soh-v3-public-nav>a svg{display:block!important;width:23px!important;height:23px!important;fill:none!important;stroke:currentColor!important;stroke-width:2!important;stroke-linejoin:round;stroke-linecap:round}
-body.sohapp-body nav.soh-v3-public-nav>a b{color:inherit!important;font:inherit!important}
-body.sohapp-body nav.soh-v3-public-nav>a::before,body.sohapp-body nav.soh-v3-public-nav>a::after{display:none!important}
-</style>
-<link rel="stylesheet" href="/app-restored/connected.css?v=2"><style id="song-detail-design">
-body.sohapp-body{background:#fbfaf5!important;color:#073c30}
-body.sohapp-body .connected-topbar{min-height:52px!important;background:#043c30!important;display:grid!important;grid-template-columns:44px 1fr 44px!important;padding:8px 12px!important}
-.song-page-title{font:700 23px Georgia,serif;color:white;text-align:center;margin:0}
-.song-back-link{color:white;text-decoration:none;font-size:27px;text-align:center}
-body.sohapp-body .sohapp-main{padding:10px 12px 100px!important}
-#restoredDetail{padding:10px!important;background:#fffefa;border-radius:16px;max-width:720px;box-shadow:none}
-#restoredDetail>.connected-button:first-child{display:none}
-#restoredDetail .connected-art{margin:0;width:100%;aspect-ratio:2.35;object-fit:cover;max-height:none;border-radius:12px}
-#restoredDetail h1{font:700 clamp(30px,7vw,42px)/1.08 Georgia,serif;margin:10px 4px 3px;color:#073c30}
-#restoredDetail>p{margin:5px 4px;font-size:13px;line-height:1.45;color:#52635d}
-#restoredDetail .connected-video{aspect-ratio:3.2;margin:12px 0 8px;border-radius:12px}
-#restoredDetail .connected-video:has(iframe){aspect-ratio:16/9}
-#restoredDetail .connected-video button span{border:3px solid white;border-radius:50%;width:54px;height:54px;display:grid;place-items:center;padding:0;font-size:0;background:#0006}
-#restoredDetail .connected-video button span:before{content:"▶";font-size:25px;color:white}
-#restoredDetail .connected-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0}
-#restoredDetail .connected-actions>*{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;min-height:64px;padding:8px 4px;border:1px solid #e9e8df;border-radius:12px;background:#fffefa;color:#073c30;font:600 12px/1.3 system-ui,sans-serif;overflow-wrap:anywhere}
-#restoredDetail .connected-actions>*:before{font-size:24px;line-height:1;color:#07543e}
-#restoredDetail #saveFavourite:before{content:"♡";color:#b88818}
-#restoredDetail #shareSong:before{content:"↗"}
-#restoredDetail .connected-actions>a:before{content:"↗"}
-#restoredDetail .connected-actions>a[href$=".mp3"]:before{content:"↓"}
-#restoredDetail details{border:1px solid #e9e8df;border-radius:12px;padding:0 12px;margin:8px 0;background:#fffefa}
-#restoredDetail summary{color:#073c30;font-size:14px}
-#restoredDetail summary::marker{color:#b88818}
-#restoredDetail .connected-lyrics{font-size:13px;color:#52635d}
-</style><style>
-#restoredDetail .connected-actions{grid-template-columns:repeat(4,minmax(0,1fr))}
-#restoredDetail #songLike{color:#b88818;font-size:20px}#songLike span{font-size:12px;color:#073c30}
-#restoredDetail #saveFavourite:before{content:"♧";color:#07543e}#restoredDetail #saveFavourite[aria-pressed=true]:before{content:"♥";color:#b88818}
-#restoredDetail .connected-actions>a:before{content:"↓"}
-.song-mini-player{display:flex;align-items:center;gap:10px;background:#eef4ee;border-radius:12px;padding:10px;margin:8px 0}
-.song-mini-player img{width:65px;height:65px;object-fit:cover;border-radius:8px}
-.song-mini-player>div{flex:1;min-width:0}.song-mini-player strong,.song-mini-player small{display:block}.song-mini-player small{font-size:11px;color:#52635d}.song-mini-player audio{width:100%;height:34px;margin-top:5px}
-.song-stat-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:8px 0}.song-stat-row>div{display:flex;align-items:center;flex-direction:column;gap:4px;padding:9px 1px;border:1px solid #eeece4;border-radius:11px;background:#fffefa}.song-stat-row i{font-style:normal;background:#e5f3e9;color:#07543e;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;font-size:18px}.song-stat-row>div:nth-child(2) i{background:#fff1cf;color:#b88818}.song-stat-row>div:nth-child(3) i{background:#eee6fa;color:#7751a3}.song-stat-row>div:nth-child(4) i{background:#e3f1fa;color:#1972a3}.song-stat-row>div:nth-child(5) i{background:#fbe6df;color:#bf5947}.song-stat-row small{font-size:10px;color:#52635d}
-#restoredDetail summary span{float:right;color:#b88818;font-size:12px}
-.song-extra{border:1px solid #eeece4;border-radius:12px;padding:12px;margin:8px 0}.song-extra h3{font-size:15px;margin:0 0 5px}.song-extra p{font-size:12px;color:#52635d;margin:5px 0}.song-platforms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.song-platforms a{font-size:12px;text-align:center;padding:10px 4px;background:#f0f4ef;color:#073c30}
-</style></head><body class="sohapp-body" data-app-page="music">
-<!-- SOH_FROSTED_STARTUP_V1: same official logo as website header -->
+</head>
 
-<div class="sohapp-shell"><header class="sohapp-topbar connected-topbar"><a class="song-back-link" href="/app-music.html" aria-label="Back to music">←</a><h1 class="song-page-title">Song Detail</h1><span aria-hidden="true"></span></header><main class="sohapp-main"><section id="restoredDetail" class="connected-detail" aria-live="polite"><h1>Song</h1><p>Loading…</p></section></main></div><nav class="sohapp-bottom-nav" data-soh-unified-nav="1" aria-label="Public navigation">
-  <a href="/app.html" data-nav="home"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v11H3z"/><path d="M9 21v-8h6v8"/></svg><b>Home</b></a>
-  <a href="/app-music.html" data-nav="music" class="active" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13M9 8l12-2"/><circle cx="6" cy="19" r="3"/><circle cx="18" cy="17" r="3"/></svg><b>Music</b></a>
-  <a href="/app-events.html" data-nav="events"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 15h8M8 18h5"/></svg><b>Events</b></a>
-  <a href="/app-members.html" data-nav="members"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg><b>Members</b></a>
-  <a href="/app-more.html" data-nav="more"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg><b>More</b></a>
-</nav>  
- 
+<body>
 
+<div class="app">
 
+<header class="header">
+    <button class="back-button" id="backButton" aria-label="Back">
+        &#8592;
+    </button>
+    <h1>Song Detail</h1>
+    <span></span>
+</header>
 
-<!-- SOH_UNIFIED_PUBLIC_NAV_20261031: common public nav -->
-<script src="/original-design/music-catalog.js?v=6"></script><script src="/original-design/events-catalog.js?v=1"></script><script src="/app-restored/connected.js?v=3"></script></body></html>
+<main>
+
+<div id="loading" class="notice">
+    Loading song...
+</div>
+
+<div id="songContent" hidden>
+
+    <section class="hero">
+        <img id="heroCover" alt="Song artwork">
+    </section>
+
+    <section class="song-information">
+        <h2 id="songTitle"></h2>
+        <p class="artist">Spring of Hope Choir (BRICOSS)</p>
+        <div class="metadata" id="songMetadata"></div>
+    </section>
+
+    <section class="video" id="videoSection" hidden>
+        <img id="videoThumbnail" alt="Official video">
+        <button class="video-play" id="videoPlay"
+                aria-label="Play official video">
+            &#9654;
+        </button>
+        <div class="video-caption" id="videoCaption"></div>
+    </section>
+
+    <section class="audio-player" id="audioSection">
+        <img class="audio-cover" id="audioCover" alt="">
+        <div class="audio-content">
+            <strong id="audioTitle"></strong>
+            <small>Spring of Hope Choir (BRICOSS)</small>
+            <input type="range" class="progress"
+                   id="audioProgress" min="0" max="100"
+                   value="0" aria-label="Audio progress">
+            <div class="audio-time">
+                <span id="currentTime">0:00</span>
+                <span id="duration">0:00</span>
+            </div>
+        </div>
+
+        <div class="audio-controls">
+            <button id="previousSong" aria-label="Previous song">
+                &#9664;|
+            </button>
+            <button class="audio-play" id="audioPlay"
+                    aria-label="Play audio">
+                &#9654;
+            </button>
+            <button id="nextSong" aria-label="Next song">
+                |&#9654;
+            </button>
+        </div>
+
+        <audio id="audio" preload="none"></audio>
+    </section>
+
+    <section class="actions">
+
+        <button class="action" id="likeButton"
+                aria-pressed="false">
+            <span data-icon="heart"></span>
+            <span>Like</span>
+        </button>
+
+        <button class="action" id="favouriteButton"
+                aria-pressed="false">
+            <span data-icon="bookmark"></span>
+            <span>Favourite</span>
+        </button>
+
+        <button class="action" id="shareButton">
+            <span data-icon="share"></span>
+            <span>Share</span>
+        </button>
+
+        <button class="action" id="downloadButton">
+            <span data-icon="download"></span>
+            <span>Download</span>
+        </button>
+
+    </section>
+
+    <section class="statistics">
+
+        <div class="stat">
+            <div class="stat-icon stat-green" data-icon="eye"></div>
+            <strong id="viewCount">—</strong>
+            <small>Views</small>
+        </div>
+
+        <div class="stat">
+            <div class="stat-icon stat-gold" data-icon="heart"></div>
+            <strong id="likeCount">—</strong>
+            <small>Likes</small>
+        </div>
+
+        <div class="stat">
+            <div class="stat-icon stat-purple" data-icon="comment"></div>
+            <strong id="commentCount">—</strong>
+            <small>Comments</small>
+        </div>
+
+        <div class="stat">
+            <div class="stat-icon stat-blue" data-icon="music"></div>
+            <strong id="audioDownloadCount">—</strong>
+            <small>Audio DL</small>
+        </div>
+
+        <div class="stat">
+            <div class="stat-icon stat-red" data-icon="video"></div>
+            <strong id="videoDownloadCount">—</strong>
+            <small>Video DL</small>
+        </div>
+
+    </section>
+
+    <section class="panel" id="lyricsSection">
+        <div class="panel-heading">
+            <span data-icon="file"></span>
+            <h3>Lyrics</h3>
+            <button class="text-button" id="lyricsToggle"
+                    aria-expanded="false">
+                Show Lyrics &#8964;
+            </button>
+        </div>
+
+        <p class="panel-description lyrics-preview"
+           id="lyricsPreview"></p>
+
+        <div class="lyrics-full" id="lyricsFull" hidden></div>
+    </section>
+
+    <section class="panel">
+        <div class="panel-heading">
+            <span data-icon="comment"></span>
+            <h3>Comments</h3>
+            <a class="text-button" id="commentsLink">
+                See All &#8250;
+            </a>
+        </div>
+
+        <p class="panel-description" id="commentPreview">
+            Read and join the conversation on the official song page.
+        </p>
+    </section>
+
+    <section class="panel">
+        <div class="panel-heading">
+            <span data-icon="gift" style="color:#bd8b20"></span>
+            <h3>Support Spring of Hope Choir</h3>
+        </div>
+
+        <p class="panel-description">
+            Stream, watch and follow us on official platforms.
+        </p>
+
+        <div class="platforms">
+
+            <a class="platform"
+               href="https://www.youtube.com/@SpringOfHopechoir_BRICOSS">
+                <span class="platform-logo youtube">&#9654;</span>
+                <span>
+                    <strong>YouTube</strong>
+                    <small>Watch &amp; Subscribe</small>
+                </span>
+            </a>
+
+            <a class="platform"
+               href="https://www.tiktok.com/@springofhopechoirbricoss">
+                <span class="platform-logo tiktok">&#9835;</span>
+                <span>
+                    <strong>TikTok</strong>
+                    <small>Follow Us</small>
+                </span>
+            </a>
+
+            <a class="platform"
+               href="https://play.mdundo.com/artist/337148/Spring-Of-Hope-Choir-BRICOSS">
+                <span class="platform-logo mdundo">&#9836;</span>
+                <span>
+                    <strong>Mdundo</strong>
+                    <small>Stream Our Music</small>
+                </span>
+            </a>
+
+        </div>
+    </section>
+
+    <p class="notice" id="songStatus" role="status"></p>
+
+    <a class="report-link" id="reportLink">
+        Report a problem with this song
+    </a>
+
+</div>
+
+</main>
+
+<nav class="bottom-nav" aria-label="Main navigation">
+
+    <a href="/app.html">
+        <span data-icon="home"></span>
+        <span>Home</span>
+    </a>
+
+    <a href="/app-music.html" class="active" aria-current="page">
+        <span data-icon="music"></span>
+        <span>Music</span>
+    </a>
+
+    <a href="/app-events.html">
+        <span data-icon="calendar"></span>
+        <span>Events</span>
+    </a>
+
+    <a href="/app-members.html">
+        <span data-icon="users"></span>
+        <span>Members</span>
+    </a>
+
+    <a href="/app-more.html">
+        <span data-icon="more"></span>
+        <span>More</span>
+    </a>
+
+</nav>
+
+</div>
+
+<dialog id="downloadDialog">
+
+    <button class="close-dialog" id="closeDownload"
+            aria-label="Close">&times;</button>
+
+    <h3>Download Song</h3>
+
+    <p>Select your preferred format.</p>
+
+    <a id="downloadAudio" class="dialog-option">
+        &#9835; Download Audio
+    </a>
+
+    <a id="downloadVideo" class="dialog-option" hidden>
+        &#9654; Download Video
+    </a>
+
+    <p id="downloadNote" class="notice"></p>
+
+</dialog>
+
+<script src="/original-design/music-catalog.js?v=6"></script>
+
+<script>
+"use strict";
+
+const $ = id => document.getElementById(id);
+
+const icons = {
+    heart: '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/>',
+
+    bookmark: '<path d="M6 3h12v18l-6-4-6 4z"/>',
+
+    share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 10 6-3M9 14l6 3"/>',
+
+    download: '<path d="M12 3v12m-5-5 5 5 5-5M4 18v3h16v-3"/>',
+
+    eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+
+    comment: '<path d="M21 11.5a9 9 0 0 1-9 9H4l1.5-4A9 9 0 1 1 21 11.5z"/><path d="M8 10h8m-8 4h5"/>',
+
+    music: '<path d="M9 18V5l12-2v13M9 8l12-2"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+
+    video: '<rect x="3" y="5" width="13" height="14" rx="2"/><path d="m16 10 5-4v12l-5-4"/>',
+
+    file: '<path d="M5 3h9l5 5v13H5zM14 3v6h5M8 13h8m-8 4h8"/>',
+
+    gift: '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13"/><path d="M12 8C2 8 5 0 9 4l3 4zm0 0c10 0 7-8 3-4z"/>',
+
+    home: '<path d="m3 10 9-7 9 7v11h-6v-7H9v7H3z"/>',
+
+    calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h8m-4-3v6"/>',
+
+    users: '<circle cx="9" cy="7" r="3"/><path d="M2 21v-3a7 7 0 0 1 14 0v3M17 4a3 3 0 0 1 0 6m1 4a5 5 0 0 1 4 5v2"/>',
+
+    more: '<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>'
+};
+
+document.querySelectorAll("[data-icon]").forEach(element => {
+    const icon = icons[element.dataset.icon];
+
+    if (icon) {
+        element.innerHTML =
+            '<svg viewBox="0 0 24 24" fill="none" ' +
+            'stroke="currentColor" stroke-width="1.8" ' +
+            'stroke-linecap="round" stroke-linejoin="round" ' +
+            'aria-hidden="true">' + icon + '</svg>';
+    }
+});
+
+function safeURL(value) {
+    if (!value) return "";
+
+    try {
+        const url = new URL(value, location.origin);
+
+        if (url.protocol === "https:" ||
+            url.protocol === "http:") {
+            return url.href;
+        }
+    } catch (error) {}
+
+    return "";
+}
+
+function getYouTubeId(value) {
+    try {
+        const url = new URL(value);
+
+        let id = "";
+
+        if (url.hostname === "youtu.be") {
+            id = url.pathname.slice(1);
+        } else if (
+            url.hostname === "youtube.com" ||
+            url.hostname.endsWith(".youtube.com")
+        ) {
+            id = url.searchParams.get("v") ||
+                 url.pathname.split("/").pop();
+        }
+
+        return /^[A-Za-z0-9_-]{11}$/.test(id) ? id : "";
+    } catch (error) {
+        return "";
+    }
+}
+
+function readList(key) {
+    try {
+        const value = JSON.parse(localStorage.getItem(key) || "[]");
+        return Array.isArray(value) ? value : [];
+    } catch (error) {
+        return [];
+    }
+}
+
+function saveList(key, list) {
+    try {
+        localStorage.setItem(key, JSON.stringify(list));
+        return true;
+    } catch (error) {
+        return false;
+    }
+}
+
+function notify(message) {
+    $("songStatus").textContent = message;
+}
+
+function formatTime(seconds) {
+    if (!Number.isFinite(seconds)) return "0:00";
+
+    const minutes = Math.floor(seconds / 60);
+    const remaining = Math.floor(seconds % 60);
+
+    return minutes + ":" + String(remaining).padStart(2, "0");
+}
+
+function formatCount(value) {
+    if (value === undefined || value === null || value === "") {
+        return "—";
+    }
+
+    const number = Number(value);
+
+    if (!Number.isFinite(number) || number < 0) {
+        return "—";
+    }
+
+    return new Intl.NumberFormat("en", {
+        notation: "compact",
+        maximumFractionDigits: 1
+    }).format(number);
+}
+
+const catalog = window.SOH_CATALOG || {};
+const songs = Array.isArray(catalog.songs) ? catalog.songs : [];
+
+const params = new URLSearchParams(location.search);
+
+const requestedTitle =
+    params.get("song") || params.get("title") || "";
+
+const song = songs.find(item =>
+    String(item.title).toLowerCase() ===
+    requestedTitle.toLowerCase()
+);
+
+$("backButton").onclick = () => {
+    location.href = "/app-music.html";
+};
+
+if (!song) {
+    $("loading").textContent =
+        "Song not found. Please return to the Music page.";
+} else {
+    initializeSong(song);
+}
+
+function initializeSong(song) {
+
+    const cover = safeURL(song.cover) ||
+                  "/assets/logo.webp";
+
+    const videoId = getYouTubeId(song.youtube);
+
+    const audioURL = safeURL(
+        song.audioStream || song.audioUrl || song.audio
+    );
+
+    const downloadURL = safeURL(song.audio);
+
+    const videoDownloadURL = safeURL(song.videoDownload);
+
+    const fullSongURL =
+        "/soh-web-song.html?song=" +
+        encodeURIComponent(song.title);
+
+    document.title =
+        song.title + " | Spring of Hope Choir BRICOSS";
+
+    $("heroCover").src = cover;
+    $("audioCover").src = cover;
+
+    $("heroCover").alt = song.title + " artwork";
+
+    $("songTitle").textContent = song.title;
+    $("audioTitle").textContent = song.title;
+
+    const metadata = [
+        song.genre,
+        song.album,
+        song.year || (song.date ? song.date.slice(0, 4) : "")
+    ].filter(Boolean);
+
+    $("songMetadata").textContent = metadata.join(" • ");
+
+    $("commentsLink").href = fullSongURL;
+    $("reportLink").href = fullSongURL + "&report=2";
+
+    // Official video
+
+    if (videoId) {
+        $("videoSection").hidden = false;
+
+        $("videoThumbnail").src =
+            "https://i.ytimg.com/vi/" +
+            videoId + "/hqdefault.jpg";
+
+        $("videoCaption").textContent =
+            "▶ " + song.title + " - Official Video";
+
+        $("videoPlay").onclick = () => {
+
+            $("audio").pause();
+
+            const iframe = document.createElement("iframe");
+
+            iframe.src =
+                "https://www.youtube.com/embed/" +
+                videoId +
+                "?autoplay=1&playsinline=1&rel=0";
+
+            iframe.title = song.title + " official video";
+
+            iframe.allow =
+                "autoplay; encrypted-media; picture-in-picture; fullscreen";
+
+            iframe.allowFullscreen = true;
+
+            iframe.referrerPolicy =
+                "strict-origin-when-cross-origin";
+
+            $("videoSection").replaceChildren(iframe);
+            $("videoSection").classList.add("playing");
+        };
+    }
+
+    // Audio player
+
+    const audio = $("audio");
+
+    if (audioURL) {
+        audio.src = audioURL;
+    }
+
+    $("audioPlay").onclick = async () => {
+
+        if (!audioURL) {
+            notify("Audio is not available for this song.");
+            return;
+        }
+
+        if (audio.paused) {
+            try {
+                await audio.play();
+                notify("");
+            } catch (error) {
+                notify(
+                    "This audio source cannot play directly. " +
+                    "Please use the official song page or download option."
+                );
+            }
+        } else {
+            audio.pause();
+        }
+    };
+
+    audio.addEventListener("play", () => {
+        $("audioPlay").textContent = "❚❚";
+        $("audioPlay").setAttribute("aria-label", "Pause audio");
+    });
+
+    audio.addEventListener("pause", () => {
+        $("audioPlay").textContent = "▶";
+        $("audioPlay").setAttribute("aria-label", "Play audio");
+    });
+
+    audio.addEventListener("loadedmetadata", () => {
+        $("duration").textContent = formatTime(audio.duration);
+    });
+
+    audio.addEventListener("timeupdate", () => {
+
+        $("currentTime").textContent =
+            formatTime(audio.currentTime);
+
+        if (Number.isFinite(audio.duration) &&
+            audio.duration > 0) {
+
+            $("audioProgress").value =
+                audio.currentTime / audio.duration * 100;
+        }
+    });
+
+    $("audioProgress").oninput = () => {
+
+        if (Number.isFinite(audio.duration) &&
+            audio.duration > 0) {
+
+            audio.currentTime =
+                $("audioProgress").value / 100 * audio.duration;
+        }
+    };
+
+    audio.addEventListener("ended", () => {
+        $("audioPlay").textContent = "▶";
+    });
+
+    const albumSongs = songs.filter(item =>
+        item.album === song.album
+    );
+
+    const playlist = albumSongs.length ? albumSongs : songs;
+
+    const currentIndex = playlist.indexOf(song);
+
+    function openSong(index) {
+        const selected = playlist[index];
+
+        if (selected) {
+            location.href =
+                "/app-song.html?song=" +
+                encodeURIComponent(selected.title);
+        }
+    }
+
+    $("previousSong").onclick = () => {
+        openSong(
+            (currentIndex - 1 + playlist.length) %
+            playlist.length
+        );
+    };
+
+    $("nextSong").onclick = () => {
+        openSong(
+            (currentIndex + 1) % playlist.length
+        );
+    };
+
+    // Local likes and favourites
+
+    const favouriteKey = "soh-preview-favourites";
+    const likeKey = "soh-local-song-likes";
+
+    function refreshAction(button, key) {
+        const selected = readList(key).includes(song.title);
+
+        button.classList.toggle("selected", selected);
+        button.setAttribute("aria-pressed", String(selected));
+    }
+
+    function toggleAction(button, key) {
+
+        const list = readList(key);
+
+        const updated = list.includes(song.title)
+            ? list.filter(title => title !== song.title)
+            : [...list, song.title];
+
+        if (saveList(key, updated)) {
+            refreshAction(button, key);
+        } else {
+            notify("Unable to save this action on your device.");
+        }
+    }
+
+    refreshAction($("likeButton"), likeKey);
+    refreshAction($("favouriteButton"), favouriteKey);
+
+    $("likeButton").onclick = () => {
+        toggleAction($("likeButton"), likeKey);
+    };
+
+    $("favouriteButton").onclick = () => {
+        toggleAction($("favouriteButton"), favouriteKey);
+    };
+
+    // Share
+
+    $("shareButton").onclick = async () => {
+
+        const url = location.origin + fullSongURL;
+
+        try {
+            if (navigator.share) {
+
+                await navigator.share({
+                    title: song.title,
+                    text: "Listen to " + song.title +
+                          " by Spring of Hope Choir BRICOSS",
+                    url: url
+                });
+
+            } else if (navigator.clipboard) {
+
+                await navigator.clipboard.writeText(url);
+                notify("Song link copied.");
+
+            } else {
+
+                window.prompt("Copy song link:", url);
+            }
+
+        } catch (error) {
+
+            if (error.name !== "AbortError") {
+                window.prompt("Copy song link:", url);
+            }
+        }
+    };
+
+    // Download options
+
+    $("downloadButton").onclick = () => {
+        $("downloadDialog").showModal();
+    };
+
+    $("closeDownload").onclick = () => {
+        $("downloadDialog").close();
+    };
+
+    if (downloadURL) {
+        $("downloadAudio").href = downloadURL;
+    } else {
+        $("downloadAudio").hidden = true;
+    }
+
+    if (videoDownloadURL) {
+        $("downloadVideo").href = videoDownloadURL;
+        $("downloadVideo").hidden = false;
+    }
+
+    $("downloadNote").textContent =
+        !downloadURL && !videoDownloadURL
+        ? "Downloads are currently unavailable."
+        : "Only available download formats are displayed.";
+
+    // Statistics: display real catalogue values when available
+
+    const stats = song.stats || {};
+
+    $("viewCount").textContent =
+        formatCount(stats.views ?? song.views);
+
+    $("likeCount").textContent =
+        formatCount(stats.likes ?? song.likes);
+
+    $("commentCount").textContent =
+        formatCount(stats.comments ?? song.commentCount);
+
+    $("audioDownloadCount").textContent =
+        formatCount(stats.audioDownloads ?? song.audioDownloads);
+
+    $("videoDownloadCount").textContent =
+        formatCount(stats.videoDownloads ?? song.videoDownloads);
+
+    // Lyrics
+
+    const lyrics = typeof song.lyrics === "string"
+        ? song.lyrics.trim()
+        : "";
+
+    $("lyricsPreview").textContent =
+        lyrics
+        ? lyrics.replace(/\s+/g, " ")
+        : "Lyrics are not currently available.";
+
+    $("lyricsFull").textContent = lyrics;
+
+    $("lyricsToggle").disabled = !lyrics;
+
+    $("lyricsToggle").onclick = () => {
+
+        const expanded = $("lyricsFull").hidden;
+
+        $("lyricsFull").hidden = !expanded;
+        $("lyricsPreview").hidden = expanded;
+
+        $("lyricsToggle").textContent =
+            expanded ? "Hide Lyrics ⌃" : "Show Lyrics ⌄";
+
+        $("lyricsToggle").setAttribute(
+            "aria-expanded",
+            String(expanded)
+        );
+    };
+
+    $("loading").hidden = true;
+    $("songContent").hidden = false;
+}
+</script>
+
+</body>
+</html>
