@@ -99,6 +99,8 @@ html body.sohapp-body.soh-music-mockup[data-catalog-layout="art"] #musicResults 
 html body.sohapp-body.soh-music-mockup[data-catalog-video="yes"] #musicResults .connected-card img{aspect-ratio:16/9!important}
 #musicResults .connected-empty,#sohComingSoonGrid .connected-empty{grid-column:1/-1}
 @media(max-width:350px){html body.sohapp-body.soh-music-mockup #musicResults .connected-card{grid-template-columns:32px minmax(0,1fr)!important}html body.sohapp-body.soh-music-mockup #musicResults .connected-card img{width:32px!important;height:32px!important}html body.sohapp-body.soh-music-mockup #musicResults .connected-card b{display:none}}
+html body.sohapp-body.soh-music-mockup .music-category-tabs:not(.expanded) button[data-music-tab]{display:flex!important}
+html body.sohapp-body.soh-music-mockup #musicResults .connected-card img{align-self:center!important;object-fit:cover!important;max-height:none!important;min-height:42px!important}
 </style></head>
 <body class="sohapp-body soh-music-mockup" data-app-page="music">
 <!-- SOH_FROSTED_STARTUP_V1: same official logo as website header -->
@@ -187,7 +189,7 @@ html body.sohapp-body.soh-music-mockup[data-catalog-video="yes"] #musicResults .
 
 <!-- SOH_UNIFIED_PUBLIC_NAV_20261031: common public nav -->
 
-<script src="/original-design/music-catalog.js?v=6"></script><script src="/original-design/events-catalog.js?v=1"></script><script src="/app-restored/connected.js?v=2"></script><script>
+<script src="/original-design/music-catalog.js?v=6"></script><script src="/original-design/events-catalog.js?v=1"></script><script src="/app-restored/connected.js?v=3"></script><script>
 (()=>{const tabs=document.querySelector('.music-category-tabs');const order=['featured','songs','new','albums','videos','favourites','performances','behind-scenes','coming'];order.forEach(k=>{const b=tabs.querySelector('[data-music-tab="'+k+'"]');if(b)tabs.append(b)});const sync=()=>{const k=tabs.querySelector('.active')?.dataset.musicTab||new URLSearchParams(location.search).get('tab')||'featured';document.body.dataset.catalogLayout=['albums','videos','performances','behind-scenes','new','coming'].includes(k)?'art':'compact';document.body.dataset.catalogVideo=['videos','performances','behind-scenes'].includes(k)?'yes':'no'};new MutationObserver(sync).observe(tabs,{subtree:true,attributes:true,attributeFilter:['class']});sync()})();
 </script></body>
 </html>
