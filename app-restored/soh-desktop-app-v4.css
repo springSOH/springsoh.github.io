@@ -1,0 +1,9 @@
+/* Shared app-style content, widened only on larger screens. */
+@media (min-width:920px) {
+  body.soh-music-mockup .music-app-shell,body.soh-song-mockup .song-app-shell{width:min(1060px,calc(100% - 48px))!important;max-width:1060px!important;margin-inline:auto!important}
+  body.soh-music-mockup .music-app-main,body.soh-song-mockup .song-app-main{padding:26px 34px 128px!important}
+  body.soh-music-mockup .music-bottom-nav,body.soh-song-mockup .song-bottom-nav{max-width:1060px!important;width:min(1060px,calc(100% - 48px))!important;left:50%!important;transform:translateX(-50%)!important}
+  body.soh-music-mockup #musicResults.sohapp-video-scroll>.sohapp-scroll-card{flex-basis:calc((100% - 48px) / 5)!important}
+  body.soh-song-mockup .song-art-banner{aspect-ratio:3.4 / 1!important}
+  body.soh-song-mockup #moreSongs{grid-auto-columns:minmax(140px,20%)!important}
+}

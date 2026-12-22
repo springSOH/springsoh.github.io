@@ -1,0 +1,248 @@
+/* Spring of Hope Choir BRICOSS: dedicated Home layout following the approved mockup.
+   App-only. Loaded LAST. Other app pages and the main website are unchanged. */
+:root{--hm-green:#003d2f;--hm-deep:#003326;--hm-gold:#f5c149;--hm-cream:#fffdf7;--hm-ink:#063c30;--hm-gray:#687481;--hm-stroke:#ece6da;--hm-shadow:0 5px 22px rgba(28,42,30,.065)}
+html:has(body.soh-home){background:#f8f6ef!important}
+body.sohapp-body.soh-home{margin:0!important;padding-bottom:calc(85px + env(safe-area-inset-bottom))!important;background:#f8f6ef!important;color:var(--hm-ink)!important;overflow-x:hidden;font-family:Arial,Helvetica,sans-serif!important}
+body.soh-home .sohapp-shell{width:min(760px,100%)!important;max-width:760px!important;margin:0 auto!important;padding:0!important;box-shadow:0 0 60px rgba(0,55,40,.08);background:var(--hm-cream)!important;min-height:100vh}
+body.soh-home .sohapp-topbar.home-topbar{height:92px!important;min-height:0!important;position:relative!important;top:auto!important;margin:0!important;padding:10px 27px!important;background:linear-gradient(122deg,#002d21,#00604a)!important;border:0!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:16px!important}
+body.soh-home .home-brand{display:flex!important;align-items:center!important;gap:17px!important;text-decoration:none;min-width:0}
+body.soh-home .home-clef{flex:0 0 auto;font-family:'Segoe UI Symbol','Noto Music',serif;color:var(--hm-gold);font-size:59px;line-height:1;width:38px;transform:translateY(2px)}
+body.soh-home .home-brand-words{min-width:0;display:block}body.soh-home .home-brand strong{font:700 clamp(17px,3.8vw,25px)/1.12 Georgia,'Times New Roman',serif!important;color:#fff!important;white-space:nowrap}body.soh-home .home-brand small{color:var(--hm-gold)!important;display:block!important;margin-top:5px;font-size:11px!important;font-weight:800;letter-spacing:.35em}
+body.soh-home .home-top-actions{display:flex!important;gap:13px!important;align-items:center!important;flex-shrink:0}body.soh-home .home-top-icon{width:35px!important;height:38px!important;padding:4px!important;border:0!important;border-radius:8px!important;background:transparent!important;box-shadow:none!important;color:white!important;display:grid!important;place-items:center;position:relative;cursor:pointer}
+body.soh-home .home-top-icon svg{width:25px;height:25px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}body.soh-home .home-notification-dot{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--hm-gold);top:3px;right:2px}
+body.soh-home .sohapp-main.home-main{display:flex!important;flex-direction:column!important;gap:0!important;padding:0 18px calc(125px + env(safe-area-inset-bottom))!important;margin:0!important;background:var(--hm-cream)!important}
+body.soh-home .home-hero{height:clamp(342px,78vw,500px);min-height:0!important;padding:0!important;margin:0 -18px!important;position:relative;overflow:hidden;border-radius:0 0 22px 22px;background:#003629;isolation:isolate;color:white}
+body.soh-home .home-hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 43%;display:block;z-index:-2}
+body.soh-home .home-hero-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(0,47,33,.97) 0%,rgba(0,48,35,.89) 24%,rgba(0,48,35,.34) 65%,rgba(0,45,32,.12) 100%),linear-gradient(0deg,rgba(0,44,32,.97) 0%,transparent 39%)}
+body.soh-home .home-hero-content{position:absolute;bottom:43px;left:25px;right:20px;max-width:460px;text-shadow:0 2px 8px rgba(0,0,0,.22)}
+body.soh-home .home-overline{margin:0 0 13px;font-size:11px;letter-spacing:.28em;font-weight:900;line-height:1.65;color:white}body.soh-home .home-overline span{display:block;color:var(--hm-gold);letter-spacing:.30em}
+body.soh-home .home-hero h1{font:700 clamp(49px,10vw,76px)/.95 Georgia,'Times New Roman',serif!important;letter-spacing:-.055em;color:white!important;text-transform:none;margin:0!important;text-wrap:balance}
+body.soh-home .home-title-line{width:128px;height:4px;background:var(--hm-gold);border-radius:5px;transform:rotate(-3deg);margin:13px 0 16px}
+body.soh-home .home-hero h2{font:700 clamp(16px,3.1vw,23px)/1.15 Georgia,serif!important;color:#fff!important;margin:0 0 6px!important}
+body.soh-home .home-hero-summary{color:#fff;font-size:clamp(12px,2.5vw,17px);line-height:1.32;margin:0 0 20px!important;max-width:375px}
+body.soh-home .home-hero-ctas{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+body.soh-home .home-hero-btn{min-height:45px;display:flex;align-items:center;justify-content:center;gap:9px;padding:10px 14px;border-radius:13px;text-decoration:none;font-size:13px;font-weight:800;line-height:1.1;white-space:nowrap;box-shadow:none;text-shadow:none}
+body.soh-home .home-hero-btn-primary{background:linear-gradient(120deg,#ffe899,#f5c447);color:#173628}
+body.soh-home .home-hero-btn-outline{background:rgba(0,57,43,.48);border:1px solid rgba(255,255,255,.85);color:#fff}
+body.soh-home .home-cta-note{font-size:19px;line-height:1}body.soh-home .home-arrow{font-size:21px;line-height:1;margin-left:2px}body.soh-home .home-video-round{width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:#fff;color:#004331;font-size:12px}
+body.soh-home .home-hero-dots{position:absolute;bottom:18px;right:25px;display:flex;gap:6px}body.soh-home .home-hero-dots button{width:9px;height:9px;min-width:9px;min-height:9px;border:0;border-radius:50%;padding:0;background:#a6bab2;cursor:pointer}body.soh-home .home-hero-dots button.active{background:var(--hm-gold)}body.soh-home .home-hidden-greeting{display:none!important}
+body.soh-home .home-quick-section{margin-top:16px}
+body.soh-home .home-quick-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+body.soh-home .home-quick-grid>a.home-quick-card{display:grid!important;grid-template-columns:50px minmax(0,1fr) 11px!important;grid-template-rows:auto!important;align-items:center!important;justify-content:stretch!important;gap:10px!important;padding:12px 10px!important;min-height:106px!important;margin:0!important;border:1px solid var(--hm-stroke)!important;border-radius:16px!important;background:#fff!important;color:var(--hm-ink)!important;box-shadow:var(--hm-shadow)!important;text-decoration:none!important}
+body.soh-home .home-card-icon{width:49px;height:49px;display:grid;place-items:center;border-radius:50%;margin:0!important}body.soh-home .home-card-icon svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}body.soh-home .home-card-icon .home-heart{fill:currentColor;stroke:currentColor;stroke-width:1}
+body.soh-home .home-card-icon-mint{background:#e5f8ea;color:#005341}body.soh-home .home-card-icon-gold{background:#fff2d0;color:#a47a10}body.soh-home .home-card-icon-rose{background:#ffece7;color:#9b191b}body.soh-home .home-card-icon-blue{background:#e2f3ff;color:#1675d1}
+body.soh-home .home-card-copy{min-width:0;display:block}body.soh-home .home-card-copy strong{font-size:15px!important;line-height:1.2!important;color:#123a35!important;font-weight:800;display:block}body.soh-home .home-card-copy small{font-size:11.7px!important;color:#66727e!important;line-height:1.43!important;margin-top:5px!important;font-weight:400!important;display:block}body.soh-home .home-card-arrow{font-size:29px;color:#003e31;line-height:1;justify-self:center}
+body.soh-home .home-updates{margin-top:16px}body.soh-home .home-updates-banner{display:grid;grid-template-columns:60px minmax(0,1fr) auto;gap:13px;align-items:center;background:linear-gradient(125deg,#fff0af,#ffe18a);min-height:106px;border-radius:19px;padding:17px 17px}
+body.soh-home .home-updates-icon{width:58px;height:58px;color:#88600a;display:grid;place-items:center}body.soh-home .home-updates-icon svg{width:51px;height:51px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+body.soh-home .home-updates-copy h2{font:700 clamp(23px,4.2vw,31px)/1.06 Georgia,serif;margin:0 0 5px;color:#064632}body.soh-home .home-updates-copy p{margin:0;color:#657067;font-size:12px;line-height:1.4;max-width:340px}
+body.soh-home .home-subscribe-toggle{border:0;border-radius:13px;background:#004632;color:white;font-size:13px;font-weight:800;padding:13px 15px;white-space:nowrap;cursor:pointer;display:flex;gap:8px;align-items:center}body.soh-home .home-subscribe-toggle span{font-size:20px}
+body.soh-home .home-subscribe-panel{padding:14px;background:white;border:1px solid #ebdfbe;border-radius:0 0 16px 16px;margin:0 10px}body.soh-home .home-subscribe-panel[hidden]{display:none!important}body.soh-home .home-subscribe-panel .sohapp-form{display:grid;gap:8px}body.soh-home .home-subscribe-panel label{font-weight:700;font-size:12px}body.soh-home .home-subscribe-panel label span{font-weight:400}body.soh-home .home-subscribe-panel input{width:100%;min-height:40px;padding:8px 10px;font-size:14px;color:#123a35;background:#fff;border:1px solid #c9d9d1;border-radius:9px}body.soh-home .home-subscribe-panel .sohapp-choice{display:flex;gap:7px}body.soh-home .home-subscribe-panel .sohapp-choice button{font-size:12px;padding:8px 14px}body.soh-home .home-subscribe-panel .sohapp-submit{min-height:42px}body.soh-home .home-subscribe-note{font-size:11px;color:#6b766d}
+body.soh-home .home-social-section{margin-top:22px!important;background:transparent!important;padding:0!important;border:0!important;box-shadow:none!important}
+body.soh-home .home-social-heading{display:flex;align-items:end;justify-content:space-between;gap:7px;margin:0 6px 13px}body.soh-home .home-social-heading h2{font:700 clamp(22px,4vw,31px)/1.1 Georgia,serif!important;color:#053c31!important;margin:0!important;white-space:nowrap}body.soh-home .home-social-heading h2::after{content:"";display:block;width:46px;height:3px;border-radius:5px;background:var(--hm-gold);margin-top:7px;transform:rotate(-3deg)}body.soh-home .home-social-heading p{color:#7b8384;font-size:11.5px;white-space:nowrap;margin:0 0 6px}
+body.soh-home .home-social-grid{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:7px!important}body.soh-home .home-social-grid a{min-width:0!important;min-height:157px!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:6px!important;padding:12px 5px 9px!important;background:white!important;border:1px solid var(--hm-stroke)!important;border-radius:16px!important;text-decoration:none!important;color:#162e31!important;box-shadow:var(--hm-shadow)!important;text-align:center!important}
+body.soh-home .home-social-logo{width:43px;height:43px;flex:0 0 43px;display:grid;place-items:center;border-radius:14px;color:white;font-size:26px;font-weight:800;line-height:1}body.soh-home .home-youtube{background:#ff1212;border-radius:12px}body.soh-home .home-youtube span{font-size:20px}body.soh-home .home-tiktok{background:#0a0b0d;text-shadow:-2px 0 #08d6d1,2px 1px #ff3257}body.soh-home .home-mdundo{background:#ff951b}body.soh-home .home-whatsapp{background:#0abd59;border-radius:50%}body.soh-home .home-instagram{background:linear-gradient(40deg,#f5b532,#e7415e,#b328c3,#6549e8);border-radius:14px}body.soh-home .home-instagram svg{width:29px;height:29px;fill:none;stroke:#fff;stroke-width:2}
+body.soh-home .home-social-grid a strong{display:block!important;font-size:12px!important;color:#18353a!important;font-weight:800!important}body.soh-home .home-social-grid a small{font-size:10px!important;line-height:1.3!important;color:#667684!important;margin:0!important;display:block!important;flex:1}body.soh-home .home-social-arrow{font-size:24px;line-height:1;color:#043e32}
+body.soh-home .home-about-app{margin:25px 0 0!important;display:grid;grid-template-columns:45px 1fr;gap:14px;background:#f0f8f3!important;border:1px solid #deeee3;border-radius:19px;padding:18px!important}body.soh-home .home-about-icon{font-size:26px;width:43px;height:43px;display:grid;place-items:center;border-radius:12px;background:#d8eede;color:#074e3b}body.soh-home .home-about-copy span{font-size:10px;letter-spacing:.17em;color:#9a781b;font-weight:800}body.soh-home .home-about-copy h2{font:700 22px Georgia,serif;margin:5px 0;color:#063c30}body.soh-home .home-about-copy p{font-size:13px;line-height:1.55;color:#5f756c;margin:0 0 10px}body.soh-home .home-about-copy>a{font-size:13px;color:#00523c;font-weight:800}
+body.soh-home .home-dynamic-section{margin-top:24px!important;padding:0!important}body.soh-home .home-dynamic-featured{margin-top:24px!important}body.soh-home .home-dynamic-section h2{color:#064234!important}body.soh-home .home-dynamic-featured h2{color:#fff!important}
+body.soh-home .sohapp-election-card[hidden]{display:none!important}
+body.soh-home .home-bottom-nav{position:fixed!important;left:50%!important;bottom:0!important;transform:translateX(-50%)!important;width:min(760px,100%)!important;height:calc(72px + env(safe-area-inset-bottom))!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;background:linear-gradient(120deg,#00372b,#00543e)!important;border-top:0!important;box-shadow:0 -4px 15px rgba(0,45,31,.1)!important;z-index:1000!important;padding:6px 10px calc(7px + env(safe-area-inset-bottom))!important}
+body.soh-home .home-bottom-nav a{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important;min-width:0;color:#b8cfc7!important;text-decoration:none!important;font-size:12px!important;font-weight:500!important;position:relative;background:none!important}body.soh-home .home-bottom-nav a svg{width:23px;height:23px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}body.soh-home .home-bottom-nav a.active{color:#ffcc43!important}body.soh-home .home-bottom-nav a.active svg{fill:currentColor;stroke:currentColor}body.soh-home .home-bottom-nav a.active::before{display:none!important}body.soh-home .home-bottom-nav a b{font-size:11px!important;font-weight:700!important}
+body.soh-home .sohapp-sheet[hidden]{display:none!important}body.soh-home :is(button,a,input):focus-visible{outline:3px solid #f5c149;outline-offset:3px}
+@media(max-width:620px){body.soh-home .sohapp-topbar.home-topbar{height:79px!important;padding-inline:17px!important}body.soh-home .home-brand strong{font-size:19px!important}body.soh-home .home-clef{font-size:50px;width:32px}body.soh-home .sohapp-main.home-main{padding-inline:12px!important}body.soh-home .home-hero{margin-inline:-12px!important}body.soh-home .home-hero-content{left:21px;bottom:42px;right:15px}body.soh-home .home-social-grid a{min-height:150px!important}body.soh-home .home-social-grid a small{font-size:9px!important}}
+@media(max-width:430px){body.soh-home .home-brand strong{font-size:17px!important}body.soh-home .home-brand{gap:9px!important}body.soh-home .home-top-actions{gap:4px!important}body.soh-home .home-top-icon{width:31px!important}body.soh-home .home-hero{height:380px}body.soh-home .home-hero-content{bottom:48px}body.soh-home .home-overline{font-size:9px;margin-bottom:8px}body.soh-home .home-hero h1{font-size:53px!important}body.soh-home .home-hero-summary{max-width:285px;font-size:12.7px;margin-bottom:16px!important}body.soh-home .home-hero h2{font-size:18px!important}body.soh-home .home-hero-btn{font-size:11px;padding:10px 11px;min-height:40px}body.soh-home .home-quick-grid>a.home-quick-card{grid-template-columns:41px minmax(0,1fr) 7px!important;gap:6px!important;min-height:108px!important;padding:10px 7px!important}body.soh-home .home-card-icon{width:39px;height:39px}body.soh-home .home-card-icon svg{width:22px;height:22px}body.soh-home .home-card-copy strong{font-size:12.6px!important}body.soh-home .home-card-copy small{font-size:10px!important}body.soh-home .home-card-arrow{font-size:23px}body.soh-home .home-updates-banner{grid-template-columns:42px minmax(0,1fr) auto;gap:7px;padding:11px 9px;min-height:99px}body.soh-home .home-updates-icon{width:41px;height:41px}body.soh-home .home-updates-icon svg{width:37px;height:37px}body.soh-home .home-updates-copy h2{font-size:22px}body.soh-home .home-updates-copy p{font-size:10px}body.soh-home .home-subscribe-toggle{padding:10px 8px;font-size:11px;gap:3px}body.soh-home .home-subscribe-toggle span{font-size:15px}body.soh-home .home-social-heading h2{font-size:21px!important}body.soh-home .home-social-heading p{font-size:9px}body.soh-home .home-social-grid{gap:5px!important}body.soh-home .home-social-grid a{padding:9px 2px!important;min-height:143px!important;border-radius:12px!important}body.soh-home .home-social-logo{width:35px;height:35px;flex-basis:35px;font-size:21px}body.soh-home .home-social-grid a strong{font-size:10px!important}body.soh-home .home-social-grid a small{font-size:8.5px!important}body.soh-home .home-social-arrow{font-size:18px}}
+@media(max-width:340px){body.soh-home .home-brand strong{font-size:15px!important}body.soh-home .home-clef{font-size:43px}body.soh-home .home-social-heading{display:block}body.soh-home .home-hero-btn{font-size:10px;gap:5px}body.soh-home .home-quick-grid>a.home-quick-card{grid-template-columns:38px minmax(0,1fr)!important}body.soh-home .home-card-arrow{display:none}body.soh-home .home-updates-banner{grid-template-columns:42px 1fr}body.soh-home .home-subscribe-toggle{grid-column:1/-1;justify-content:center}}
+@media(prefers-reduced-motion:reduce){body.soh-home *{scroll-behavior:auto!important;transition:none!important}}
+/* Defeat older Stage 1/2 Home-specific rules without altering any other pages. */
+body.sohapp-body.soh-home[data-app-page="home"] .sohapp-welcome.home-hero{
+ min-height:0!important;height:clamp(342px,78vw,500px)!important;
+ border-radius:0 0 22px 22px!important;margin:0 -18px!important;
+ padding:0!important;background:#003629!important;box-shadow:none!important;
+ display:block!important;
+}
+@media(max-width:620px){body.sohapp-body.soh-home[data-app-page="home"] .sohapp-welcome.home-hero{margin-inline:-12px!important}}
+@media(max-width:430px){body.sohapp-body.soh-home[data-app-page="home"] .sohapp-welcome.home-hero{height:380px!important}}
+/* Specificity for legacy selectors that used !important on these very same cards. */
+body.sohapp-body.soh-home[data-app-page="home"] .home-quick-grid .home-card-copy strong{font-family:Arial,Helvetica,sans-serif!important;font-size:15px!important;color:#123a35!important}
+body.sohapp-body.soh-home[data-app-page="home"] .home-quick-grid .home-card-copy small{font-size:11.7px!important;line-height:1.43!important;color:#66727e!important}
+body.sohapp-body.soh-home[data-app-page="home"] .home-hero-photo{transform:scale(1.29);transform-origin:57% 43%}
+@media(max-width:430px){body.sohapp-body.soh-home[data-app-page="home"] .home-quick-grid .home-card-copy strong{font-size:12.6px!important}body.sohapp-body.soh-home[data-app-page="home"] .home-quick-grid .home-card-copy small{font-size:10px!important}}
+
+/* SOH_V3_HOME_PHASE1 — approved compact hero, trustworthy latest and social swipe rail */
+body.sohapp-body.soh-home[data-app-page="home"] .sohapp-welcome.home-hero{height:clamp(260px,58vw,335px)!important;border-radius:18px!important;margin:12px 0 0!important}
+body.soh-home .home-hero-photo{transform:none!important;object-fit:cover!important;object-position:55% 43%!important}
+body.soh-home .home-hero-content{left:16px!important;right:16px!important;bottom:20px!important;max-width:550px!important}
+body.soh-home .home-hero h1{font-size:clamp(34px,8vw,52px)!important;line-height:.98!important}
+body.soh-home .home-hero h2{font-size:clamp(13px,3vw,18px)!important}
+body.soh-home .home-hero-summary{font-size:clamp(12px,3vw,15px)!important;margin-bottom:10px!important;max-width:320px!important}
+body.soh-home .home-hero-ctas{gap:7px!important}
+body.soh-home .home-hero-btn{min-height:37px!important;padding:8px 11px!important;font-size:11px!important}
+body.soh-home .home-hero-dots{bottom:8px!important;right:12px!important}
+body.soh-home .soh-v3-latest{margin:18px 0 0!important;background:transparent!important;padding:0!important;box-shadow:none!important;border:none!important;color:#073b30!important;display:block!important}
+body.soh-home .soh-v3-latest-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 2px 10px!important}
+body.soh-home .soh-v3-latest-head h2{color:#093d31!important;font:700 clamp(23px,5vw,30px)/1.15 Georgia,serif!important;margin:0!important}
+body.soh-home .soh-v3-latest-head>a{color:#005b49!important;font-weight:700!important;text-decoration:none;font-size:13px}
+body.soh-home .soh-v3-latest-card{display:grid!important;grid-template-columns:39% 1fr!important;gap:13px!important;align-items:center!important;padding:12px!important;background:#fff!important;border:1px solid #e6e8e3!important;border-radius:18px!important;box-shadow:0 7px 24px rgba(0,57,42,.05)!important}
+body.soh-home .soh-v3-latest-cover{display:block!important;position:relative;min-height:142px;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#e1e9e1}
+body.soh-home .soh-v3-latest-cover img{width:100%!important;height:100%!important;position:absolute;inset:0;object-fit:cover!important}
+body.soh-home .soh-v3-latest-info>a{text-decoration:none!important}
+body.soh-home .soh-v3-latest-info h3{color:#093b31!important;font:700 clamp(17px,4vw,23px)/1.12 Georgia,serif!important;margin:0 0 7px!important}
+body.soh-home .soh-v3-latest-info p{color:#5c6965!important;font-size:12px!important;line-height:1.4!important;margin:0 0 12px!important}
+body.soh-home .soh-v3-latest-actions{display:flex;flex-wrap:wrap;gap:7px}
+body.soh-home .soh-v3-latest-actions a,body.soh-home .soh-v3-latest-actions button{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:11px;min-height:38px;padding:8px 10px;text-decoration:none;font-weight:800;font-size:12px;line-height:1.15}
+body.soh-home #sohappFeaturedOpen{background:#fbd45d!important;color:#113e2e!important}
+body.soh-home #sohappFeaturedListen{background:#e6f2ed!important;color:#004832!important}
+body.soh-home #sohappFeaturedShare{background:transparent!important;color:#004832!important;border:1px solid #c4d9cf!important}
+body.soh-home .soh-v3-latest-actions [aria-disabled="true"],body.soh-home .soh-v3-latest-cover[aria-disabled="true"]{pointer-events:none;opacity:.68}
+body.soh-home .soh-v3-community{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:12px;margin:15px 0!important;padding:13px!important;border-radius:18px;background:#def5e4!important;color:#08372d!important}
+body.soh-home .soh-v3-wa-icon{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#18bd62;color:#fff;font-size:28px}
+body.soh-home .soh-v3-community h2{font:700 17px Georgia,serif;margin:0 0 4px!important;color:#063f31}
+body.soh-home .soh-v3-community p{font-size:11.5px;color:#4b6a60;line-height:1.3;margin:0!important}
+body.soh-home .soh-v3-community>a{border-radius:12px;background:#00513d;color:#fff;text-decoration:none;padding:12px;font-size:12px;font-weight:800;white-space:nowrap}
+body.soh-home .home-social-grid{display:flex!important;overflow-x:auto!important;overscroll-behavior-inline:contain;scroll-snap-type:x proximity;gap:10px!important;padding:3px 3px 12px!important;scrollbar-width:thin}
+body.soh-home .home-social-grid>a,body.soh-home .home-social-grid>.home-social-card{flex:0 0 128px!important;width:128px!important;min-width:128px!important;min-height:138px!important;scroll-snap-align:start}
+body.soh-home .home-social-grid>.home-social-card{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;background:#fff;border:1px solid #e0e9e3;border-radius:14px;box-shadow:0 4px 12px rgba(0,40,28,.04);text-align:center;color:#153c33}
+body.soh-home .soh-v3-telegram-logo{background:#25a6df}
+body.soh-home .soh-v3-telegram-pending strong{font-size:12px;color:#174136}
+body.soh-home .soh-v3-telegram-pending small{font-size:10px;color:#667b72}
+body.soh-home .sohapp-song-card-row h3 a{color:inherit;text-decoration:none}
+@media(max-width:380px){body.soh-home .soh-v3-latest-card{grid-template-columns:37% 1fr!important;gap:9px!important;padding:9px!important}body.soh-home .soh-v3-latest-cover{min-height:125px}body.soh-home .soh-v3-community{grid-template-columns:42px 1fr;gap:8px}body.soh-home .soh-v3-community>a{grid-column:2;justify-self:start;padding:9px 14px}body.soh-home .soh-v3-latest-actions a,body.soh-home .soh-v3-latest-actions button{padding:7px;font-size:11px}}
+/* SOH_FEATURED_COVER_CARDS_20261031
+   Keep the approved square song covers and play overlays unchanged.
+   Earlier app-polish styles set title text to white on white and mixed media
+   rules let covers shrink inconsistently. Scope every override to Home only. */
+body.sohapp-body.soh-home[data-app-page="home"] .home-dynamic-section #sohappFeaturedSongs{
+  display:grid!important;grid-auto-flow:column!important;
+  grid-auto-columns:clamp(125px,calc((100% - 30px)/4),165px)!important;
+  grid-template-columns:none!important;grid-template-rows:1fr!important;
+  gap:10px!important;min-width:0!important;width:100%!important;max-width:100%!important;
+  align-items:start!important;overflow-x:auto!important;overflow-y:hidden!important;
+  padding:6px 2px 12px!important;scroll-snap-type:x proximity!important;
+  scroll-padding-left:2px;scrollbar-width:thin;overscroll-behavior-x:contain;
+}
+body.sohapp-body.soh-home[data-app-page="home"] #sohappFeaturedSongs>.sohapp-song-card{
+  display:block!important;box-sizing:border-box!important;width:100%!important;
+  min-width:0!important;max-width:none!important;flex:none!important;
+  margin:0!important;padding:0!important;scroll-snap-align:start;
+}
+body.sohapp-body.soh-home[data-app-page="home"] #sohappFeaturedSongs .sohapp-song-art{
+  display:block!important;position:relative!important;box-sizing:border-box!important;
+  width:100%!important;height:auto!important;aspect-ratio:1/1!important;
+  max-height:none!important;min-height:0!important;
+  margin:0!important;padding:0!important;overflow:hidden!important;
+  border-radius:13px!important;background:#e5efe9!important;
+}
+body.sohapp-body.soh-home[data-app-page="home"] #sohappFeaturedSongs .sohapp-song-art>img{
+  position:absolute!important;inset:0!important;display:block!important;
+  width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;
+  object-fit:cover!important;object-position:center!important;
+  margin:0!important;padding:0!important;border:0!important;
+}
+body.sohapp-body.soh-home[data-app-page="home"] #sohappFeaturedSongs .sohapp-song-overlay{
+  position:absolute!important;right:7px!important;bottom:7px!important;
+  display:grid!important;place-items:center!important;pointer-events:none!important;
+  width:32px!important;height:32px!important;border-radius:50%!important;
+  background:#00523d!important;color:#fff!important;font-size:14px!important;
+}
+body.sohapp-body.soh-home[data-app-page="home"] #sohappFeaturedSongs .sohapp-song-card-row{
+  display:grid!important;grid-template-columns:minmax(0,1fr) 20px!important;
+  gap:4px!important;margin:7px 0 0!important;align-items:start!important;
+}
+body.sohapp-body.soh-home[data-app-page="home"] #sohappFeaturedSongs .sohapp-song-card-row h3,
+body.sohapp-body.soh-home[data-app-page="home"] #sohappFeaturedSongs .sohapp-song-card-row h3 a{
+  color:#073e30!important;text-decoration:none!important;text-shadow:none!important;
+  font:700 12.5px/1.28 Arial,Helvetica,sans-serif!important;
+  white-space:normal!important;overflow:hidden!important;overflow-wrap:anywhere;
+  display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;
+  margin:0!important;min-height:0!important;
+}
+body.sohapp-body.soh-home[data-app-page="home"] #sohappFeaturedSongs .sohapp-song-card-row p{
+  color:#5c766b!important;font:400 10.5px/1.35 Arial,Helvetica,sans-serif!important;
+  white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+  margin:4px 0 0!important;
+}
+body.sohapp-body.soh-home[data-app-page="home"] #sohappFeaturedSongs .sohapp-more-btn{
+  color:#06513f!important;line-height:1!important;font-size:20px!important;
+  min-width:20px!important;width:20px!important;padding:0!important;
+}
+body.sohapp-body.soh-home[data-app-page="home"] #sohappFeaturedSongs .sohapp-song-art:focus-visible,
+body.sohapp-body.soh-home[data-app-page="home"] #sohappFeaturedSongs .sohapp-song-card-row a:focus-visible{
+  outline:3px solid #d9a92a!important;outline-offset:3px!important;
+}
+
+/* SOH_LATEST_RELEASE_DETAIL_CARD_20261031 — approved video-cover + full song details. */
+body.sohapp-body.soh-home[data-app-page="home"] .soh-v3-latest-card.soh-latest-detail{
+  position:relative!important;display:grid!important;grid-template-columns:minmax(0,49%) minmax(0,1fr)!important;
+  align-items:center!important;gap:14px!important;border-radius:18px!important;
+  padding:13px!important;background:#fff!important;border:1px solid #e6e9e5!important;
+  box-shadow:0 8px 22px rgba(1,54,40,.06)!important;cursor:pointer;
+}
+body.sohapp-body.soh-home[data-app-page="home"] .soh-latest-card-hit{
+  position:absolute!important;inset:0!important;z-index:1!important;border-radius:inherit;
+}
+body.sohapp-body.soh-home[data-app-page="home"] .soh-v3-latest-cover{
+  position:relative!important;z-index:2!important;display:block!important;
+  min-height:0!important;width:100%!important;aspect-ratio:16/10!important;
+  overflow:hidden!important;border-radius:13px!important;background:#e9efe9!important;
+}
+body.sohapp-body.soh-home[data-app-page="home"] .soh-v3-latest-cover img{
+  width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important;
+}
+body.sohapp-body.soh-home[data-app-page="home"] .soh-latest-video-play{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:clamp(32px,8vw,58px);height:clamp(32px,8vw,58px);
+  display:grid;place-items:center;border:2px solid rgba(255,255,255,.78);
+  border-radius:50%;background:rgba(0,27,22,.7);color:#fff;
+  font-size:clamp(16px,3vw,26px);box-shadow:0 4px 16px rgba(0,0,0,.22)
+}
+body.sohapp-body.soh-home[data-app-page="home"] .soh-latest-video-duration{
+  position:absolute;bottom:7px;right:8px;padding:3px 6px;color:#fff;
+  background:rgba(0,20,15,.72);border-radius:5px;font-size:11px;font-weight:800;
+}
+body.sohapp-body.soh-home[data-app-page="home"] .soh-latest-video-play[hidden],
+body.sohapp-body.soh-home[data-app-page="home"] .soh-latest-video-duration[hidden]{display:none!important}
+body.sohapp-body.soh-home[data-app-page="home"] .soh-v3-latest-info{
+  position:relative!important;z-index:2;min-width:0;pointer-events:none;
+}
+body.sohapp-body.soh-home[data-app-page="home"] .soh-v3-latest-info a{pointer-events:auto}
+body.sohapp-body.soh-home[data-app-page="home"] .soh-v3-latest-info h3{
+  font:800 clamp(17px,3.5vw,25px)/1.15 Arial,Helvetica,sans-serif!important;
+  color:#073a30!important;margin:0 0 5px!important;overflow-wrap:anywhere;
+}
+body.sohapp-body.soh-home[data-app-page="home"] .soh-v3-latest-info .soh-latest-artist{
+  font-size:clamp(11px,2.3vw,15px)!important;color:#596b66!important;margin:0 0 9px!important;
+}
+body.sohapp-body.soh-home[data-app-page="home"] .soh-latest-metadata{
+  display:flex!important;flex-wrap:wrap;gap:9px!important;align-items:center;
+  color:#406055!important;font-size:12px!important;margin:0 0 9px!important;
+}
+body.sohapp-body.soh-home[data-app-page="home"] .soh-latest-metadata>span{white-space:nowrap}
+body.sohapp-body.soh-home[data-app-page="home"] .soh-v3-latest-info .soh-latest-description{
+  font-size:clamp(11px,2vw,13px)!important;line-height:1.4!important;
+  color:#4e6660!important;margin:0 0 10px!important;
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;
+}
+body.sohapp-body.soh-home[data-app-page="home"] .soh-v3-latest-info .soh-latest-album{margin:0 0 7px!important;font-size:11px!important}
+body.sohapp-body.soh-home[data-app-page="home"] .soh-latest-album[hidden],
+body.sohapp-body.soh-home[data-app-page="home"] .soh-latest-metadata [hidden]{display:none!important}
+body.sohapp-body.soh-home[data-app-page="home"] .soh-v3-latest-actions{display:grid!important;grid-template-columns:1fr 1fr!important;gap:7px!important}
+body.sohapp-body.soh-home[data-app-page="home"] .soh-v3-latest-actions>a{
+  display:flex!important;gap:5px;align-items:center;justify-content:center;
+  min-height:38px!important;border-radius:11px!important;text-decoration:none!important;
+  font:bold clamp(11px,2vw,13px)/1.15 Arial,Helvetica,sans-serif!important;
+  padding:8px 5px!important;white-space:nowrap;
+}
+body.sohapp-body.soh-home[data-app-page="home"] .soh-v3-latest-actions .soh-latest-watch{background:#ffd354!important;color:#08372c!important}
+body.sohapp-body.soh-home[data-app-page="home"] .soh-v3-latest-actions .soh-latest-listen{background:#e7f4ed!important;color:#0b4e3a!important}
+body.sohapp-body.soh-home[data-app-page="home"] .soh-latest-card-hit[aria-disabled="true"],
+body.sohapp-body.soh-home[data-app-page="home"] .soh-v3-latest-card [aria-disabled="true"]{pointer-events:none!important}
+body.sohapp-body.soh-home[data-app-page="home"] .soh-latest-card-hit:focus-visible,
+body.sohapp-body.soh-home[data-app-page="home"] .soh-v3-latest-card a:focus-visible{outline:3px solid #eabd37;outline-offset:2px}
+@media(max-width:425px){
+ body.sohapp-body.soh-home[data-app-page="home"] .soh-v3-latest-card.soh-latest-detail{grid-template-columns:minmax(0,46%) minmax(0,1fr)!important;gap:9px!important;padding:9px!important}
+ body.sohapp-body.soh-home[data-app-page="home"] .soh-v3-latest-info h3{font-size:clamp(15px,4vw,19px)!important}
+ body.sohapp-body.soh-home[data-app-page="home"] .soh-v3-latest-info .soh-latest-artist{font-size:11px!important;margin:0 0 6px!important}
+ body.sohapp-body.soh-home[data-app-page="home"] .soh-latest-metadata{font-size:10px!important;gap:5px!important;margin:0 0 7px!important}
+ body.sohapp-body.soh-home[data-app-page="home"] .soh-v3-latest-info .soh-latest-description{font-size:11px!important;-webkit-line-clamp:3;margin:0 0 7px!important}
+ body.sohapp-body.soh-home[data-app-page="home"] .soh-v3-latest-actions>a{font-size:10.5px!important;min-height:34px!important}
+}
+@media(max-width:335px){body.sohapp-body.soh-home[data-app-page="home"] .soh-v3-latest-card.soh-latest-detail{grid-template-columns:1fr!important}body.sohapp-body.soh-home[data-app-page="home"] .soh-v3-latest-cover{aspect-ratio:16/9!important}}

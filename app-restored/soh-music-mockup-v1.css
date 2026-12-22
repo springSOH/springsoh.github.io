@@ -1,0 +1,297 @@
+/* Spring of Hope Choir BRICOSS — approved Music mockup (development).
+   Page scoped to body[data-app-page="music"]; other app pages are unchanged. */
+:root{--music-green:#003f30;--music-deep:#002b22;--music-gold:#f4bd42;--music-paper:#fffdf8;--music-ink:#083d31;--music-silver:#677584;--music-rule:#efe8dc}
+html:has(body.soh-music-mockup){background:#f9f6ef}
+body.sohapp-body.soh-music-mockup[data-app-page="music"]{
+ margin:0!important;min-height:100vh!important;background:linear-gradient(90deg,#f9f6ee,#ffffff 60%,#faf7ef)!important;
+ color:var(--music-ink)!important;font-family:Arial,Helvetica,sans-serif!important;
+ padding-bottom:calc(76px + env(safe-area-inset-bottom))!important;
+}
+body.soh-music-mockup *{box-sizing:border-box}
+body.soh-music-mockup a:focus-visible,body.soh-music-mockup button:focus-visible,body.soh-music-mockup input:focus-visible{outline:3px solid #f4bd42;outline-offset:2px}
+body.soh-music-mockup .music-app-shell{width:min(760px,100%)!important;margin:auto!important;padding:0 0 26px!important;background:var(--music-paper)!important;min-height:100vh!important;box-shadow:0 10px 36px rgba(4,57,44,.09)!important}
+body.soh-music-mockup .music-topbar{position:relative!important;top:auto!important;width:100%!important;z-index:35!important;
+ height:112px!important;padding:20px 27px 18px!important;display:flex!important;justify-content:space-between!important;
+ align-items:center!important;border:0!important;box-shadow:none!important;background:linear-gradient(110deg,#00382b,#00543d)!important;color:white!important}
+body.soh-music-mockup .music-heading-group h1{font:700 clamp(38px,7vw,51px)/.96 Georgia,"Times New Roman",serif!important;color:white!important;margin:0 0 6px!important;letter-spacing:-.035em!important}
+body.soh-music-mockup .music-heading-group p{color:#ffd15c!important;font-size:11px!important;letter-spacing:.26em!important;font-weight:800!important;margin:0!important;white-space:nowrap}
+body.soh-music-mockup .music-header-actions{display:flex;align-items:center;gap:8px}
+body.soh-music-mockup .music-notify{width:37px;height:37px;display:grid;place-items:center;text-decoration:none;color:white}
+body.soh-music-mockup .music-notify svg{width:27px;height:27px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+body.soh-music-mockup .music-refresh{border:1px solid rgba(255,255,255,.25);background:transparent;color:#ecf7f1;font-size:21px;width:32px;height:32px;border-radius:50%;cursor:pointer}
+body.soh-music-mockup .music-app-main{min-width:0!important;display:flex!important;flex-direction:column!important;gap:0!important;
+ margin-top:0!important;padding:19px 20px 110px!important;border-radius:28px 28px 0 0!important;background:var(--music-paper)!important;
+ position:relative!important;z-index:2!important;min-height:50vh!important}
+body.soh-music-mockup .music-search-field{position:relative!important;top:auto!important;background:none!important;padding:0!important;margin-bottom:17px!important;width:100%!important;display:block!important}
+body.soh-music-mockup .music-search-field>svg{position:absolute;left:17px;top:50%;transform:translateY(-50%);height:23px;width:23px;stroke:#073e33;fill:none;stroke-width:1.9;pointer-events:none;z-index:2}
+body.soh-music-mockup .music-search-field input{font:400 16px Arial,Helvetica,sans-serif!important;height:58px!important;display:block!important;width:100%!important;padding:10px 16px 10px 50px!important;
+ background:#fffcf6!important;border:1px solid #e6ddd0!important;border-radius:19px!important;box-shadow:0 4px 14px rgba(28,61,45,.03)!important;color:#193e34!important;outline:0!important}
+body.soh-music-mockup .music-search-field input::placeholder{color:#77858e!important;opacity:1}
+body.soh-music-mockup .music-featured[hidden],body.soh-music-mockup .music-discovery[hidden]{display:none!important}
+body.soh-music-mockup .music-featured{display:grid!important;grid-template-columns:minmax(0,47%) minmax(0,53%)!important;position:relative;min-width:0;
+ align-items:stretch!important;gap:0!important;margin:0 0 16px!important;padding:14px!important;border-radius:20px!important;overflow:hidden!important;
+ border:0!important;color:white!important;box-shadow:none!important;background:radial-gradient(circle at 80% 30%,#366447 0%,transparent 50%),linear-gradient(125deg,#123d2c,#073827 65%,#285536)!important}
+body.soh-music-mockup .music-featured-art{align-self:stretch;min-width:0;display:block!important;aspect-ratio:1 / 1!important;max-height:272px!important;overflow:hidden!important;border-radius:16px!important;background:#093c2a!important;border:0!important;box-shadow:none!important}
+body.soh-music-mockup .music-featured-art img{width:100%!important;height:100%!important;aspect-ratio:1;display:block!important;object-fit:cover!important}
+body.soh-music-mockup .music-featured-copy{min-width:0!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;padding:8px 8px 4px 17px!important}
+body.soh-music-mockup .music-featured-copy>span{font-size:10px!important;letter-spacing:.18em!important;color:#ffcf50!important;font-weight:900!important;margin-bottom:7px!important}
+body.soh-music-mockup .music-featured-copy h2{margin:0 0 5px!important;color:white!important;letter-spacing:-.025em!important;font:700 clamp(25px,5vw,42px)/1.05 Georgia,serif!important;overflow-wrap:anywhere}
+body.soh-music-mockup .music-featured-artist{font-size:clamp(10px,2.5vw,16px)!important;color:#f8faf6!important;line-height:1.25!important;margin:0 0 13px!important;display:block!important;overflow:visible!important}
+body.soh-music-mockup .music-featured-description{font-size:clamp(10px,2.1vw,14px)!important;line-height:1.35!important;color:#f7f8f1!important;margin:0 0 13px!important;display:-webkit-box!important;-webkit-line-clamp:3!important;line-clamp:3!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
+body.soh-music-mockup .music-featured-play{display:inline-flex!important;align-items:center;gap:9px;color:#ffca4b!important;text-decoration:none!important;white-space:nowrap;font-size:clamp(11px,2.5vw,15px)!important}
+body.soh-music-mockup .music-featured-play>span{width:42px;height:42px;border-radius:50%;background:linear-gradient(125deg,#ffeb99,#f6bc3b);display:grid;place-items:center;color:#073f30;font-size:16px;padding-left:3px;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+body.soh-music-mockup .music-featured-heart{position:absolute;right:14px;top:12px;border:0;background:transparent!important;color:white!important;font-size:32px!important;line-height:1!important;padding:0!important;cursor:pointer;z-index:2}
+body.soh-music-mockup .music-featured-heart.is-fav{color:#ffd05a!important}
+body.soh-music-mockup .music-category-tabs{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:7px!important;overflow:visible!important;padding:0!important;margin:0 0 25px!important}
+body.soh-music-mockup .music-category-tabs button{display:flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;min-width:0!important;
+ background:#f5f3ee!important;color:#173b35!important;box-shadow:none!important;border:0!important;min-height:48px!important;
+ padding:8px 5px!important;font-size:clamp(10px,2.7vw,14px)!important;font-weight:600!important;border-radius:999px!important;white-space:nowrap!important;cursor:pointer}
+body.soh-music-mockup .music-category-tabs button span{font-size:19px!important;color:#104538!important;line-height:1}
+body.soh-music-mockup .music-category-tabs button.active{background:linear-gradient(110deg,#004533,#00654b)!important;color:#fff!important}
+body.soh-music-mockup .music-category-tabs button.active span{color:white!important}
+body.soh-music-mockup .music-discovery{margin-bottom:31px!important;min-width:0!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+body.soh-music-mockup .music-section-head{margin:0 0 13px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important}
+body.soh-music-mockup .music-section-head h2{font:700 clamp(24px,5vw,34px)/1.1 Georgia,serif!important;color:#0b4435!important;margin:0!important;letter-spacing:-.035em}
+body.soh-music-mockup .music-see-all{border:0!important;background:transparent!important;color:#bf8211!important;font-size:13px!important;font-weight:600!important;padding:7px 0!important;cursor:pointer;white-space:nowrap}
+body.soh-music-mockup .music-see-all span{font-size:24px;vertical-align:middle;margin-left:5px;line-height:0}
+body.soh-music-mockup .music-see-all[hidden]{display:none!important}
+body.soh-music-mockup .music-release-rail{display:grid!important;grid-auto-flow:column!important;grid-auto-columns:calc((100% - 18px) / 3)!important;
+ grid-template-columns:none!important;gap:9px!important;width:100%!important;overflow-x:auto!important;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:thin;
+ padding:2px 0 8px!important}
+body.soh-music-mockup .music-release-rail.is-expanded{grid-auto-flow:initial!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-columns:auto!important;overflow-x:visible!important}
+body.soh-music-mockup .music-release-card{display:block!important;min-width:0!important;color:#063b31!important;text-decoration:none!important;scroll-snap-align:start;overflow:hidden}
+body.soh-music-mockup .music-release-art{position:relative!important;width:100%!important;aspect-ratio:1!important;max-height:none!important;border-radius:13px!important;overflow:hidden!important;border:0!important;background:#193f2b!important;box-shadow:none!important}
+body.soh-music-mockup .music-release-art img{width:100%!important;height:100%!important;object-fit:cover!important;display:block!important}
+body.soh-music-mockup .music-release-play{position:absolute!important;right:6px!important;bottom:7px!important;width:32px!important;height:32px!important;border-radius:50%!important;border:2px solid white!important;display:grid!important;place-items:center!important;color:#fff!important;font-size:12px!important;background:rgba(0,27,19,.55)!important;padding-left:2px}
+body.soh-music-mockup .music-release-copy{display:flex;align-items:flex-start;justify-content:space-between;gap:2px;margin-top:6px!important}
+body.soh-music-mockup .music-release-copy strong{display:block!important;margin:0!important;font:700 clamp(12px,2.7vw,17px)/1.15 Georgia,serif!important;color:#0a3c31!important;max-width:calc(100% - 12px);white-space:normal!important;overflow-wrap:anywhere}
+body.soh-music-mockup .music-release-menu{font-size:21px;line-height:1;color:#123c37}
+body.soh-music-mockup .music-release-card small{display:-webkit-box!important;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal!important;font-size:clamp(9px,2.1vw,12px)!important;line-height:1.28!important;color:#647184!important;margin-top:5px!important}
+body.soh-music-mockup .music-coming-art{height:100%;width:100%;background:radial-gradient(circle at 50% 70%,#285d3e,#08291e);display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;text-align:center;padding:4px;color:#f5d282}
+body.soh-music-mockup .music-coming-art>span{font-size:7px;letter-spacing:.08em;color:#eee8a4}
+body.soh-music-mockup .music-coming-art>strong{font:italic clamp(13px,3vw,25px) Georgia,serif!important;color:#f9d784;overflow-wrap:anywhere}
+body.soh-music-mockup .music-coming-art>i{font-size:27px;line-height:1}
+body.soh-music-mockup .music-coming-label{position:absolute;bottom:7px;left:5px;right:5px;text-align:center;font-size:clamp(9px,2vw,11px)!important;color:#153d30;background:#f8eed9;border-radius:999px;padding:5px 1px;font-weight:700}
+body.soh-music-mockup .music-popular-list{display:grid!important;gap:8px!important;min-width:0!important}
+body.soh-music-mockup .music-popular-list .music-popular-row{display:grid!important;grid-template-columns:18px 50px minmax(0,1fr) auto 36px 20px!important;gap:9px!important;align-items:center!important;
+ min-height:77px!important;padding:9px 10px!important;border:1px solid var(--music-rule)!important;border-radius:15px!important;background:#fffcf7!important;box-shadow:0 3px 12px rgba(43,58,49,.04)!important;position:relative}
+body.soh-music-mockup .music-popular-list:not(.is-expanded)>.music-popular-row:nth-child(n+4){display:none!important}
+body.soh-music-mockup .music-track-rank{font-size:13px;color:#6d7888;align-self:center;text-align:center}
+body.soh-music-mockup .music-track-thumb{width:50px;height:50px;display:block;border-radius:10px;overflow:hidden}
+body.soh-music-mockup .music-track-thumb img{width:100%;height:100%;object-fit:cover}
+body.soh-music-mockup .music-track-meta{min-width:0;text-decoration:none!important}
+body.soh-music-mockup .music-track-meta strong{display:block;font:700 clamp(12px,2.8vw,17px)/1.2 Georgia,serif!important;color:#0b3b32!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.soh-music-mockup .music-track-meta small{display:block;font-size:clamp(9px,2vw,12px);line-height:1.3;color:#6c7a8c;white-space:normal;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;margin-top:3px}
+body.soh-music-mockup .music-track-duration{font-size:11px;color:#667588}
+body.soh-music-mockup .music-track-play{display:grid;place-items:center;width:35px;height:35px;border-radius:50%;background:linear-gradient(135deg,#ffe38a,#f2b831);color:#123b30;text-decoration:none;font-size:15px;padding-left:2px}
+body.soh-music-mockup .music-track-more{position:relative;min-width:0}
+body.soh-music-mockup .music-track-more summary{list-style:none;display:grid;place-items:center;width:20px;height:35px;font-size:23px;color:#173d35;cursor:pointer}
+body.soh-music-mockup .music-track-more summary::-webkit-details-marker{display:none}
+body.soh-music-mockup .music-track-more>div{position:absolute;right:0;top:100%;z-index:10;width:147px;padding:5px;background:white;border-radius:10px;border:1px solid #e8e4dc;box-shadow:0 5px 16px rgba(0,0,0,.14)}
+body.soh-music-mockup .music-track-more>div a,body.soh-music-mockup .music-track-more>div button{width:100%;display:block;padding:9px 6px;border:0;background:none;color:#0c4536;text-align:left;font-size:12px;text-decoration:none;cursor:pointer}
+body.soh-music-mockup .music-catalogue{padding-top:6px!important;min-width:0!important}
+body.soh-music-mockup .music-catalogue .music-section-head>div>p{font-size:10px;color:#b88724;font-weight:800;letter-spacing:.13em;margin-bottom:3px}
+body.soh-music-mockup .music-catalogue #musicResults.sohapp-list{display:grid!important;gap:8px!important}
+body.soh-music-mockup .music-catalogue .sohapp-list-row{background:#fffdf9!important;color:#093e32!important;border:1px solid var(--music-rule)!important;box-shadow:none!important}
+body.soh-music-mockup .music-catalogue .sohapp-row-copy h3{color:#0c4133!important}
+body.soh-music-mockup .music-catalogue .sohapp-list-actions .sohapp-mini-btn{background:#f5f6f1;color:#074530;border:1px solid #e5e8df}
+body.soh-music-mockup .music-catalogue .sohapp-list-actions .sohapp-mini-btn.is-fav{background:#fff1c4}
+body.soh-music-mockup .music-catalogue .sohapp-count-badge{color:#a87b20!important;background:#fff!important;border:1px solid #ece4d2!important}
+body.soh-music-mockup .music-catalogue .sohapp-horizontal-rail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;overflow:visible!important}
+body.soh-music-mockup .music-platforms{margin-top:25px!important;padding:19px!important;border-radius:17px!important;background:#fff!important;color:#0b4435!important;border:1px solid #eee8de!important;box-shadow:none!important}
+body.soh-music-mockup .music-platforms>span{font-size:10px;color:#ba861a;font-weight:800;letter-spacing:.14em}
+body.soh-music-mockup .music-platforms h2{color:#0b4435;font:700 23px Georgia,serif;margin:6px 0}
+body.soh-music-mockup .music-platforms p{font-size:12px;color:#607368}
+body.soh-music-mockup .music-platforms a{background:#004c37!important;color:white!important}
+body.soh-music-mockup .music-bottom-nav{position:fixed!important;left:50%!important;bottom:0!important;transform:translateX(-50%)!important;width:min(760px,100%)!important;height:calc(72px + env(safe-area-inset-bottom))!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+ background:linear-gradient(120deg,#003b2d,#00553e)!important;border:0!important;box-shadow:0 -4px 14px rgba(0,45,31,.11)!important;
+ padding:6px 10px calc(6px + env(safe-area-inset-bottom))!important;z-index:1000!important}
+body.soh-music-mockup .music-bottom-nav a{display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;gap:5px!important;color:#b9d0c9!important;text-decoration:none!important;background:none!important;position:relative!important}
+body.soh-music-mockup .music-bottom-nav a svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+body.soh-music-mockup .music-bottom-nav a.active{color:#ffcb48!important}
+body.soh-music-mockup .music-bottom-nav a.active::before{display:none!important}
+body.soh-music-mockup .music-bottom-nav a b{font-size:11px;font-weight:650!important}
+body.soh-music-mockup .sohapp-state{border-color:#e8dfcf!important;background:#fffcf5!important;color:#0b3e32!important}
+body.soh-music-mockup .sohapp-state span{color:#64776c!important}
+@media(max-width:580px){
+ body.soh-music-mockup .music-topbar{height:98px!important;padding:17px 18px 15px!important}
+ body.soh-music-mockup .music-app-main{padding:16px 14px 105px!important}
+ body.soh-music-mockup .music-featured{padding:10px!important}
+ body.soh-music-mockup .music-featured-copy{padding-left:12px!important}
+ body.soh-music-mockup .music-featured-heart{right:10px;top:9px;font-size:26px!important}
+ body.soh-music-mockup .music-featured-play>span{width:35px;height:35px;font-size:13px}
+ body.soh-music-mockup .music-category-tabs{margin-bottom:21px!important}
+ body.soh-music-mockup .music-popular-list .music-popular-row{grid-template-columns:15px 43px minmax(0,1fr) auto 34px 15px!important;gap:5px!important;min-height:68px!important;padding:8px 6px!important}
+ body.soh-music-mockup .music-track-thumb{width:43px;height:43px}
+ body.soh-music-mockup .music-track-play{width:33px;height:33px}
+}
+@media(max-width:390px){
+ body.soh-music-mockup .music-heading-group h1{font-size:39px!important}
+ body.soh-music-mockup .music-heading-group p{font-size:9px!important;letter-spacing:.2em!important}
+ body.soh-music-mockup .music-featured-copy>span{font-size:9px!important;letter-spacing:.09em!important}
+ body.soh-music-mockup .music-featured-copy h2{font-size:27px!important}
+ body.soh-music-mockup .music-featured-artist{margin-bottom:8px!important;font-size:10px!important}
+ body.soh-music-mockup .music-featured-description{font-size:10px!important;margin-bottom:8px!important}
+ body.soh-music-mockup .music-category-tabs{gap:4px!important}
+ body.soh-music-mockup .music-category-tabs button{padding-inline:2px!important;gap:3px!important;font-size:10px!important}
+ body.soh-music-mockup .music-category-tabs button span{font-size:17px!important}
+ body.soh-music-mockup .music-track-duration{font-size:9px}
+}
+@media(max-width:340px){body.soh-music-mockup .music-featured-copy h2{font-size:24px!important}body.soh-music-mockup .music-featured-description{-webkit-line-clamp:2!important;line-clamp:2!important}body.soh-music-mockup .music-track-duration{display:none}}
+@media(prefers-reduced-motion:reduce){body.soh-music-mockup *{scroll-behavior:auto!important}}
+
+/* Landscape-style featured song carousel, adapted from music.html.
+   The mockup card stays in place; only its contents slide. */
+body.soh-music-mockup .music-featured{padding-bottom:41px!important;touch-action:pan-y}
+body.soh-music-mockup .music-slide-title-link{text-decoration:none;color:inherit!important}
+body.soh-music-mockup .music-slide-title-link:hover{text-decoration:underline;text-decoration-color:#ffd25a}
+body.soh-music-mockup .music-slider-controls{
+ position:absolute;z-index:5;bottom:9px;right:12px;left:12px;display:flex;align-items:center;justify-content:flex-end;gap:8px;
+}
+body.soh-music-mockup .music-slider-dots{display:flex;align-items:center;gap:7px;max-width:45%;overflow-x:auto;scrollbar-width:none;padding:4px 0}
+body.soh-music-mockup .music-slider-dot{flex:none;display:block!important;width:9px;height:9px;border-radius:50%;background:#bdc9be!important;border:0!important;padding:0!important;cursor:pointer;opacity:.88}
+body.soh-music-mockup .music-slider-dot.active{background:#ffcd52!important;opacity:1;width:11px;height:11px}
+body.soh-music-mockup .music-slider-arrow,
+body.soh-music-mockup .music-slider-pause{display:grid;place-items:center;width:25px;height:25px;min-width:25px;border-radius:50%;border:1px solid #ffffff5c!important;background:#003829aa!important;color:#fff!important;cursor:pointer;padding:0!important;line-height:1}
+body.soh-music-mockup .music-slider-arrow{font-size:22px!important}
+body.soh-music-mockup .music-slider-pause{font-size:11px!important}
+body.soh-music-mockup .music-featured-heart{z-index:6}
+@media(max-width:430px){
+ body.soh-music-mockup .music-featured{padding-bottom:38px!important}
+ body.soh-music-mockup .music-slider-controls{bottom:7px;right:9px;left:9px;gap:5px}
+ body.soh-music-mockup .music-slider-dots{max-width:40%;gap:5px}
+ body.soh-music-mockup .music-slider-arrow,body.soh-music-mockup .music-slider-pause{width:23px;height:23px;min-width:23px}
+}
+@media(prefers-reduced-motion:reduce){
+ body.soh-music-mockup .music-featured *{transition:none!important;animation:none!important}
+}
+
+body.soh-music-mockup .music-slider-counter{font-size:10px;font-weight:700;color:#f4e3ad;font-variant-numeric:tabular-nums}
+
+
+/* ============================================================================
+   MUSIC LAYOUT FIX — October 2026
+   The original app-music-v2.css applies aspect-ratio:1 to EVERY direct div inside
+   .sohapp-mini-song-card. Our song cards contain both an art div AND a copy div.
+   The second div accidentally became a giant empty square. Limit the square to
+   the artwork and let the title / actions use their natural height instead.
+   ============================================================================ */
+body.soh-music-mockup #newReleaseSongs .music-release-card{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  width:100%!important;min-width:0!important;height:auto!important;
+  border:0!important;background:transparent!important;box-shadow:none!important;
+  border-radius:0!important;text-decoration:none!important;
+}
+body.soh-music-mockup #newReleaseSongs .music-release-card > .music-release-art{
+  display:block!important;position:relative!important;aspect-ratio:1 / 1!important;
+  height:auto!important;width:100%!important;margin:0!important;min-height:0!important;
+  padding:0!important;overflow:hidden!important;border-radius:14px!important;
+  background:#0d432f!important;border:0!important;box-shadow:none!important;
+}
+body.soh-music-mockup #newReleaseSongs .music-release-card > .music-release-art > img{
+  display:block!important;width:100%!important;height:100%!important;
+  aspect-ratio:1 / 1!important;object-fit:cover!important;
+}
+body.soh-music-mockup #newReleaseSongs .music-release-card > .music-release-copy{
+  display:flex!important;flex-direction:row!important;align-items:flex-start!important;
+  justify-content:space-between!important;gap:6px!important;
+  width:100%!important;height:auto!important;aspect-ratio:auto!important;
+  min-height:0!important;max-height:none!important;
+  margin:8px 0 0!important;padding:0!important;
+  position:static!important;overflow:visible!important;
+  border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;
+}
+body.soh-music-mockup #newReleaseSongs .music-release-card .music-release-copy > strong{
+  flex:1 1 auto!important;min-width:0!important;max-width:none!important;
+  margin:0!important;padding:0!important;
+  font:700 clamp(13px,2.7vw,17px)/1.2 Georgia,serif!important;
+  color:#073d31!important;white-space:normal!important;overflow-wrap:break-word!important;
+}
+body.soh-music-mockup #newReleaseSongs .music-release-card .music-release-copy > .music-release-menu{
+  position:static!important;display:inline-block!important;
+  width:auto!important;height:auto!important;min-width:0!important;
+  margin:0!important;padding:0 1px!important;
+  background:none!important;border:0!important;border-radius:0!important;
+  color:#1d4a40!important;font-size:21px!important;line-height:1!important;
+  flex:0 0 auto!important;
+}
+body.soh-music-mockup #newReleaseSongs .music-release-card > small{
+  display:-webkit-box!important;-webkit-box-orient:vertical!important;
+  -webkit-line-clamp:2!important;line-clamp:2!important;
+  width:100%!important;margin:3px 0 0!important;padding:0!important;
+  line-height:1.35!important;white-space:normal!important;min-height:2.7em!important;
+  color:#627482!important;font-size:clamp(10px,2.2vw,12px)!important;
+  overflow:hidden!important;text-overflow:ellipsis!important;
+}
+/* The mockup uses three even release cards with a horizontal swipe for more. */
+body.soh-music-mockup #newReleaseSongs.music-release-rail{
+  display:grid!important;grid-auto-flow:column!important;
+  grid-template-columns:none!important;
+  grid-auto-columns:calc((100% - 18px) / 3)!important;
+  align-items:start!important;gap:9px!important;overflow-x:auto!important;
+  overflow-y:hidden!important;padding:0 0 9px!important;
+}
+body.soh-music-mockup #newReleaseSongs.music-release-rail.is-expanded{
+  display:grid!important;grid-auto-flow:row!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  grid-auto-columns:auto!important;overflow-x:hidden!important;
+  overflow-y:visible!important;align-items:start!important;
+}
+/* Make the four album cards truly equal sized; old implicit grid columns caused
+   narrow, tall cards next to wide, short ones on desktop. */
+body.soh-music-mockup #musicResults.sohapp-album-scroll{
+  display:grid!important;grid-auto-flow:row!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  grid-auto-columns:auto!important;align-items:stretch!important;
+  gap:12px!important;width:100%!important;
+  min-width:0!important;overflow:visible!important;
+  padding:2px 0 8px!important;
+}
+body.soh-music-mockup #musicResults.sohapp-album-scroll > .sohapp-album-card{
+  display:flex!important;flex-direction:column!important;align-self:stretch!important;
+  min-width:0!important;width:100%!important;height:100%!important;
+  overflow:hidden!important;border:1px solid #eae7df!important;border-radius:16px!important;
+  background:#fff!important;box-shadow:0 6px 14px rgba(10,53,39,.055)!important;
+  text-decoration:none!important;
+}
+body.soh-music-mockup #musicResults.sohapp-album-scroll > .sohapp-album-card > img{
+  display:block!important;width:100%!important;height:auto!important;
+  aspect-ratio:1 / 1!important;object-fit:cover!important;
+  flex:0 0 auto!important;margin:0!important;
+}
+body.soh-music-mockup #musicResults.sohapp-album-scroll > .sohapp-album-card > div{
+  flex:1 1 auto!important;display:block!important;padding:10px!important;
+  margin:0!important;min-width:0!important;min-height:80px!important;
+  background:#fff!important;
+}
+body.soh-music-mockup #musicResults.sohapp-album-scroll .sohapp-album-card strong{
+  display:block!important;font:700 14px/1.22 Georgia,serif!important;
+  color:#063e31!important;margin:0 0 5px!important;
+  white-space:normal!important;overflow-wrap:anywhere!important;
+}
+body.soh-music-mockup #musicResults.sohapp-album-scroll .sohapp-album-card small{
+  display:-webkit-box!important;-webkit-box-orient:vertical!important;
+  -webkit-line-clamp:3!important;line-clamp:3!important;
+  margin:0!important;font-size:11px!important;line-height:1.35!important;
+  color:#61746b!important;white-space:normal!important;
+  overflow:hidden!important;text-overflow:ellipsis!important;
+}
+/* Keep all four albums on one row on desktop, but two comfortably sized columns
+   on narrow Android devices. */
+@media(max-width:620px){
+  body.soh-music-mockup #musicResults.sohapp-album-scroll{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;
+  }
+  body.soh-music-mockup #musicResults.sohapp-album-scroll > .sohapp-album-card > div{
+    min-height:64px!important;padding:10px!important;
+  }
+}
+@media(max-width:360px){
+  body.soh-music-mockup #newReleaseSongs.music-release-rail{
+    grid-auto-columns:calc((100% - 9px) / 2)!important;
+  }
+  body.soh-music-mockup #newReleaseSongs.music-release-rail.is-expanded{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+}

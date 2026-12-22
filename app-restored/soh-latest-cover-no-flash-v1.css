@@ -1,0 +1,38 @@
+/* SOH latest-cover no-flash v1: only the Home page's Our Latest Release artwork. */
+body.sohapp-body[data-app-page="home"] #sohappFeaturedArtLink {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(110deg, #e5eee9 12%, #f6faf7 28%, #e5eee9 48%);
+  background-size: 240% 100%;
+}
+body.sohapp-body[data-app-page="home"] #sohappFeaturedArt {
+  opacity: 0 !important;
+  transition: opacity .18s ease;
+}
+body.sohapp-body[data-app-page="home"] #sohappFeaturedArtLink.soh-thumb-ready #sohappFeaturedArt {
+  opacity: 1 !important;
+}
+body.sohapp-body[data-app-page="home"] #sohappFeaturedArtLink:not(.soh-thumb-ready)::before {
+  content: attr(data-cover-message);
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  color: #426153;
+  text-align: center;
+  font: 600 13px/1.35 system-ui, sans-serif;
+  animation: sohCoverShimmer 2.3s ease-in-out infinite;
+  pointer-events: none;
+}
+body.sohapp-body[data-app-page="home"] #sohappFeaturedArtLink:not(.soh-thumb-ready) #sohappFeaturedPlaySymbol,
+body.sohapp-body[data-app-page="home"] #sohappFeaturedArtLink:not(.soh-thumb-ready) #sohappFeaturedDuration {
+  visibility: hidden !important;
+}
+@keyframes sohCoverShimmer { 0%, 100% { opacity: .66; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  body.sohapp-body[data-app-page="home"] #sohappFeaturedArtLink::before { animation: none !important; }
+  body.sohapp-body[data-app-page="home"] #sohappFeaturedArt { transition: none !important; }
+}

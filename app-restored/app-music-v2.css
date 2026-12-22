@@ -1,0 +1,655 @@
+/* Spring of Hope Choir app — Music experience v2. App-only styles. */
+
+.sohapp-count-badge{min-width:30px;height:30px;padding:0 9px;border-radius:999px;display:grid;place-items:center;background:rgba(255,255,255,.09);border:1px solid var(--line);font-size:11px;font-weight:900;color:var(--gold)}
+
+.sohapp-music-hero{display:grid;grid-template-columns:112px 1fr;gap:17px;align-items:center;padding:14px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(125deg,rgba(242,189,69,.15),rgba(255,255,255,.055));box-shadow:var(--shadow)}
+
+.sohapp-music-hero-art{display:block;aspect-ratio:1;border-radius:17px;overflow:hidden;background:#0a4937}.sohapp-music-hero-art img{width:100%;height:100%;object-fit:cover}.sohapp-music-hero>div>span{color:var(--gold);font-size:9px;font-weight:900;letter-spacing:.16em}.sohapp-music-hero h2{margin:5px 0 5px;font-size:27px;line-height:1}.sohapp-music-hero p{margin:0;color:var(--muted);font-size:11px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.sohapp-music-hero-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.sohapp-music-hero-actions a{padding:8px 11px;border-radius:999px;text-decoration:none;background:var(--gold);color:#17382e;font-size:10px;font-weight:900}.sohapp-music-hero-actions a+ a{background:rgba(255,255,255,.08);color:#fff;border:1px solid var(--line)}
+
+.sohapp-music-search{position:sticky;top:72px;z-index:30;padding:5px 0;background:linear-gradient(to bottom,rgba(3,52,40,.96),rgba(3,52,40,.78),transparent)}
+
+.sohapp-mini-song-card{display:block;text-decoration:none;min-width:0}.sohapp-mini-song-card>div{position:relative;aspect-ratio:1;border-radius:16px;overflow:hidden;background:#0a4937}.sohapp-mini-song-card img{width:100%;height:100%;object-fit:cover}.sohapp-mini-song-card>div span{position:absolute;right:8px;bottom:8px;width:35px;height:35px;border-radius:50%;display:grid;place-items:center;background:rgba(1,40,31,.9)}.sohapp-mini-song-card strong{display:block;margin-top:7px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sohapp-mini-song-card small{display:block;color:var(--muted);font-size:10px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.sohapp-music-row .sohapp-row-cover{display:block}.sohapp-row-copy{text-decoration:none;min-width:0}.sohapp-row-copy span{display:block;color:#8eb7a7;font-size:9px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sohapp-mini-btn.is-fav{background:var(--gold);color:#17382e}
+
+.sohapp-album-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.sohapp-album-card{display:block;text-decoration:none;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:rgba(255,255,255,.055)}.sohapp-album-card img{width:100%;aspect-ratio:1;object-fit:cover;display:block}.sohapp-album-card>div{padding:12px}.sohapp-album-card strong{display:block;font-size:14px}.sohapp-album-card small{display:block;color:var(--muted);font-size:10px;line-height:1.45;margin-top:4px}
+
+.sohapp-social-promo{padding:20px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(135deg,rgba(255,255,255,.075),rgba(242,189,69,.08))}.sohapp-social-promo>div:first-child>span{color:var(--gold);font-size:9px;font-weight:900;letter-spacing:.16em}.sohapp-social-promo h2{font-size:19px;margin:5px 0}.sohapp-social-promo p{margin:0;color:var(--muted);font-size:11px;line-height:1.5}.sohapp-social-promo-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.sohapp-social-promo-actions a{padding:9px 13px;border-radius:999px;background:var(--gold);color:#17382e;text-decoration:none;font-size:11px;font-weight:900}
+
+.sohapp-album-hero{display:grid;grid-template-columns:130px 1fr;gap:19px;align-items:center;padding:18px;border-radius:24px;background:linear-gradient(130deg,rgba(242,189,69,.16),rgba(255,255,255,.05));border:1px solid var(--line)}.sohapp-album-hero>img{width:130px;aspect-ratio:1;border-radius:19px;object-fit:cover}.sohapp-album-hero span{font-size:9px;color:var(--gold);font-weight:900;letter-spacing:.13em}.sohapp-album-hero h1{margin:6px 0;font-size:30px;line-height:1}.sohapp-album-hero p{margin:0;color:var(--muted);font-size:11px;line-height:1.55}.sohapp-album-hero a{display:inline-block;margin-top:12px;padding:9px 13px;border-radius:999px;background:var(--gold);color:#17382e;text-decoration:none;font-size:11px;font-weight:900}
+
+.sohapp-track-list{display:grid;gap:8px}.sohapp-track-row{display:grid;grid-template-columns:34px 52px 1fr 28px;gap:9px;align-items:center;padding:9px 10px;border:1px solid var(--line);border-radius:15px;text-decoration:none;background:rgba(255,255,255,.045)}.sohapp-track-no{font-size:10px;color:#8eb7a7;font-weight:800}.sohapp-track-row img{width:52px;height:52px;border-radius:10px;object-fit:cover}.sohapp-track-row strong{display:block;font-size:13px}.sohapp-track-row small{display:block;color:var(--muted);font-size:9px;margin-top:3px}.sohapp-track-row>b{color:var(--gold);font-size:14px}
+
+.sohapp-song-detail-hero{display:grid;grid-template-columns:minmax(130px,42%) 1fr;gap:18px;align-items:center}.sohapp-song-detail-art{position:relative;aspect-ratio:1;border-radius:23px;overflow:hidden;background:#0a4937;box-shadow:var(--shadow)}.sohapp-song-detail-art img{width:100%;height:100%;object-fit:cover}.sohapp-song-detail-art button{position:absolute;right:12px;bottom:12px;width:48px;height:48px;border:0;border-radius:50%;background:var(--gold);color:#17382e;font-size:18px;font-weight:900;box-shadow:0 8px 22px rgba(0,0,0,.28)}.sohapp-song-detail-copy h1{font-size:clamp(31px,8vw,48px);line-height:.96;margin:7px 0 8px;letter-spacing:-.04em}.sohapp-song-detail-copy>p{margin:0;color:#e4f1eb;font-size:12px}.sohapp-song-description{margin-top:9px!important;color:var(--muted)!important;line-height:1.5!important}
+
+.sohapp-video-box{aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#011e17;border:1px solid var(--line)}.sohapp-video-box iframe{width:100%;height:100%;border:0}.sohapp-video-poster{width:100%;height:100%;border:0;background-position:center;background-size:cover;color:#fff;display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;cursor:pointer}.sohapp-video-poster span{width:58px;height:58px;border-radius:50%;background:var(--gold);color:#17382e;display:grid;place-items:center;font-size:22px}.sohapp-video-poster b{font-size:13px;text-shadow:0 2px 10px #000}
+
+.sohapp-audio-box{padding:15px;border-radius:17px;border:1px solid var(--line);background:rgba(255,255,255,.055)}.sohapp-audio-box audio{width:100%}.sohapp-listen-external{display:block;text-decoration:none;padding:12px;border-radius:13px;background:var(--gold);color:#17382e;font-weight:900;text-align:center;font-size:12px}
+
+.sohapp-song-actions-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.sohapp-song-actions-grid button,.sohapp-song-actions-grid a{min-height:76px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.06);color:#fff;text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font:inherit;cursor:pointer}.sohapp-song-actions-grid b{font-size:22px}.sohapp-song-actions-grid span{font-size:9px;font-weight:800}.sohapp-song-actions-grid .active{background:rgba(242,189,69,.18);border-color:rgba(242,189,69,.55);color:var(--gold)}
+
+.sohapp-stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.sohapp-stat-grid>div{padding:12px 7px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.12);text-align:center}.sohapp-stat-grid b{display:block;font-size:17px;color:var(--gold)}.sohapp-stat-grid span{display:block;margin-top:3px;color:var(--muted);font-size:8px;text-transform:uppercase;letter-spacing:.05em}
+
+.sohapp-text-link{border:0;background:transparent;color:var(--gold);font:inherit;font-size:11px;font-weight:900;cursor:pointer}.sohapp-lyrics{padding:17px;border-radius:17px;border:1px solid var(--line);background:rgba(255,255,255,.05)}.sohapp-lyrics pre{margin:0;white-space:pre-wrap;font:400 13px/1.75 Georgia,serif;color:#f5fbf8}
+
+.sohapp-comment-form{display:grid;gap:8px;margin-bottom:13px}.sohapp-comment-form input,.sohapp-comment-form textarea{width:100%;border:1px solid var(--line);background:rgba(0,0,0,.15);color:#fff;border-radius:13px;padding:11px 12px;font:inherit;outline:none}.sohapp-comment-form textarea{min-height:85px;resize:vertical}.sohapp-comment-form button{border:0;border-radius:13px;padding:11px;background:var(--gold);color:#17382e;font-weight:900}.sohapp-comments-list{display:grid;gap:9px}.sohapp-comments-list article{padding:12px 13px;border-radius:15px;border:1px solid var(--line);background:rgba(255,255,255,.045)}.sohapp-comments-list article>div{display:flex;justify-content:space-between;gap:12px}.sohapp-comments-list strong{font-size:12px}.sohapp-comments-list small{font-size:8px;color:var(--muted)}.sohapp-comments-list p{margin:7px 0 0;font-size:11px;line-height:1.55;color:#e3eee9}.sohapp-report-btn{width:100%;border:1px solid rgba(255,255,255,.16);background:transparent;color:#b9cdc5;border-radius:14px;padding:11px;font-size:10px;cursor:pointer}
+
+@media(min-width:760px){.sohapp-album-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.sohapp-music-hero{grid-template-columns:180px 1fr;padding:20px}.sohapp-music-hero h2{font-size:38px}.sohapp-album-hero{grid-template-columns:210px 1fr}.sohapp-album-hero>img{width:210px}.sohapp-song-detail-hero{grid-template-columns:280px 1fr}.sohapp-song-actions-grid{grid-template-columns:repeat(6,1fr)}.sohapp-stat-grid{grid-template-columns:repeat(6,1fr)}}
+
+@media(max-width:430px){.sohapp-song-detail-hero{grid-template-columns:44% 1fr}.sohapp-song-detail-copy h1{font-size:31px}.sohapp-music-hero{grid-template-columns:100px 1fr}.sohapp-music-hero h2{font-size:23px}.sohapp-album-hero{grid-template-columns:105px 1fr}.sohapp-album-hero>img{width:105px}.sohapp-album-hero h1{font-size:25px}}
+
+
+
+/* --------------------------------------------------------------------------
+
+   V5 MUSIC + SONG LIGHT THEME AND MOBILE STABILITY
+
+   -------------------------------------------------------------------------- */
+
+.sohapp-count-badge{background:#fff;border-color:var(--app-border,#dce6e1);color:#a97817;box-shadow:0 4px 12px rgba(16,55,43,.04)}
+
+.sohapp-music-hero,.sohapp-album-hero{
+
+  background:#fff;
+
+  border-color:var(--app-border,#dce6e1);
+
+  box-shadow:var(--app-shadow,0 10px 28px rgba(16,55,43,.08));
+
+}
+
+.sohapp-music-hero>div>span,.sohapp-album-hero span{color:#a97817}
+
+.sohapp-music-hero h2,.sohapp-album-hero h1{color:var(--app-green,#073f31)}
+
+.sohapp-music-hero p,.sohapp-album-hero p{color:var(--app-muted,#667b73)}
+
+.sohapp-music-hero-actions a{background:var(--app-green,#073f31);color:#fff}
+
+.sohapp-music-hero-actions a+a{background:#f3f7f5;color:var(--app-green,#073f31);border:1px solid var(--app-border,#dce6e1)}
+
+.sohapp-music-search{background:linear-gradient(to bottom,rgba(244,247,245,.98),rgba(244,247,245,.92),transparent)}
+
+.sohapp-mini-song-card strong,.sohapp-row-copy{color:var(--app-ink,#17382e)}
+
+.sohapp-mini-song-card small,.sohapp-row-copy span{color:var(--app-muted,#667b73)}
+
+.sohapp-mini-song-card>div,.sohapp-music-hero-art{background:#eef3f0;border:1px solid var(--app-border,#dce6e1);box-shadow:var(--app-shadow,0 10px 28px rgba(16,55,43,.08))}
+
+.sohapp-mini-song-card>div span{background:rgba(7,63,49,.92);color:#fff}
+
+.sohapp-mini-btn.is-fav{background:#fff3ca;color:var(--app-green,#073f31);border-color:#ebd99a}
+
+.sohapp-album-card{
+
+  background:#fff;
+
+  border-color:var(--app-border,#dce6e1);
+
+  box-shadow:var(--app-shadow,0 10px 28px rgba(16,55,43,.08));
+
+  color:var(--app-ink,#17382e);
+
+}
+
+.sohapp-album-card small{color:var(--app-muted,#667b73)}
+
+.sohapp-social-promo{
+
+  background:#fff;
+
+  border-color:var(--app-border,#dce6e1);
+
+  box-shadow:var(--app-shadow,0 10px 28px rgba(16,55,43,.08));
+
+  color:var(--app-ink,#17382e);
+
+}
+
+.sohapp-social-promo>div:first-child>span{color:#a97817}.sohapp-social-promo p{color:var(--app-muted,#667b73)}
+
+.sohapp-social-promo-actions a{background:var(--app-green,#073f31);color:#fff}
+
+.sohapp-track-row{
+
+  background:#fff;
+
+  border-color:var(--app-border,#dce6e1);
+
+  box-shadow:0 6px 18px rgba(16,55,43,.05);
+
+  color:var(--app-ink,#17382e);
+
+}
+
+.sohapp-track-no{color:#81958d}.sohapp-track-row small{color:var(--app-muted,#667b73)}.sohapp-track-row>b{color:#a97817}
+
+
+
+/* Song page */
+
+.sohapp-song-detail-hero{
+
+  background:#fff;
+
+  border:1px solid var(--app-border,#dce6e1);
+
+  border-radius:24px;
+
+  padding:16px;
+
+  box-shadow:var(--app-shadow,0 10px 28px rgba(16,55,43,.08));
+
+}
+
+.sohapp-song-detail-art{background:#eef3f0;box-shadow:none;border:1px solid var(--app-border,#dce6e1)}
+
+.sohapp-song-detail-copy h1{color:var(--app-green,#073f31);overflow-wrap:anywhere;word-break:normal}
+
+.sohapp-song-detail-copy>p{color:#49645a}.sohapp-song-description{color:var(--app-muted,#667b73)!important}
+
+.sohapp-song-detail-art button{background:#fff3ca;color:var(--app-green,#073f31);box-shadow:0 7px 20px rgba(7,63,49,.12)}
+
+.sohapp-video-box{background:#000;border-color:#d5dfda;box-shadow:0 10px 28px rgba(16,55,43,.09)}
+
+.sohapp-video-autoplay-note{margin:8px 2px 0;color:#6b7e77;font-size:10px;line-height:1.45}
+
+.sohapp-audio-box,.sohapp-lyrics,.sohapp-comments-list article{
+
+  background:#fff;
+
+  border-color:var(--app-border,#dce6e1);
+
+  box-shadow:0 6px 18px rgba(16,55,43,.05);
+
+}
+
+.sohapp-listen-external{background:var(--app-green,#073f31);color:#fff}
+
+.sohapp-song-actions-grid button,.sohapp-song-actions-grid a{
+
+  background:#fff;
+
+  color:var(--app-green,#073f31);
+
+  border-color:var(--app-border,#dce6e1);
+
+  box-shadow:0 5px 16px rgba(16,55,43,.045);
+
+}
+
+.sohapp-song-actions-grid .active{background:#fff6dc;border-color:#e9ce75;color:#8a6614}
+
+.sohapp-stat-grid>div{background:#fff;border-color:var(--app-border,#dce6e1);box-shadow:0 5px 16px rgba(16,55,43,.04)}
+
+.sohapp-stat-grid b{color:var(--app-green,#073f31)}.sohapp-stat-grid span{color:var(--app-muted,#667b73)}
+
+.sohapp-text-link{color:#9b7115}
+
+.sohapp-lyrics pre{color:#273c35}
+
+.sohapp-comment-form input,.sohapp-comment-form textarea{
+
+  background:#fff;
+
+  color:var(--app-ink,#17382e);
+
+  border-color:var(--app-border,#dce6e1);
+
+}
+
+.sohapp-comment-form input::placeholder,.sohapp-comment-form textarea::placeholder{color:#91a39c}
+
+.sohapp-comment-form button{background:var(--app-green,#073f31);color:#fff}
+
+.sohapp-comments-list strong{color:var(--app-green,#073f31)}.sohapp-comments-list small{color:#7f928a}.sohapp-comments-list p{color:#445d54}
+
+.sohapp-report-btn{border-color:var(--app-border,#dce6e1);background:#fff;color:#6f827b}
+
+
+
+/* Phone layout: stack the song artwork and metadata. This prevents long song
+
+   names, descriptions and action buttons from being squeezed into a narrow
+
+   second column. */
+
+@media(max-width:640px){
+
+  .sohapp-song-detail-hero{grid-template-columns:1fr;gap:14px;padding:13px}
+
+  .sohapp-song-detail-art{width:min(100%,360px);margin:0 auto;border-radius:20px}
+
+  .sohapp-song-detail-copy{text-align:left;min-width:0}
+
+  .sohapp-song-detail-copy h1{font-size:clamp(29px,10vw,40px);line-height:1.02;margin:7px 0 8px}
+
+  .sohapp-song-description{font-size:12px!important}
+
+  .sohapp-song-actions-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+
+  .sohapp-song-actions-grid button,.sohapp-song-actions-grid a{min-height:70px}
+
+  .sohapp-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+
+  .sohapp-video-box{border-radius:14px}
+
+  .sohapp-comments-list article>div{align-items:flex-start;flex-direction:column;gap:3px}
+
+  .sohapp-album-hero{grid-template-columns:92px minmax(0,1fr);gap:13px;padding:13px}
+
+  .sohapp-album-hero>img{width:92px;border-radius:15px}
+
+  .sohapp-album-hero h1{font-size:24px;overflow-wrap:anywhere}
+
+}
+
+@media(max-width:380px){
+
+  .sohapp-song-actions-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+  .sohapp-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+  .sohapp-song-detail-copy h1{font-size:29px}
+
+}
+
+
+
+
+
+/* ==========================================================================
+
+   V6 MUSIC FUNCTIONAL POLISH
+
+   - Popular Now displays genuine view counts
+
+   - New Releases is a dynamic horizontal collection, not an album
+
+   - All app song pages use one stable responsive layout
+
+   ========================================================================== */
+
+
+
+.sohapp-song-card-stat{
+
+  display:block;
+
+  margin-top:5px;
+
+  color:#8a6b1e;
+
+  font-size:10px;
+
+  line-height:1.25;
+
+  font-weight:850;
+
+}
+
+
+
+.sohapp-release-badge{
+
+  position:absolute;
+
+  top:8px;
+
+  left:8px;
+
+  z-index:3;
+
+  padding:5px 8px;
+
+  border-radius:999px;
+
+  background:#f2bd45;
+
+  color:#17382e;
+
+  border:1px solid rgba(255,255,255,.55);
+
+  box-shadow:0 5px 14px rgba(0,0,0,.15);
+
+  font-size:8px;
+
+  line-height:1;
+
+  font-style:normal;
+
+  font-weight:950;
+
+  letter-spacing:.05em;
+
+}
+
+
+
+.sohapp-release-badge.coming{
+
+  background:#073f31;
+
+  color:#fff;
+
+}
+
+
+
+.sohapp-mini-song-card.is-coming{
+
+  cursor:default;
+
+}
+
+
+
+.sohapp-mini-song-card.is-coming>div img{
+
+  filter:saturate(.82) brightness(.88);
+
+}
+
+
+
+.sohapp-coming-icon{
+
+  background:rgba(7,63,49,.94)!important;
+
+}
+
+
+
+.sohapp-coming-copy{
+
+  display:inline-flex;
+
+  width:max-content;
+
+  margin-top:5px;
+
+  padding:4px 7px;
+
+  border-radius:999px;
+
+  background:#eef6f2;
+
+  color:#073f31;
+
+  font-size:9px;
+
+  line-height:1;
+
+  font-weight:900;
+
+}
+
+
+
+#popularSection .sohapp-mini-song-card,
+
+#newReleasesSection .sohapp-mini-song-card{
+
+  min-width:0;
+
+}
+
+
+
+/* Force every song detail page — Abadde Yesu, Jehovah, Breaking Limits,
+
+   Seasons and future albums — through the same phone layout. */
+
+@media(max-width:640px){
+
+  .sohapp-song-detail-hero{
+
+    display:grid!important;
+
+    grid-template-columns:1fr!important;
+
+    gap:14px!important;
+
+    align-items:stretch!important;
+
+    padding:13px!important;
+
+  }
+
+
+
+  .sohapp-song-detail-art{
+
+    width:min(100%,360px)!important;
+
+    margin:0 auto!important;
+
+    aspect-ratio:1/1!important;
+
+  }
+
+
+
+  .sohapp-song-detail-copy{
+
+    width:100%!important;
+
+    min-width:0!important;
+
+    text-align:left!important;
+
+  }
+
+
+
+  .sohapp-song-detail-copy h1{
+
+    font-size:clamp(29px,10vw,40px)!important;
+
+    line-height:1.02!important;
+
+    overflow-wrap:anywhere!important;
+
+  }
+
+
+
+  .sohapp-video-box{
+
+    width:100%!important;
+
+    aspect-ratio:16/9!important;
+
+  }
+
+
+
+  .sohapp-song-actions-grid{
+
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+
+  }
+
+
+
+  .sohapp-stat-grid{
+
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+
+  }
+
+}
+
+
+/* ==========================================================================
+   V7 TAB + HORIZONTAL COLLECTION BEHAVIOUR
+   ========================================================================== */
+
+/* Albums and Videos use the same left/right swipe experience as New Releases
+   and Popular Now. */
+.sohapp-horizontal-rail{
+  display:grid;
+  grid-auto-flow:column;
+  grid-auto-columns:min(44vw,220px);
+  gap:13px;
+  overflow-x:auto;
+  overflow-y:hidden;
+  padding:2px 1px 10px;
+  scroll-snap-type:x proximity;
+  overscroll-behavior-inline:contain;
+  scrollbar-width:none;
+}
+
+.sohapp-horizontal-rail::-webkit-scrollbar{
+  display:none;
+}
+
+.sohapp-horizontal-rail>.sohapp-scroll-card{
+  scroll-snap-align:start;
+  min-width:0;
+}
+
+/* Album cards remain compact while scrolling. */
+.sohapp-album-scroll .sohapp-album-card{
+  width:100%;
+  min-width:0;
+}
+
+.sohapp-album-scroll .sohapp-album-card img{
+  width:100%;
+  aspect-ratio:1/1;
+  object-fit:cover;
+}
+
+/* Video cards share the same size/rhythm as the discovery rails. */
+.sohapp-video-scroll .sohapp-mini-song-card{
+  width:100%;
+  min-width:0;
+}
+
+.sohapp-release-badge.video{
+  background:#ffffff;
+  color:#073f31;
+}
+
+/* Non-Songs tabs should focus on their own content only. */
+#newReleasesSection[hidden],
+#popularSection[hidden]{
+  display:none!important;
+}
+
+#musicResultsSection{
+  scroll-margin-top:150px;
+}
+
+@media(min-width:760px){
+  .sohapp-horizontal-rail{
+    grid-auto-columns:220px;
+    overflow-x:auto;
+  }
+}
+
+@media(max-width:430px){
+  .sohapp-horizontal-rail{
+    grid-auto-columns:46vw;
+  }
+}
+
+/* ==========================================================================
+   V9 SONG-PAGE-ONLY WIDTH CONTAINMENT
+   IMPORTANT: scoped to #songMain so the Music page keeps horizontal rails,
+   tabs and normal app layout.
+   ========================================================================== */
+
+#songMain,
+#songMain #songContent{
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  overflow-x:hidden;
+}
+
+#songMain .sohapp-song-detail-hero,
+#songMain .sohapp-song-detail-art,
+#songMain .sohapp-song-detail-copy,
+#songMain #videoSection,
+#songMain #audioSection,
+#songMain #commentsSection,
+#songMain #moreSongs,
+#songMain .sohapp-song-actions-grid,
+#songMain .sohapp-stat-grid{
+  min-width:0;
+  max-width:100%;
+}
+
+#songMain .sohapp-song-detail-art img{
+  display:block;
+  width:100%!important;
+  max-width:100%!important;
+  height:100%!important;
+  min-width:0!important;
+  object-fit:cover!important;
+}
+
+#songMain .sohapp-video-box{
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  overflow:hidden!important;
+}
+
+#songMain .sohapp-video-box iframe{
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  height:100%!important;
+}
+
+#songMain .sohapp-audio-box,
+#songMain .sohapp-audio-box audio{
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+}
+
+@media(max-width:640px){
+  #songMain .sohapp-song-detail-hero{
+    width:100%!important;
+    max-width:100%!important;
+    min-width:0!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    overflow:hidden!important;
+  }
+
+  #songMain .sohapp-song-detail-art{
+    width:100%!important;
+    max-width:360px!important;
+    min-width:0!important;
+    justify-self:center!important;
+    margin-inline:auto!important;
+    overflow:hidden!important;
+  }
+
+  #songMain .sohapp-song-detail-copy{
+    width:100%!important;
+    max-width:100%!important;
+    min-width:0!important;
+    overflow:hidden!important;
+  }
+
+  #songMain .sohapp-song-detail-copy h1,
+  #songMain .sohapp-song-detail-copy p{
+    max-width:100%!important;
+    overflow-wrap:anywhere!important;
+  }
+
+  #songMain #videoSection,
+  #songMain #audioSection,
+  #songMain #commentsSection{
+    width:100%!important;
+    max-width:100%!important;
+    min-width:0!important;
+    overflow:hidden!important;
+  }
+}

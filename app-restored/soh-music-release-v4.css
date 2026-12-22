@@ -1,0 +1,34 @@
+/* Isolated to the Music page: other pages and five-button bottom menu unchanged. */
+body.soh-music-mockup .music-category-tabs{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+body.soh-music-mockup.soh-music-coming-open #newReleasesSection,
+body.soh-music-mockup.soh-music-coming-open #popularSection,
+body.soh-music-mockup.soh-music-coming-open #musicResultsSection{display:none!important}
+body.soh-music-mockup.soh-music-coming-open #sohComingSoonSection{display:block!important}
+body.soh-music-mockup #sohComingSoonSection[hidden]{display:none!important}
+body.soh-music-mockup #sohComingSoonGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+body.soh-music-mockup #sohComingSoonGrid .music-release-card{display:block;min-width:0;background:#fff;border:1px solid #eae6dd;border-radius:17px;padding:10px}
+body.soh-music-mockup #sohComingSoonGrid .music-release-art{position:relative;overflow:hidden;border-radius:12px;aspect-ratio:1.25;background:#eaf1ec}
+body.soh-music-mockup #sohComingSoonGrid .music-release-art img{width:100%;height:100%;object-fit:cover}
+body.soh-music-mockup #sohComingSoonGrid .music-coming-label{position:absolute;top:9px;left:9px;color:#0b3e31;background:#ffd872;border-radius:20px;font-size:12px;font-weight:800;padding:6px 10px}
+body.soh-music-mockup #sohComingSoonGrid .music-release-copy{margin-top:8px}
+body.soh-music-mockup #sohComingSoonGrid small{display:block;color:#61766d;margin-top:5px}
+body.soh-music-mockup .music-releases-empty{font-size:14px;color:#60736c;line-height:1.5;padding:16px 10px;grid-column:1/-1}
+@media(max-width:700px){
+ body.soh-music-mockup .music-category-tabs{display:flex!important;overflow-x:auto;gap:7px;scrollbar-width:thin;padding-bottom:4px;flex-wrap:nowrap}
+ body.soh-music-mockup .music-category-tabs .sohapp-tab{min-width:105px;flex:0 0 auto;font-size:12px;padding:11px 9px}
+ body.soh-music-mockup #sohComingSoonGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* V4: retain square artwork, but reduce each New Releases card from 1/3 to 1/4 of the available width. */
+@media(min-width:701px){
+ body.soh-music-mockup #newReleaseSongs.music-release-rail{grid-auto-columns:calc((100% - 36px) / 4)!important;gap:12px!important}
+ body.soh-music-mockup #newReleaseSongs.music-release-rail.is-expanded{grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-auto-columns:auto!important}
+}
+@media(max-width:700px){
+ body.soh-music-mockup #newReleaseSongs.music-release-rail{grid-auto-columns:44%!important;gap:10px!important}
+ body.soh-music-mockup #newReleaseSongs.music-release-rail.is-expanded{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-columns:auto!important}
+}
+body.soh-music-mockup #newReleaseSongs .music-release-art{aspect-ratio:1!important}
+body.soh-music-mockup .music-release-art .soh-music-art-fallback{width:100%;height:100%;padding:8px;display:flex;align-items:center;justify-content:center;text-align:center;background:linear-gradient(145deg,#0b4435,#1b7358);color:#ffe3a3;font:700 16px/1.3 Georgia,serif}
+body.soh-music-mockup .music-release-art .soh-music-art-fallback[hidden]{display:none!important}
+body.soh-music-mockup #sohComingSoonGrid .music-release-art img{object-fit:cover}

@@ -1,0 +1,85 @@
+/* Approved BRICOSS mockups – native app design layer v2.
+   Added after the current CSS; existing dynamic content IDs and controllers retained. */
+:root{--soh-v2-green:#053f30;--soh-v2-deep:#023a2c;--soh-v2-gold:#f2c44e;--soh-v2-paper:#fffdf7;--soh-v2-border:#eae5d8;--soh-v2-muted:#64776f}
+html{background:#fffdf7}
+body.sohapp-body{background:linear-gradient(180deg,#fffaf0 0,#fffdf9 300px,#f9faf7 100%)!important;color:var(--soh-v2-deep);}
+body.sohapp-body .sohapp-shell{max-width:790px;margin:auto;padding-bottom:100px}
+body.sohapp-body .sohapp-topbar{background:linear-gradient(100deg,#04392d,#006044)!important;color:#fff!important;border:0!important;border-radius:0 0 20px 20px;min-height:77px;padding:10px 15px;box-shadow:0 6px 20px rgba(0,55,42,.13)}
+body.sohapp-body .sohapp-brand strong{color:#fff!important;font-family:Georgia,serif;font-size:clamp(15px,4vw,21px)}
+body.sohapp-body .sohapp-brand small{color:var(--soh-v2-gold)!important;letter-spacing:.2em;font-weight:850}
+body.sohapp-body .sohapp-brand img{width:46px;height:46px;object-fit:contain;background:white;border-radius:50%;padding:2px}
+body.sohapp-body .sohapp-icon-btn{background:rgba(255,255,255,.06)!important;color:white!important;border:1px solid rgba(255,255,255,.27)!important;box-shadow:none!important}
+body.sohapp-body .sohapp-main{gap:18px!important;max-width:100%;padding-bottom:110px}
+body.sohapp-body .sohapp-main>section{min-width:0}
+body.sohapp-body .sohapp-section-head h2,body.sohapp-body .sohapp-page-title h1{font:700 clamp(25px,6vw,33px)/1.16 Georgia,serif;color:var(--soh-v2-green)!important}
+body.sohapp-body .sohapp-section-head p,body.sohapp-body .sohapp-page-title p{color:#af7811!important;letter-spacing:.14em;font-weight:850}
+body.sohapp-body .sohapp-page-title>span{font-size:14px;line-height:1.55;color:var(--soh-v2-muted)}
+body.sohapp-body .sohapp-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+body.sohapp-body .sohapp-card-grid .sohapp-action-card{border-radius:19px!important;border:1px solid var(--soh-v2-border)!important;padding:17px!important;min-height:105px;background:var(--soh-v2-paper)!important;box-shadow:0 6px 17px rgba(5,61,45,.05)!important}
+body.sohapp-body .sohapp-card-grid .sohapp-action-card strong{font:700 17px/1.2 Georgia,serif;color:var(--soh-v2-green)!important}
+body.sohapp-body .sohapp-card-grid .sohapp-action-card small{font-size:12px!important;line-height:1.4;color:var(--soh-v2-muted)!important}
+body.sohapp-body .sohapp-bottom-nav{z-index:400;height:calc(75px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:linear-gradient(100deg,#034938,#003b2d)!important;box-shadow:0 -8px 24px rgba(4,47,34,.11)!important}
+body.sohapp-body .sohapp-bottom-nav a{color:#d2e2da!important;font-size:11px}
+body.sohapp-body .sohapp-bottom-nav a.active{color:#ffce53!important}
+body.sohapp-body .sohapp-bottom-nav a span{font-size:24px}
+/* Home hero follows approved Ready to Serve cover; real choir photo preserved. */
+body.sohapp-body[data-app-page="home"] .sohapp-welcome{position:relative;isolation:isolate;display:grid;align-items:end;min-height:clamp(340px,75vw,535px);margin-top:0;padding:0;overflow:hidden;border-radius:22px;background:var(--soh-v2-green);box-shadow:0 12px 30px rgba(2,51,38,.17)}
+.soh-v2-hero-image{position:absolute;inset:0;z-index:-2;background:url('/assets/about.webp') center 34%/cover no-repeat}
+.soh-v2-hero-image:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(1,44,32,.94),rgba(0,47,33,.47) 65%,rgba(0,26,20,.1)),linear-gradient(0deg,rgba(0,35,23,.55),transparent 60%)}
+.soh-v2-hero-copy{padding:clamp(22px,5vw,38px);color:white;max-width:650px}
+.soh-v2-hero-copy .sohapp-kicker{font-size:11px!important;color:#ffdf7c!important;letter-spacing:.13em}
+.soh-v2-eyebrow{font:800 10px/1.5 system-ui,sans-serif!important;letter-spacing:.2em;color:#e6ac30!important}
+.soh-v2-hero-copy h1{margin:8px 0 17px!important;font:800 clamp(46px,13vw,84px)/.96 Georgia,serif!important;letter-spacing:-.035em;color:#fff!important;text-shadow:0 2px 6px rgba(0,0,0,.18)}
+.soh-v2-hero-theme{margin:0!important;font:700 21px/1.25 Georgia,serif;color:#fff!important}
+.soh-v2-hero-description{margin:5px 0 24px!important;max-width:370px;color:#f3f5ef!important;font-size:14px!important;line-height:1.48}
+.soh-v2-hero-actions{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+.soh-v2-hero-actions a{display:inline-flex;align-items:center;justify-content:center;padding:12px 16px;border-radius:999px;min-height:45px;text-decoration:none;font-size:13px;font-weight:800}
+.soh-v2-primary{background:#ffdb74;color:#164133}
+.soh-v2-secondary{color:#fff;background:rgba(0,35,25,.3);border:1px solid rgba(255,255,255,.6)}
+/* Quick links appear directly below the Home hero, in 2-up cards */
+body.sohapp-body[data-app-page="home"] .sohapp-quick-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+body.sohapp-body[data-app-page="home"] .sohapp-quick-grid>a{min-height:145px;border-radius:19px!important;background:#fffdf8!important;border:1px solid var(--soh-v2-border)!important;box-shadow:0 8px 18px rgba(11,50,34,.05)!important;padding:17px!important}
+body.sohapp-body[data-app-page="home"] .sohapp-quick-grid strong{font-size:16px!important;font-family:Georgia,serif;color:var(--soh-v2-green)!important}
+body.sohapp-body[data-app-page="home"] .sohapp-quick-grid small{font-size:12px!important;line-height:1.4!important;color:var(--soh-v2-muted)!important}
+body.sohapp-body[data-app-page="home"] .sohapp-quick-grid .sohapp-quick-icon{font-size:24px!important}
+.soh-v2-about-app{display:grid;grid-template-columns:52px minmax(0,1fr);gap:13px;background:linear-gradient(120deg,#fff7df,#fffefb);border:1px solid #f1e3c0;border-radius:21px;padding:17px;box-shadow:0 9px 20px rgba(5,60,39,.035)}
+.soh-v2-about-icon{height:51px;width:51px;display:grid;place-items:center;background:#e2efe5;color:#034f37;border-radius:15px;font-size:24px}
+.soh-v2-about-app h2{margin:2px 0 7px;font:750 24px Georgia,serif;color:var(--soh-v2-green)}
+.soh-v2-about-app p:not(.soh-v2-eyebrow){margin:0 0 10px;font-size:13px;line-height:1.58;color:#4c655a}
+.soh-v2-about-app a{color:#075741;font-weight:800;font-size:12px;text-decoration:none}
+body.sohapp-body .sohapp-newsletter{background:linear-gradient(115deg,#f6cf61,#ffeaa0)!important;border:1px solid #e6c063!important;border-radius:21px!important;padding:17px!important}
+body.sohapp-body .sohapp-newsletter h2{font:700 27px Georgia,serif!important;color:#083f31!important}
+body.sohapp-body .sohapp-newsletter input{min-height:43px!important;font-size:14px!important}
+body.sohapp-body .sohapp-newsletter .sohapp-submit{background:#074e3b!important;color:white!important;min-height:44px!important}
+body.sohapp-body .sohapp-social-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+body.sohapp-body .sohapp-social-grid a{min-width:0;border:1px solid var(--soh-v2-border)!important;background:white!important;border-radius:19px!important;padding:13px!important}
+body.sohapp-body .sohapp-social-grid strong{color:var(--soh-v2-deep)!important}
+body.sohapp-body .sohapp-featured{border-radius:23px!important;overflow:hidden}
+body.sohapp-body .sohapp-tabs{display:flex;gap:7px;flex-wrap:wrap}
+body.sohapp-body .sohapp-tab{border-radius:999px!important;min-height:43px;font-size:13px!important;font-weight:750}
+body.sohapp-body .sohapp-tab.active{background:#04543f!important;color:#fff!important}
+body.sohapp-body .sohapp-search input{border-radius:17px!important;min-height:53px;font-size:15px!important;background:#fffdf8!important}
+body.sohapp-body .sohapp-event-card{border-radius:21px!important;min-height:102px;background:#fffdf8!important;border:1px solid #e9e5da!important}
+body.sohapp-body .sohapp-event-date{background:#fff5dd!important;border-radius:17px!important;color:#084836!important}
+body.sohapp-body .sohapp-song-rail{gap:12px}
+body.sohapp-body .sohapp-list-row{border-radius:17px!important}
+body.sohapp-body .sohapp-song-detail-hero{background:#fffdf7!important;color:var(--soh-v2-green)!important;border:1px solid var(--soh-v2-border)!important;border-radius:21px!important}
+body.sohapp-body .sohapp-song-detail-copy h1{color:var(--soh-v2-green)!important;font-family:Georgia,serif!important}
+body.sohapp-body .sohapp-song-actions-grid > *,body.sohapp-body .sohapp-stat-grid > *{border-radius:16px!important;background:#fffefb!important;border:1px solid var(--soh-v2-border)!important}
+body.sohapp-body .sohapp-section{scroll-margin-top:82px}
+/* Real photo headers on Events, Members, More */
+.soh-v2-page-banner{position:relative;margin:6px 0 8px;overflow:hidden;border-radius:19px;height:clamp(135px,34vw,260px);background:#cfded3}
+.soh-v2-page-banner img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 32%}
+.soh-v2-page-banner:after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(0deg,rgba(0,33,23,.55),transparent)}
+.soh-v2-page-banner figcaption{position:absolute;z-index:1;bottom:14px;left:17px;color:white;font:italic clamp(18px,4vw,29px) Georgia,serif;text-shadow:0 2px 6px rgba(0,0,0,.4)}
+.soh-v2-page-banner em{color:#ffd96c}
+body.sohapp-body[data-app-page="members"] .member-access-card{background:#fffdf9!important;border:1px solid var(--soh-v2-border)!important;border-radius:20px!important;padding:18px!important}
+body.sohapp-body[data-app-page="members"] .member-access-card strong{font:750 20px Georgia,serif!important;color:#064934!important}
+body.sohapp-body[data-app-page="members"] .member-access-card p{font-size:13px!important;line-height:1.5!important}
+body.sohapp-body[data-app-page="members"] .member-access-card b{font-size:13px!important}
+body.sohapp-body[data-app-page="members"] .member-access-grid{grid-template-columns:1fr!important}
+body.sohapp-body .sohapp-know-more{border-radius:21px!important;background:linear-gradient(120deg,#f2bc41,#ffdf88)!important}
+body.sohapp-body .sohapp-know-more h2{color:#053e30!important;font:750 23px Georgia,serif!important}
+@media(max-width:500px){body.sohapp-body .sohapp-main{gap:13px!important}body.sohapp-body .sohapp-shell{padding-left:11px!important;padding-right:11px!important}body.sohapp-body .sohapp-quick-grid>a{min-height:130px!important;padding:14px!important}body.sohapp-body .sohapp-page-title h1{font-size:29px!important}body.sohapp-body .sohapp-featured h2{font-size:32px!important}body.sohapp-body .sohapp-card-grid .sohapp-action-card strong{font-size:15px!important}.soh-v2-hero-copy{padding:22px}.soh-v2-hero-copy h1{font-size:52px!important}}
+@media(max-width:365px){.soh-v2-about-app{grid-template-columns:1fr}body.sohapp-body .sohapp-social-grid{grid-template-columns:1fr}body.sohapp-body .sohapp-card-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}

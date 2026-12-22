@@ -1,0 +1,54 @@
+/* App-only event details and Watch Live / Replay. Does not style desktop Events. */
+.soh-live-dialog{box-sizing:border-box;position:fixed;margin:auto;padding:0;border:0;border-radius:18px;width:min(700px,calc(100vw - 18px));max-width:none;max-height:calc(100dvh - 22px);overflow:auto;color:#083c30;background:#fffdfa;box-shadow:0 20px 80px #001b17a6;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;z-index:10000}
+.soh-live-dialog::backdrop{background:#001f19c7;backdrop-filter:blur(2px)}
+.soh-live-dialog *{box-sizing:border-box}
+.soh-live-heading{position:sticky;top:0;z-index:2;background:#fffdfa;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px;border-bottom:1px solid #e5e9e2}
+.soh-live-heading>div:first-child{min-width:0}.soh-live-heading small{display:block;color:#9a6d11;font-size:10px;font-weight:900;letter-spacing:.11em;margin-bottom:5px}
+.soh-live-heading h2{color:#064536;font:700 clamp(20px,3.7vw,27px)/1.17 Georgia,serif;margin:0;overflow-wrap:anywhere}
+.soh-live-head-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.soh-live-close,.soh-live-fullscreen{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;border:0;min-height:40px;border-radius:9px;font-weight:800}
+.soh-live-close{background:#ecf1ec;color:#083a2f;width:40px;font-size:25px}
+.soh-live-fullscreen{color:#fff;background:#00513b;font-size:12px;padding:0 11px}
+.soh-live-info-grid{padding:17px;display:grid;grid-template-columns:minmax(150px,38%) minmax(0,1fr);align-items:start;gap:18px}
+.soh-live-info-poster{display:block;width:100%;max-height:440px;object-fit:contain;object-position:top center;border-radius:13px;background:#f1ecdf}
+.soh-live-info-body{min-width:0}.soh-live-meta-row{font-size:13px;line-height:1.45;color:#566b60;margin:0 0 10px;overflow-wrap:anywhere}
+.soh-live-meta-row strong{color:#174c3d}.soh-live-meta-symbol{display:inline-block;min-width:21px;color:#005944}
+#sohLiveInfoDescription,#sohLiveVideoDescription{font-size:13px;line-height:1.6;color:#425b50;white-space:pre-line;margin:14px 0}
+.soh-live-buttons{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}.soh-live-action{border:0;display:inline-flex;align-items:center;justify-content:center;text-decoration:none!important;text-align:center;cursor:pointer;background:#c02727;color:#fff!important;font-size:13px;font-weight:800;padding:12px 14px;border-radius:9px;min-height:44px}
+.soh-live-book{background:#00543f!important;color:white!important}.soh-live-secondary{background:#ecf3ec!important;color:#004837!important;border:1px solid #c8ddd1}
+.soh-live-video-dialog{width:min(1060px,calc(100vw - 16px));}
+.soh-live-video-grid{display:grid;grid-template-columns:minmax(220px,34%) minmax(0,1fr);align-items:stretch;min-height:340px}
+.soh-live-video-aside{padding:22px;background:#fffdfa;min-width:0}.soh-live-video-aside h3{font:700 23px Georgia,serif;color:#004839;margin:13px 0 15px}
+.soh-live-video-aside .soh-live-book{display:flex;margin:14px 0}.soh-live-date-pill{display:inline-block;background:#f7ba2b;color:#072f26;padding:9px 12px;font-weight:900;border-radius:10px;font-size:13px}
+.soh-live-video-state{font-weight:900!important;color:#bb2323!important;letter-spacing:.03em;font-size:18px!important;margin:12px 0!important}
+.soh-live-video-state:before{content:'●';margin-right:8px;color:#e22b2b}
+.soh-live-player-area{min-width:0;background:#070d0c;min-height:285px;display:flex;align-items:center;justify-content:center}
+.soh-live-player-area iframe{display:block;width:100%;height:100%;aspect-ratio:16/9;border:0;min-height:285px}
+.soh-live-player-area:fullscreen{background:#000;display:flex;align-items:center;justify-content:center}
+.soh-live-player-area:fullscreen iframe{width:100%;height:100%;max-height:100%;aspect-ratio:auto}
+.soh-live-missing-video{width:100%;padding:20px;text-align:center;color:white;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center}
+.soh-live-missing-video img{max-height:195px;max-width:100%;object-fit:contain;border-radius:9px}
+.soh-live-missing-video strong{font-size:17px}.soh-live-missing-video p{max-width:330px;color:#e8eee9;font-size:13px;line-height:1.5;margin:0}
+.soh-live-missing-error{padding:24px;color:white;line-height:1.5}
+@media (max-width:640px){
+ .soh-live-dialog{width:calc(100vw - 14px);border-radius:15px;max-height:calc(100dvh - 18px)}
+ .soh-live-heading{padding:11px 12px}.soh-live-heading h2{font-size:21px}.soh-live-heading small{font-size:9px}
+ .soh-live-info-grid{grid-template-columns:1fr;gap:12px;padding:12px}
+ .soh-live-info-poster{max-height:min(34dvh,250px);object-fit:contain;width:100%;background:#f8f4e9}
+ .soh-live-info-body{padding:0 3px 4px}.soh-live-meta-row{margin-bottom:7px;font-size:12px}
+ .soh-live-buttons{display:grid;grid-template-columns:1fr 1fr;gap:7px}.soh-live-buttons .soh-live-secondary{grid-column:1/-1}
+ .soh-live-action{font-size:12px;padding:10px 7px}
+ .soh-live-video-grid{display:flex;flex-direction:column;min-height:0}
+ .soh-live-video-aside{padding:13px 16px 7px;order:2}.soh-live-video-aside h3{font-size:20px;margin:7px 0 9px}
+ .soh-live-video-aside #sohLiveVideoMeta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:10px}
+ .soh-live-video-aside .soh-live-meta-row{font-size:11px;margin:0 0 7px}
+ .soh-live-video-aside .soh-live-book{min-height:38px;margin:8px 0}.soh-live-video-state{font-size:15px!important}
+ .soh-live-player-area{order:1;aspect-ratio:16/9;min-height:0}.soh-live-player-area iframe{min-height:0;height:100%}
+ .soh-live-missing-video{min-height:180px;padding:11px}.soh-live-missing-video img{max-height:95px}
+ .soh-live-fullscreen{font-size:11px;padding:0 8px;min-height:36px}.soh-live-close{width:36px;min-height:36px}
+}
+@media (max-width:350px){.soh-live-buttons{grid-template-columns:1fr}.soh-live-buttons .soh-live-secondary{grid-column:auto}.soh-live-video-aside #sohLiveVideoMeta{grid-template-columns:1fr}}
+
+.soh-live-dialog [hidden]{display:none!important}
+.soh-live-placeholder-play{color:#ff2525;font-size:56px;line-height:1;display:block;margin:6px 0 10px}
+.soh-live-missing-video{min-height:245px;background:#000}

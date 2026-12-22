@@ -1,0 +1,31 @@
+/* Spring of Hope public updates and desktop app invitation. Namespaced. */
+.soh-ux-bell{position:relative;display:inline-flex;justify-content:center;align-items:center;min-width:42px;height:42px;border:1px solid rgba(255,255,255,.35);border-radius:50%;background:rgba(255,255,255,.12);color:#fff;cursor:pointer;flex-shrink:0}
+.soh-ux-bell svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.soh-ux-count{position:absolute;top:-7px;right:-8px;min-width:19px;height:19px;padding:0 4px;display:flex;align-items:center;justify-content:center;background:#f2b62c;color:#06392c;border:2px solid #005039;border-radius:99px;font:bold 11px Arial,sans-serif;box-sizing:content-box}
+.soh-ux-count[hidden],.soh-ux-hidden[hidden]{display:none!important}
+.home-notification-dot{display:none!important}
+.home-notifications .soh-ux-count{top:-10px;right:-12px}
+.soh-ux-backdrop{position:fixed;inset:0;background:rgba(0,20,14,.67);z-index:2147482500;display:flex;align-items:center;justify-content:center;padding:18px;box-sizing:border-box}
+.soh-ux-backdrop[hidden]{display:none!important}
+.soh-ux-modal{background:#fffdf8;color:#073e30;position:relative;max-width:500px;width:100%;max-height:min(88vh,800px);overflow:auto;border-radius:23px;padding:26px;box-sizing:border-box;box-shadow:0 30px 80px rgba(0,0,0,.35);font-family:system-ui,Arial,sans-serif}
+.soh-ux-modal h2{font-family:Georgia,serif;line-height:1.15;margin:8px 0 12px;color:#034934;font-size:clamp(24px,4vw,32px)}
+.soh-ux-modal p{color:#4a6358;line-height:1.55;margin:8px 0 18px}
+.soh-ux-kicker{color:#9b6e0b;text-transform:uppercase;letter-spacing:.11em;font-weight:800;font-size:11px}
+.soh-ux-close{position:absolute;top:13px;right:13px;border:0;background:#eef5f0;border-radius:50%;color:#024a36;width:39px;height:39px;cursor:pointer;font-size:25px;line-height:1;z-index:2}
+.soh-ux-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.soh-ux-btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 18px;border-radius:12px;font-weight:800;text-decoration:none;border:0;cursor:pointer;background:#00533d;color:white;min-height:44px;box-sizing:border-box}
+.soh-ux-btn.gold{background:#f2bb30;color:#12372d}
+.soh-ux-promo-head{display:flex;gap:15px;align-items:center;margin:8px 0 14px}
+.soh-ux-promo-head img{width:84px;height:84px;object-fit:contain;border-radius:19px;background:#eff6f1}
+.soh-ux-promo-sub{font-size:13px}
+.soh-ux-feed-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding-right:35px}
+.soh-ux-mark-all{background:none;border:0;color:#006045;text-decoration:underline;cursor:pointer;font-weight:700;font-size:12px;padding:9px 0}
+.soh-ux-feed-list{display:grid;gap:8px;margin-top:15px}
+.soh-ux-feed-item{display:flex;align-items:flex-start;gap:12px;padding:13px;border-radius:13px;border:1px solid #dbe9e0;text-decoration:none;color:#064332;background:#fff;min-width:0}
+.soh-ux-feed-item.unread{background:#edf7f1;border-color:#c3dfd0}
+.soh-ux-feed-type{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:#946c16;font-weight:800}
+.soh-ux-feed-item strong{font-size:14px;display:block;margin:4px 0;overflow-wrap:anywhere}
+.soh-ux-feed-item small{font-size:12px;line-height:1.4;color:#60746c;display:block}
+.soh-ux-feed-symbol{width:35px;height:35px;border-radius:10px;background:#e6f2ea;color:#0a5a43;display:grid;place-items:center;flex-shrink:0;font-size:18px}
+.soh-ux-no-items{background:#f1f6f2;padding:19px;border-radius:12px;font-size:14px;color:#52695b}
+@media(max-width:600px){.soh-ux-backdrop{padding:10px}.soh-ux-modal{border-radius:18px;padding:22px 17px;max-height:90dvh}.soh-ux-promo-head img{width:65px;height:65px}.soh-ux-actions .soh-ux-btn{flex:1;min-width:130px}.soh81-actions .soh-ux-bell{min-width:36px;height:36px}}

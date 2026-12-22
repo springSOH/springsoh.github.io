@@ -1,0 +1,36 @@
+/* Responsive Events: shared data, separate app and desktop view. */
+body[data-app-page="events"]{--event-green:#004d3b;--event-border:#eadfce;}
+body[data-app-page="events"] .sohapp-shell{max-width:760px;margin:auto;background:#fffdf8;color:#093f32;min-height:100vh}
+body[data-app-page="events"] .sohapp-main{padding:16px 18px 120px;background:#fffdf8}
+body[data-app-page="events"] .sohapp-topbar{background:#004534;}
+body[data-app-page="events"] .soh-v2-page-banner{position:relative;margin:0 0 22px;border-radius:19px;overflow:hidden;aspect-ratio:2.65/1;background:#043b2e}
+body[data-app-page="events"] .soh-v2-page-banner img{width:100%;height:100%;object-fit:cover;object-position:center 36%;display:block}
+body[data-app-page="events"] .soh-v2-page-banner figcaption{position:absolute;bottom:13px;left:18px;color:white;font:italic 26px Georgia,serif;text-shadow:0 2px 7px #0008}
+body[data-app-page="events"] .soh-v2-page-banner figcaption em{color:#ffe078}
+body[data-app-page="events"] .sohapp-page-title{margin:0 0 18px;padding:0}
+body[data-app-page="events"] .sohapp-page-title p{color:#bb7a00;font-size:12px;letter-spacing:.12em;font-weight:800}
+body[data-app-page="events"] .sohapp-page-title h1{color:#003f30;font:700 clamp(32px,5vw,46px)/1.1 Georgia,serif;margin:8px 0 10px}
+body[data-app-page="events"] .sohapp-page-title span{color:#667588;line-height:1.55;font-size:16px}
+body[data-app-page="events"] .sohapp-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:20px 0 14px;padding:4px;border:1px solid #eae1cf;border-radius:18px;background:#fcfaf4;gap:4px;overflow:visible}
+body[data-app-page="events"] .sohapp-tab{border:0;border-radius:15px;color:#004334;background:transparent;padding:13px 6px;font-size:13px}
+body[data-app-page="events"] .sohapp-tab.active{background:#005540;color:white}
+body[data-app-page="events"] .sohapp-event-grid{display:grid;grid-template-columns:1fr;gap:10px}
+body[data-app-page="events"] .sohapp-event-card.soh-event-with-image{display:grid;grid-template-columns:61px minmax(0,1fr) minmax(90px,28%) 12px;gap:11px;align-items:center;padding:12px;border:1px solid #eee5d9;border-radius:17px;background:white;color:#003d30;box-shadow:0 3px 14px #20382b0a;min-width:0}
+body[data-app-page="events"] .soh-event-info{min-width:0;display:flex;flex-direction:column;gap:5px}
+body[data-app-page="events"] .soh-event-name{font:700 17px/1.15 Georgia,serif;overflow-wrap:anywhere}
+body[data-app-page="events"] .soh-event-place,body[data-app-page="events"] .soh-event-time{font-size:12px;color:#617386;line-height:1.25}
+body[data-app-page="events"] .sohapp-event-date{box-sizing:border-box;width:60px;height:81px;display:flex;align-items:center;justify-content:center;flex-direction:column;background:#fff6e3;border-radius:14px;color:#003b31}
+body[data-app-page="events"] .sohapp-event-date small{font-weight:800;font-size:11px;color:#a16b11}
+body[data-app-page="events"] .sohapp-event-date strong{font-size:26px;color:#003b31}
+body[data-app-page="events"] .sohapp-event-date span{font-size:10px}
+body[data-app-page="events"] .soh-event-photo{aspect-ratio:1.25/1;min-width:0;overflow:hidden;border-radius:12px;background:#f0ece4;display:block}
+body[data-app-page="events"] .soh-event-photo img{width:100%;height:100%;object-fit:cover;display:block}
+body[data-app-page="events"] .soh-event-arrow{font-size:26px;color:#0b4e3d}
+body[data-app-page="events"] .sohapp-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:17px}
+body[data-app-page="events"] .sohapp-action-card{display:flex;flex-direction:column;justify-content:center;min-width:0;min-height:95px;border:1px solid #eee5d9;border-radius:17px;background:white;padding:14px;color:#073e31;text-decoration:none}
+body[data-app-page="events"] .sohapp-action-card strong{font:700 17px Georgia,serif}
+body[data-app-page="events"] .sohapp-action-card small{color:#667588;margin-top:8px;line-height:1.35}
+body[data-app-page="events"] .soh-event-empty{grid-column:1/-1;padding:25px 16px;color:#254c40;background:#f7f7f2;border-radius:17px;text-align:center}
+body[data-app-page="events"] .soh-event-empty p{font-size:13px;margin-bottom:0}
+@media(max-width:425px){body[data-app-page="events"] .sohapp-main{padding-inline:12px}body[data-app-page="events"] .sohapp-event-card.soh-event-with-image{grid-template-columns:48px minmax(0,1fr) 89px 8px;gap:7px;padding:9px}body[data-app-page="events"] .sohapp-event-date{width:48px;height:72px}body[data-app-page="events"] .soh-event-name{font-size:14px}body[data-app-page="events"] .soh-event-place,body[data-app-page="events"] .soh-event-time{font-size:10px}body[data-app-page="events"] .sohapp-action-card strong{font-size:14px}}
+@media(min-width:960px){body[data-app-page="events"] .sohapp-shell{max-width:1200px}body[data-app-page="events"] .sohapp-main{padding:25px 32px 105px}body[data-app-page="events"] .sohapp-event-grid{grid-template-columns:repeat(2,minmax(0,1fr))}body[data-app-page="events"] .sohapp-card-grid{max-width:700px}body[data-app-page="events"] .soh-v2-page-banner{aspect-ratio:4/1}body[data-app-page="events"] .soh-event-photo{aspect-ratio:1.5/1}}

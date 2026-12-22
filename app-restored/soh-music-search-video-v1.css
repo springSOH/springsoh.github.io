@@ -1,0 +1,129 @@
+/* Spring of Hope Choir BRICOSS — development-only music search/video layout.
+   Loaded AFTER existing music styles so the current catalogue and visual design stay intact. */
+
+body.soh-music-mockup.music-search-active #musicHero,
+body.soh-music-mockup.music-search-active #newReleasesSection,
+body.soh-music-mockup.music-search-active #popularSection,
+body.soh-music-mockup.music-search-active .music-missing-box,
+body.soh-music-mockup.music-search-active .music-platforms,
+body.soh-music-mockup.music-search-active .sohapp-social-promo {
+  display: none !important;
+}
+body.soh-music-mockup.music-search-active .music-category-tabs [data-music-tab="favourites"] {
+  display: none !important;
+}
+body.soh-music-mockup.music-search-active .music-category-tabs {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  margin-top: 2px !important;
+  margin-bottom: 16px !important;
+}
+body.soh-music-mockup.music-search-active #musicResultsSection {
+  padding-top: 0 !important;
+}
+body.soh-music-mockup .music-app-main,
+body.soh-music-mockup #musicResultsSection {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+}
+/* The old stylesheet sets overflow:visible !important on all horizontal rails.
+   Override it specifically for the video rail: all cards remain INSIDE the app. */
+body.soh-music-mockup #musicResultsSection #musicResults.sohapp-video-scroll {
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-flow: row nowrap !important;
+  gap: 12px !important;
+  align-items: flex-start !important;
+  grid-template-columns: none !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  scroll-snap-type: x mandatory !important;
+  scroll-padding-inline: 2px !important;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #b6c9bf transparent;
+  touch-action: pan-x pan-y;
+  padding: 4px 1px 12px !important;
+}
+body.soh-music-mockup #musicResultsSection #musicResults.sohapp-video-scroll > .sohapp-scroll-card {
+  box-sizing: border-box !important;
+  flex: 0 0 calc((100% - 26px) / 3) !important;
+  display: block !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  scroll-snap-align: start;
+  text-decoration: none !important;
+}
+body.soh-music-mockup #musicResultsSection #musicResults.sohapp-video-scroll > .sohapp-scroll-card > div {
+  box-sizing: border-box !important;
+  display: block !important;
+  position: relative !important;
+  aspect-ratio: 1 / 1 !important;
+  width: 100% !important;
+  height: auto !important;
+  overflow: hidden !important;
+  border-radius: 13px !important;
+}
+body.soh-music-mockup #musicResultsSection #musicResults.sohapp-video-scroll > .sohapp-scroll-card img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+body.soh-music-mockup #musicResultsSection #musicResults.sohapp-video-scroll > .sohapp-scroll-card > strong,
+body.soh-music-mockup #musicResultsSection #musicResults.sohapp-video-scroll > .sohapp-scroll-card > small {
+  display: block !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+body.soh-music-mockup .music-video-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: -5px 0 12px;
+  color: #65766f;
+  font: 12px/1.4 Arial, sans-serif;
+}
+body.soh-music-mockup .music-video-controls[hidden] { display: none !important; }
+body.soh-music-mockup .music-video-control-buttons { display: flex; gap: 8px; }
+body.soh-music-mockup .music-video-control-buttons button {
+  width: 38px;
+  height: 34px;
+  border-radius: 20px;
+  border: 1px solid #d5e1d8;
+  color: #064637;
+  background: #fffdf8;
+  font: bold 21px Arial,sans-serif;
+  cursor: pointer;
+}
+body.soh-music-mockup .music-video-control-buttons button:disabled { opacity: .35; cursor: default; }
+body.soh-music-mockup #musicResults.sohapp-video-scroll:focus-visible,
+body.soh-music-mockup .music-video-control-buttons button:focus-visible {
+  outline: 2px solid #cd941e;
+  outline-offset: 3px;
+}
+@media (max-width: 600px) {
+  body.soh-music-mockup #musicResultsSection #musicResults.sohapp-video-scroll > .sohapp-scroll-card {
+    flex-basis: min(45%, 182px) !important;
+  }
+  body.soh-music-mockup .music-video-controls { font-size: 11px; }
+}
+@media (max-width: 360px) {
+  body.soh-music-mockup #musicResultsSection #musicResults.sohapp-video-scroll > .sohapp-scroll-card {
+    flex-basis: 48% !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.soh-music-mockup #musicResultsSection #musicResults.sohapp-video-scroll {
+    scroll-behavior: auto !important;
+  }
+}
