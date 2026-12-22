@@ -28,10 +28,36 @@ body.sohapp-body nav.soh-v3-public-nav>a svg{display:block!important;width:23px!
 body.sohapp-body nav.soh-v3-public-nav>a b{color:inherit!important;font:inherit!important}
 body.sohapp-body nav.soh-v3-public-nav>a::before,body.sohapp-body nav.soh-v3-public-nav>a::after{display:none!important}
 </style>
-<link rel="stylesheet" href="/app-restored/connected.css?v=2"></head><body class="sohapp-body" data-app-page="events">
+<link rel="stylesheet" href="/app-restored/connected.css?v=2"><style id="song-detail-design">
+body.sohapp-body{background:#fbfaf5!important;color:#073c30}
+body.sohapp-body .connected-topbar{min-height:52px!important;background:#043c30!important;display:grid!important;grid-template-columns:44px 1fr 44px!important;padding:8px 12px!important}
+.song-page-title{font:700 23px Georgia,serif;color:white;text-align:center;margin:0}
+.song-back-link{color:white;text-decoration:none;font-size:27px;text-align:center}
+body.sohapp-body .sohapp-main{padding:10px 12px 100px!important}
+#restoredDetail{padding:10px!important;background:#fffefa;border-radius:16px;max-width:720px;box-shadow:none}
+#restoredDetail>.connected-button:first-child{display:none}
+#restoredDetail .connected-art{margin:0;width:100%;aspect-ratio:2.35;object-fit:cover;max-height:none;border-radius:12px}
+#restoredDetail h1{font:700 clamp(30px,7vw,42px)/1.08 Georgia,serif;margin:10px 4px 3px;color:#073c30}
+#restoredDetail>p{margin:5px 4px;font-size:13px;line-height:1.45;color:#52635d}
+#restoredDetail .connected-video{aspect-ratio:3.2;margin:12px 0 8px;border-radius:12px}
+#restoredDetail .connected-video:has(iframe){aspect-ratio:16/9}
+#restoredDetail .connected-video button span{border:3px solid white;border-radius:50%;width:54px;height:54px;display:grid;place-items:center;padding:0;font-size:0;background:#0006}
+#restoredDetail .connected-video button span:before{content:"▶";font-size:25px;color:white}
+#restoredDetail .connected-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0}
+#restoredDetail .connected-actions>*{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;min-height:64px;padding:8px 4px;border:1px solid #e9e8df;border-radius:12px;background:#fffefa;color:#073c30;font:600 12px/1.3 system-ui,sans-serif;overflow-wrap:anywhere}
+#restoredDetail .connected-actions>*:before{font-size:24px;line-height:1;color:#07543e}
+#restoredDetail #saveFavourite:before{content:"♡";color:#b88818}
+#restoredDetail #shareSong:before{content:"↗"}
+#restoredDetail .connected-actions>a:before{content:"↗"}
+#restoredDetail .connected-actions>a[href$=".mp3"]:before{content:"↓"}
+#restoredDetail details{border:1px solid #e9e8df;border-radius:12px;padding:0 12px;margin:8px 0;background:#fffefa}
+#restoredDetail summary{color:#073c30;font-size:14px}
+#restoredDetail summary::marker{color:#b88818}
+#restoredDetail .connected-lyrics{font-size:13px;color:#52635d}
+</style></head><body class="sohapp-body" data-app-page="music">
 <!-- SOH_FROSTED_STARTUP_V1: same official logo as website header -->
 
-<div class="sohapp-shell"><header class="sohapp-topbar connected-topbar"><a class="sohapp-brand" href="/app.html"><img alt="Spring of Hope Choir logo" src="/assets/logo.webp"><span><strong>Spring of Hope Choir</strong><small>BRICOSS · Ready to Serve</small></span></a><a class="connected-header-action" href="/app-music.html?search=1" aria-label="Search music">⌕</a></header><main class="sohapp-main"><section id="restoredDetail" class="connected-detail" aria-live="polite"><h1>Song</h1><p>Loading…</p></section></main></div><nav class="sohapp-bottom-nav" data-soh-unified-nav="1" aria-label="Public navigation">
+<div class="sohapp-shell"><header class="sohapp-topbar connected-topbar"><a class="song-back-link" href="/app-music.html" aria-label="Back to music">←</a><h1 class="song-page-title">Song Detail</h1><span aria-hidden="true"></span></header><main class="sohapp-main"><section id="restoredDetail" class="connected-detail" aria-live="polite"><h1>Song</h1><p>Loading…</p></section></main></div><nav class="sohapp-bottom-nav" data-soh-unified-nav="1" aria-label="Public navigation">
   <a href="/app.html" data-nav="home"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v11H3z"/><path d="M9 21v-8h6v8"/></svg><b>Home</b></a>
   <a href="/app-music.html" data-nav="music" class="active" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13M9 8l12-2"/><circle cx="6" cy="19" r="3"/><circle cx="18" cy="17" r="3"/></svg><b>Music</b></a>
   <a href="/app-events.html" data-nav="events"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 15h8M8 18h5"/></svg><b>Events</b></a>
