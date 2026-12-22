@@ -82,6 +82,23 @@ html body.sohapp-body.soh-music-mockup .music-category-tabs button[data-music-ta
 html body.sohapp-body.soh-music-mockup .music-category-tabs button[data-music-tab="favourites"]{order:-1}
 html body.sohapp-body.soh-music-mockup .music-category-tabs:not(.expanded) button:is([data-music-tab="featured"],[data-music-tab="new"],[data-music-tab="performances"],[data-music-tab="behind-scenes"],[data-music-tab="coming"]){display:none!important}
 .music-more-categories{display:block;margin:4px 0 12px auto;border:0;background:transparent;color:#805b0b;font-size:11px;cursor:pointer}
+
+/* Music catalogue: compact, consistent grid; all categories remain visible. */
+html body.sohapp-body.soh-music-mockup .music-category-tabs{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;margin:12px 0 18px!important}
+html body.sohapp-body.soh-music-mockup .music-category-tabs button[data-music-tab]{display:flex!important;align-items:center;justify-content:center;order:0!important;min-height:38px!important;font-size:11px!important}
+html body.sohapp-body.soh-music-mockup .music-category-tabs button.active{background:#00543f!important;color:white!important}
+html body.sohapp-body.soh-music-mockup #musicResults:not([hidden]),html body.sohapp-body.soh-music-mockup #sohComingSoonGrid:not([hidden]){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+html body.sohapp-body.soh-music-mockup #musicResults .connected-card{display:grid!important;grid-template-columns:42px minmax(0,1fr) 18px!important;gap:6px!important;padding:7px!important;margin:0!important;min-width:0!important;max-width:none!important;align-items:center!important}
+html body.sohapp-body.soh-music-mockup #musicResults .connected-card img{width:42px!important;height:42px!important;border-radius:7px!important}
+html body.sohapp-body.soh-music-mockup #musicResults .connected-card strong{font:700 13px/1.2 Georgia,serif!important;overflow-wrap:anywhere}
+html body.sohapp-body.soh-music-mockup #musicResults .connected-card small{font-size:10px!important}
+html body.sohapp-body.soh-music-mockup #musicResults .connected-card b{background:#f2c64e;color:#003e30;border-radius:50%;text-align:center;line-height:18px}
+html body.sohapp-body.soh-music-mockup[data-catalog-layout="art"] #musicResults .connected-card{display:flex!important;flex-direction:column!important;align-items:stretch!important;padding:6px!important;position:relative}
+html body.sohapp-body.soh-music-mockup[data-catalog-layout="art"] #musicResults .connected-card img{width:100%!important;height:auto!important;aspect-ratio:1!important;object-fit:cover!important}
+html body.sohapp-body.soh-music-mockup[data-catalog-layout="art"] #musicResults .connected-card b{position:absolute;right:12px;top:12px;width:26px;line-height:26px}
+html body.sohapp-body.soh-music-mockup[data-catalog-video="yes"] #musicResults .connected-card img{aspect-ratio:16/9!important}
+#musicResults .connected-empty,#sohComingSoonGrid .connected-empty{grid-column:1/-1}
+@media(max-width:350px){html body.sohapp-body.soh-music-mockup #musicResults .connected-card{grid-template-columns:32px minmax(0,1fr)!important}html body.sohapp-body.soh-music-mockup #musicResults .connected-card img{width:32px!important;height:32px!important}html body.sohapp-body.soh-music-mockup #musicResults .connected-card b{display:none}}
 </style></head>
 <body class="sohapp-body soh-music-mockup" data-app-page="music">
 <!-- SOH_FROSTED_STARTUP_V1: same official logo as website header -->
@@ -110,7 +127,7 @@ html body.sohapp-body.soh-music-mockup .music-category-tabs:not(.expanded) butto
     <button class="sohapp-tab" data-music-tab="performances" type="button">Performances</button><button class="sohapp-tab" data-music-tab="behind-scenes" type="button">Behind the Scenes</button><button class="sohapp-tab" data-music-tab="coming" type="button"><span aria-hidden="true">◷</span> Coming Soon</button>
     <button class="sohapp-tab" data-music-tab="favourites" type="button"><span aria-hidden="true">♡</span> Favourites</button>
   </div>
-  <button type="button" class="music-more-categories" aria-expanded="false" onclick="const t=document.querySelector('.music-category-tabs');const x=t.classList.toggle('expanded');this.setAttribute('aria-expanded',String(x));this.textContent=x?'Fewer categories':'More categories';">More categories</button>
+
   <!-- New releases are real songs from the catalogue, not a fabricated album. -->
   <section class="sohapp-section music-discovery" id="newReleasesSection">
     <div class="sohapp-section-head music-section-head">
@@ -170,5 +187,7 @@ html body.sohapp-body.soh-music-mockup .music-category-tabs:not(.expanded) butto
 
 <!-- SOH_UNIFIED_PUBLIC_NAV_20261031: common public nav -->
 
-<script src="/original-design/music-catalog.js?v=6"></script><script src="/original-design/events-catalog.js?v=1"></script><script src="/app-restored/connected.js?v=2"></script></body>
+<script src="/original-design/music-catalog.js?v=6"></script><script src="/original-design/events-catalog.js?v=1"></script><script src="/app-restored/connected.js?v=2"></script><script>
+(()=>{const tabs=document.querySelector('.music-category-tabs');const order=['featured','songs','new','albums','videos','favourites','performances','behind-scenes','coming'];order.forEach(k=>{const b=tabs.querySelector('[data-music-tab="'+k+'"]');if(b)tabs.append(b)});const sync=()=>{const k=tabs.querySelector('.active')?.dataset.musicTab||new URLSearchParams(location.search).get('tab')||'featured';document.body.dataset.catalogLayout=['albums','videos','performances','behind-scenes','new','coming'].includes(k)?'art':'compact';document.body.dataset.catalogVideo=['videos','performances','behind-scenes'].includes(k)?'yes':'no'};new MutationObserver(sync).observe(tabs,{subtree:true,attributes:true,attributeFilter:['class']});sync()})();
+</script></body>
 </html>
