@@ -63,8 +63,8 @@ if($('musicSearch')){
  all('[data-music-tab]').forEach(b=>{let active=b.dataset.musicTab===tab;b.classList.toggle('active',active);b.setAttribute('aria-pressed',active)});
  const search=s=>[s.title,s.album,s.lyrics,'Spring of Hope Choir BRICOSS'].some(v=>String(v||'').toLowerCase().includes(query));
  let list=tab==='albums'?albums.filter(a=>a.name.toLowerCase().includes(query)||songs.some(s=>s.album===a.name&&search(s))):(tab==='new'?releases:songs).filter(s=>search(s)&&(tab!=='videos'||!!youtubeId(s.youtube))&&(tab!=='favourites'||fav.includes(s.title))&&(tab!=='coming'||(s.date&&s.date>now))&&(tab==='coming'||!s.date||s.date<=now));
- show('newReleasesSection',featured&&releases.length>0);show('popularSection',featured&&(c.topPicks||[]).length>0);show('sohComingSoonSection',false);show('musicHero',featured&&carousel.length>0);show('musicResultsSection',!featured);
- if(featured)renderHero();
+ show('newReleasesSection',featured&&releases.length>0);show('popularSection',featured&&(c.topPicks||[]).length>0);show('sohComingSoonSection',false);show('musicHero',carousel.length>0);show('musicResultsSection',!featured);
+ if(!$('featurePrev'))renderHero();
  fill('newReleaseSongs',releases.slice(0,expanded?releases.length:4).map(songCard).join(''));
  fill('popularSongs',(c.topPicks||[]).map(byTitle).filter(Boolean).slice(0,topExpanded?undefined:3).map(songCard).join(''));
  text('musicResultTitle',({featured:'Songs',songs:'All Songs',new:'New Releases',albums:'Albums',videos:'Music Videos',performances:'Live Performances','behind-scenes':'Behind the Scenes',coming:'Coming Soon',favourites:'Favourites'})[tab]);
