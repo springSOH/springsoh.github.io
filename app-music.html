@@ -45,14 +45,14 @@ body.sohapp-body nav.soh-v3-public-nav>a::before,body.sohapp-body nav.soh-v3-pub
 </style>
 <link rel="stylesheet" href="/app-restored/soh-music-release-v4.css">
 <link rel="stylesheet" href="/app-restored/soh-music-coming-card-v5.css">
-<link rel="stylesheet" href="/app-restored/connected.css"></head>
+<link rel="stylesheet" href="/app-restored/connected.css?v=2"></head>
 <body class="sohapp-body soh-music-mockup" data-app-page="music">
 <!-- SOH_FROSTED_STARTUP_V1: same official logo as website header -->
 
 
 <div class="sohapp-shell music-app-shell">
 <header class="sohapp-topbar music-topbar">
-  <div class="music-heading-group"><h1>Music</h1><p>SPRING OF HOPE CHOIR BRICOSS</p></div>
+  <div class="music-heading-group"><h1>Our Music</h1><p>SPRING OF HOPE CHOIR BRICOSS</p></div>
   <div class="music-header-actions">
     <button class="music-refresh" id="musicRefresh" type="button" aria-label="Refresh music" title="Refresh music">↻</button>
     <a class="music-notify" href="/app-members.html" aria-label="Member announcements and notifications" title="Notifications">
@@ -63,14 +63,14 @@ body.sohapp-body nav.soh-v3-public-nav>a::before,body.sohapp-body nav.soh-v3-pub
 <main class="sohapp-main music-app-main" id="main-content">
   <div class="sohapp-search sohapp-music-search music-search-field">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16.3 16.3 5.2 5.2"/></svg>
-    <input id="musicSearch" type="search" autocomplete="off" placeholder="Search songs, albums, or artists..." aria-label="Search songs, albums or lyrics">
+    <input id="musicSearch" type="search" autocomplete="off" placeholder="Search songs, albums, or lyrics..." aria-label="Search songs, albums or lyrics">
   </div>
   <section id="musicHero" class="sohapp-music-hero music-featured" aria-label="Featured song slider" tabindex="0" hidden></section>
   <div class="sohapp-tabs music-category-tabs" role="group" aria-label="Music sections">
-    <button class="sohapp-tab active" data-music-tab="songs" type="button"><span aria-hidden="true">♫</span> Songs</button>
-    <button class="sohapp-tab" data-music-tab="albums" type="button"><span aria-hidden="true">▣</span> Albums</button>
+    <button class="sohapp-tab active" data-music-tab="featured" type="button">Featured</button><button class="sohapp-tab" data-music-tab="songs" type="button"><span aria-hidden="true">♫</span> Songs</button>
+    <button class="sohapp-tab" data-music-tab="new" type="button">New Releases</button><button class="sohapp-tab" data-music-tab="albums" type="button"><span aria-hidden="true">▣</span> Albums</button>
     <button class="sohapp-tab" data-music-tab="videos" type="button"><span aria-hidden="true">▹</span> Videos</button>
-    <button class="sohapp-tab" data-music-tab="coming" type="button"><span aria-hidden="true">◷</span> Coming Soon</button>
+    <button class="sohapp-tab" data-music-tab="performances" type="button">Performances</button><button class="sohapp-tab" data-music-tab="behind-scenes" type="button">Behind the Scenes</button><button class="sohapp-tab" data-music-tab="coming" type="button"><span aria-hidden="true">◷</span> Coming Soon</button>
     <button class="sohapp-tab" data-music-tab="favourites" type="button"><span aria-hidden="true">♡</span> Favourites</button>
   </div>
   <!-- New releases are real songs from the catalogue, not a fabricated album. -->
@@ -85,7 +85,7 @@ body.sohapp-body nav.soh-v3-public-nav>a::before,body.sohapp-body nav.soh-v3-pub
   </section>
   <section class="sohapp-section music-discovery" id="popularSection" hidden>
     <div class="sohapp-section-head music-section-head">
-      <h2>Popular Now</h2>
+      <h2>Top Picks</h2>
       <button class="music-see-all" id="seeAllPopular" type="button" aria-expanded="false" aria-controls="popularSongs">See All <span aria-hidden="true">›</span></button>
     </div>
     <div class="music-popular-list" id="popularSongs" aria-live="polite"></div>
@@ -132,5 +132,5 @@ body.sohapp-body nav.soh-v3-public-nav>a::before,body.sohapp-body nav.soh-v3-pub
 
 <!-- SOH_UNIFIED_PUBLIC_NAV_20261031: common public nav -->
 
-<script src="/original-design/music-catalog.js"></script><script src="/original-design/events-catalog.js"></script><script src="/app-restored/connected.js"></script></body>
+<script src="/original-design/music-catalog.js?v=6"></script><script src="/original-design/events-catalog.js?v=1"></script><script src="/app-restored/connected.js?v=2"></script></body>
 </html>

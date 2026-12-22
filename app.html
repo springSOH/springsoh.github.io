@@ -54,7 +54,7 @@ body.sohapp-body nav.soh-v3-public-nav>a::before,body.sohapp-body nav.soh-v3-pub
 </style>
 <!-- SOH_HOME_LATEST_COVER_NO_FLASH_V1: prevent logo flash on Our Latest Release -->
 <link rel="stylesheet" href="/app-restored/soh-latest-cover-no-flash-v1.css">
-<link rel="stylesheet" href="/app-restored/connected.css"></head>
+<link rel="stylesheet" href="/app-restored/connected.css?v=2"></head>
 <body class="sohapp-body soh-home" data-app-page="home">
 <!-- SOH_FROSTED_STARTUP_V1: same official logo as website header -->
 
@@ -74,17 +74,17 @@ body.sohapp-body nav.soh-v3-public-nav>a::before,body.sohapp-body nav.soh-v3-pub
     <main class="sohapp-main home-main" id="main-content">
       <section class="sohapp-welcome home-hero" data-soh-edit-key="home.hero" aria-label="Ready to Serve">
         <img class="home-hero-photo" src="/assets/about.webp" alt="Spring of Hope Choir members wearing their choir uniforms" fetchpriority="high">
-        <div class="home-hero-shade"></div>
+        <video id="appHeroVideo" class="connected-hero-video" muted loop playsinline preload="none" aria-hidden="true"></video><div class="home-hero-shade"></div><button type="button" id="appHeroMotion" class="connected-motion" hidden>Pause background</button>
         <div class="home-hero-content">
           <p id="sohappGreeting" class="home-hidden-greeting">Spring of Hope Choir BRICOSS</p>
           <p class="home-overline">SPRING OF HOPE CHOIR <span>BRICOSS</span></p>
-          <h1 id="homeHeroTitle">Ready to<br>Serve</h1>
+          <h1 id="homeHeroTitle">Ready to<br><em>Serve.</em></h1>
           <div class="home-title-line" aria-hidden="true"></div>
-          <h2 id="homeHeroSubhead">Music. People. Purpose.</h2>
+          
           <p class="home-hero-summary" id="homeHeroSummary">Bringing our ministry to everyone on a single source.</p>
           <div class="home-hero-ctas">
             <a class="home-hero-btn home-hero-btn-primary" id="homeHeroPrimary" href="/app-music.html"><span class="home-cta-note" aria-hidden="true">♫</span><span id="homeHeroPrimaryLabel">Explore Music</span><span aria-hidden="true" class="home-arrow">→</span></a>
-            <a class="home-hero-btn home-hero-btn-outline" id="homeHeroSecondary" href="/app-music.html?tab=videos"><span aria-hidden="true" class="home-video-round">▶</span><span id="homeHeroSecondaryLabel">Watch Videos</span></a>
+            <a class="home-hero-btn home-hero-btn-outline" id="homeHeroSecondary" href="/app-music.html?tab=videos"><span aria-hidden="true" class="home-video-round">▶</span><span id="homeHeroSecondaryLabel">Watch Videos</span></a><a href="/support.html#donate" class="home-hero-btn home-hero-btn-outline">♡ Support / Donate</a>
           </div>
         </div>
         
@@ -111,6 +111,7 @@ body.sohapp-body nav.soh-v3-public-nav>a::before,body.sohapp-body nav.soh-v3-pub
           </div>
         </div>
       </section>
+      <section class="connected-about"><h2>Who We Are</h2><img src="/assets/about.webp" alt="Spring of Hope Choir BRICOSS" loading="lazy"><p>Spring of Hope Choir BRICOSS is a gospel choir based at Bright Comprehensive Secondary School in Maddu, Gomba District, Uganda. Through worship, gospel music and ministry, we share a message of hope.</p><a class="connected-button" href="/about.html">Read More →</a></section>
       <section class="home-quick-section" data-soh-edit-key="home.quickActions" aria-label="Explore and connect with the choir">
         <div class="home-quick-grid sohapp-quick-grid">
           <a href="/booking.html" data-soh-track="booking" class="home-quick-card">
@@ -151,7 +152,7 @@ body.sohapp-body nav.soh-v3-public-nav>a::before,body.sohapp-body nav.soh-v3-pub
       <section class="home-about-app" data-soh-edit-key="home.aboutApp" id="sohAboutAppCard">
         <div class="home-about-icon" aria-hidden="true">♫</div><div class="home-about-copy"><span>ABOUT OUR APP</span><h2>Stay Connected with Spring of Hope Choir</h2><p>Listen to our music, watch videos, explore events and connect with our ministry. Registered members can access their personal choir portal.</p><a href="/get-our-app.html">Get Our App <span aria-hidden="true">→</span></a></div>
       </section>
-      <section class="sohapp-section home-dynamic-section" data-soh-edit-key="home.latestReleases"><div class="sohapp-section-head"><div><p>DISCOVER</p><h2>Featured Songs</h2></div><a href="/app-music.html">See All</a></div><div class="sohapp-song-rail" id="sohappFeaturedSongs" aria-live="polite"><div class="sohapp-skeleton-card"></div><div class="sohapp-skeleton-card"></div></div></section>
+      <section class="sohapp-section home-dynamic-section" data-soh-edit-key="home.latestReleases"><div class="sohapp-section-head"><div><h2>Latest Releases</h2></div><a href="/app-music.html">See All</a></div><div class="sohapp-song-rail" id="sohappFeaturedSongs" aria-live="polite"><div class="sohapp-skeleton-card"></div><div class="sohapp-skeleton-card"></div></div></section>
       <section class="sohapp-section home-social-section" data-soh-edit-key="home.social">
         <div class="home-social-heading"><h2>Find Us Everywhere</h2><p>Follow · Listen · Watch · Connect</p></div>
         <div class="sohapp-social-grid home-social-grid" id="sohappSocialGrid">
@@ -168,7 +169,7 @@ body.sohapp-body nav.soh-v3-public-nav>a::before,body.sohapp-body nav.soh-v3-pub
 
 
       <section class="sohapp-section home-dynamic-section" data-soh-edit-key="home.upcomingEvents"><div class="sohapp-section-head"><div><p>MINISTRY CALENDAR</p><h2>Upcoming Events</h2></div><a href="/app-events.html">See All</a></div><div class="sohapp-event-grid" id="sohappUpcomingEvents" aria-live="polite"><article class="sohapp-event-card sohapp-event-empty"><div class="sohapp-event-date"><strong>—</strong><span>UPCOMING</span></div><div><h3>Loading events…</h3><p>Published programmes will appear here.</p></div></article></div></section>
-    </main>
+    <section class="connected-about"><h2>Charity &amp; Outreach</h2><p>Discover our community ministry, outreach and ways to give.</p><a class="connected-button" href="/charity.html">View Charity &amp; Outreach →</a></section></main>
   </div>
 
   <div class="sohapp-sheet" id="songSheet" hidden><button type="button" class="sohapp-sheet-backdrop" data-close-sheet aria-label="Close song actions"></button><section class="sohapp-sheet-card" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"><div class="sohapp-sheet-handle"></div><div class="sohapp-sheet-song"><img id="sheetCover" src="/assets/logo.webp" alt=""><div><strong id="sheetTitle">Song</strong><small id="sheetAlbum">Spring of Hope Choir BRICOSS</small></div><button type="button" data-close-sheet aria-label="Close">×</button></div><div class="sohapp-sheet-actions"><a href="/app-music.html" id="sheetOpen">▶ <span>Open Song</span></a><a href="/app-music.html" id="sheetWatch">▻ <span>Watch Video</span></a><button type="button" id="sheetAudio">↓ <span>Download Audio</span></button><button type="button" id="sheetFav">☆ <span>Favourite</span></button><button type="button" id="sheetShare">↗ <span>Share</span></button></div></section></div>
@@ -195,5 +196,5 @@ body.sohapp-body nav.soh-v3-public-nav>a::before,body.sohapp-body nav.soh-v3-pub
 <!-- SOH_UNIFIED_PUBLIC_NAV_20261031: common public nav -->
   
 
-<script src="/original-design/music-catalog.js"></script><script src="/original-design/events-catalog.js"></script><script src="/app-restored/connected.js"></script></body>
+<script src="/original-design/music-catalog.js?v=6"></script><script src="/original-design/events-catalog.js?v=1"></script><script src="/app-restored/connected.js?v=2"></script></body>
 </html>
