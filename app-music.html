@@ -45,14 +45,37 @@ body.sohapp-body nav.soh-v3-public-nav>a::before,body.sohapp-body nav.soh-v3-pub
 </style>
 <link rel="stylesheet" href="/app-restored/soh-music-release-v4.css">
 <link rel="stylesheet" href="/app-restored/soh-music-coming-card-v5.css">
-<link rel="stylesheet" href="/app-restored/connected.css?v=2"></head>
+<link rel="stylesheet" href="/app-restored/connected.css?v=2"><style id="approved-music-live">
+body.soh-music-mockup .music-app-shell{width:min(100%,520px)!important;max-width:520px!important;margin:auto!important}
+body.soh-music-mockup .music-topbar{height:auto!important;min-height:76px!important;padding:14px 18px!important;background:#003e30!important}
+body.soh-music-mockup .music-heading-group h1{font-size:36px!important}
+body.soh-music-mockup .music-app-main{padding:12px 12px 90px!important;border-radius:18px 18px 0 0!important;background:#fffdf7!important}
+body.soh-music-mockup #musicHero{display:block!important;padding:10px!important;border-radius:15px!important;background:linear-gradient(125deg,#244c31,#003e30)!important}
+body.soh-music-mockup #musicHero[hidden],body.soh-music-mockup main section[hidden]{display:none!important}
+body.soh-music-mockup #musicHero .connected-feature{display:grid!important;grid-template-columns:minmax(0,46%) minmax(0,1fr)!important;gap:12px!important;align-items:center!important}
+body.soh-music-mockup .connected-feature-art img{width:100%!important;aspect-ratio:1!important;object-fit:cover!important;border-radius:10px!important}
+body.soh-music-mockup .connected-feature h2{font:700 clamp(19px,5vw,27px)/1.1 Georgia,serif!important}
+body.soh-music-mockup .connected-feature p{font-size:12px!important;line-height:1.35!important}
+body.soh-music-mockup .connected-carousel-controls{justify-content:flex-end!important;margin-top:5px!important}
+body.soh-music-mockup .music-category-tabs{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px!important}
+body.soh-music-mockup .music-category-tabs button{font-size:11px!important;min-height:36px!important;padding:4px!important}
+body.soh-music-mockup #newReleaseSongs{display:grid!important;grid-auto-flow:column!important;grid-auto-columns:calc((100% - 16px)/3)!important;grid-template-columns:none!important;gap:8px!important;overflow-x:auto!important}
+body.soh-music-mockup #newReleaseSongs .connected-card{display:flex!important;flex-direction:column!important;align-items:stretch!important;padding:0!important;gap:5px!important;background:transparent!important;border:0!important;box-shadow:none!important;min-width:0!important}
+body.soh-music-mockup #newReleaseSongs .connected-card img{width:100%!important;height:auto!important;aspect-ratio:1!important;object-fit:cover!important;border-radius:9px!important}
+body.soh-music-mockup #newReleaseSongs .connected-card b{display:none!important}
+body.soh-music-mockup #popularSongs .connected-card{display:grid!important;grid-template-columns:44px minmax(0,1fr) 30px!important;align-items:center!important;padding:6px!important;border-radius:10px!important}
+body.soh-music-mockup #popularSongs .connected-card img{width:44px!important;height:44px!important;object-fit:cover!important;border-radius:7px!important}
+body.soh-music-mockup #popularSongs .connected-card b{background:#f4ca53!important;border-radius:50%!important;text-align:center!important;line-height:30px!important;color:#003e30!important}
+body.soh-music-mockup nav.sohapp-bottom-nav{width:min(100%,520px)!important;max-width:520px!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;background:#003e30!important}
+body.soh-music-mockup nav.sohapp-bottom-nav>a.active{background:transparent!important;color:#ffcf4b!important}
+</style></head>
 <body class="sohapp-body soh-music-mockup" data-app-page="music">
 <!-- SOH_FROSTED_STARTUP_V1: same official logo as website header -->
 
 
 <div class="sohapp-shell music-app-shell">
 <header class="sohapp-topbar music-topbar">
-  <div class="music-heading-group"><h1>Our Music</h1><p>SPRING OF HOPE CHOIR BRICOSS</p></div>
+  <div class="music-heading-group"><h1>Music</h1><p>SPRING OF HOPE CHOIR BRICOSS</p></div>
   <div class="music-header-actions">
     <button class="music-refresh" id="musicRefresh" type="button" aria-label="Refresh music" title="Refresh music">↻</button>
     <a class="music-notify" href="/app-members.html" aria-label="Member announcements and notifications" title="Notifications">
@@ -85,7 +108,7 @@ body.sohapp-body nav.soh-v3-public-nav>a::before,body.sohapp-body nav.soh-v3-pub
   </section>
   <section class="sohapp-section music-discovery" id="popularSection" hidden>
     <div class="sohapp-section-head music-section-head">
-      <h2>Top Picks</h2>
+      <h2>Popular Now</h2>
       <button class="music-see-all" id="seeAllPopular" type="button" aria-expanded="false" aria-controls="popularSongs">See All <span aria-hidden="true">›</span></button>
     </div>
     <div class="music-popular-list" id="popularSongs" aria-live="polite"></div>
