@@ -193,7 +193,7 @@ function musicLibrary(container,lyricsOnly=false){const rows=songs();if(!window.
 function publicEvents(container){const c=card('Published website events');c.append(el('p','Current public catalogue, separate from private member notices.'));if(!Array.isArray(window.SOH_EVENTS))c.append(el('p','Public event catalogue unavailable.'));else c.append(table(['Event','Date','Venue'],window.SOH_EVENTS.filter(e=>e.published!==false).sort((a,b)=>String(a.date).localeCompare(String(b.date))).map(e=>[e.title,e.date,e.venue]),'No published events.'));c.append(append(el('div',undefined,'actions'),link('Open public events','events.html')));container.append(c)}
 async function getMetrics(){const [invited,ann,reh,events]=await Promise.all([getDocsFromServer(collection(db,'memberInvites')),items(content('announcements')),items(content('rehearsals')),items(content('events'))]);return {registered:invited.docs.filter(s=>s.data().active&&s.data().claimedBy).length,available:invited.docs.filter(s=>s.data().active&&!s.data().claimedBy).length,ann,reh,events}}
 function dashboardTile(section){const n=nav.find(b=>b.dataset.section===section),b=button('',()=>{location.hash=section},true);b.className='manage-tile';const icon=el('span',n?.querySelector('.nav-icon')?.textContent||'›','tile-icon');icon.setAttribute('aria-hidden','true');const copy=append(el('span',undefined,'tile-copy'),el('strong',labels[section]),el('small',descriptions[section]));b.append(icon,copy,el('span','›'));return b}
-async function dashboard(container){
+async function previousDashboard(container){
  if(window.SOH_CATALOG_READY)await window.SOH_CATALOG_READY;
  const metrics=await getMetrics(),banner=el('section',undefined,'election-banner');banner.append(el('span','✓','banner-icon'),append(el('div'),el('strong','Election Control & Voting'),el('p','Review the restored election setup and results sections. Voting service reconnection is required.')),go('elections','Manage Elections'));container.append(banner);
  const g=el('div',undefined,'grid');g.append(noteMetric('Registered members',metrics.registered,'Active registrations'),noteMetric('Available Member IDs',metrics.available,'Awaiting registration'),noteMetric('Rehearsal notices',metrics.reh.length,'Private portal'),noteMetric('Event notices',metrics.events.length,'Private portal'),noteMetric('Published songs',window.SOH_CATALOG?songs().length:'—','Public catalogue'),noteMetric('Announcements',metrics.ann.length,'Private portal'));container.append(g);
@@ -205,6 +205,27 @@ async function dashboard(container){
  grid.append(activity,att,upcoming,shortcuts);container.append(grid);
  container.append(panel('Social Media Performance','YouTube and TikTok analytics require an authorized account connection. No estimated or invented statistics are displayed.',[go('social','Social Media Analytics')]));
  container.append(el('h2','Manage & Control','manage-heading'));const tiles=el('div',undefined,'manage-grid');for(const n of nav.filter(n=>n.dataset.section!=='dashboard'))tiles.append(dashboardTile(n.dataset.section));container.append(tiles);
+}
+async function dashboard(container){
+ if(!admin)return previousDashboard(container);
+ const {renderOriginalDashboard}=await import('./admin-dashboard-original.mjs?v=1');
+ return renderOriginalDashboard(container,{el,append,go,link,items,content,personal,db,collection,getDocsFromServer});
+}
+function dashboardHeader(section){
+ const active=admin&&section==='dashboard',tools=$('dashboard-tools');
+ if(!tools){$('page-title').textContent=labels[section];return}
+ $('page-title').textContent=active?'Admin Dashboard':labels[section];
+ $('dashboard-subtitle').textContent=active?"Welcome back! Here's what's happening with the choir.":'Spring of Hope Choir · Administration';
+ $('logout').textContent=active?'Log Out':'Sign out';
+ tools.hidden=!active;tools.replaceChildren();
+ if(active){
+  const choices=el('details',undefined,'zip-quick-menu'),summary=el('summary','⚡ Quick Actions'),menu=el('div',undefined,'zip-quick-options');
+  for(const [s,l] of [['members','Add New Member'],['attendance','Mark Attendance'],['announcements','Create Announcement'],['events','Add New Event'],['music','Upload New Song'],['reports','Generate Report']])menu.append(go(s,l));
+  choices.append(summary,menu);
+  const notify=go('notifications','♧');notify.className='zip-notify';notify.setAttribute('aria-label','Open notifications');
+  const logo=el('img');logo.src='assets/logo.webp';logo.alt='Choir logo';
+  tools.append(choices,notify,logo);
+ }
 }
 const publicPages=[['Home','index.html'],['Music','music.html'],['Album – Abadde Yesu','album-abadde-yesu.html'],['Album – Jehovah','album-jehovah.html'],['Album – Breaking Limits','album-breaking-limits.html'],['Album – Seasons','album-seasons.html'],['Schedule & Events','events.html'],['Media','media.html'],['About','about.html'],['Join Choir','join-choir.html'],['Charity','charity.html'],['Bookings','booking.html'],['Support','support.html'],['FAQ','faq.html'],['Contact','contact.html'],['Get our App','get-our-app.html']];
 function websitePreview(container){container.append(notice('Website Editor V17 · Preview only','The original editor saved changes through a retired server. The public website has not been changed. Select a page to open the current published version.'));
@@ -278,10 +299,10 @@ function openSidebar(open){document.querySelector('.sidebar').classList.toggle('
 async function navigate(section){
  if(!Object.hasOwn(labels,section))section='dashboard';const ticket=++epoch;current=section;view.replaceChildren(el('p','Loading…'));status();
  nav.forEach(b=>{b.classList.toggle('active',b.dataset.section===section);if(b.dataset.section===section)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
- $('page-title').textContent=labels[section];openSidebar(false);
+ dashboardHeader(section);openSidebar(false);
  try{
   if(!await permitted()){lock('Your account is not authorized. Return to sign in.');return}
-  const pane=el('div'),refresh=()=>navigate(section);pane.append(intro(section));
+  const pane=el('div'),refresh=()=>navigate(section);if(section!=='dashboard'||!admin)pane.append(intro(section));
   if(section==='dashboard')await dashboard(pane);
   else if(section==='profile')await profiles(pane,refresh);
   else if(section==='members'||section==='roles'){
