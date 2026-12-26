@@ -126,7 +126,6 @@ function layoutPublicSong(root,s,related,signal){
  const meta=node("div","soh-song-meta-line");
  meta.append(q('[data-count="views"]'),document.createTextNode(" views"));
  for(const sel of [".song-meta",".song-writer"]){const e=q(sel);if(e){meta.append(document.createTextNode(" · "),e);}}
- title.append(meta);
  const engagement=node("div","soh-song-engagement");engagement.append(artist,actions);title.append(engagement);
  const labels=["Like","Favourite","Share","Download"];[...actions.querySelectorAll(".song-action-copy>span")].forEach((e,i)=>e.textContent=labels[i]);
  const menu=node("details","soh-song-more");menu.innerHTML='<summary aria-label="More song options" title="More options">•••</summary><div class="soh-song-more-panel"><button type="button" data-copy-song>Copy song link</button>'+ (s.youtube?'<a target="_blank" rel="noopener noreferrer" href="'+esc(s.youtube)+'">Watch on YouTube ↗</a>':'')+(s.listen||s.howwe?'<a target="_blank" rel="noopener noreferrer" href="'+esc(s.listen||s.howwe)+'">Official music platform ↗</a>':'')+'<button type="button" data-more-report>⚑ Report a problem</button></div>';
@@ -135,7 +134,31 @@ function layoutPublicSong(root,s,related,signal){
  menu.querySelector("[data-copy-song]").addEventListener("click",async()=>{menu.open=false;try{await navigator.clipboard.writeText(new URL(songUrl(s),location.href).href);status(q("[data-song-status]"),"Song link copied.");}catch{status(q("[data-song-status]"),"Copy the song link from your browser address bar.");}});
  document.addEventListener("click",e=>{if(menu.open&&!menu.contains(e.target))menu.open=false;},{signal});
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&menu.open){menu.open=false;menu.querySelector("summary").focus();}},{signal});
- const info=node("section","soh-song-description-panel");info.append(description);
+ const info=node("section","soh-song-description-panel");
+ const infoHeading=node("div","soh-song-info-heading"),infoText=node("div","soh-song-info-text");infoText.append(meta,description);infoHeading.append(infoText);
+ // Keep the existing catalogue lyrics. Show them in a native modal, without leaving the page.
+ const oldLyrics=q("#lyrics"),lyricsButton=q("#lyricsToggle"),lyricsPanel=q("#lyricsPanel");
+ const lyricsLink=node("div","soh-song-lyrics-link");lyricsLink.id="lyrics";
+ const lyricsDialog=node("dialog","soh-song-lyrics-dialog");lyricsDialog.id="lyricsDialog";lyricsDialog.setAttribute("aria-labelledby","lyricsDialogTitle");
+ const lyricsHeader=node("header","soh-song-lyrics-header");
+ const lyricsHeaderText=node("div","soh-song-lyrics-heading");
+ const lyricsTitle=node("h2","");lyricsTitle.id="lyricsDialogTitle";lyricsTitle.textContent="Lyrics";
+ const lyricsSong=node("p","");lyricsSong.textContent=s.title+" · Spring of Hope Choir BRICOSS";
+ lyricsHeaderText.append(lyricsTitle,lyricsSong);
+ const closeLyrics=node("button","soh-song-lyrics-close");closeLyrics.type="button";closeLyrics.setAttribute("aria-label","Close lyrics");closeLyrics.textContent="×";closeLyrics.addEventListener("click",()=>lyricsDialog.close());
+ lyricsHeader.append(lyricsHeaderText,closeLyrics);
+ lyricsButton.innerHTML=icon("lyrics")+"<span>Lyrics</span>";lyricsButton.removeAttribute("aria-expanded");lyricsButton.setAttribute("aria-haspopup","dialog");lyricsButton.setAttribute("aria-controls","lyricsDialog");
+ lyricsLink.append(lyricsButton);infoHeading.append(lyricsLink);info.append(infoHeading);
+ lyricsPanel.hidden=false;lyricsDialog.append(lyricsHeader,lyricsPanel);oldLyrics.remove();root.append(lyricsDialog);
+ lyricsDialog.addEventListener("click",e=>{if(e.target!==lyricsDialog)return;const b=lyricsDialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)lyricsDialog.close();});
+ const audioSection=q("#audio");if(audioSection){
+  audioSection.classList.add("soh-song-inline-audio");
+  const audio=audioSection.querySelector("audio"),audioControls=audioSection.querySelector(".song-audio-controls");
+  if(audio&&audioControls){const volume=node("input","soh-song-volume-range");volume.type="range";volume.min="0";volume.max="1";volume.step="0.01";volume.setAttribute("aria-label","Audio volume");
+   const syncVolume=()=>{volume.value=String(audio.muted?0:audio.volume);volume.style.setProperty("--song-progress",String(Number(volume.value)*100)+"%");};
+   volume.addEventListener("input",()=>{audio.volume=Number(volume.value);audio.muted=false;syncVolume();},{signal});audio.addEventListener("volumechange",syncVolume,{signal});syncVolume();audioControls.append(volume);
+  }info.append(audioSection);
+ }
  const counts=node("div","soh-song-download-lines");
  for(const [key,label,ico] of [["audioDownloads","Audio downloads","music"],["videoDownloads","Video downloads","video"]]){
   const line=node("div","soh-song-download-line"),labelNode=node('span','soh-song-download-label');line.innerHTML=icon(ico);labelNode.append(document.createTextNode(label+" ("),q('[data-count="'+key+'"]'),document.createTextNode(")"));line.append(labelNode);counts.append(line);
@@ -144,16 +167,18 @@ function layoutPublicSong(root,s,related,signal){
  const commentStat=q('[data-public-comment-count]');commentStat.hidden=true;q('#song-comment').append(commentStat);
  stats.remove();
  const candidates=[...related,...C.songs.filter(x=>x!==s&&x.title!==s.title&&x.album!==s.album)].filter(x=>x.published!==false&&!x.comingSoon&&!x.coming);
- const unique=[...new Map(candidates.map(x=>[x.title,x])).values()].slice(0,9);
+ const unique=[...new Map(candidates.map(x=>[x.title,x])).values()];
  const recommendations=node("section","soh-song-recommendations");
- recommendations.innerHTML='<div class="soh-song-side-heading"><h2>More music</h2><a href="music.html">See all ›</a></div>'+unique.map(x=>'<a class="soh-song-recommendation" href="'+esc(songUrl(x))+'"><span class="soh-song-thumb">'+image(x,'loading="lazy"')+'<span aria-hidden="true">▶</span></span><span><strong>'+esc(x.title)+'</strong><small>Spring of Hope Choir BRICOSS</small><small>'+esc(x.album)+'</small></span></a>').join("");
+ recommendations.innerHTML='<div class="soh-song-side-heading"><h2>More from Spring of Hope Choir</h2><a href="music.html">See all ›</a></div><div class="soh-song-recommendation-list" tabindex="0" role="region" aria-label="Scrollable song recommendations">'+unique.map(x=>'<a class="soh-song-recommendation" href="'+esc(songUrl(x))+'"><span class="soh-song-thumb">'+image(x,'loading="lazy"')+'<span aria-hidden="true">▶</span></span><span><strong>'+esc(x.title)+'</strong><small>Spring of Hope Choir BRICOSS</small><small>'+esc(x.album)+'</small></span></a>').join("")+'</div>';
  const move=(col,sel)=>{const e=q(sel);if(e)col.append(e);};
  if(q("#video"))move(main,"#video");else if(banner)main.append(banner);
  main.append(title,info);
- move(main,".song-notice");move(main,"#audio");move(main,"#lyrics");move(main,"#song-comment");
- move(aside,"#up-next");if(unique.length)aside.append(recommendations);
- if(banner&&banner.parentNode!==main){const art=node("section","soh-song-artwork-panel");art.innerHTML='<h2>Song artwork</h2><a class="soh-song-artwork-link" href="'+esc(albumUrl(s.album))+'">'+image(s,'loading="lazy"')+'</a><a class="soh-song-artwork-caption" href="'+esc(albumUrl(s.album))+'">'+esc(s.album)+'</a>';aside.append(art);banner.remove();}
+ move(main,".song-notice");move(main,"#song-comment");
+ if(unique.length){aside.append(recommendations);const upNext=q("#up-next");if(upNext)recommendations.insertBefore(upNext,recommendations.querySelector(".soh-song-recommendation-list"));}else move(aside,"#up-next");
  move(aside,".song-support");
+ if(banner&&banner.parentNode!==main){const art=node("section","soh-song-artwork-panel");art.innerHTML='<h2>Song artwork</h2><a class="soh-song-artwork-link" href="'+esc(albumUrl(s.album))+'">'+image(s,'loading="lazy"')+'</a><a class="soh-song-artwork-caption" href="'+esc(albumUrl(s.album))+'">'+esc(s.album)+'</a>';aside.append(art);banner.remove();}
+ q(".song-keep-listening")?.remove();
+ aside.setAttribute("aria-label","Up next and recommended choir music");
  grid.append(main,aside);root.prepend(grid);
  // Keep the original report trigger and dialogs; the menu uses the same trigger.
 }
@@ -193,10 +218,10 @@ ${related.length?`<section class="song-keep-listening"><h2>More from ${esc(s.alb
  layoutPublicSong(root,s,related,signal);
  const commentRoot=root;
  import(document.body.classList.contains("soh-public-song-v2")?"./guest-comments.mjs?v=6":"./guest-comments.mjs?v=5").then(m=>{if(!signal.aborted)return m.mountGuestComments(commentRoot,s.title,null,{signal});}).catch(()=>{if(signal.aborted)return;const el=$("#guestCommentStatus",commentRoot);if(el)el.textContent="Comments are temporarily unavailable. Please try again later.";});
-const toggleLyrics=()=>{const panel=$("#lyricsPanel"),button=$("#lyricsToggle");panel.hidden=!panel.hidden;button.textContent=panel.hidden?"Show lyrics ⌄":"Hide lyrics ⌃";button.setAttribute("aria-expanded",String(!panel.hidden));};
+const toggleLyrics=()=>{const dialog=$("#lyricsDialog",root);if(dialog){if(!dialog.open)dialog.showModal();return;}const panel=$("#lyricsPanel"),button=$("#lyricsToggle");panel.hidden=!panel.hidden;button.textContent=panel.hidden?"Show lyrics ⌄":"Hide lyrics ⌃";button.setAttribute("aria-expanded",String(!panel.hidden));};
 $("#lyricsToggle").addEventListener("click",toggleLyrics);$("#commentToggle").addEventListener("click",()=>{const p=$("#commentPanel"),b=$("#commentToggle");p.hidden=!p.hidden;b.textContent=p.hidden?"See all ⌄":"Hide comments ⌃";b.setAttribute("aria-expanded",String(!p.hidden))});
 $("#songDownload").addEventListener("click",()=>$("#downloadDialog").showModal());
-if(location.hash==="#lyrics"){toggleLyrics();requestAnimationFrame(()=>$("#lyrics").scrollIntoView())}else if(location.hash==="#song-comment"){requestAnimationFrame(()=>$("#song-comment").scrollIntoView())}
+if(location.hash==="#lyrics"){toggleLyrics();if(!$("#lyricsDialog",root))requestAnimationFrame(()=>$("#lyrics").scrollIntoView())}else if(location.hash==="#song-comment"){requestAnimationFrame(()=>$("#song-comment").scrollIntoView())}
 }
  function changeSong(song,mode,url){
    history.pushState(null,"",url);
