@@ -23,17 +23,28 @@ function fillList(c,rows,empty){if(!rows.length)c.append(el('p',empty));else for
 function editBox(ref,refresh,snap){const d=snap?.data()||{},c=card(snap?'Edit record':'Add record'),f=el('form');const title=field(f,'title','Title','text',d.title||'');const date=field(f,'date','Date (optional)','date',d.date||'',30,false);const statusInput=field(f,'record-status','Status (optional)','text',d.status||'',100,false);const body=field(f,'body','Details','textarea',d.body||'',10000,false);submit(f,snap?'Save changes':'Publish to portal',async()=>{const data={title:title.value.trim(),body:body.value,date:date.value,status:statusInput.value,archived:false,updatedAt:serverTimestamp()};if(!data.title)return; if(snap)await updateDoc(snap.ref,data);else await addDoc(ref,data);await refresh();status('Saved to the private portal.');});c.append(f);return c}
 async function manage(ref,title,container,refresh){const rows=await items(ref),c=card(title);if(!rows.length)c.append(el('p','No records yet.'));for(const snap of rows){const r=record(snap);if(admin)r.append(append(el('div',undefined,'actions'),button('Edit',()=>{container.prepend(editBox(ref,refresh,snap));container.firstChild.scrollIntoView({block:'start'})},true),button('Archive',async()=>{if(confirm('Archive this record?')){await updateDoc(snap.ref,{archived:true,updatedAt:serverTimestamp()});await refresh();status('Archived.')}},true)));c.append(r)}if(admin)container.append(editBox(ref,refresh));container.append(c)}
 async function register(container,refresh){const c=card('Member ID administration'),f=el('form');c.append(el('p','Issue each member a private Member ID bound to their email address.'));const mail=field(f,'member-email','Member email address','email','',254);submit(f,'Generate Member ID',async()=>{const email=mail.value.trim().toLowerCase();if(email===adminEmail){status('The official choir account already has administrator access.');return;}const id='SOH-'+Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,'0')).join('').toUpperCase();const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(id+'|'+email));const key=Array.from(new Uint8Array(h),v=>v.toString(16).padStart(2,'0')).join('');const b=writeBatch(db);b.set(doc(db,'registrationChecks',key),{active:true});b.set(doc(db,'memberInvites',key),{email,memberId:id,active:true,claimedBy:'',createdAt:serverTimestamp()});await b.commit();await refresh();status('Member ID issued. Copy it from the register and share it privately.');});c.append(f);container.append(c);const rows=await getDocsFromServer(collection(db,'memberInvites'));const list=card('Issued Member IDs');if(rows.empty)list.append(el('p','No Member IDs issued yet.'));for(const snap of rows.docs){const d=snap.data(),r=el('div',undefined,'record');append(r,el('h3',d.email),el('p',d.memberId+' · '+(!d.active?'Revoked':d.claimedBy?'Registered':'Available')));const actions=el('div',undefined,'actions');if(d.active){actions.append(button('Copy Member ID',async()=>{await navigator.clipboard.writeText(d.memberId);status('Member ID copied.');},true),button('Revoke',async()=>{if(!confirm('Revoke this Member ID and remove portal access?'))return;const b=writeBatch(db);b.update(snap.ref,{active:false});b.update(doc(db,'registrationChecks',snap.id),{active:false});await b.commit();await refresh();status('Member ID revoked.');},true));}r.append(actions);list.append(r)}container.append(list)}
-/* Restore the original Patron Profile layout without changing authorization
-   or expanding the existing portalProfiles document schema. */
+/* Patron profile: extra personal fields live in a separate, private document.
+   The existing display-name document and verified Google authorization are preserved. */
 async function profiles(container,refresh){
  const account=user,ref=doc(db,'portalProfiles',account.uid),snapshot=await getDocFromServer(ref),data=snapshot.data()||{};
  const name=(typeof data.displayName==='string'&&data.displayName.trim())||account.displayName||'Administrator';
  const email=account.email||'Not provided';
+ const privateRef=doc(db,'patronProfiles',account.uid);
+ let extra={},connected=false;
+ try{const privateSnapshot=await getDocFromServer(privateRef);extra=privateSnapshot.data()||{};connected=true}catch(error){if(error?.code!=='permission-denied'&&error?.code!=='unavailable'&&error?.code!=='deadline-exceeded')console.warn('Private profile unavailable');}
+ const value=key=>typeof extra[key]==='string'?extra[key]:'';
+ const shown=key=>value(key)||'Not provided';
+ const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Kampala',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+ const part=type=>today.find(x=>x.type===type)?.value||'';
+ const todayISO=part('year')+'-'+part('month')+'-'+part('day');
+ const dateLabel=key=>{const raw=value(key);return /^\d{4}-\d{2}-\d{2}$/.test(raw)?raw.split('-').reverse().join('/'): 'Not provided'};
+ const age=()=>{const dob=value('dob');if(!/^\d{4}-\d{2}-\d{2}$/.test(dob)||dob>todayISO)return 'Not provided';const years=Number(todayISO.slice(0,4))-Number(dob.slice(0,4))-(todayISO.slice(5)<dob.slice(5)?1:0);return years>=0?String(years):'Not provided'};
+
  const details=[
-  ['Full name',name],['Choir position','Patron'],['System access','Administrator'],['Sex','Not provided'],
-  ['Date of birth','Not provided'],['Age','Not provided'],['Class','Not provided'],['Voice','Not provided'],
-  ['Phone',account.phoneNumber||'Not provided'],['Email',email],['Username','Google sign-in'],['Date joined choir','Not provided'],
-  ['Parent / Guardian','Not provided'],['Guardian phone','Not provided'],['Account status','Active','profile-positive'],['Position verification','Not recorded']
+  ['Full name',name],['Choir position','Patron'],['System access','Administrator'],['Sex',shown('sex')],
+  ['Date of birth',dateLabel('dob')],['Age',age()],['Class',shown('class')],['Voice',shown('voice')],
+  ['Phone',connected&&Object.hasOwn(extra,'phone')?shown('phone'):account.phoneNumber||'Not provided'],['Email',email],['Username',value('username')||'Google sign-in'],['Date joined choir',dateLabel('joined')],
+  ['Parent / Guardian',shown('guardian')],['Guardian phone',shown('guardianPhone')],['Account status','Active','profile-positive'],['Position verification','Not recorded']
  ];
  const intro=container.firstChild,headerActions=el('div',undefined,'profile-header-actions'),edit=el('button','Edit My Profile','profile-edit-button');
  edit.type='button';edit.id='editProfileBtn';
@@ -54,35 +65,47 @@ async function profiles(container,refresh){
  const grid=el('dl',undefined,'profile-admin-details');
  for(const [label,value,state] of details){const item=el('div',undefined,'profile-detail');item.append(el('dt',label),el('dd',value,state||((value==='Not provided'||value==='Not recorded')?'profile-missing':'')));grid.append(item)}
  c.append(photo,grid);container.append(c);
- container.append(el('p','Your name and Google account information are connected. Other membership details have not yet been saved in the restored profile database.','profile-help'));
- // Full original edit form structure, with unsupported fields explicitly disabled.
- // Additional private information must not be written until its server-side schema
- // and privacy rules are extended. The known displayName write remains unchanged.
+ if(!connected){
+  const connection=append(el('aside',undefined,'notice'),el('strong','Private profile connection unavailable'),el('p','Your existing name remains editable. Additional fields cannot be saved until the private database connection is available.'),button('Retry connection',refresh,true));
+  container.append(connection);
+ }else container.append(el('p','Your profile details are private. Your Google sign-in email and photo, member ID and administrator access are managed separately.','profile-help'));
  const dialog=el('dialog',undefined,'profile-edit-dialog');dialog.id='profileEditModal';dialog.setAttribute('aria-labelledby','profile-edit-title');
  const title=el('h2','Edit Patron Profile');title.id='profile-edit-title';
  const close=el('button','×','profile-close');close.type='button';close.setAttribute('aria-label','Close profile editor');
  const heading=append(el('header',undefined,'profile-modal-head'),title,close);
  const form=el('form',undefined,'profile-edit-form'),editGrid=el('div',undefined,'profile-edit-grid');
- const explanation=el('p','Only your full name can be saved at present. Your sign-in email and photo are managed by Google. The remaining original profile fields will need a secure database update before editing is enabled.','profile-edit-note');
+ const explanation=el('p',connected?'Edit your private profile. Username is a display name only; your Google sign-in email, photo and administrator access do not change.':'Private profile storage is not connected. Only your name can currently be saved. Close this window and retry the connection before editing the other details.','profile-edit-note');
  const controls={};
  function control(label,key,value,type='text',config={}){
   const group=el('div',undefined,'profile-edit-field'+(config.full?' full':'')),l=el('label',label),input=el(type==='select'?'select':'input');input.id='profile-edit-'+key;l.htmlFor=input.id;
-  if(type==='select'){for(const [v,t] of [['','Not set'],['Male','Male'],['Female','Female']]){const option=el('option',t);option.value=v;input.append(option)}}else input.type=type;
-  input.value=value||'';input.name=key;input.maxLength=config.max||150;input.autocomplete='off';input.required=!!config.required;input.disabled=!!config.disabled;input.readOnly=!!config.readonly;
+  if(type==='select'){for(const [v,t] of [['','Not set'],['Male','Male'],['Female','Female'],['Prefer not to say','Prefer not to say']]){const option=el('option',t);option.value=v;input.append(option)}}else input.type=type;
+  input.value=value||'';input.name=key;input.maxLength=config.max||150;input.autocomplete='off';if(type==='date')input.max=todayISO;input.required=!!config.required;input.disabled=!!config.disabled;input.readOnly=!!config.readonly;
   if(config.placeholder)input.placeholder=config.placeholder;
   group.append(l,input);editGrid.append(group);controls[key]=input;return input
  }
  const fullName=control('Full name','displayName',name,'text',{full:true,required:true,max:100});
- control('Phone','phone',account.phoneNumber||'','tel',{disabled:true});
+ const privateFields={
+  phone:[connected&&Object.hasOwn(extra,'phone')?value('phone'):account.phoneNumber||'','tel',40],
+  username:[value('username'),'text',80],
+  sex:[value('sex'),'select',20],
+  dob:[value('dob'),'date',10],
+  class:[value('class'),'text',100],
+  voice:[value('voice'),'text',100],
+  joined:[value('joined'),'date',10],
+  guardian:[value('guardian'),'text',150],
+  guardianPhone:[value('guardianPhone'),'tel',40]
+ };
+ const privateControl=(label,key,placeholder)=>{const [initial,type,max]=privateFields[key];return control(label,key,initial,type,{disabled:!connected,max,placeholder})};
+ privateControl('Phone','phone');
  control('Email (Google account)','email',email,'email',{readonly:true});
- control('Username','username','','text',{disabled:true,placeholder:'Google sign-in'});
- control('Sex','sex','','select',{disabled:true});
- control('Date of birth','dob','','date',{disabled:true});
- control('Class','class','','text',{disabled:true,placeholder:'Not provided'});
- control('Voice','voice','','text',{disabled:true,placeholder:'Not provided'});
- control('Date joined choir','joined','','date',{disabled:true});
- control('Guardian / Contact person','guardian','','text',{disabled:true,placeholder:'Not provided'});
- control('Guardian phone','guardianPhone','','tel',{disabled:true});
+ privateControl('Username (display only)','username','Optional display name');
+ privateControl('Sex','sex');
+ privateControl('Date of birth','dob');
+ privateControl('Class','class','Not provided');
+ privateControl('Voice','voice','Not provided');
+ privateControl('Date joined choir','joined');
+ privateControl('Guardian / Contact person','guardian','Not provided');
+ privateControl('Guardian phone','guardianPhone');
  const modalStatus=el('p','','profile-modal-status');modalStatus.setAttribute('role','status');
  const save=el('button','Save Profile');save.type='submit';
  const cancel=el('button','Cancel','secondary');cancel.type='button';
@@ -92,16 +115,29 @@ async function profiles(container,refresh){
  close.onclick=closeDialog;cancel.onclick=closeDialog;
  dialog.addEventListener('cancel',e=>{if(save.disabled)e.preventDefault()});
  dialog.addEventListener('click',e=>{if(e.target===dialog)closeDialog()});
- edit.onclick=()=>{fullName.value=name;modalStatus.textContent='';if(!dialog.open){dialog.showModal();fullName.focus()}};
+ edit.onclick=()=>{fullName.value=name;for(const [key,[initial]] of Object.entries(privateFields))controls[key].value=initial;modalStatus.textContent='';if(!dialog.open){dialog.showModal();fullName.focus()}};
  form.onsubmit=async e=>{
   e.preventDefault();if(save.disabled)return;
   const nextName=fullName.value.trim();
   if(!nextName||nextName.length>100){modalStatus.textContent='Enter a full name of 1–100 characters.';fullName.focus();return}
+  const next={};
+  if(connected){
+   for(const [key,[initial,type,max]] of Object.entries(privateFields)){const val=controls[key].value.trim();if(val.length>max){modalStatus.textContent='Please shorten '+key+'.';controls[key].focus();return}next[key]=val;}
+   if(!['','Male','Female','Prefer not to say'].includes(next.sex)){modalStatus.textContent='Please choose a valid sex option.';return}
+   if([next.dob,next.joined].some(d=>d&&(!/^\d{4}-\d{2}-\d{2}$/.test(d)||d>todayISO))){modalStatus.textContent='Please enter valid dates that are not in the future.';return}
+   if(next.dob&&next.joined&&next.joined<next.dob){modalStatus.textContent='Date joined choir cannot be before date of birth.';return}
+  }
   save.disabled=true;save.textContent='Saving…';modalStatus.textContent='';
   try{
    // Recheck the same existing verified administrator gate immediately before writing.
    if(!await permitted()||auth.currentUser?.uid!==account.uid){dialog.close();lock('Your account is not authorized. Return to sign in.');return}
-   await setDoc(ref,{displayName:nextName,updatedAt:serverTimestamp()});
+   if(connected){
+    // Both private details and the existing name save together, or neither does.
+    const batch=writeBatch(db);
+    batch.set(ref,{displayName:nextName,updatedAt:serverTimestamp()});
+    batch.set(privateRef,{...next,updatedAt:serverTimestamp()});
+    await batch.commit();
+   }else await setDoc(ref,{displayName:nextName,updatedAt:serverTimestamp()});
    dialog.close();await refresh();status('Profile saved.');
   }catch(error){
    modalStatus.textContent=error?.code==='permission-denied'?'The database did not allow this change. Your profile has not been saved.':'Unable to save your profile. Check your connection and try again.';

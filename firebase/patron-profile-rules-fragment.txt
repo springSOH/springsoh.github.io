@@ -1,0 +1,31 @@
+// Private extra profile fields, separate from member profiles.
+match /patronProfiles/{uid} {
+  function ownPatronProfile() {
+    return admin() && request.auth.uid == uid;
+  }
+  function boundedText(value, maxLength) {
+    return value is string && value.size() <= maxLength;
+  }
+  function profileDate(value) {
+    return value == '' || (value is string && value.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$'));
+  }
+  function validPatronProfile() {
+    let d = request.resource.data;
+    let fields = ['phone','username','sex','dob','class','voice','joined','guardian','guardianPhone','updatedAt'];
+    return d.keys().hasAll(fields) && d.keys().hasOnly(fields)
+      && boundedText(d.phone, 40)
+      && boundedText(d.username, 80)
+      && d.sex in ['', 'Male', 'Female', 'Prefer not to say']
+      && profileDate(d.dob)
+      && boundedText(d.class, 100)
+      && boundedText(d.voice, 100)
+      && profileDate(d.joined)
+      && boundedText(d.guardian, 150)
+      && boundedText(d.guardianPhone, 40)
+      && d.updatedAt == request.time;
+  }
+  allow get: if ownPatronProfile();
+  allow list: if false;
+  allow create, update: if ownPatronProfile() && validPatronProfile();
+  allow delete: if false;
+}
