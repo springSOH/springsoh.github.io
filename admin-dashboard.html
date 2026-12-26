@@ -1,1 +1,68 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Admin Dashboard | Spring of Hope Choir BRICOSS</title><link rel="stylesheet" href="original-design/choir-portal-v1.css"></head><body class="admin" data-role="admin"><section class="gate" id="gate"><h2>Spring of Hope Choir</h2><p id="gate-message" role="status">Checking your account securely…</p><a href="member-login.html">Return to sign in</a></section><div class="shell" id="portal" hidden><aside class="sidebar"><div class="brand"><img src="assets/logo.webp" alt="Choir logo"><div><strong>SPRING OF HOPE CHOIR</strong><small>Administration · Ready to Serve</small></div><button class="mobile secondary" id="menutoggle" aria-label="Toggle menu">☰</button></div><nav class="nav" aria-label="Dashboard navigation"><button data-section="dashboard">Dashboard</button><button data-section="profile">My Profile</button><button data-section="members">Members</button><button data-section="elections">Choir Elections</button><button data-section="applications">Join Applications</button><button data-section="attendance">Attendance</button><button data-section="rehearsals">Rehearsals</button><button data-section="events">Schedule & Events</button><button data-section="music">Music & Albums</button><button data-section="lyrics">Lyrics</button><button data-section="media">Media Gallery</button><button data-section="bookings">Bookings</button><button data-section="uniforms">Uniforms</button><button data-section="donations">Donations</button><button data-section="announcements">Announcements</button><button data-section="resources">Resources</button><button data-section="leadership">Leadership Chat</button><button data-section="website">Website Editor</button><button data-section="notifications">Notifications</button><button data-section="content">App Content</button><button data-section="reports">Reports & Analytics</button><button data-section="social">Social Media Analytics</button><button data-section="roles">Users & Roles</button><button data-section="faqknowledge">FAQ & AI Knowledge</button><button data-section="settings">Settings</button><button data-section="audit">Audit Logs</button></nav></aside><div><header class="topbar"><strong id="page-title">Dashboard</strong><div class="topright"><span class="identity" id="identity"></span><a href="index.html">Website</a><button id="logout">Sign out</button></div></header><main class="main"><div id="status" class="status" role="status"></div><div id="view"></div></main></div></div><script type="module" src="original-design/choir-portal-v1.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#063e2f">
+<title>Admin Dashboard | Spring of Hope Choir BRICOSS</title>
+<link rel="icon" href="assets/logo.webp">
+<link rel="stylesheet" href="original-design/choir-portal-v1.css">
+<link rel="stylesheet" href="original-design/choir-admin-restored.css?v=1">
+</head>
+<body class="admin admin-restored" data-role="admin">
+<section class="gate" id="gate">
+<img src="assets/logo.webp" alt="" width="60" height="60">
+<h2>Spring of Hope Choir</h2>
+<p id="gate-message" role="status">Checking your account securely…</p>
+<a href="member-login.html">Return to sign in</a>
+</section>
+<div class="shell" id="portal" hidden>
+<aside class="sidebar" id="admin-sidebar">
+<a class="brand" href="index.html"><img src="assets/logo.webp" alt="Choir logo"><span><strong>SPRING OF HOPE<br>CHOIR BRICOSS</strong><small>Ready to Serve</small></span></a>
+<div class="sidebar-label">Administration</div>
+<nav class="nav" aria-label="Administration navigation">
+<button type="button" data-section="dashboard"><span aria-hidden="true" class="nav-icon">▦</span><span>Dashboard</span></button>
+<button type="button" data-section="profile"><span aria-hidden="true" class="nav-icon">◎</span><span>My Profile</span></button>
+<button type="button" data-section="members"><span aria-hidden="true" class="nav-icon">♟</span><span>Members</span></button>
+<button type="button" data-section="elections"><span aria-hidden="true" class="nav-icon">✓</span><span>Choir Elections</span></button>
+<button type="button" data-section="applications"><span aria-hidden="true" class="nav-icon">✉</span><span>Join Applications</span></button>
+<button type="button" data-section="admissions"><span aria-hidden="true" class="nav-icon">▤</span><span>BRICOSS Admissions</span></button>
+<button type="button" data-section="attendance"><span aria-hidden="true" class="nav-icon">✓</span><span>Attendance</span></button>
+<button type="button" data-section="rehearsals"><span aria-hidden="true" class="nav-icon">♫</span><span>Rehearsals</span></button>
+<button type="button" data-section="events"><span aria-hidden="true" class="nav-icon">▣</span><span>Schedule &amp; Events</span></button>
+<button type="button" data-section="music"><span aria-hidden="true" class="nav-icon">♫</span><span>Music &amp; Albums</span></button>
+<button type="button" data-section="lyrics"><span aria-hidden="true" class="nav-icon">▤</span><span>Lyrics</span></button>
+<button type="button" data-section="media"><span aria-hidden="true" class="nav-icon">▧</span><span>Media Gallery</span></button>
+<button type="button" data-section="bookings"><span aria-hidden="true" class="nav-icon">▣</span><span>Bookings</span></button>
+<button type="button" data-section="uniforms"><span aria-hidden="true" class="nav-icon">◇</span><span>Uniforms</span></button>
+<button type="button" data-section="donations"><span aria-hidden="true" class="nav-icon">♡</span><span>Donations</span></button>
+<button type="button" data-section="announcements"><span aria-hidden="true" class="nav-icon">◉</span><span>Announcements</span></button>
+<button type="button" data-section="resources"><span aria-hidden="true" class="nav-icon">▤</span><span>Resources</span></button>
+<button type="button" data-section="leadership"><span aria-hidden="true" class="nav-icon">◌</span><span>Leadership Chat</span></button>
+<button type="button" data-section="website"><span aria-hidden="true" class="nav-icon">▧</span><span>Website Editor</span></button>
+<button type="button" data-section="notifications"><span aria-hidden="true" class="nav-icon">♧</span><span>Notifications</span></button>
+<button type="button" data-section="content"><span aria-hidden="true" class="nav-icon">▯</span><span>App Content</span></button>
+<button type="button" data-section="reports"><span aria-hidden="true" class="nav-icon">▥</span><span>Reports &amp; Analytics</span></button>
+<button type="button" data-section="social"><span aria-hidden="true" class="nav-icon">↗</span><span>Social Media Analytics</span></button>
+<button type="button" data-section="roles"><span aria-hidden="true" class="nav-icon">⚿</span><span>Users &amp; Roles</span></button>
+<button type="button" data-section="faqknowledge"><span aria-hidden="true" class="nav-icon">?</span><span>FAQ &amp; AI Knowledge</span></button>
+<button type="button" data-section="settings"><span aria-hidden="true" class="nav-icon">⚙</span><span>Settings</span></button>
+<button type="button" data-section="audit"><span aria-hidden="true" class="nav-icon">≡</span><span>Audit Logs</span></button>
+</nav>
+<div class="sidebar-profile"><img src="assets/logo.webp" alt=""><div><strong>Patron / Administrator</strong><small>Official choir account</small></div></div>
+</aside>
+<button type="button" class="nav-backdrop" id="nav-backdrop" aria-label="Close navigation" hidden></button>
+<div class="admin-main">
+<header class="topbar">
+<div class="topbar-title"><button type="button" id="menutoggle" class="menu-toggle" aria-controls="admin-sidebar" aria-expanded="false" aria-label="Toggle navigation">☰</button><div><strong id="page-title">Dashboard</strong><small>Spring of Hope Choir · Administration</small></div></div>
+<div class="topright"><span class="identity" id="identity"></span><a href="index.html" class="website-link">View website ↗</a><button id="logout" type="button">Sign out</button></div>
+</header>
+<main class="main"><div id="status" class="status" role="status"></div><div id="view" aria-live="polite"></div></main>
+</div>
+</div>
+<script src="original-design/music-catalog.js"></script>
+<script src="original-design/events-catalog.js"></script>
+<script type="module" src="original-design/choir-admin-restored.js?v=1"></script>
+</body>
+</html>
