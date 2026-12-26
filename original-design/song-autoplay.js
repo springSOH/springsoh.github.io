@@ -47,7 +47,7 @@
     }).catch(error=>{youtubeAPIPromise=null;throw error});
     return youtubeAPIPromise;
   }
-  function mount(root,current,{catalog,songUrl,youtubeId,startMode="",transition,signal}) {
+  function mount(root,current,{catalog,songUrl,youtubeId,startMode="",transition,signal,viewLabel=null}) {
     const songs=queue(catalog), audio=root.querySelector(".song-audio-section audio"), frame=root.querySelector("#video iframe.song-video-frame");
     const actions=root.querySelector(".song-actions");
     if (!actions) return;
@@ -77,7 +77,7 @@
       nextButton.disabled=!next;previousButton.disabled=!previous;
       cover.hidden=!next;if(next)cover.src=next.cover||"assets/logo.webp";
       $("[data-next-title]").textContent=next?.title||"End of available songs";
-      $("[data-next-album]").textContent=next?.album||"";
+      $("[data-next-album]").textContent=next?[next.album,typeof viewLabel==="function"?viewLabel(next.title):""].filter(Boolean).join(" · "):"";
       $("[data-next-mode]").textContent=next?modeLabel(targetModeFor(next,document.hidden)):"";
     }
     function feedbackBusy(includeClosedReport=true) {
