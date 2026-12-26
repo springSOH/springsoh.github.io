@@ -28,7 +28,7 @@
 .soh-public-song-v2 .song-action-copy{flex-direction:row;align-items:center;gap:4px;line-height:1}
 .soh-public-song-v2 .song-action-copy b{font:650 12px/1.2 system-ui,sans-serif}
 .soh-public-song-v2 .song-action-copy>span{font-size:12px;margin:0}
-.soh-public-song-v2 .song-actions button:not([data-reaction="like"]) .song-action-copy b{display:none}
+.soh-public-song-v2 .song-actions #songDownload .song-action-copy b{display:none}
 .soh-song-more{position:relative;flex:none}
 .soh-song-more summary{list-style:none;width:40px;padding:0;font-size:17px;letter-spacing:1px;min-height:38px}
 .soh-song-more summary::-webkit-details-marker{display:none}
@@ -178,3 +178,13 @@
 .soh-public-song-v2 .soh-song-inline-audio .song-audio-controls:has(.soh-song-volume-range){grid-template-columns:34px max-content minmax(0,1fr) 32px minmax(48px,90px)}
 .soh-public-song-v2 .soh-song-inline-audio .song-audio-controls .soh-song-volume-range{max-width:90px}
 @media(max-width:400px){.soh-public-song-v2 .soh-song-inline-audio .song-audio-controls:has(.soh-song-volume-range){grid-template-columns:30px max-content minmax(0,1fr) 28px 45px;gap:5px}.soh-public-song-v2 .soh-song-inline-audio .song-play-control{width:30px;height:30px}.soh-public-song-v2 .soh-song-inline-audio .song-volume-control{width:28px;height:30px}}
+
+/* Song engagement: keep each count visible and ensure selected buttons retain contrast. */
+.soh-public-song-v2 .song-actions .song-action-copy{color:inherit}
+.soh-public-song-v2 .song-actions .song-action-copy b{color:inherit;font-variant-numeric:tabular-nums;display:inline}
+.soh-public-song-v2 .song-actions #songDownload .song-action-copy b{display:none}
+.soh-public-song-v2 .song-actions button[data-reaction="like"][aria-pressed="true"],.soh-public-song-v2 .song-actions button[data-reaction="like"][aria-pressed="true"]:hover{background:#0a6339;color:#fff;border-color:#0a6339}
+.soh-public-song-v2 .song-actions button[data-reaction="like"] .song-action-icon svg{fill:none;stroke:currentColor}
+.soh-public-song-v2 .song-actions button[data-reaction="like"][aria-pressed="true"] .song-action-icon svg{fill:none;stroke:#fff}
+.soh-public-song-v2 .song-actions button[data-reaction="favourite"][aria-pressed="true"] .song-action-icon svg{fill:currentColor;stroke:currentColor}
+.soh-public-song-v2 .song-actions button:focus-visible{outline:2px solid #0b6845;outline-offset:3px}
