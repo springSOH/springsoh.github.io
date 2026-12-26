@@ -16,6 +16,7 @@ const ACTIVITY_KEY="soh-preview-song-activity-v1";
 let activityMemory={};
 try{const data=JSON.parse(localStorage.getItem(ACTIVITY_KEY)||"{}");if(data&&typeof data==="object"&&!Array.isArray(data))activityMemory=data}catch{}
 function activity(title){const a=activityMemory[title]||{};return {views:Number.isSafeInteger(a.views)&&a.views>=0?a.views:0,shares:Number.isSafeInteger(a.shares)&&a.shares>=0?a.shares:0,audioDownloads:Number.isSafeInteger(a.audioDownloads)&&a.audioDownloads>=0?a.audioDownloads:0,videoDownloads:Number.isSafeInteger(a.videoDownloads)&&a.videoDownloads>=0?a.videoDownloads:0}}
+function songViewLabel(title){const views=activity(title).views;return new Intl.NumberFormat("en-UG").format(views)+(views===1?" view":" views");}
 function recordActivity(title,type){const a=activity(title);if(!Object.hasOwn(a,type))return;a[type]++;activityMemory[title]=a;try{localStorage.setItem(ACTIVITY_KEY,JSON.stringify(activityMemory))}catch{}}
 async function share(s,stat,onSuccess){const url=new URL(songUrl(s),location.href).href;try{if(navigator.share){await navigator.share({title:s.title+" | Spring of Hope Choir BRICOSS",url});status(stat,"Song shared.")}else{await navigator.clipboard.writeText(url);status(stat,"Song link copied.")}recordActivity(s.title,"shares");onSuccess?.()}catch(e){if(e?.name!=="AbortError")status(stat,"Share this song using its page address.")}}
 function bindReactions(root,s,signal){const liked=$("[data-reaction=like]",root),fav=$("[data-reaction=favourite]",root),stat=$("[data-song-status]",root),shareButton=$("[data-share-song]",root),download=$("#songDownload",root);
@@ -169,7 +170,7 @@ function layoutPublicSong(root,s,related,signal){
  const candidates=[...related,...C.songs.filter(x=>x!==s&&x.title!==s.title&&x.album!==s.album)].filter(x=>x.published!==false&&!x.comingSoon&&!x.coming);
  const unique=[...new Map(candidates.map(x=>[x.title,x])).values()];
  const recommendations=node("section","soh-song-recommendations");
- recommendations.innerHTML='<div class="soh-song-side-heading"><h2>More from Spring of Hope Choir</h2><a href="music.html">See all ›</a></div><div class="soh-song-recommendation-list" tabindex="0" role="region" aria-label="Scrollable song recommendations">'+unique.map(x=>'<a class="soh-song-recommendation" href="'+esc(songUrl(x))+'"><span class="soh-song-thumb">'+image(x,'loading="lazy"')+'<span aria-hidden="true">▶</span></span><span><strong>'+esc(x.title)+'</strong><small>Spring of Hope Choir BRICOSS</small><small>'+esc(x.album)+'</small></span></a>').join("")+'</div>';
+ recommendations.innerHTML='<div class="soh-song-side-heading"><h2>More from Spring of Hope Choir</h2><a href="music.html">See all ›</a></div><div class="soh-song-recommendation-list" tabindex="0" role="region" aria-label="Scrollable song recommendations">'+unique.map(x=>'<a class="soh-song-recommendation" href="'+esc(songUrl(x))+'"><span class="soh-song-thumb">'+image(x,'loading="lazy"')+'<span aria-hidden="true">▶</span></span><span><strong>'+esc(x.title)+'</strong><small>Spring of Hope Choir BRICOSS</small><small>'+esc(x.album)+' · '+esc(songViewLabel(x.title))+'</small></span></a>').join("")+'</div>';
  const move=(col,sel)=>{const e=q(sel);if(e)col.append(e);};
  if(q("#video"))move(main,"#video");else if(banner)main.append(banner);
  main.append(title,info);
@@ -214,7 +215,7 @@ ${related.length?`<section class="song-keep-listening"><h2>More from ${esc(s.alb
    else media=newAudio;
  }else if(media){media.removeAttribute("src");media.load();}
  mountSharedSongReport(root,s);bindReactions(root,s,signal);bindAudio(root,signal);
- window.SOHSongAutoplay?.mount(root,s,{catalog:C,songUrl,youtubeId,startMode,transition:changeSong,signal});
+ window.SOHSongAutoplay?.mount(root,s,{catalog:C,songUrl,youtubeId,startMode,transition:changeSong,signal,viewLabel:document.body.classList.contains("soh-public-song-v2")?songViewLabel:null});
  layoutPublicSong(root,s,related,signal);
  const commentRoot=root;
  import(document.body.classList.contains("soh-public-song-v2")?"./guest-comments.mjs?v=6":"./guest-comments.mjs?v=5").then(m=>{if(!signal.aborted)return m.mountGuestComments(commentRoot,s.title,null,{signal});}).catch(()=>{if(signal.aborted)return;const el=$("#guestCommentStatus",commentRoot);if(el)el.textContent="Comments are temporarily unavailable. Please try again later.";});
