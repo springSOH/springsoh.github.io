@@ -1,6 +1,6 @@
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js';
 import {getAuth,onAuthStateChanged,getIdTokenResult,signOut} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js';
-import {getFirestore,doc,collection,getDocFromServer,getDocsFromServer,query,where,writeBatch,setDoc,addDoc,updateDoc,serverTimestamp} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js';
+import {getFirestore,doc,collection,getDocFromServer,getDocsFromServer,query,where,writeBatch,setDoc,addDoc,updateDoc,serverTimestamp,runTransaction} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js';
 const app=initializeApp({apiKey:"AIzaSyC-7B3C9pLWCSuhU8EFfwQrIF-OgUV3dTU",authDomain:"spring-of-hope-choir.firebaseapp.com",projectId:"spring-of-hope-choir",storageBucket:"spring-of-hope-choir.firebasestorage.app",messagingSenderId:"399970590055",appId:"1:399970590055:web:c202f2958a98ec51eae3c2"});
 const db=getFirestore(app),auth=getAuth(app),adminEmail='springofhopechoirbricoss@gmail.com',admin=document.body.dataset.role==='admin';
 const $=id=>document.getElementById(id),view=$('view'),nav=[...document.querySelectorAll('[data-section]')],labels=Object.fromEntries(nav.map(b=>[b.dataset.section,b.querySelector("span:last-child")?.textContent||b.textContent]));
@@ -119,8 +119,8 @@ const descriptions={
  applications:'Review public applications to join the choir.',admissions:'Review BRICOSS school applications.',
  attendance:'Record and review attendance for registered members.',rehearsals:'Plan and publish rehearsal notices.',
  events:'Manage private event notices, assigned tasks and review the public calendar.',
- music:'Review albums and published songs; respond to music support inquiries.',
- lyrics:'Find published songs and check which have lyrics.',media:'Manage public photos and videos.',
+ music:'Add and edit albums, songs, artwork, lyrics and links, then publish to the website and app.',
+ lyrics:'Edit song lyrics and publish them through the shared music catalogue.',media:'Manage public photos and videos.',
  bookings:'Review choir booking requests.',uniforms:'Manage event uniform instructions.',
  donations:'Track donations and supporters.',announcements:'Create and manage announcements for the private portal.',
  resources:'Share resources with registered choir members.',leadership:'Coordinate leadership communication.',
@@ -158,6 +158,7 @@ function publicEvents(container){const c=card('Published website events');c.appe
 async function getMetrics(){const [invited,ann,reh,events]=await Promise.all([getDocsFromServer(collection(db,'memberInvites')),items(content('announcements')),items(content('rehearsals')),items(content('events'))]);return {registered:invited.docs.filter(s=>s.data().active&&s.data().claimedBy).length,available:invited.docs.filter(s=>s.data().active&&!s.data().claimedBy).length,ann,reh,events}}
 function dashboardTile(section){const n=nav.find(b=>b.dataset.section===section),b=button('',()=>{location.hash=section},true);b.className='manage-tile';const icon=el('span',n?.querySelector('.nav-icon')?.textContent||'›','tile-icon');icon.setAttribute('aria-hidden','true');const copy=append(el('span',undefined,'tile-copy'),el('strong',labels[section]),el('small',descriptions[section]));b.append(icon,copy,el('span','›'));return b}
 async function dashboard(container){
+ if(window.SOH_CATALOG_READY)await window.SOH_CATALOG_READY;
  const metrics=await getMetrics(),banner=el('section',undefined,'election-banner');banner.append(el('span','✓','banner-icon'),append(el('div'),el('strong','Election Control & Voting'),el('p','Review the restored election setup and results sections. Voting service reconnection is required.')),go('elections','Manage Elections'));container.append(banner);
  const g=el('div',undefined,'grid');g.append(noteMetric('Registered members',metrics.registered,'Active registrations'),noteMetric('Available Member IDs',metrics.available,'Awaiting registration'),noteMetric('Rehearsal notices',metrics.reh.length,'Private portal'),noteMetric('Event notices',metrics.events.length,'Private portal'),noteMetric('Published songs',window.SOH_CATALOG?songs().length:'—','Public catalogue'),noteMetric('Announcements',metrics.ann.length,'Private portal'));container.append(g);
  const grid=el('div',undefined,'dashboard-grid'),activity=card('Recent Activity');fillList(activity,metrics.ann.slice(0,3),'No announcements published yet.');activity.append(append(el('div',undefined,'actions'),go('announcements','View announcements'),go('audit','Audit logs')));
@@ -176,8 +177,12 @@ function websitePreview(container){container.append(notice('Website Editor V17 �
 }
 async function modulePage(container,section){
  switch(section){
- case 'music':return musicLibrary(container);
- case 'lyrics':return musicLibrary(container,true);
+ case 'music':
+ case 'lyrics':{
+  if(window.SOH_CATALOG_READY)await window.SOH_CATALOG_READY;
+  const {mountMusicEditor}=await import('./music-admin-editor.mjs?v=1');
+  return mountMusicEditor(container,{user,db,auth,getDocFromServer,doc,runTransaction,serverTimestamp,permitted,lock,lyricsOnly:section==='lyrics'});
+ }
  case 'elections':
  pending(container,'The original election control centre requires its secure voting backend. No election or voting changes will be made.');
  panels(container,[['Election Setup','Election title, opening and closing dates, ballot categories, visibility and voting eligibility.'],['Ballot Categories & Nominees','Create ballot posts and manage candidate details, photos, class and voice section.'],['Temporary Election IDs','Issue and manage temporary voter access.'],['Election Results Dashboard','Review results, export and project results after connection.']]);
@@ -263,5 +268,6 @@ $('logout').onclick=async()=>{lock('Signing out…');await signOut(auth);locatio
 onAuthStateChanged(auth,async u=>{user=u;lock('Checking your account securely…');if(!u){location.replace('member-login.html');return;}try{if(!await permitted()){lock('Your account requires an active Member ID or official administrator access.');return;} $('identity').textContent=u.email;$('gate').hidden=true;$('portal').hidden=false;await navigate(location.hash.slice(1)||'dashboard');}catch(e){lock('Unable to verify access. Return to sign in and try again.');}});
 window.addEventListener('pageshow',()=>{if(user&&!$('portal').hidden)navigate(current)});
 setInterval(async()=>{if(user&&!$('portal').hidden)try{if(!await permitted())lock('Your membership is no longer active.');}catch(e){lock('Unable to verify access. Return to sign in.');}},60000);
+
 
 

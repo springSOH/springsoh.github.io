@@ -1,11 +1,12 @@
-(() => {
+(async () => {
 'use strict';
 const $=id=>document.getElementById(id), all=s=>[...document.querySelectorAll(s)], q=new URLSearchParams(location.search);
+if(window.SOH_CATALOG_READY)await window.SOH_CATALOG_READY;
 const c=window.SOH_CATALOG||{}, songs=c.songs||[], albums=c.albums||[], events=(window.SOH_EVENTS||[]).filter(e=>e.published===true);
 const esc=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
 const path=(p,k,v)=>p+'?'+k+'='+encodeURIComponent(v);
 const songLink=s=>path('/app-song.html','song',s.title), albumLink=a=>path('/app-album.html','album',a.name), eventLink=e=>path('/app-event-detail.html','id',e.id);
-const imageUrl=s=>{try{const u=new URL(s||'/assets/logo.webp',location.origin);if(u.protocol==='https:'||u.origin===location.origin)return u.href}catch{}return '/assets/logo.webp'};
+const imageUrl=s=>{if(typeof s==='string'&&/^data:image\/(?:webp|jpeg|png);base64,[A-Za-z0-9+/]+={0,2}$/.test(s)&&s.length<=150000)return s;try{const u=new URL(s||'/assets/logo.webp',location.origin);if(u.protocol==='https:'||u.origin===location.origin)return u.href}catch{}return '/assets/logo.webp'};
 const image=s=>esc(imageUrl(s));
 document.addEventListener('error',e=>{if(e.target.tagName==='IMG'&&!e.target.dataset.fallback){e.target.dataset.fallback='1';e.target.src='/assets/logo.webp'}},true);
 const youtubeId=value=>{try{const u=new URL(value),h=u.hostname.toLowerCase();if(u.protocol!=='https:')return '';const id=h==='youtu.be'?u.pathname.split('/')[1]:['youtube.com','www.youtube.com','m.youtube.com','youtube-nocookie.com','www.youtube-nocookie.com'].includes(h)?u.searchParams.get('v')||(/^\/(?:embed|shorts|live)\/([\w-]+)/.exec(u.pathname)||[])[1]:'';return /^[\w-]{11}$/.test(id||'')?id:''}catch{return ''}};
@@ -105,3 +106,4 @@ if(detail){
 if($('joinBack'))$('joinBack').onclick=()=>location.href='/app-more.html';
 if($('joinShareBtn'))$('joinShareBtn').onclick=async()=>{if(navigator.share)try{await navigator.share({title:'Join Spring of Hope Choir',url:location.origin+'/join-choir.html'})}catch{}else location.href='/join-choir.html'};
 })();
+

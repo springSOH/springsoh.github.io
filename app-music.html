@@ -189,7 +189,7 @@ html body.sohapp-body.soh-music-mockup #musicResults .connected-card img{align-s
 
 <!-- SOH_UNIFIED_PUBLIC_NAV_20261031: common public nav -->
 
-<script src="/original-design/music-catalog.js?v=6"></script><script src="/original-design/events-catalog.js?v=1"></script><script src="/app-restored/connected.js?v=3"></script><script>
+<script src="/original-design/music-catalog.js?v=7"></script><script src="/original-design/events-catalog.js?v=1"></script><script src="/app-restored/connected.js?v=4"></script><script>
 (()=>{const tabs=document.querySelector('.music-category-tabs');const order=['featured','songs','new','albums','videos','favourites','performances','behind-scenes','coming'];order.forEach(k=>{const b=tabs.querySelector('[data-music-tab="'+k+'"]');if(b)tabs.append(b)});const sync=()=>{const k=tabs.querySelector('.active')?.dataset.musicTab||new URLSearchParams(location.search).get('tab')||'featured';document.body.dataset.catalogLayout=['albums','videos','performances','behind-scenes','new','coming'].includes(k)?'art':'compact';document.body.dataset.catalogVideo=['videos','performances','behind-scenes'].includes(k)?'yes':'no'};new MutationObserver(sync).observe(tabs,{subtree:true,attributes:true,attributeFilter:['class']});sync()})();
 </script></body>
 </html>

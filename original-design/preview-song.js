@@ -1,10 +1,11 @@
-(function songPage(){
+(async function songPage(){
 "use strict";
+if(window.SOH_CATALOG_READY)await window.SOH_CATALOG_READY;
 const C=window.SOH_CATALOG;if(!C)return;
 const $=(s,r=document)=>r.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const byTitle=t=>C.songs.find(s=>s.title.toLowerCase()===String(t||"").toLowerCase());
 const songUrl=s=>"soh-web-song.html?song="+encodeURIComponent(s.title)+"&report=2&layout=20261226";
-const albumUrl=a=>"album-"+a.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+".html";
+const albumUrl=a=>window.SOH_ALBUM_URL?window.SOH_ALBUM_URL(a):"music.html#albums";
 const image=(s,attrs="")=>`<img src="${esc(s.cover)}" alt="${esc(s.title||s.name)} artwork" ${attrs}>`;
 const getLocal=key=>{try{const data=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(data)?data:[]}catch{return[]}};
 function toggle(key,title){const a=new Set(getLocal(key));const has=a.has(title);has?a.delete(title):a.add(title);try{localStorage.setItem(key,JSON.stringify([...a]));return !has}catch{return null}}
@@ -194,7 +195,7 @@ function showSong(song=s,startMode=params.get("playnext")||""){
  document.title=s.title+" | Spring of Hope Choir BRICOSS";
  const id=youtubeId(s.youtube),hasVideo=/^[\w-]{11}$/.test(id),album=C.albums.some(a=>a.name===s.album)?albumUrl(s.album):"music.html#all-songs";
  const related=C.songs.filter(x=>x.album===s.album&&x.title!==s.title);
-const realBanner=s.title.toLowerCase()==="yahweh";
+const realBanner=s.title.toLowerCase()==="yahweh"&&s.cover==="assets/yahweh.jpeg";
 root.innerHTML=`<section class="song-art-banner" aria-label="Official song artwork">${realBanner?`<img class="banner-image" src="assets/yahweh-song-banner.jpg" alt="Yahweh official banner">`:`<img class="banner-bg" src="${esc(s.cover)}" alt="" aria-hidden="true"><div class="banner-copy"><span>SPRING OF HOPE CHOIR BRICOSS</span><h2>${esc(s.title)}</h2><p>Music · People · Purpose</p></div><img class="banner-cover" src="${esc(s.cover)}" alt="${esc(s.title)} artwork">`}${hasVideo?`<a href="#video" class="song-poster-play" aria-label="Go to official music video">▶</a>`:""}</section>
 <section class="song-title-area"><p class="song-album-name"><a href="${esc(album)}">${esc(s.album)}</a></p><h2 id="songTitle">${esc(s.title)}</h2><p class="song-artist">Spring of Hope Choir BRICOSS</p>${s.date?`<p class="song-meta">Released ${esc(s.date)}</p>`:""}${s.writer?`<p class="song-writer">Written by ${esc(s.writer)}</p>`:""}<p class="song-description">${esc(s.description||"Listen to "+s.title+" by Spring of Hope Choir BRICOSS.")}</p></section>
 ${hasVideo?`<section id="video" aria-label="Official video">${videoFrame(id,s.title+" official music video")}<div class="song-video-toolbar"><span>Official video</span><a href="${esc(s.youtube)}" target="_blank" rel="noopener noreferrer">▶ Watch on YouTube</a></div></section>`:""}
@@ -249,5 +250,6 @@ skip.addEventListener("click",close);document.addEventListener("keydown",escape)
 }
 openPromotion();
 })();
+
 
 

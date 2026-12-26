@@ -1,0 +1,30 @@
+// Add INSIDE match /databases/{database}/documents in the spring-of-hope-choir project.
+// Keep every existing rule. Do not apply to the separate song-comments project.
+match /publicMusicCatalog/{catalogId} {
+  function cataloguePatron() {
+    return request.auth != null
+      && request.auth.token.email_verified == true
+      && request.auth.token.email == 'springofhopechoirbricoss@gmail.com'
+      && request.auth.token.firebase.sign_in_provider == 'google.com';
+  }
+  function validCatalogue() {
+    let d = request.resource.data;
+    return d.keys().hasAll(['schema','revision','payload','updatedAt'])
+      && d.keys().hasOnly(['schema','revision','payload','updatedAt'])
+      && d.schema == 1
+      && d.revision is int
+      && d.revision > 0
+      && d.payload is string
+      && d.payload.size() > 0
+      && d.payload.size() <= 750000
+      && d.updatedAt == request.time;
+  }
+  allow get: if catalogId == 'current';
+  allow list: if false;
+  allow create: if catalogId == 'current' && cataloguePatron()
+    && validCatalogue() && request.resource.data.revision == 1;
+  allow update: if catalogId == 'current' && cataloguePatron()
+    && validCatalogue()
+    && request.resource.data.revision == resource.data.revision + 1;
+  allow delete: if false;
+}

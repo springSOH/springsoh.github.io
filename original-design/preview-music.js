@@ -1,10 +1,11 @@
-(function musicApp(){
+(async function musicApp(){
 "use strict";
+if(window.SOH_CATALOG_READY)await window.SOH_CATALOG_READY;
 const C=window.SOH_CATALOG;if(!C)return;
 const $=(s,r=document)=>r.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const byTitle=t=>C.songs.find(s=>s.title.toLowerCase()===String(t||"").toLowerCase());
 const songUrl=s=>"soh-web-song.html?song="+encodeURIComponent(s.title)+"&report=2&layout=20261226";
-const albumUrl=a=>"album-"+a.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+".html";
+const albumUrl=a=>window.SOH_ALBUM_URL?window.SOH_ALBUM_URL(a):"music.html#albums";
 const image=(s,attrs="")=>`<img src="${esc(s.cover)}" alt="${esc(s.title||s.name)} artwork" ${attrs}>`;
 const getLocal=(key)=>{try{const data=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(data)?data:[]}catch{return[]}};
 function toggle(key,title){const a=new Set(getLocal(key));const has=a.has(title);has?a.delete(title):a.add(title);try{localStorage.setItem(key,JSON.stringify([...a]));return !has}catch{return null}}
@@ -16,7 +17,7 @@ function bindReactions(root,s){const liked=$("[data-reaction=like]",root),fav=$(
 for(const [el,key] of [[liked,"soh-preview-likes"],[fav,"soh-preview-favourites"]])el?.addEventListener("click",()=>{const saved=toggle(key,s.title);if(saved===null){status(stat,"Your browser could not save this preference.");return}update();status(stat,saved?"Saved on this device.":"Removed on this device.")});$("[data-share-song]",root)?.addEventListener("click",()=>share(s,stat));update();return update}
 function bindSupport(){}
 function carousel(){
-const root=$("#music-showcase");if(!root)return;let i=Math.max(0,C.songs.findIndex(s=>s.title==="Pearl of Africa Uganda")),timer=null,paused=matchMedia("(prefers-reduced-motion: reduce)").matches,touch=null;const songs=C.songs,dots=$("#sohSlideDots"),counter=$("#sohSlideCounter"),pause=$("#sohSlidePause");
+const root=$("#music-showcase");if(!root||!C.songs.length)return;let i=Math.max(0,C.songs.findIndex(s=>s.title==="Pearl of Africa Uganda")),timer=null,paused=matchMedia("(prefers-reduced-motion: reduce)").matches,touch=null;const songs=C.songs,dots=$("#sohSlideDots"),counter=$("#sohSlideCounter"),pause=$("#sohSlidePause");
 function render(){i=(i+songs.length)%songs.length;const s=songs[i],url=songUrl(s);$("#sohSlideBackdrop").src=s.cover;$("#sohSlideArtwork").src=s.cover;$("#sohSlideArtwork").alt=s.title+" cover";$("#sohSlideTitle").textContent=s.title;$("#sohSlideDescription").textContent=s.description||"Listen, watch or read lyrics on the official song page.";$("#sohSlideAlbum").textContent=s.album;for(const id of ["sohSlideListen","sohSlideWatch","sohSlideTitleLink","sohSlideArtworkLink"])$("#"+id).href=url;$("#sohSlideWatch").hidden=!s.youtube;$("#sohSlideArtworkLink").setAttribute("aria-label","Open "+s.title+" song page");counter.textContent=String(i+1).padStart(2,"0")+" / "+String(songs.length).padStart(2,"0");[...dots.children].forEach((b,j)=>{b.classList.toggle("active",i===j);b.setAttribute("aria-current",String(i===j));});const active=dots.children[i];if(active){const d=dots.getBoundingClientRect(),a=active.getBoundingClientRect();if(a.right>d.right)dots.scrollLeft+=a.right-d.right;else if(a.left<d.left)dots.scrollLeft-=d.left-a.left;}}
 function start(){clearInterval(timer);pause.textContent=paused?"▶ Play":"Ⅱ Pause";pause.setAttribute("aria-label",paused?"Resume automatic slideshow":"Pause automatic slideshow");if(!paused&&!document.hidden&&!root.hidden)timer=setInterval(()=>{i++;render()},5500)}
 function move(d){i+=d;render();start()}
@@ -59,6 +60,7 @@ function latestReleasedSong(songs=C.songs,now=new Date()){
  const today=parts.year+"-"+parts.month+"-"+parts.day;
  const eligible=songs.filter(s=>{
   const date=s.date;
+  if(s.release===false)return false;
   if(typeof date!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(date)||date>today)return false;
   const stamp=Date.parse(date+"T00:00:00Z");
   if(!Number.isFinite(stamp)||new Date(stamp).toISOString().slice(0,10)!==date)return false;
@@ -88,7 +90,7 @@ function feature(){
  refresh();loadFeaturedCommentCount(s,root);
 }
 function music(){
-carousel();const releases=$("#sohNewReleasesSection .v63-albums"),albums=$("#albums .v63-albums");if(releases)releases.innerHTML=[...new Set(["Pearl of Africa Uganda",...C.newReleases])].map(byTitle).filter(Boolean).map(s=>`<a class="v63-album-card" href="${esc(songUrl(s))}">${image(s,'loading="lazy"')}<h3>${esc(s.title)}</h3><small>${esc(s.album)}</small></a>`).join("");
+carousel();const releases=$("#sohNewReleasesSection .v63-albums"),albums=$("#albums .v63-albums");if(releases)releases.innerHTML=[...new Set([...(C.newReleases.includes("Pearl of Africa Uganda")?["Pearl of Africa Uganda"]:[]),...C.newReleases])].map(byTitle).filter(Boolean).map(s=>`<a class="v63-album-card" href="${esc(songUrl(s))}">${image(s,'loading="lazy"')}<h3>${esc(s.title)}</h3><small>${esc(s.album)}</small></a>`).join("");
 if(albums)albums.innerHTML=C.albums.map(a=>`<a class="v63-album-card" href="${esc(albumUrl(a.name))}">${image(a,'loading="lazy"')}<h3>${esc(a.name)}</h3><small>${C.songs.filter(s=>s.album===a.name).length} songs</small></a>`).join("");
 topPicks();
 feature();
@@ -110,3 +112,4 @@ bindReactions(root,s)
 }
 if($("#music-showcase")){const params=new URLSearchParams(location.search),a=C.albums.find(x=>x.name.toLowerCase()===(params.get("album")||"").toLowerCase());if(a&&params.get("tab")!=="videos")location.replace(albumUrl(a.name));else music();}else if($("#songDetail"))song();
 })();
+
