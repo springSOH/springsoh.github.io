@@ -17,947 +17,171 @@
 <link rel="stylesheet" href="/original-design/song-report.css?v=2">
 <link rel="stylesheet" href="/original-design/song-autoplay.css?v=1">
 
-<style>
-
-/* =========================================
-   SPRING OF HOPE CHOIR
-   PREMIUM MOBILE SONG DETAIL DESIGN
-========================================= */
-
-:root {
-    --green: #043c30;
-    --green-dark: #033328;
-    --gold: #bf8b20;
-    --gold-light: #f4ca62;
-    --cream: #fbfaf5;
-    --white: #fffefa;
-    --border: #ebe9e1;
-    --muted: #68756e;
-    --app-width: 720px;
-}
-
-* {
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-    background: var(--cream);
-}
-
-body {
-    margin: 0 !important;
-    padding: 0 !important;
-    background: var(--cream) !important;
-    color: var(--green);
-    font-family: Arial, Helvetica, sans-serif;
-}
-
-button, input, textarea, select {
-    font: inherit;
-}
-
-button {
-    cursor: pointer;
-}
-
-a {
-    text-decoration: none;
-}
-
-[hidden] {
-    display: none !important;
-}
-
-/* APP CONTAINER */
-
-#songSite {
-    width: 100%;
-    max-width: var(--app-width);
-    margin: 0 auto;
-    background: var(--white);
-    min-height: 100vh;
-}
-
-#songSite .song-app-shell {
-    width: 100% !important;
-    max-width: none !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    border: 0 !important;
-    border-radius: 0 !important;
-    background: var(--white) !important;
-    box-shadow: none !important;
-}
-
-/* HEADER */
-
-#songSite .song-header {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    display: grid !important;
-    grid-template-columns: 44px 1fr 44px;
-    align-items: center;
-    min-height: 56px;
-    padding: 8px 12px !important;
-    background: var(--green) !important;
-    color: white;
-    border-radius: 0 !important;
-}
-
-#songSite .song-header h1 {
-    font: 700 23px/1.2 Georgia, serif !important;
-    text-align: center;
-    color: white !important;
-    margin: 0 !important;
-}
-
-#songSite .song-back,
-#songSite #songShareTop {
-    display: grid;
-    place-items: center;
-    width: 40px;
-    height: 40px;
-    border: 0 !important;
-    background: transparent !important;
-    color: white !important;
-    font-size: 24px;
-}
-
-/* MAIN CONTENT */
-
-#songSite #songDetail {
-    padding: 10px 12px
-        calc(95px + env(safe-area-inset-bottom)) !important;
-    margin: 0 !important;
-    width: 100% !important;
-}
-
-/* ARTWORK BANNER */
-
-#songSite .song-art-banner {
-    position: relative;
-    display: flex;
-    align-items: center;
-    width: 100%;
-    aspect-ratio: 2.4;
-    min-height: 0 !important;
-    height: auto !important;
-    overflow: hidden;
-    border-radius: 13px !important;
-    margin: 0 0 9px !important;
-    background: var(--green);
-    isolation: isolate;
-}
-
-#songSite .banner-image {
-    position: absolute;
-    inset: 0;
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: cover;
-}
-
-#songSite .banner-bg {
-    position: absolute;
-    inset: -15px;
-    width: calc(100% + 30px);
-    height: calc(100% + 30px);
-    object-fit: cover;
-    filter: blur(18px) brightness(.45);
-    z-index: -2;
-}
-
-#songSite .song-art-banner::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-        90deg,
-        rgba(3, 40, 29, .65),
-        transparent
-    );
-    z-index: -1;
-    pointer-events: none;
-}
-
-#songSite .banner-copy {
-    position: relative;
-    z-index: 2;
-    width: 57%;
-    padding: 12px 16px;
-}
-
-#songSite .banner-copy span {
-    color: var(--gold-light) !important;
-    font-size: clamp(7px, 1.8vw, 12px) !important;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-}
-
-#songSite .banner-copy h2 {
-    font: 700 clamp(22px, 6vw, 44px)/1.1 Georgia, serif !important;
-    color: #fff0b9 !important;
-    margin: 9px 0 !important;
-    overflow-wrap: anywhere;
-}
-
-#songSite .banner-copy p {
-    color: var(--gold-light) !important;
-    font: italic 13px Georgia, serif !important;
-    margin: 5px 0;
-}
-
-#songSite .banner-cover {
-    position: absolute !important;
-    right: 0 !important;
-    top: 0 !important;
-    width: 43% !important;
-    height: 100% !important;
-    object-fit: cover !important;
-    border-radius: 0 !important;
-}
-
-#songSite .song-poster-play {
-    display: none !important;
-}
-
-/* SONG INFORMATION */
-
-#songSite .song-title-area {
-    padding: 2px 5px 10px !important;
-    margin: 0 !important;
-}
-
-#songSite .song-title-area h2 {
-    color: var(--green) !important;
-    font: 700 clamp(30px, 8vw, 44px)/1.08 Georgia, serif !important;
-    margin: 3px 0 5px !important;
-}
-
-#songSite .song-album-name {
-    color: var(--gold) !important;
-    font-size: 9px !important;
-    font-weight: 700;
-    letter-spacing: 1.4px;
-    text-transform: uppercase;
-    margin: 0 !important;
-}
-
-#songSite .song-album-name a {
-    color: inherit;
-}
-
-#songSite .song-artist {
-    font-size: 15px !important;
-    color: var(--green) !important;
-    margin: 3px 0 !important;
-}
-
-#songSite .song-meta,
-#songSite .song-writer,
-#songSite .song-description {
-    color: var(--muted) !important;
-    font-size: 11px !important;
-    line-height: 1.5;
-    margin: 4px 0 !important;
-}
-
-/* COMPACT VIDEO PLAYER */
-
-#songSite #video {
-    margin: 0 0 9px !important;
-}
-
-.app-video-poster {
-    display: block;
-    position: relative;
-    width: 100%;
-    aspect-ratio: 3.5;
-    padding: 0;
-    border: 0;
-    border-radius: 12px;
-    overflow: hidden;
-    background: var(--green);
-    color: white;
-}
-
-.app-video-poster img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-}
-
-.app-video-poster::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-        transparent 45%,
-        rgba(0, 0, 0, .55)
-    );
-}
-
-.app-video-play {
-    position: absolute;
-    z-index: 2;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 56px;
-    height: 56px;
-    display: grid;
-    place-items: center;
-    border: 3px solid white;
-    border-radius: 50%;
-    background: rgba(0, 0, 0, .4);
-    color: white;
-    font-size: 25px;
-}
-
-.app-video-caption {
-    position: absolute;
-    z-index: 2;
-    bottom: 9px;
-    left: 10px;
-    right: 10px;
-    font-size: 12px;
-    font-weight: 700;
-    text-align: left;
-    color: white;
-}
-
-#songSite .song-video-frame {
-    display: block;
-    width: 100% !important;
-    aspect-ratio: 16 / 9;
-    height: auto !important;
-    border: 0;
-    border-radius: 12px;
-}
-
-#songSite .song-video-toolbar {
-    padding: 5px 2px !important;
-    font-size: 10px !important;
-}
-
-/* COMPACT AUDIO PLAYER */
-
-#songSite .song-audio-section {
-    position: relative;
-    display: grid !important;
-    grid-template-columns: 65px minmax(0, 1fr);
-    gap: 5px 10px;
-    align-items: center;
-    padding: 10px !important;
-    margin: 8px 0 !important;
-    border: 1px solid #e9eee5 !important;
-    border-radius: 12px !important;
-    background: #eef4ed !important;
-    color: var(--green) !important;
-    box-shadow: none !important;
-    overflow: hidden;
-}
-
-#songSite .song-audio-section::before,
-#songSite .song-audio-section::after {
-    display: none !important;
-}
-
-.app-audio-cover {
-    grid-column: 1;
-    grid-row: 1 / 4;
-    width: 65px;
-    height: 65px;
-    border-radius: 8px;
-    object-fit: cover;
-    align-self: center;
-}
-
-#songSite .song-audio-heading {
-    grid-column: 2;
-    display: block !important;
-    margin: 0 !important;
-    padding: 0 !important;
-}
-
-#songSite .song-audio-tile {
-    display: none !important;
-}
-
-#songSite .song-audio-heading strong {
-    display: block;
-    font: 700 15px/1.3 Arial, sans-serif !important;
-    color: var(--green) !important;
-}
-
-#songSite .song-audio-heading small {
-    color: var(--muted) !important;
-    font-size: 10px !important;
-}
-
-#songSite .song-audio-controls:not([hidden]) {
-    grid-column: 2;
-    display: flex !important;
-    align-items: center;
-    gap: 7px !important;
-    padding: 0 !important;
-    margin: 3px 0 !important;
-}
-
-#songSite .song-play-control {
-    display: grid;
-    place-items: center;
-    width: 36px !important;
-    height: 36px !important;
-    min-width: 36px;
-    border: 0;
-    border-radius: 50% !important;
-    background: var(--green) !important;
-    color: white !important;
-}
-
-#songSite .song-play-control svg {
-    width: 18px;
-    height: 18px;
-}
-
-#songSite .song-audio-time {
-    font-size: 9px !important;
-    color: var(--muted) !important;
-    white-space: nowrap;
-}
-
-#songSite [data-audio-seek] {
-    flex: 1;
-    min-width: 25px;
-    accent-color: var(--green);
-}
-
-#songSite .song-volume-control {
-    background: transparent !important;
-    border: 0 !important;
-    color: var(--green) !important;
-}
-
-#songSite .song-listen-link {
-    grid-column: 2;
-    font-size: 10px !important;
-    color: var(--green) !important;
-    margin: 0 !important;
-}
-
-#songSite .song-audio-section audio {
-    grid-column: 2;
-    width: 100%;
-    max-width: 100%;
-}
-
-/* UP NEXT */
-
-#songSite .song-up-next,
-#songSite .song-autoplay-panel,
-#songSite .song-autoplay {
-    border: 1px solid var(--border) !important;
-    border-radius: 12px !important;
-    background: var(--white) !important;
-    box-shadow: none !important;
-    margin: 8px 0 !important;
-}
-
-/* FOUR MAIN ACTIONS */
-
-#songSite .song-actions {
-    display: grid !important;
-    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-    gap: 6px !important;
-    margin: 9px 0 !important;
-}
-
-#songSite .song-actions > button {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 7px !important;
-    min-height: 68px !important;
-    min-width: 0;
-    padding: 9px 3px !important;
-    border: 1px solid var(--border) !important;
-    border-radius: 12px !important;
-    background: var(--white) !important;
-    color: var(--green) !important;
-    box-shadow: none !important;
-}
-
-#songSite .song-action-icon {
-    display: grid;
-    place-items: center;
-    width: 28px !important;
-    height: 28px !important;
-    border: 0 !important;
-    background: transparent !important;
-}
-
-#songSite .song-action-icon svg {
-    width: 25px !important;
-    height: 25px !important;
-}
-
-#songSite .song-action-copy {
-    display: flex !important;
-    flex-direction: column;
-    align-items: center;
-    border: 0 !important;
-    padding: 0 !important;
-}
-
-#songSite .song-action-copy b {
-    display: none !important;
-}
-
-#songSite .song-action-copy span {
-    font-size: 12px !important;
-    color: var(--green) !important;
-}
-
-#songSite [data-reaction="like"] .song-action-icon {
-    color: var(--gold) !important;
-}
-
-#songSite [data-reaction][aria-pressed="true"] svg {
-    fill: var(--gold);
-    stroke: var(--gold);
-}
-
-/* FIVE STATISTICS CARDS */
-
-#songSite .song-stats {
-    display: grid !important;
-    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
-    gap: 5px !important;
-    margin: 8px 0 !important;
-    padding: 0 !important;
-    background: transparent !important;
-    border: 0 !important;
-    box-shadow: none !important;
-}
-
-#songSite .song-stat {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: center !important;
-    min-width: 0;
-    gap: 4px !important;
-    padding: 9px 2px !important;
-    border: 1px solid var(--border) !important;
-    border-radius: 11px !important;
-    background: var(--white) !important;
-}
-
-#songSite .song-stat-icon {
-    display: grid;
-    place-items: center;
-    width: 33px !important;
-    height: 33px !important;
-    border-radius: 50% !important;
-    margin: 0 !important;
-}
-
-#songSite .song-stat-icon svg {
-    width: 19px !important;
-    height: 19px !important;
-}
-
-#songSite .song-stat b {
-    color: var(--green) !important;
-    font-size: 15px !important;
-    font-weight: 700;
-}
-
-#songSite .song-stat small {
-    color: var(--muted) !important;
-    font-size: 10px !important;
-    text-align: center;
-    line-height: 1.2;
-}
-
-#songSite .song-stat:nth-child(1) .song-stat-icon {
-    background: #e0f3e8 !important;
-    color: #087455 !important;
-}
-
-#songSite .song-stat:nth-child(2) .song-stat-icon {
-    background: #fff1d1 !important;
-    color: #bf8b20 !important;
-}
-
-#songSite .song-stat:nth-child(3) .song-stat-icon {
-    background: #f0e7fa !important;
-    color: #8750bd !important;
-}
-
-#songSite .song-stat:nth-child(4) .song-stat-icon {
-    background: #e1f1fb !important;
-    color: #197caf !important;
-}
-
-#songSite .song-stat:nth-child(5) .song-stat-icon {
-    background: #fce8e0 !important;
-    color: #d55f49 !important;
-}
-
-#songSite .song-counter-note {
-    font-size: 9px !important;
-    color: var(--muted) !important;
-    line-height: 1.4;
-    margin: 4px 0 9px !important;
-    text-align: right;
-}
-
-/* LYRICS AND COMMENTS */
-
-#songSite .song-section-box {
-    padding: 11px !important;
-    margin: 8px 0 !important;
-    border: 1px solid var(--border) !important;
-    border-radius: 12px !important;
-    background: var(--white) !important;
-    box-shadow: none !important;
-}
-
-#songSite .song-section-heading {
-    display: flex !important;
-    align-items: center !important;
-    gap: 9px !important;
-    margin: 0 !important;
-    padding: 0 !important;
-}
-
-#songSite .song-section-icon {
-    display: grid;
-    place-items: center;
-    width: 25px !important;
-    height: 25px !important;
-    min-width: 25px;
-    background: transparent !important;
-    border: 0 !important;
-    color: var(--green) !important;
-}
-
-#songSite .song-section-icon svg {
-    width: 22px !important;
-    height: 22px !important;
-}
-
-#songSite .song-section-copy {
-    flex: 1;
-    min-width: 0;
-    border: 0 !important;
-    padding: 0 !important;
-}
-
-#songSite .song-section-heading h2 {
-    font: 700 15px/1.3 Arial, sans-serif !important;
-    color: var(--green) !important;
-    margin: 0 !important;
-}
-
-#songSite .song-preview-help {
-    color: var(--muted) !important;
-    font-size: 11px !important;
-    line-height: 1.5;
-    margin: 5px 0 0 !important;
-}
-
-#songSite #lyricsToggle,
-#songSite #commentToggle {
-    color: var(--gold) !important;
-    font-size: 11px !important;
-    font-weight: 600;
-    border: 0 !important;
-    background: transparent !important;
-    padding: 4px !important;
-    white-space: nowrap;
-}
-
-#songSite .song-lyrics {
-    white-space: pre-wrap;
-    font-size: 14px !important;
-    line-height: 1.8;
-    color: #41554b;
-    padding: 14px 6px !important;
-}
-
-#songSite .guest-comments {
-    font-size: 13px;
-}
-
-#songSite #commentPanel {
-    margin-top: 12px;
-}
-
-#songSite #guestCommentList {
-    max-width: 100%;
-    overflow-wrap: anywhere;
-}
-
-#songSite #guestCommentComposer input,
-#songSite #guestCommentComposer textarea {
-    width: 100%;
-    max-width: 100%;
-    border-radius: 9px;
-}
-
-/* MORE SONGS FROM THE ALBUM */
-
-#songSite .song-keep-listening {
-    margin: 9px 0 !important;
-    padding: 12px !important;
-    border: 1px solid var(--border) !important;
-    border-radius: 12px !important;
-    background: var(--white) !important;
-}
-
-#songSite .song-keep-listening h2 {
-    font: 700 18px/1.3 Georgia, serif !important;
-    margin: 0 0 11px !important;
-    color: var(--green) !important;
-}
-
-#songSite .song-related-grid {
-    display: grid !important;
-    grid-auto-flow: column;
-    grid-auto-columns: 31%;
-    grid-template-columns: none !important;
-    gap: 9px !important;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    padding-bottom: 7px;
-    scrollbar-width: thin;
-}
-
-#songSite .song-related {
-    min-width: 0;
-    scroll-snap-align: start;
-    color: var(--green);
-}
-
-#songSite .song-related img {
-    width: 100% !important;
-    aspect-ratio: 1;
-    object-fit: cover;
-    border-radius: 9px !important;
-}
-
-#songSite .song-related b {
-    display: block;
-    font-size: 12px !important;
-    margin: 6px 0 3px;
-    line-height: 1.3;
-}
-
-#songSite .song-related small {
-    color: var(--muted);
-    font-size: 10px !important;
-}
-
-/* OFFICIAL STREAMING PLATFORMS */
-
-#songSite .song-support h2 {
-    font: 700 15px/1.3 Arial, sans-serif !important;
-    margin: 0 0 5px !important;
-}
-
-#songSite .song-support p {
-    color: var(--muted) !important;
-    font-size: 11px !important;
-    margin: 0 0 9px !important;
-}
-
-#songSite .song-support-links {
-    display: grid !important;
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 6px !important;
-}
-
-#songSite .song-support-links a {
-    display: flex !important;
-    align-items: center;
-    gap: 6px !important;
-    padding: 9px 5px !important;
-    border: 1px solid var(--border) !important;
-    border-radius: 9px !important;
-    background: var(--white) !important;
-    color: var(--green) !important;
-    min-width: 0;
-}
-
-#songSite .song-support-links strong {
-    display: grid;
-    place-items: center;
-    width: 28px !important;
-    height: 28px !important;
-    min-width: 28px;
-    border-radius: 7px !important;
-    color: white !important;
-    font-size: 17px !important;
-}
-
-#songSite .song-support-links .yt {
-    background: #ff0000 !important;
-}
-
-#songSite .song-support-links .tt {
-    background: #111 !important;
-}
-
-#songSite .song-support-links .md {
-    background: #f7941d !important;
-}
-
-#songSite .song-support-links span {
-    font-size: 11px !important;
-    font-weight: 700;
-}
-
-#songSite .song-support-links small {
-    display: block;
-    color: var(--muted) !important;
-    font-size: 9px !important;
-    font-weight: 400;
-    margin-top: 3px;
-}
-
-/* REPORT BUTTON */
-
-#songSite .song-report {
-    width: 100%;
-    border: 1px solid var(--border) !important;
-    border-radius: 9px !important;
-    background: var(--white) !important;
-    color: var(--green) !important;
-    padding: 11px !important;
-    font-size: 11px !important;
-    margin: 8px 0 !important;
-}
-
-#songSite .song-notice {
-    font-size: 11px;
-    color: var(--muted);
-}
-
-/* FIXED APP NAVIGATION */
-
-.app-bottom-nav {
-    position: fixed;
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 100%;
-    max-width: var(--app-width);
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    padding: 8px 4px
-        calc(8px + env(safe-area-inset-bottom));
-    background: var(--green-dark);
-    z-index: 500;
-    box-shadow: 0 -3px 12px rgba(0, 40, 25, .08);
-}
-
-.app-bottom-nav a {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-    min-height: 44px;
-    color: #bed5cc;
-    font-size: 11px;
-    text-decoration: none;
-}
-
-.app-bottom-nav svg {
-    width: 23px;
-    height: 23px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.8;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
-.app-bottom-nav a.active {
-    color: var(--gold-light);
-    font-weight: 700;
-}
-
-/* DIALOGS */
-
-dialog {
-    max-width: min(440px, calc(100vw - 28px));
-    border: 0;
-    border-radius: 16px;
-}
-
-dialog::backdrop {
-    background: rgba(0, 25, 15, .6);
-}
-
-/* SMALL MOBILE SCREENS */
-
-@media (max-width: 380px) {
-
-    #songSite #songDetail {
-        padding-left: 8px !important;
-        padding-right: 8px !important;
-    }
-
-    #songSite .song-audio-section {
-        grid-template-columns: 52px minmax(0, 1fr);
-        gap: 5px 7px;
-    }
-
-    .app-audio-cover {
-        width: 52px;
-        height: 52px;
-    }
-
-    #songSite .song-audio-time {
-        font-size: 8px !important;
-    }
-
-    #songSite .song-stat small {
-        font-size: 9px !important;
-    }
-
-    #songSite .song-support-links strong {
-        width: 23px !important;
-        height: 23px !important;
-        min-width: 23px;
-    }
-
-    #songSite .song-support-links small {
-        font-size: 8px !important;
-    }
-}
-
-@media (min-width: 760px) {
-
-    #songSite {
-        box-shadow: 0 0 35px rgba(0, 40, 25, .07);
-    }
-
-    #songSite #songDetail {
-        padding-left: 18px !important;
-        padding-right: 18px !important;
-    }
-}
-
-</style>
+<style id="soh-app-song-dark-2027">
+:root{color-scheme:dark;--app-width:520px;--app-bg:#0b1c16;--app-panel:#142c23;--app-border:#365343;--app-gold:#f6d46e;--app-text:#fbfaf2;--app-muted:#c2d3c7;--app-nav-height:68px;--app-header-height:64px;--green:#0b3427;--green-dark:#073629;--gold:#f6d46e;--gold-light:#f6d46e;--text:#fbfaf2;--muted:#c2d3c7}
+*{box-sizing:border-box}html{background:#071710!important;scroll-behavior:smooth;overflow-x:clip;scroll-padding-top:calc(var(--app-header-height) + min(56.25vw,292px) + 20px)}body.soh-app-song{margin:0!important;padding:0!important;background:#071710!important;color:var(--app-text)!important;overflow-x:clip!important;font-family:Arial,Helvetica,sans-serif}
+[hidden]{display:none!important}button,input,textarea,select{font:inherit}button{cursor:pointer}a{text-decoration:none}body.soh-app-song :focus-visible{outline:2px solid var(--app-gold);outline-offset:3px}
+#songSite{width:min(100%,var(--app-width));max-width:var(--app-width);min-height:100vh;margin:0 auto!important;background:var(--app-bg)!important;box-shadow:0 0 48px #020d0a80}
+#songSite .song-app-shell{width:100%!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:var(--app-bg)!important;box-shadow:none!important;overflow:clip!important;min-height:100vh}
+#songSite .song-header{position:sticky!important;top:0!important;z-index:1050;display:grid!important;grid-template-columns:44px minmax(0,1fr) 44px;gap:8px;align-items:center;height:var(--app-header-height);min-height:var(--app-header-height);padding:6px 10px!important;background:linear-gradient(125deg,#052b20,#08503b)!important;border-bottom:1px solid var(--app-border)!important;color:var(--app-text)}
+#songSite .song-header h1{font:700 clamp(23px,5.8vw,28px)/1.1 Georgia,serif!important;text-align:center;color:var(--app-text)!important;margin:0!important}
+#songSite .song-back,#songSite #songShareTop{display:grid;place-items:center;width:42px;height:42px;border:0!important;background:transparent!important;color:var(--app-text)!important;font-size:24px;padding:0!important}
+#songSite .song-back svg,#songSite #songShareTop svg{width:24px;height:24px}
+#songSite #songDetail{display:flex!important;flex-direction:column;gap:11px!important;padding:0 10px calc(var(--app-nav-height) + 18px + env(safe-area-inset-bottom,0px))!important;margin:0!important;width:100%!important;background:var(--app-bg)!important;min-height:calc(100vh - var(--app-header-height));min-width:0}
+#songSite #songDetail>p:first-child{color:var(--app-muted)!important}
+#songSite #songDetail>section,#songSite #songDetail>div{min-width:0;max-width:100%}
+#songSite #video{position:sticky!important;top:var(--app-header-height)!important;z-index:100;flex-shrink:0;margin:0 -10px!important;padding:6px 7px 7px!important;background:var(--app-bg)!important;box-shadow:0 6px 12px #081810b3;isolation:isolate}
+#songSite #video .song-video-frame{display:block!important;width:100%!important;height:auto!important;aspect-ratio:16/9;border:0!important;border-radius:9px!important;background:#000!important;max-height:50dvh}
+#songSite #video .soh-playback-notice{margin:4px 0 0!important;padding:6px 8px!important;font-size:11px;color:var(--app-gold)!important;background:#263a29!important;border-radius:6px;line-height:1.35}
+#songSite .song-art-banner{display:none!important}
+/* Song identity, immediately underneath the real sticky video. */
+#songSite .song-title-area{display:grid;grid-template-columns:clamp(82px,26%,133px) minmax(0,1fr);align-items:start;gap:12px;padding:2px 3px!important;margin:0!important}
+#songSite .app-song-cover{display:grid;place-items:center;aspect-ratio:1;overflow:hidden;border:1px solid var(--app-border);border-radius:12px;background:#26503a;color:var(--app-gold);font-size:32px}
+#songSite .app-song-cover img{width:100%;height:100%;aspect-ratio:1;display:block;object-fit:cover}
+#songSite .app-song-copy{min-width:0;display:flex;flex-direction:column;gap:4px}
+#songSite .song-title-area h2{font:700 clamp(24px,6.7vw,37px)/1.06 Georgia,serif!important;color:var(--app-text)!important;overflow-wrap:anywhere;margin:0!important}
+#songSite .song-title-area .song-artist{font:400 13px/1.4 Arial,sans-serif!important;color:var(--app-text)!important;margin:0!important}
+#songSite .song-album-name{margin:2px 0!important;color:var(--app-gold)!important;font:750 13px/1.35 Arial,sans-serif!important;letter-spacing:0;text-transform:none!important}
+#songSite .song-album-name a{color:var(--app-gold)!important}
+#songSite .song-meta,#songSite .song-writer,#songSite .song-description,#songSite .app-song-view-summary{color:var(--app-muted)!important;font:400 11px/1.45 Arial,sans-serif!important;margin:0!important;overflow-wrap:anywhere}
+#songSite .song-video-toolbar{margin:3px 0 0!important;display:flex;gap:6px;justify-content:flex-start;align-items:center;flex-wrap:wrap;padding:0!important;color:var(--app-muted)!important;font:400 11px/1.35 Arial,sans-serif!important}
+#songSite .song-video-toolbar a{padding:5px 9px!important;border:1px solid #8a7740!important;border-radius:99px!important;background:#182e21!important;color:var(--app-gold)!important;font:700 11px/1.3 Arial,sans-serif!important}
+#songSite .song-video-toolbar>span{display:none}
+#songSite .song-actions{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:7px!important;margin:0!important;padding:0!important}
+#songSite .song-actions>button{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important;min-height:72px;min-width:0;padding:7px 3px!important;border:1px solid var(--app-border)!important;border-radius:11px!important;background:var(--app-panel)!important;color:var(--app-text)!important;box-shadow:none!important}
+#songSite .song-actions>button[aria-pressed=true]{border-color:#ac9955!important;background:#30472d!important;color:var(--app-gold)!important}
+#songSite .song-actions>button[data-reaction=like] .song-action-icon,#songSite .song-actions>button[aria-pressed=true] .song-action-icon{color:var(--app-gold)!important}
+#songSite .song-action-icon{width:27px!important;height:27px!important;display:grid;place-items:center;background:transparent!important;border:0!important;box-shadow:none!important;color:inherit}
+#songSite .song-action-icon svg{width:24px!important;height:24px!important;stroke:currentColor!important}
+#songSite .song-action-copy{display:flex!important;flex-direction:column-reverse;align-items:center;gap:3px;min-width:0;border:0!important;padding:0!important;color:inherit!important}
+#songSite .song-action-copy span{font:700 12px/1.1 Arial,sans-serif!important;color:inherit!important;margin:0!important}
+#songSite .song-action-copy b{font:650 10px/1.2 Arial,sans-serif!important;color:var(--app-muted)!important}
+#songSite .song-notice{font:400 11px/1.4 Arial,sans-serif;color:var(--app-muted)!important;background:#183a2b!important;border-radius:7px;padding:8px 10px;margin:0!important}
+#songSite .song-notice:empty{display:none!important}
+/* Compact tools. Real audio, lyrics and public comment panels are retained. */
+#songSite .app-song-tools{display:flex;align-items:stretch;border-bottom:1px solid var(--app-border);padding:0 0 7px}
+#songSite .app-song-tools button{flex:1;min-width:0;min-height:42px;display:flex;align-items:center;justify-content:center;gap:5px;padding:5px 2px;border:0;border-right:1px solid var(--app-border);background:transparent;color:var(--app-text)!important;font:700 13px/1.2 Arial,sans-serif;cursor:pointer}
+#songSite .app-song-tools button:last-child{border-right:0}
+#songSite .app-song-tools button[aria-expanded=true]{color:var(--app-gold)!important;background:#203a2b;border-radius:7px}
+#songSite .app-song-tools button:disabled{opacity:.5;cursor:not-allowed}
+#songSite .app-song-tools svg{width:20px;height:20px;flex:none}
+#songSite .app-song-tool-panels{display:flex;flex-direction:column;gap:8px;margin:0!important}
+#songSite .app-song-tool-panels:empty,#songSite .app-song-tool-panels:not(:has(>section:not([hidden]))){display:none!important}
+#songSite .song-section-box,#songSite .song-audio-section{padding:12px!important;margin:0!important;border:1px solid var(--app-border)!important;background:var(--app-panel)!important;color:var(--app-text)!important;border-radius:12px!important;box-shadow:none!important;scroll-margin-top:0!important}
+#songSite .song-audio-section:not([hidden]){display:grid!important;grid-template-columns:58px minmax(0,1fr);gap:7px 10px;align-items:center}
+#songSite .song-audio-section::before,#songSite .song-audio-section::after{display:none!important}
+#songSite .app-audio-cover{grid-column:1;grid-row:1/4;width:58px;height:58px;object-fit:cover;border-radius:8px}
+#songSite .song-audio-heading{grid-column:2;display:block!important;margin:0!important;padding:0!important}
+#songSite .song-audio-tile{display:none!important}
+#songSite .song-audio-heading strong{display:block;color:var(--app-text)!important;font:700 15px/1.3 Arial,sans-serif!important}
+#songSite .song-audio-heading small,#songSite .song-audio-time{color:var(--app-muted)!important;font-size:10px!important}
+#songSite .song-audio-controls:not([hidden]){grid-column:2;display:flex!important;align-items:center;gap:6px!important;margin:0!important;padding:0!important;min-width:0}
+#songSite .song-play-control{display:grid;place-items:center;width:34px!important;height:34px!important;min-width:34px;background:var(--app-gold)!important;color:#102c21!important;border:0!important;border-radius:50%!important}
+#songSite .song-volume-control{background:transparent!important;color:var(--app-text)!important;border:0!important;padding:2px!important}
+#songSite .song-play-control svg,#songSite .song-volume-control svg{width:20px;height:20px}
+#songSite [data-audio-seek]{flex:1;min-width:25px;accent-color:var(--app-gold)}
+#songSite .song-listen-link{grid-column:2;color:var(--app-gold)!important;font:700 11px/1.4 Arial,sans-serif!important;text-decoration:underline;margin:0!important}
+#songSite .song-audio-section audio{grid-column:2;width:100%;max-width:100%}
+#songSite .song-section-heading{display:flex!important;align-items:center;gap:8px!important;margin:0!important;padding:0!important}
+#songSite .song-section-icon{background:transparent!important;color:var(--app-gold)!important;border:none!important;display:grid;place-items:center;width:23px;height:23px;flex-shrink:0}
+#songSite .song-section-icon svg{width:21px;height:21px}
+#songSite .song-section-copy{flex:1;min-width:0;border:0!important;padding:0!important}
+#songSite .song-section-heading h2{font:700 17px/1.25 Georgia,serif!important;color:var(--app-text)!important;margin:0!important}
+#songSite .song-preview-help,#songSite .guest-comment-total{color:var(--app-muted)!important;font:400 11px/1.45 Arial,sans-serif!important;margin:3px 0!important}
+#songSite #lyricsToggle,#songSite #commentToggle{color:var(--app-gold)!important;font-size:11px!important;font-weight:700;border:0!important;background:transparent!important;min-height:38px;padding:4px!important}
+#songSite #lyricsPanel{white-space:pre-wrap;font-size:14px!important;line-height:1.8;color:var(--app-text)!important;padding:10px 4px!important;max-height:52dvh;overflow:auto}
+#songSite #commentPanel{margin-top:10px}
+#songSite .guest-comments{color:var(--app-text)!important}
+#songSite :is(.guest-comment-meta strong,.guest-comment-text,.guest-composer-text){color:var(--app-text)!important}
+#songSite :is(.guest-comment-meta time,.guest-composer-name-label,.guest-composer-note,.guest-comment-empty,.guest-comment-list-toolbar label,.guest-composer-text::placeholder){color:var(--app-muted)!important}
+#songSite :is(.guest-comment-list-toolbar select,.guest-comment-list-toolbar button,.guest-comment-more,.guest-composer-name){background:#0e241a!important;color:var(--app-text)!important;border-color:var(--app-border)!important}
+#songSite :is(.guest-comment-actions button,.guest-comment-show-replies,.guest-composer-cancel){color:var(--app-gold)!important;background:transparent!important}
+#songSite .guest-comment-like[aria-pressed=true]{background:#2d482f!important}
+#songSite .guest-composer-submit{color:#102c21!important;background:var(--app-gold)!important}
+#songSite .guest-composer-submit:disabled{background:#345043!important;color:var(--app-muted)!important}
+#songSite :is(.guest-composer-message,.guest-comment-status){color:var(--app-text)!important;background:#234032!important}
+#songSite :is(.guest-composer-message.is-error,.guest-comment-status.is-error){color:#ffe4b0!important;background:#493c23!important}
+#songSite :is(.guest-comment,.guest-composer,.guest-composer-text,.guest-inline-reply,.guest-reply-list){border-color:var(--app-border)!important}
+#songSite #guestCommentList{max-width:100%;overflow-wrap:anywhere}
+#songSite .guest-composer-text{width:100%;max-width:100%}
+/* Same album: compact horizontal rail, then mixed catalogue videos. */
+#songSite .song-keep-listening{margin:0!important;padding:0 2px 10px!important;border:0!important;border-bottom:1px solid var(--app-border)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+#songSite .app-section-header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 11px}
+#songSite .song-keep-listening h2,#songSite .app-more-videos h2{font:700 clamp(21px,5.5vw,25px)/1.15 Georgia,serif!important;color:var(--app-text)!important;margin:0!important;overflow-wrap:anywhere}
+#songSite .app-section-header a{color:var(--app-gold)!important;font:700 11px/1.3 Arial,sans-serif;white-space:nowrap}
+#songSite .song-related-grid{display:grid!important;grid-auto-flow:column;grid-auto-columns:31%;grid-template-columns:none!important;gap:9px!important;overflow-x:auto;scroll-snap-type:x proximity;padding:0 0 7px!important;scrollbar-width:thin;scrollbar-color:#53705e transparent}
+#songSite .song-related{display:flex;flex-direction:column;gap:3px;min-width:0;scroll-snap-align:start;color:var(--app-text)!important}
+#songSite .song-related img{width:100%!important;height:auto!important;aspect-ratio:1!important;object-fit:cover;border:1px solid var(--app-border);border-radius:9px!important}
+#songSite .song-related b{display:block;overflow-wrap:anywhere;font:700 12px/1.3 Arial,sans-serif!important;color:var(--app-text)!important;margin:3px 0 0!important}
+#songSite .song-related small{color:var(--app-muted)!important;font:400 11px/1.3 Arial,sans-serif!important;overflow-wrap:anywhere}
+#songSite .app-more-videos{display:flex;flex-direction:column;gap:9px;padding:0 2px;min-width:0}
+#songSite .app-rec-list{display:flex;flex-direction:column;gap:8px;min-width:0}
+#songSite .app-rec-card{display:grid;grid-template-columns:minmax(0,47%) minmax(0,1fr);gap:10px;align-items:center;min-width:0;padding:7px;border:1px solid var(--app-border);border-radius:11px;background:var(--app-panel);color:var(--app-text)!important}
+#songSite .app-rec-thumb{position:relative;isolation:isolate;aspect-ratio:16/9;overflow:hidden;border-radius:8px;background:#163729;display:grid;place-items:center;color:var(--app-gold)}
+#songSite .app-rec-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+#songSite .app-rec-play{position:absolute;left:7px;bottom:7px;z-index:1;display:grid;place-items:center;width:28px;height:28px;border:1px solid #f6d46eaa;border-radius:50%;background:#051d15c7;color:var(--app-text);font-size:12px}
+#songSite .app-rec-info{display:flex;flex-direction:column;gap:5px;min-width:0}
+#songSite .app-rec-info strong{font:700 15px/1.15 Georgia,serif;color:var(--app-text)!important;overflow-wrap:anywhere}
+#songSite .app-rec-info small{font:400 11px/1.35 Arial,sans-serif!important;color:var(--app-muted)!important;overflow-wrap:anywhere}
+#songSite .app-rec-info .app-rec-views{color:var(--app-text)!important;font-weight:650}
+#songSite .app-rec-note{margin:0!important;font:400 11px/1.4 Arial,sans-serif;color:var(--app-muted)!important}
+#songSite #up-next{padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;margin:0!important;color:var(--app-text)!important;scroll-margin-top:0!important}
+#songSite .soh-up-next-heading{margin:0 0 7px!important;gap:8px!important}
+#songSite .soh-autoplay-toggle{color:var(--app-text)!important;background:#17372a!important;border:1px solid var(--app-border)!important;padding:5px 7px!important;gap:5px!important;font-size:11px!important}
+#songSite .soh-autoplay-toggle strong{color:var(--app-gold)!important}
+#songSite .soh-autoplay-toggle[aria-checked=true] .soh-autoplay-switch{background:var(--app-gold)!important}
+#songSite .soh-autoplay-toggle[aria-checked=true] .soh-autoplay-switch::after{background:#0c3022!important}
+#songSite .soh-up-next-body{display:flex!important;flex-wrap:wrap!important;gap:7px!important;align-items:center!important;background:#10291f;border-radius:8px;padding:7px!important;border:1px solid var(--app-border)}
+#songSite .soh-up-next-cover{width:38px!important;height:38px!important;border-color:var(--app-border)!important}
+#songSite .soh-up-next-info{min-width:0!important;flex:1!important;gap:1px!important}
+#songSite .soh-up-next-info strong{font:700 13px/1.2 Arial,sans-serif;color:var(--app-text)!important}
+#songSite .soh-up-next-info span{font-size:10px!important;color:var(--app-muted)!important}
+#songSite .soh-up-next-info [data-next-mode]{color:var(--app-gold)!important}
+#songSite .soh-up-next-actions{display:flex!important;width:auto!important;gap:5px!important;justify-content:flex-end!important;flex-wrap:wrap!important}
+#songSite .soh-up-next-actions button{flex:initial!important;min-height:34px!important;padding:5px 7px!important;font-size:10px!important;border:1px solid #526e55!important;color:var(--app-text)!important;background:#18372b!important}
+#songSite .soh-up-next-actions [data-play-next]{background:var(--app-gold)!important;color:#103022!important;border-color:var(--app-gold)!important}
+#songSite .soh-up-next-countdown,#songSite .soh-up-next-note{color:var(--app-gold)!important;font-size:11px!important;margin:6px 0 0!important}
+#songSite .soh-up-next-track{background:#345041!important}
+#songSite .soh-up-next-track span{background:var(--app-gold)!important}
+/* Keep existing full activity, report and official platform links available below recommendations. */
+#songSite .song-stats{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important}
+#songSite .song-stat{min-height:62px!important;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;padding:7px 2px!important;background:var(--app-panel)!important;border:1px solid var(--app-border)!important;border-radius:9px!important;color:var(--app-text)!important;box-shadow:none!important}
+#songSite .song-stat-icon{display:grid;place-items:center;width:26px!important;height:26px!important;border-radius:50%;background:transparent!important;color:var(--app-gold)!important;margin:0!important}
+#songSite .song-stat-icon svg{width:18px!important;height:18px!important}
+#songSite .song-stat b{font:700 14px/1.1 Arial,sans-serif;color:var(--app-text)!important}
+#songSite .song-stat small{font:400 10px/1.2 Arial,sans-serif;color:var(--app-muted)!important;overflow-wrap:anywhere}
+#songSite .song-counter-note{font:400 10px/1.4 Arial,sans-serif!important;color:var(--app-muted)!important;text-align:right;margin:0!important}
+#songSite .song-support h2{font:700 18px/1.2 Georgia,serif!important;color:var(--app-text)!important;margin:0 0 6px!important}
+#songSite .song-support p{font:400 12px/1.4 Arial,sans-serif;color:var(--app-muted)!important;margin:0 0 10px!important}
+#songSite .song-support-links{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px!important}
+#songSite .song-support-links a{display:flex!important;align-items:center;gap:5px!important;padding:7px 4px!important;border:1px solid var(--app-border)!important;border-radius:8px!important;background:#10291f!important;color:var(--app-text)!important;min-width:0;text-decoration:none!important}
+#songSite .song-support-links strong{display:grid;place-items:center;width:24px;height:24px;min-width:24px;border-radius:6px;color:#fff!important;font-size:15px!important}
+#songSite .song-support-links .yt{background:#e22424!important}#songSite .song-support-links .tt{background:#111!important}#songSite .song-support-links .md{background:#e79218!important}
+#songSite .song-support-links span{font-size:11px!important;min-width:0;overflow-wrap:anywhere}
+#songSite .song-support-links small{display:none}
+#songSite button.song-report{width:100%;min-height:44px;padding:10px;border:1px solid var(--app-border)!important;border-radius:9px;background:var(--app-panel)!important;color:var(--app-text)!important;font:700 12px/1.3 Arial,sans-serif}
+body.soh-app-song .app-bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,520px);max-width:520px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));height:calc(var(--app-nav-height) + env(safe-area-inset-bottom,0px));padding:5px 7px calc(5px + env(safe-area-inset-bottom,0px));background:#073629;border-top:1px solid var(--app-border);z-index:1100;box-shadow:0 -3px 14px #0004}
+body.soh-app-song .app-bottom-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:0;color:#d5e4da;font:600 11px/1.15 Arial,sans-serif;border-radius:10px}
+body.soh-app-song .app-bottom-nav svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+body.soh-app-song .app-bottom-nav a.active{background:#0c4935;color:var(--app-gold)!important;font-weight:700}
+/* Existing download and report dialogs, dark app palette only. */
+#songSite dialog{max-width:min(480px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:#102d22!important;color:var(--app-text)!important;border:1px solid #547c62!important;border-radius:15px;overflow:auto;color-scheme:dark}
+#songSite dialog::backdrop{background:#03140dd0}
+#songSite dialog :is(h2,h3,.soh-report-song strong,.soh-report-label,.soh-report-categories legend,.soh-report-choice,.soh-report-close){color:var(--app-text)!important}
+#songSite dialog :is(.soh-report-song,.soh-report-privacy,.soh-report-choice,.soh-report-close,.soh-report-flag,.soh-report-cancel){background:#1b3d2e!important;border-color:var(--app-border)!important;color:var(--app-text)!important}
+#songSite dialog :is(.soh-report-counter,.soh-report-song span,.soh-report-success p){color:var(--app-muted)!important}
+#songSite dialog :is(.soh-report-choice:has(input:checked),.soh-report-message){background:#34462b!important;color:var(--app-gold)!important}
+#songSite dialog :is(textarea,input[type=email]){background:#0b2118!important;color:var(--app-text)!important;border-color:var(--app-border)!important}
+#songSite dialog .soh-report-submit{background:var(--app-gold)!important;color:#103022!important;border-color:var(--app-gold)!important}
+#songSite .song-download-dialog a{background:#24503b!important;color:var(--app-gold)!important}
+#songSite .song-download-dialog .unavailable{background:#15382b!important;color:var(--app-muted)!important}
+@media(max-width:380px){#songSite #songDetail{padding-left:8px!important;padding-right:8px!important}#songSite #video{margin-inline:-8px!important}#songSite .song-action-copy span{font-size:11px!important}#songSite .app-song-tools button{font-size:12px!important}#songSite .app-rec-info strong{font-size:14px!important}#songSite .app-rec-info small{font-size:10px!important}#songSite .soh-up-next-info{flex-basis:calc(100% - 50px)!important}#songSite .soh-up-next-actions{width:100%!important}#songSite .soh-up-next-actions button{flex:1!important}}
+@media(max-height:520px){#songSite #video .song-video-frame{max-height:37dvh}html{scroll-padding-top:calc(var(--app-header-height) + 37dvh + 16px)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+#songSite .app-song-about{font:400 11px/1.4 Arial,sans-serif;color:var(--app-muted);margin:1px 0}
+#songSite .app-song-about summary{cursor:pointer;color:var(--app-gold)}
+#songSite .guest-composer-text::placeholder{color:var(--app-muted)!important}</style>
 </head>
 
 <body id="soh-page-top" class="soh-song-website soh-app-song">
@@ -970,16 +194,14 @@ dialog::backdrop {
 
             <a class="song-back"
                href="/app-music.html"
-               aria-label="Back to music">
-                &#8592;
+               aria-label="Back to music"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m7-7-7 7 7 7"/></svg>
             </a>
 
             <h1>Song Detail</h1>
 
             <button type="button"
                     id="songShareTop"
-                    aria-label="Share song">
-                &#8599;
+                    aria-label="Share song"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></svg>
             </button>
 
         </header>
@@ -1069,507 +291,126 @@ dialog::backdrop {
 <!-- EXISTING CATALOGUE AND WORKING FEATURES -->
 
 <script defer src="/original-design/music-catalog.js?v=8"></script>
-<script defer src="/original-design/song-autoplay.js?v=2"></script>
-<script defer src="/original-design/preview-song.js?v=24"></script>
-
-<script>
-(function () {
-
-    "use strict";
-
-    const root = document.getElementById("songDetail");
-
-    let scheduled = false;
-    let observer;
-
-    function getSong() {
-
-        const params = new URLSearchParams(location.search);
-
-        const title =
-            params.get("song") ||
-            params.get("title") ||
-            "";
-
-        const catalogue = window.SOH_CATALOG || {};
-
-        const songs = Array.isArray(catalogue.songs)
-            ? catalogue.songs
-            : [];
-
-        return songs.find(song =>
-            String(song.title).toLowerCase() ===
-            title.toLowerCase()
-        );
-    }
-
-    function getVideoId(url) {
-
-        try {
-
-            const parsed = new URL(url);
-
-            let id = "";
-
-            if (parsed.hostname === "youtu.be") {
-
-                id = parsed.pathname.slice(1);
-
-            } else if (
-                parsed.hostname === "youtube.com" ||
-                parsed.hostname.endsWith(".youtube.com")
-            ) {
-
-                id = parsed.searchParams.get("v") ||
-                     parsed.pathname.split("/").pop();
-
-            }
-
-            return /^[A-Za-z0-9_-]{11}$/.test(id)
-                ? id
-                : "";
-
-        } catch (error) {
-
-            return "";
-
-        }
-    }
-
-    function setText(element, value) {
-
-        if (element && element.textContent !== value) {
-            element.textContent = value;
-        }
-    }
-
-    function prepareVideo(song) {
-
-        const video = root.querySelector("#video");
-
-        if (!video || video.dataset.appPrepared) return;
-
-        const frame = video.querySelector("iframe");
-
-        const videoId = getVideoId(song.youtube);
-
-        if (!frame || !videoId) return;
-
-        video.dataset.appPrepared = "true";
-
-        const poster = document.createElement("button");
-
-        poster.type = "button";
-        poster.className = "app-video-poster";
-        poster.setAttribute("aria-label", "Play official video");
-
-        const image = document.createElement("img");
-
-        image.src =
-            "https://i.ytimg.com/vi/" +
-            videoId +
-            "/hqdefault.jpg";
-
-        image.alt = song.title + " official video";
-
-        const play = document.createElement("span");
-
-        play.className = "app-video-play";
-        play.textContent = "▶";
-
-        const caption = document.createElement("span");
-
-        caption.className = "app-video-caption";
-        caption.textContent =
-            "▶ " + song.title + " - Official Video";
-
-        poster.append(image, play, caption);
-
-        /*
-         Keep the existing iframe and its original
-         autoplay integration. Hide it until requested.
-        */
-
-        frame.hidden = true;
-
-        video.insertBefore(poster, frame);
-
-        poster.addEventListener("click", function () {
-
-            const audio = root.querySelector("audio");
-
-            if (audio) audio.pause();
-
-            frame.hidden = false;
-            poster.remove();
-
-            try {
-
-                frame.contentWindow.postMessage(
-                    JSON.stringify({
-                        event: "command",
-                        func: "playVideo",
-                        args: []
-                    }),
-                    "*"
-                );
-
-            } catch (error) {
-
-                // The YouTube player's own controls remain available.
-
-            }
-
-        });
-    }
-
-    function prepareAudio(song) {
-
-        const section =
-            root.querySelector(".song-audio-section");
-
-        if (!section) return;
-
-        if (!section.querySelector(".app-audio-cover")) {
-
-            const image = document.createElement("img");
-
-            image.className = "app-audio-cover";
-
-            image.src = song.cover || "/assets/logo.webp";
-
-            image.alt = song.title + " artwork";
-
-            section.prepend(image);
-
-        }
-
-        const title =
-            section.querySelector(".song-audio-heading strong");
-
-        setText(title, song.title);
-
-    }
-
-    function prepareActions() {
-
-        const actions = root.querySelector(".song-actions");
-
-        if (!actions) return;
-
-        const labels = [
-            "Like",
-            "Favourite",
-            "Share",
-            "Download"
-        ];
-
-        actions.querySelectorAll("button").forEach(
-            function (button, index) {
-
-                const label = button.querySelector(
-                    ".song-action-copy span"
-                );
-
-                if (labels[index]) {
-                    setText(label, labels[index]);
-                }
-
-            }
-        );
-
-        const favouriteIcon = actions.querySelector(
-            '[data-reaction="favourite"] svg'
-        );
-
-        if (
-            favouriteIcon &&
-            !favouriteIcon.dataset.bookmark
-        ) {
-
-            favouriteIcon.dataset.bookmark = "true";
-
-            favouriteIcon.innerHTML =
-                '<path d="M6 3h12v18l-6-4-6 4z"/>';
-
-        }
-
-    }
-
-    function prepareStatistics() {
-
-        const statistics =
-            root.querySelector(".song-stats");
-
-        if (!statistics) return;
-
-        let likeCard = statistics.querySelector(
-            "[data-app-like-card]"
-        );
-
-        if (!likeCard) {
-
-            likeCard = document.createElement("div");
-
-            likeCard.className = "song-stat";
-            likeCard.dataset.appLikeCard = "true";
-
-            likeCard.innerHTML = `
-                <span class="song-stat-icon">
-                    <svg viewBox="0 0 24 24"
-                         fill="currentColor"
-                         stroke="currentColor"
-                         stroke-width="1.5"
-                         aria-hidden="true">
-                        <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/>
-                    </svg>
-                </span>
-                <b data-app-like-value>—</b>
-                <small>Likes</small>
-            `;
-
-            statistics.insertBefore(
-                likeCard,
-                statistics.children[1] || null
-            );
-
-        }
-
-        const originalLikes = root.querySelector(
-            '.song-actions [data-count="likes"]'
-        );
-
-        const displayedLikes = likeCard.querySelector(
-            "[data-app-like-value]"
-        );
-
-        setText(
-            displayedLikes,
-            originalLikes
-                ? originalLikes.textContent
-                : "—"
-        );
-
-        const labels = [
-            "Views",
-            "Likes",
-            "Comments",
-            "Audio DL",
-            "Video DL"
-        ];
-
-        statistics.querySelectorAll(".song-stat").forEach(
-            function (card, index) {
-
-                if (labels[index]) {
-
-                    setText(
-                        card.querySelector("small"),
-                        labels[index]
-                    );
-
-                }
-
-            }
-        );
-
-        const counterNote =
-            root.querySelector(".song-counter-note");
-
-        setText(
-            counterNote,
-            "Activity counts are from this device. Comments are public."
-        );
-
-    }
-
-    function prepareLyrics(song) {
-
-        const preview = root.querySelector(
-            "#lyrics .song-preview-help"
-        );
-
-        if (!preview || !song.lyrics) return;
-
-        const text = String(song.lyrics)
-            .replace(/\s+/g, " ")
-            .trim();
-
-        setText(
-            preview,
-            text.length > 105
-                ? text.slice(0, 105) + "..."
-                : text
-        );
-
-    }
-
-    function prepareComments() {
-
-        const toggle = root.querySelector("#commentToggle");
-
-        if (!toggle) return;
-
-        /*
-         Preserve the original comments system.
-         Start with the comments collapsed on mobile.
-        */
-
-        if (!toggle.dataset.appPrepared) {
-
-            toggle.dataset.appPrepared = "true";
-
-            if (
-                location.hash !== "#song-comment" &&
-                toggle.getAttribute("aria-expanded") === "true"
-            ) {
-
-                toggle.click();
-
-            }
-
-        }
-
-        const expanded =
-            toggle.getAttribute("aria-expanded") === "true";
-
-        setText(
-            toggle,
-            expanded ? "Hide comments ⌃" : "See All ›"
-        );
-
-    }
-
-    function keepNavigationInApp() {
-
-        root.querySelectorAll("a[href]").forEach(
-            function (link) {
-
-                try {
-
-                    const url = new URL(
-                        link.getAttribute("href"),
-                        location.origin
-                    );
-
-                    if (url.origin !== location.origin) return;
-
-                    if (
-                        url.pathname === "/soh-web-song.html" ||
-                        url.pathname === "/preview-song.html"
-                    ) {
-
-                        url.pathname = "/app-song.html";
-
-                    } else if (
-                        url.pathname === "/music.html"
-                    ) {
-
-                        url.pathname = "/app-music.html";
-
-                    } else if (
-                        url.pathname === "/soh-web-album.html" ||
-                        url.pathname === "/preview-album.html"
-                    ) {
-
-                        url.pathname = "/app-album.html";
-
-                    }
-
-                    const destination =
-                        url.pathname + url.search + url.hash;
-
-                    if (
-                        link.getAttribute("href") !== destination
-                    ) {
-
-                        link.setAttribute("href", destination);
-
-                    }
-
-                } catch (error) {
-
-                    // Keep the original link if it cannot be parsed.
-
-                }
-
-            }
-        );
-
-    }
-
-    function enhance() {
-
-        scheduled = false;
-
-        const song = getSong();
-
-        if (!song || !root.querySelector(".song-art-banner")) {
-            return;
-        }
-
-        if (observer) observer.disconnect();
-
-        try {
-
-            prepareVideo(song);
-
-            prepareAudio(song);
-
-            prepareActions();
-
-            prepareStatistics();
-
-            prepareLyrics(song);
-
-            prepareComments();
-
-            keepNavigationInApp();
-
-        } finally {
-
-            observer.observe(root, {
-                childList: true,
-                subtree: true,
-                characterData: true,
-                attributes: true,
-                attributeFilter: ["aria-expanded"]
-            });
-
-        }
-
-    }
-
-    function scheduleEnhancement() {
-
-        if (scheduled) return;
-
-        scheduled = true;
-
-        requestAnimationFrame(enhance);
-
-    }
-
-    observer = new MutationObserver(scheduleEnhancement);
-
-    observer.observe(root, {
-        childList: true,
-        subtree: true,
-        characterData: true,
-        attributes: true,
-        attributeFilter: ["aria-expanded"]
-    });
-
-    document.addEventListener(
-        "DOMContentLoaded",
-        scheduleEnhancement
-    );
-
-    window.addEventListener(
-        "load",
-        scheduleEnhancement
-    );
-
+<script defer src="/original-design/song-autoplay.js?v=3"></script>
+<script defer src="/original-design/preview-song.js?v=25"></script>
+
+<script id="soh-app-song-layout-2027">
+(function(){
+"use strict";
+const states=new WeakMap();
+const make=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=String(text);return e;};
+const q=(root,selector)=>root.querySelector(selector);
+const glyphs={
+ audio:'<path d="M9 18V5l12-2v13M9 8l12-2"/><circle cx="6" cy="19" r="3"/><circle cx="18" cy="17" r="3"/>',
+ lyrics:'<path d="M6 3h8l4 4v14H6Z M14 3v5h4M9 12h6m-6 4h6"/>',
+ comments:'<path d="M20 11a8 8 0 0 1-8 8 8 8 0 0 1-3.4-.8L3 21l1.8-5.1A8 8 0 1 1 20 11Z"/>'
+};
+function icon(name){const el=make('span');el.setAttribute('aria-hidden','true');el.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+glyphs[name]+'</svg>';return el;}
+function safeImage(raw){try{const s=String(raw||'');if(/^data:image\/(?:webp|jpeg|png);base64,[A-Za-z0-9+/]+={0,2}$/.test(s)&&s.length<=150000)return s;const u=new URL(s,location.origin+'/');return s&&(u.protocol==='https:'||u.origin===location.origin)?u.href:'/assets/logo.webp';}catch(_){return '/assets/logo.webp';}}
+function image(src,alt,fallback,loading='lazy'){
+ const e=make('img');e.alt=alt;e.loading=loading;e.decoding='async';e.width=320;e.height=180;
+ const fallbackUrl=safeImage(fallback||'/assets/logo.webp');const logo=safeImage('/assets/logo.webp');
+ e.addEventListener('error',()=>{if(e.src!==fallbackUrl&&e.dataset.fallback!=='1'){e.dataset.fallback='1';e.src=fallbackUrl;}else if(e.src!==logo){e.src=logo;}else{e.remove();}});
+ e.src=safeImage(src);return e;
+}
+const appSong=(s,play=false)=>'/app-song.html?song='+encodeURIComponent(s.title)+'&from_promo=1'+(play?'&playnext=video#video':'');
+const albumLink=s=>'/app-album.html?album='+encodeURIComponent(s.album);
+function validVideo(raw){try{const u=new URL(raw);if(u.protocol!=='https:')return '';let id='';if(u.hostname==='youtu.be')id=u.pathname.split('/')[1];else if(['youtube.com','www.youtube.com','m.youtube.com','youtube-nocookie.com','www.youtube-nocookie.com'].includes(u.hostname))id=u.searchParams.get('v')||(/^\/(?:shorts|embed|live)\/([\w-]+)/.exec(u.pathname)||[])[1];return /^[\w-]{11}$/.test(id||'')?id:'';}catch(_){return '';}}
+function eligible(c){if(window.SOHSongAutoplay?.queue)return window.SOHSongAutoplay.queue(c);const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Kampala',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const day=Object.fromEntries(today.map(p=>[p.type,p.value]));const date=day.year+'-'+day.month+'-'+day.day;return (c.songs||[]).filter(s=>{const a=String(s.status||'').toLowerCase(),d=String(s.date||s.releaseDate||'');return s.published!==false&&s.released!==false&&!s.coming&&!s.comingSoon&&!['upcoming','coming soon','scheduled','draft','unreleased'].includes(a)&&(!/^\d{4}-\d{2}-\d{2}/.test(d)||d.slice(0,10)<=date);});}
+function shuffle(array){const copy=[...array];for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]];}return copy;}
+function mixedVideos(c,s){
+ const videos=eligible(c).filter(x=>x.title!==s.title&&validVideo(x.youtube));
+ const outside=videos.filter(x=>x.album!==s.album),pool=outside.length?outside:videos;
+ const groups=new Map();
+ for(const x of shuffle(pool)){if(!groups.has(x.album))groups.set(x.album,[]);groups.get(x.album).push(x);}
+ const mixed=[];const buckets=shuffle([...groups.values()]);
+ while(buckets.some(a=>a.length)){for(const a of buckets)if(a.length)mixed.push(a.shift());}
+ return mixed;
+}
+function panelButton(label,key,section){
+ const b=make('button');b.type='button';b.dataset.tool=key;b.setAttribute('aria-expanded','false');b.append(icon(key),make('span','',label));if(section)b.setAttribute('aria-controls',section.id);else b.disabled=true;return b;
+}
+function safeViewLabel(detail,s){try{return typeof detail.viewLabel==='function'?detail.viewLabel(s.title):'— views';}catch(_){return '— views';}}
+function arrange(event){
+ const root=event.target,detail=event.detail||{},s=detail.song,c=detail.catalog;
+ if(root.id!=='songDetail'||!s||!c||states.has(root))return;
+ const title=q(root,'.song-title-area'),actions=q(root,'.song-actions');if(!title||!actions)return;
+ const video=q(root,'#video'),banner=q(root,'.song-art-banner'),audio=q(root,'#audio'),lyrics=q(root,'#lyrics'),comments=q(root,'#song-comment'),stats=q(root,'.song-stats'),counterNote=q(root,'.song-counter-note'),notice=q(root,'.song-notice'),support=q(root,'.song-support'),report=q(root,'[data-report-song]');
+ // Move the video before autoplay binds its real iframe. It is never reparented during scroll.
+ if(video){if(typeof root.moveBefore==='function')root.moveBefore(video,root.firstChild);else root.prepend(video);}
+ const cover=make('div','app-song-cover');cover.append(image(s.cover,s.title+' artwork','/assets/logo.webp','eager'));
+ const copy=make('div','app-song-copy'),titleText=q(title,'#songTitle'),album=q(title,'.song-album-name'),artist=q(title,'.song-artist'),meta=q(title,'.song-meta'),writer=q(title,'.song-writer'),description=q(title,'.song-description');
+ if(titleText)copy.append(titleText);
+ if(artist)copy.append(artist);
+ if(album){const a=q(album,'a');if(a){a.href=s.album?albumLink(s):'/app-music.html?tab=albums';a.textContent='View album ›';a.setAttribute('aria-label','View '+(s.album||'music')+' album');}copy.append(album);}
+ if(meta)copy.append(meta);
+ const views=make('p','app-song-view-summary',safeViewLabel(detail,s)+' on this device');copy.append(views);
+ if(video){const toolbar=q(video,'.song-video-toolbar');if(toolbar)copy.append(toolbar);}
+ title.replaceChildren(cover,copy);
+ // Preserve any original writer and description without repeating generic text.
+ if(writer||s.description&&description){const about=make('details','app-song-about');const summary=make('summary','','Song information');about.append(summary);if(writer)about.append(writer);if(s.description&&description)about.append(description);copy.append(about);}
+ banner?.remove();
+ const actionOrder=[['[data-reaction="like"]','Like'],['[data-share-song]','Share'],['[data-reaction="favourite"]','Favourite'],['#songDownload','Download']];
+ function fixActionLabels(){for(const [selector,label] of actionOrder){const btn=q(actions,selector);if(!btn)continue;const text=q(btn,'.song-action-copy span');if(text&&text.textContent!==label)text.textContent=label;}}
+ for(const [selector] of actionOrder){const btn=q(actions,selector);if(btn)actions.append(btn);}
+ const favIcon=q(actions,'[data-reaction="favourite"] svg');if(favIcon)favIcon.innerHTML='<path d="M6 3h12v18l-6-4-6 4z"/>';
+ fixActionLabels();
+ const actionObserver=new MutationObserver(fixActionLabels);actionObserver.observe(actions,{subtree:true,childList:true,characterData:true});
+ detail.signal?.addEventListener('abort',()=>actionObserver.disconnect(),{once:true});
+ const tools=make('div','app-song-tools'),panels=make('div','app-song-tool-panels');
+ const entries=[['audio','Audio',audio],['lyrics','Lyrics',lyrics],['comments','Comments',comments]];
+ const buttons=new Map();
+ if(audio){audio.prepend(image(s.cover,s.title+' artwork','/assets/logo.webp','eager'));audio.firstChild.className='app-audio-cover';const heading=q(audio,'.song-audio-heading strong');if(heading)heading.textContent=s.title;}
+ for(const [key,label,section] of entries){const btn=panelButton(label,key,section);buttons.set(key,btn);tools.append(btn);if(section){section.hidden=true;panels.append(section);}}
+ let openKey='';
+ function showPanel(key,force=false){const selected=entries.find(x=>x[0]===key);if(!selected?.[2])return;const target=force||openKey!==key?key:'';openKey=target;
+  for(const [k,,section] of entries){if(section)section.hidden=k!==target;buttons.get(k).setAttribute('aria-expanded',String(k===target));}
+  if(target==='lyrics'&&q(lyrics,'#lyricsPanel')?.hidden)q(lyrics,'#lyricsToggle')?.click();
+  if(target==='comments'&&q(comments,'#commentPanel')?.hidden)q(comments,'#commentToggle')?.click();
+ }
+ for(const [key,button] of buttons)button.addEventListener('click',()=>showPanel(key),{signal:detail.signal});
+ const oldRelated=q(root,'.song-keep-listening');oldRelated?.remove();
+ const relatedSongs=eligible(c).filter(x=>x.album===s.album&&x.title!==s.title);
+ let related=null;
+ if(relatedSongs.length){
+  related=make('section','song-keep-listening');const header=make('div','app-section-header');header.append(make('h2','','More from this album'));
+  const see=make('a','','View album ›');see.href=albumLink(s);header.append(see);related.append(header);
+  const rail=make('div','song-related-grid');rail.setAttribute('aria-label','Songs in '+s.album);rail.setAttribute('tabindex','0');
+  for(const x of relatedSongs){const a=make('a','song-related');a.href=appSong(x);a.append(image(x.cover,x.title+' artwork'),make('b','',x.title),make('small','',x.album));rail.append(a);}
+  related.append(rail);
+ }
+ const recommendations=make('section','app-more-videos');recommendations.id='appMoreVideos';
+ const recHeader=make('div','app-section-header app-rec-heading');recHeader.append(make('h2','','More videos to enjoy'));
+ const list=make('div','app-rec-list');const recNote=make('p','app-rec-note','Views shown are from this device.');
+ const mixed=mixedVideos(c,s);
+ for(const x of mixed){const link=make('a','app-rec-card');link.href=appSong(x,true);link.setAttribute('aria-label','Watch '+x.title);const thumb=make('span','app-rec-thumb');
+  thumb.append(image('https://i.ytimg.com/vi/'+validVideo(x.youtube)+'/hqdefault.jpg',x.title+' official video thumbnail',x.cover),make('span','app-rec-play','▶'));
+  const info=make('span','app-rec-info');info.append(make('strong','',x.title),make('small','','Spring of Hope Choir BRICOSS · '+(x.album||'Single')),make('small','app-rec-views',safeViewLabel(detail,x)));
+  link.append(thumb,info);list.append(link);}
+ if(!mixed.length)list.append(make('p','app-rec-note','No other official videos are available yet.'));
+ recommendations.append(recHeader,recNote,list);
+ // The existing action status, stats, support, download and report remain on the page.
+ root.append(title,actions);
+ if(notice)root.append(notice);root.append(tools,panels);
+ if(related)root.append(related);root.append(recommendations);
+ if(stats){for(const card of stats.querySelectorAll('.song-stat')){const label=q(card,'small');if(label&&label.textContent==='Audio downloads')label.textContent='Audio DL';if(label&&label.textContent==='Video downloads')label.textContent='Video DL';}root.append(stats);}
+ if(counterNote)root.append(counterNote);
+ if(support)root.append(support);if(report)root.append(report);
+ states.set(root,{showPanel,recommendations,recHeader});
+}
+function ready(event){
+ const root=event.target,detail=event.detail||{},state=states.get(root);if(!state)return;
+ const panel=q(root,'#up-next');
+ if(panel){state.recHeader.remove();const heading=q(panel,'#soh-up-next-heading');if(heading)heading.textContent='More videos to enjoy';state.recommendations.prepend(panel);}
+ const hash=location.hash;
+ if(hash==='#lyrics')state.showPanel('lyrics',true);
+ else if(hash==='#song-comment')state.showPanel('comments',true);
+ else if(hash==='#audio'||detail.startMode==='audio')state.showPanel('audio',true);
+ // In-app navigation and autoplay keep the app URL and start the new song at the top.
+ if(detail.startMode==='video'||hash==='#video')requestAnimationFrame(()=>window.scrollTo({top:0,behavior:'instant'}));
+}
+document.addEventListener('soh-app-song-layout',arrange);
+document.addEventListener('soh-app-song-ready',ready);
 })();
 </script>
 
