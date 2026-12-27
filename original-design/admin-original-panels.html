@@ -1,0 +1,1212 @@
+<!-- Original admin and embedded member sections retrieved from the user supplied website archive. Old server handlers deliberately excluded. -->
+<template data-original-section="members">
+<section class="admin-panel active" id="panel-members">
+
+<div class="section-head"><div><span class="eyebrow">MEMBERS</span><h2>Manage Members</h2><p>See
+every registered member, approve new registrations, suspend accounts and then
+manage positions under Users &amp; Roles. Member IDs are issued only by the
+Patron.</p></div><div class="soh-member-id-tools"><button class="primary-btn" id="sohAdminAddMember" type="button" disabled>+ Add Member</button><button class="primary-btn" id="sohAdminGenerateMemberId" type="button" disabled>+ Generate Member ID</button><button class="outline-btn" id="sohAdminOpenMemberTools" type="button" disabled>View Member Tools</button></div></div>
+
+<section class="soh-import-panel" aria-labelledby="bulkMembersHeading">
+<h3 id="bulkMembersHeading">Import member accounts from Excel</h3>
+<p>Download the example sheet, fill one member per row, then upload the completed .xlsx file. Existing accounts and repeated rows are skipped automatically.</p>
+<div class="soh-import-actions"><button class="soh-import-btn secondary" disabled type="button">Download Excel example</button><label class="soh-import-btn" for="sohBulkMembersFile">Choose Excel file</label><input id="sohBulkMembersFile" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden disabled><button id="sohBulkMembersUpload" type="button" class="soh-import-btn" disabled>Import accounts</button></div>
+<p id="sohBulkMembersStatus" role="status" aria-live="polite">No file selected.</p>
+<p class="soh-import-help">Excel import requires a secure email-bound Member ID service. No shared passwords will be created.</p>
+</section>
+
+<div id="v46MembersManager"></div>
+
+
+</section>
+
+
+</template>
+<template data-original-section="applications">
+<section class="admin-panel active" id="panel-applications">
+
+<div class="section-head"><div><span class="eyebrow">JOIN THE CHOIR</span><h2>Choir
+Applications</h2><p>Review applications submitted from the public
+Join the Choir page. Approve, reject, request corrections or contact the
+applicant.</p></div><div class="v44-application-head-actions"><span class="v44-pending-pill" id="joinApplicationPendingSummary">Pending count unavailable</span><button class="outline-btn" id="refreshJoinApplications" type="button" disabled>Refresh</button></div></div>
+
+<div class="v44-applications-manager" id="joinApplicationsManager"></div>
+
+</section>
+
+
+</template>
+<template data-original-section="media">
+<section class="admin-panel active" id="panel-media">
+
+<div class="section-head"><div><span class="eyebrow">MEDIA GALLERY</span><h2>Media Gallery</h2><p>Publish
+media directly: YouTube videos, gallery photos, TikTok shorts/reels and YouTube
+live performances. This does not open the Website Editor.</p></div></div>
+
+<div id="v46MediaManager"></div>
+
+</section>
+
+
+</template>
+<template data-original-section="bookings">
+<section class="admin-panel active" id="panel-bookings">
+
+<div class="section-head"><div><span class="eyebrow">BOOKINGS</span><h2>Bookings Report</h2><p>Track
+requests received from the public Book the Choir page, update their status and
+export the bookings report.</p></div><a class="outline-btn" target="_blank">View Public Booking
+Page</a></div>
+
+<div id="v46BookingsReport"></div>
+
+</section>
+
+
+</template>
+<template data-original-section="uniforms">
+<section class="admin-panel active" id="panel-uniforms">
+
+<div class="section-head"><div><span class="eyebrow">UNIFORMS</span><h2>Event Uniform
+Management</h2><p>Select an event and member, record uniforms taken
+and returned, track condition, missing items, damage and accountability, then
+review assistant submissions.</p></div></div><div id="v60UniformAdmin"></div>
+
+</section>
+
+
+</template>
+<template data-original-section="donations">
+<section class="admin-panel active" id="panel-donations">
+
+<div class="section-head"><div><span class="eyebrow">DONATIONS</span><h2>Donation Tracker</h2><p>Track
+donations and supporters. This Patron page is for reports and records only â€”
+donations are made from the public Support page.</p></div><a class="outline-btn" target="_blank">View Public Support
+Page</a></div>
+
+<div id="v46DonationsTracker"></div>
+
+</section>
+
+
+</template>
+<template data-original-section="website">
+<section class="admin-panel active" id="panel-website">
+
+  <div class="v6-editor-topbar">
+
+    <div class="v6-editor-title">
+
+      <div class="v6-editor-title-icon">Edit</div>
+
+      <div>
+
+     
+  <h2>Website Editor <span class="v109-editor-chip">V17</span></h2>
+
+     
+  <p>Edit the public website without leaving this dashboard. Click
+anything in the preview, then edit it from the right.</p>
+
+      </div>
+
+    </div>
+
+    <div class="v6-editor-actions">
+
+      <button class="outline-btn" id="v6ViewLive" type="button" disabled>View
+Live Site </button>
+
+      <button class="primary-btn" id="websiteSaveBtn" type="button" disabled>Save Changes</button>
+
+      <button class="outline-btn" id="v6ResetPage" type="button" disabled>Reset Page</button>
+
+    </div>
+
+  </div>
+
+  <div class="v6-editor-shell">
+
+    <section class="v6-preview-card">
+
+      <div class="v6-preview-head">
+
+     
+  <div class="v6-preview-title">
+
+     
+    <span class="v6-globe"></span>
+
+     
+    <strong>Live Preview - <span id="websitePreviewLabel">Home
+Page</span></strong>
+
+     
+  </div>
+
+     
+  <div class="v6-preview-tools">
+
+     
+    <div class="device-switch" aria-label="Preview
+size">
+
+     
+      <button class="active" data-device="desktop" type="button" disabled> Desktop</button>
+
+     
+      <button data-device="tablet" type="button" disabled> Tablet</button>
+
+     
+      <button data-device="mobile" type="button" disabled> Mobile</button>
+
+     
+    </div>
+
+     
+    <span class="v6-live-dot"><i></i>
+Live Preview</span>
+
+     
+    <button class="outline-btn compact" id="v6OpenPreviewTab" type="button" disabled>Open in New Tab </button>
+
+     
+    <button class="outline-btn compact" id="v6FullScreen" type="button" disabled>Full Screen</button>
+
+     
+  </div>
+
+      </div>
+
+      <div class="v6-preview-frame-wrap" data-device="desktop" id="v6PreviewWrap">
+
+     
+  <div class="v6-preview-loading" id="v6PreviewLoading">
+
+     
+    <div class="v6-spinner"></div>
+
+     
+    <strong>Opening preview...</strong>
+
+     
+    <span>This should only take a moment.</span>
+
+     
+  </div>
+
+     
+  <iframe id="websiteEditorFrame" title="Published page preview"></iframe>
+
+      </div>
+
+    </section>
+
+    <aside class="v6-tools-card">
+
+      <div class="v6-tools-heading">
+
+     
+  <h3>Settings Website Editing Tools</h3>
+
+     
+  <p>Choose a page and section, then edit its content, style,
+visibility, images and links.</p>
+
+      </div>
+
+      <label class="v6-field">Page
+
+     
+  <select id="websitePageSelect" disabled>
+
+<option value="index.html">Home</option>
+
+<option value="music.html">Music</option>
+
+<option value="album-abadde-yesu.html">Album
+- Abadde Yesu</option>
+
+<option value="album-jehovah.html">Album
+- Jehovah</option>
+
+<option value="album-breaking-limits.html">Album
+- Breaking Limits</option>
+
+<option value="album-newer-releases.html">Album
+- Newer Releases</option>
+
+<option value="events.html">Events</option>
+
+<option value="live.html">Live
+Streaming</option>
+
+<option value="media.html">Media</option>
+
+<option value="about.html">About</option>
+
+<option value="join-choir.html">Join
+Choir</option>
+
+<option value="bricoss-application.html">BRICOSS
+School Application</option>
+
+<option value="join.html">Join
+Application</option>
+
+<option value="application-track.html">Track
+Choir Application</option>
+
+<option value="bricoss-application-track.html">Track
+BRICOSS School Application</option>
+
+<option value="booking.html">Book
+the Choir</option>
+
+<option value="booking-track.html">Track
+Booking</option>
+
+<option value="support.html">Support
+/ Donate</option>
+
+<option value="charity.html">Charity
+/ Community Outreach</option>
+
+<option value="community.html">Community
+/ Testimonials</option>
+
+<option value="faq.html">FAQ
+&amp; Q&amp;A</option>
+
+<option value="member-login.html">Member
+Login</option>
+
+<option value="member-register.html">Member
+Registration</option>
+
+<option value="member-setup.html">Member
+Setup</option>
+
+<option value="forgot-password.html">Password
+Recovery</option>
+
+<option value="privacy.html">Privacy
+Policy</option>
+
+<option value="terms.html">Terms
+of Service</option>
+
+</select>
+
+      </label>
+
+      <label class="v6-field">Section
+
+     
+  <select id="websiteSectionSelect" disabled><option value="">Whole
+page / click an item</option></select>
+
+      </label>
+
+      <div class="v6-selected-card">
+
+     
+  <div>
+
+     
+    <small>Selected Item</small>
+
+     
+    <strong id="v6SelectedLabel">Nothing selected</strong>
+
+     
+    <span id="v6SelectedHint">Click an item in the
+preview.</span>
+
+     
+  </div>
+
+     
+  <span class="v6-selected-type" id="v6SelectedType">None</span>
+
+      </div>
+
+      <div class="v6-editor-tabs" role="tablist">
+
+     
+  <button class="active" type="button" data-v6-tab="content" disabled>Edit Content</button>
+
+     
+  <button type="button" data-v6-tab="style" disabled>Settings Style</button>
+
+     
+  <button type="button" data-v6-tab="visibility" disabled>
+Visibility</button>
+
+      </div>
+
+      <div class="v6-tab-panel active" data-v6-panel="content">
+
+     
+  <div id="v6NoSelection" class="v6-empty-state">
+
+     
+    <strong>Select something in the preview</strong>
+
+     
+    <p>Click text, a button, an image or a section. Its
+controls will appear here immediately.</p>
+
+     
+  </div>
+
+     
+  <div id="v6TextControls" hidden>
+
+     
+    <label class="v6-field">Text Content
+
+     
+      <textarea id="v6TextValue" rows="4" disabled></textarea>
+
+     
+    </label>
+
+     
+  </div>
+
+     
+  <div id="v6ButtonControls" hidden>
+
+     
+    <label class="v6-field">Button Text<input id="v6ButtonText" disabled></label>
+
+     
+    <label class="v6-field">Link Type
+
+     
+      <select id="v6LinkType" disabled>
+
+     
+        <option value="page">Website Page</option>
+
+     
+        <option value="section">Section on
+this page</option>
+
+     
+        <option value="external">External
+Website</option>
+
+     
+        <option value="phone">Phone</option>
+
+     
+        <option value="whatsapp">WhatsApp</option>
+
+     
+        <option value="email">Email</option>
+
+     
+      </select>
+
+     
+    </label>
+
+     
+    <label class="v6-field" id="v6LinkPageWrap">Destination
+
+     
+      <select id="v6LinkPage" disabled>
+
+<option value="index.html">Home</option>
+
+<option value="music.html">Music</option>
+
+<option value="album-abadde-yesu.html">Album
+- Abadde Yesu</option>
+
+<option value="album-jehovah.html">Album
+- Jehovah</option>
+
+<option value="album-breaking-limits.html">Album
+- Breaking Limits</option>
+
+<option value="album-newer-releases.html">Album
+- Newer Releases</option>
+
+<option value="events.html">Events</option>
+
+<option value="live.html">Live
+Streaming</option>
+
+<option value="media.html">Media</option>
+
+<option value="about.html">About</option>
+
+<option value="join-choir.html">Join
+Choir</option>
+
+<option value="bricoss-application.html">BRICOSS
+School Application</option>
+
+<option value="join.html">Join
+Application</option>
+
+<option value="application-track.html">Track
+Choir Application</option>
+
+<option value="bricoss-application-track.html">Track
+BRICOSS School Application</option>
+
+<option value="booking.html">Book
+the Choir</option>
+
+<option value="booking-track.html">Track
+Booking</option>
+
+<option value="support.html">Support
+/ Donate</option>
+
+<option value="charity.html">Charity
+/ Community Outreach</option>
+
+<option value="community.html">Community
+/ Testimonials</option>
+
+<option value="faq.html">FAQ
+&amp; Q&amp;A</option>
+
+<option value="member-login.html">Member
+Login</option>
+
+<option value="member-register.html">Member
+Registration</option>
+
+<option value="member-setup.html">Member
+Setup</option>
+
+<option value="forgot-password.html">Password
+Recovery</option>
+
+<option value="privacy.html">Privacy
+Policy</option>
+
+<option value="terms.html">Terms
+of Service</option>
+
+</select>
+
+     
+    </label>
+
+     
+    <label class="v6-field" id="v6LinkValueWrap" hidden>Destination
+
+     
+      <input id="v6LinkValue" placeholder="Enter
+destination" disabled>
+
+     
+    </label>
+
+     
+    <button class="outline-btn v6-wide-btn" id="v6TestLink" type="button" disabled>Open / Test Destination </button>
+
+     
+  </div>
+
+     
+  <div id="v6ImageControls" hidden>
+
+     
+    <label class="v6-field">Replace Image
+
+     
+      <input id="v6ImageFile" type="file" accept="image/png,image/jpeg,image/webp" disabled>
+
+     
+    </label>
+
+     
+    <label class="v6-field">Alternative Text<input id="v6ImageAlt" disabled></label>
+
+     
+  </div>
+
+     
+  <div id="v6SectionControls" hidden>
+
+     
+    <label class="v6-field">Section Background Image
+
+     
+      <input id="v6SectionImageFile" type="file" accept="image/png,image/jpeg,image/webp" disabled>
+
+     
+    </label>
+
+     
+    <button class="outline-btn v6-wide-btn" id="v6RemoveSectionImage" type="button" disabled>Remove Background Image</button>
+
+     
+  </div>
+
+      </div>
+
+      <div class="v6-tab-panel" data-v6-panel="style">
+
+     
+  <div class="v6-grid-2" id="v6TypographyControls">
+
+     
+    <label class="v6-field">Font Family
+
+     
+      <select id="v6FontFamily" disabled>
+
+     
+        <option value="">Keep Current</option>
+
+     
+        <option value="Georgia, serif">Georgia</option>
+
+     
+        <option value="'Times New Roman',
+serif">Times New Roman</option>
+
+     
+        <option value="'Segoe UI', sans-serif">Segoe
+UI</option>
+
+     
+        <option value="Arial, sans-serif">Arial</option>
+
+     
+        <option value="Verdana, sans-serif">Verdana</option>
+
+     
+      </select>
+
+     
+    </label>
+
+     
+    <label class="v6-field">Font Size<input id="v6FontSize" placeholder="e.g. 48px" disabled></label>
+
+     
+    <label class="v6-field">Font Weight
+
+     
+      <select id="v6FontWeight" disabled>
+
+     
+        <option value="">Keep Current</option>
+
+     
+        <option value="400">Normal</option>
+
+     
+        <option value="500">Medium</option>
+
+     
+        <option value="600">Semi Bold</option>
+
+     
+        <option value="700">Bold</option>
+
+     
+        <option value="800">Extra Bold</option>
+
+     
+      </select>
+
+     
+    </label>
+
+     
+    <label class="v6-field">Line Height<input id="v6LineHeight" placeholder="e.g. 1.2" disabled></label>
+
+     
+    <label class="v6-field">Text Color<input id="v6TextColor" type="color" value="#064b39" disabled></label>
+
+     
+    <label class="v6-field">Background Color<input id="v6BgColor" type="color" value="#ffffff" disabled></label>
+
+     
+  </div>
+
+     
+  <label class="v6-field">Alignment
+
+     
+    <div class="v6-align-row">
+
+     
+      <button type="button" data-v6-align="left" disabled>≡ Left</button>
+
+     
+      <button type="button" data-v6-align="center" disabled>≡ Centre</button>
+
+     
+      <button type="button" data-v6-align="right" disabled>≡ Right</button>
+
+     
+    </div>
+
+     
+  </label>
+
+     
+  <div class="v6-grid-2">
+
+     
+    <label class="v6-field">Corner Radius<input id="v6Radius" placeholder="e.g. 12px" disabled></label>
+
+     
+    <label class="v6-field">Opacity<input id="v6Opacity" type="range" min="0" max="1" step="0.05" value="1" disabled></label>
+
+     
+    <label class="v6-field">Width<input id="v6Width" placeholder="e.g. 100%" disabled></label>
+
+     
+    <label class="v6-field">Height<input id="v6Height" placeholder="e.g. auto" disabled></label>
+
+     
+    <label class="v6-field">Top Padding<input id="v6PaddingTop" placeholder="e.g. 40px" disabled></label>
+
+     
+    <label class="v6-field">Bottom Padding<input id="v6PaddingBottom" placeholder="e.g. 40px" disabled></label>
+
+     
+  </div>
+
+      </div>
+
+      <div class="v6-tab-panel" data-v6-panel="visibility">
+
+     
+  <label class="v6-switch-row">
+
+     
+    <div><strong>Show this item</strong><span>Hide
+or display the selected item on the public website.</span></div>
+
+     
+    <input id="v6Visible" type="checkbox" checked disabled>
+
+     
+  </label>
+
+     
+  <div class="v6-visibility-note">Changes in the preview
+remain unsaved until you press <strong>Save Changes</strong>.</div>
+
+      </div>
+
+      <div class="v6-bottom-actions">
+
+     
+  <button class="outline-btn" id="v6PreviewBtn" type="button" disabled> Reload
+Preview</button>
+
+     
+  <button class="primary-btn" id="v6SaveBottom" type="button" disabled>
+Save Changes</button>
+
+      </div>
+
+      <div class="website-editor-status ready" id="websiteEditorStatus">Ready
+- choose a page or click an item in the preview.</div>
+
+    </aside>
+
+  </div>
+
+</section>
+
+
+</template>
+<template data-original-section="notifications">
+<section class="admin-panel active" id="panel-notifications">
+
+<div class="section-head"><div><span class="eyebrow">NOTIFICATIONS</span><h2>Notification
+Centre</h2><p>See new Join Choir applications and use announcements
+to notify registered choir members.</p></div></div>
+
+<div class="v74-notification-feed" id="v74NotificationsFeed"></div><div class="v44-notification-centre" id="adminNotificationCentre"></div><div class="card" style="margin-top:16px"><h3>Password Recovery Requests</h3><p>Review
+Patron-assisted password recovery requests. Approving a request generates a
+one-time code that the member can see only after tracking with the recovery
+reference and registered phone number.</p><div id="v74RecoveryRequests"></div></div>
+
+
+
+</section>
+
+
+</template>
+<template data-original-section="attendance">
+<section class="portal-section active" id="section-attendance">
+<div class="portal-section-head"><div><h1>Attendance</h1><p class="member-muted" style="margin:6px 0 0">Your choir attendance, weekly reports and leadership controls.</p></div></div>
+<div class="attendance-shell">
+<div class="att-notice ok" id="attendanceWarning"></div>
+<div class="attendance-summary">
+<div class="att-card"><span>Attendance Rate</span><strong id="attRate">—</strong></div>
+<div class="att-card"><span>Present</span><strong id="attPresent">0</strong></div>
+<div class="att-card"><span>Late</span><strong id="attLate">0</strong></div>
+<div class="att-card"><span>Excused</span><strong id="attExcused">0</strong></div>
+<div class="att-card"><span>Absent</span><strong id="attAbsent">0</strong></div>
+<div class="att-card"><span>Consecutive Absences</span><strong id="attConsecutive">0</strong></div>
+</div>
+
+<div class="portal-panel" hidden="" id="attendanceManagement">
+<div class="att-toolbar"><div><h2 style="margin:0">Attendance Management</h2><div class="permission-note" id="attendancePermissionNote"></div></div><span class="warning-count" id="warningCount">0</span></div>
+<div class="attendance-tabs" style="margin-top:14px"><button class="attendance-tab active" data-att-tab="activities" disabled type="button">Activities</button><button class="attendance-tab manage-only" data-att-tab="create" disabled type="button">+ Create Activity</button><button class="attendance-tab" data-att-tab="register" disabled type="button">Attendance Register</button><button class="attendance-tab" data-att-tab="weekly" disabled type="button">Weekly Report</button><button class="attendance-tab" data-att-tab="warnings" disabled type="button">Warnings</button></div>
+<div class="attendance-pane active" data-att-pane="activities"><div class="activity-list" id="activityList"></div></div>
+<div class="attendance-pane" data-att-pane="create"><form id="createActivityForm" autocomplete="off"><div class="create-activity-grid"><div><label class="member-label">Activity Name</label><input class="field" name="name" placeholder="e.g. Friday Practice" required="" disabled></div><div><label class="member-label">Activity Type</label><select class="field" name="type" required="" disabled><option>Friday Practice</option><option>Sunday Practice</option><option>Wednesday Practice</option><option>Performance</option><option>Camp Meeting</option><option>Evangelism</option><option>Choir Meeting</option><option>Leadership Meeting</option><option>Recording Session</option><option>Special Practice</option><option>Wedding Ministry</option><option>Funeral Ministry</option><option>Other</option></select></div><div><label class="member-label">Date</label><input class="field" name="date" required="" type="date" disabled><small class="member-muted">The orange date badge on the public event card, Event Details popup and Watch Live popup is generated automatically from this date. It is not part of the uploaded image.</small></div><div><label class="member-label">Venue</label><input class="field" name="venue" required="" disabled></div><div><label class="member-label">Start Time</label><input class="field" name="start" required="" type="time" disabled></div><div><label class="member-label">End Time</label><input class="field" name="end" required="" type="time" disabled></div><div class="full"><label class="member-label">Description / Notes</label><textarea class="field" name="notes" rows="3" disabled></textarea></div></div><div class="att-notice ok" hidden="" id="activityCreateMessage" style="margin-top:12px"></div><button class="att-btn primary" style="margin-top:12px" disabled type="submit">Create Attendance Activity</button></form></div>
+<div class="attendance-pane" data-att-pane="register"><div class="att-toolbar"><div><h3 id="sessionTitle" style="margin:0">Select an activity</h3><div class="permission-note" id="sessionMeta">Open an activity from the Activities tab.</div></div><button class="att-btn gold manage-only" id="markAllPresent" disabled type="button">Mark Everyone Present</button></div><div class="att-table-wrap" style="margin-top:12px"><table class="att-table"><thead><tr><th>No.</th><th>Member ID</th><th>Name</th><th>Voice</th><th>Position</th><th>Status P/L/E/A</th><th>Remarks</th></tr></thead><tbody id="attendanceRegisterBody"><tr><td colspan="7">Select an activity first.</td></tr></tbody></table></div></div>
+<div class="attendance-pane" data-att-pane="weekly"><div class="att-toolbar no-print"><div><h3 style="margin:0">Weekly Report</h3><div class="permission-note">Black-and-white A4 report. Only the Secretary and Patron can print the official report.</div></div><button class="att-btn primary print-only" id="printWeekly" disabled type="button">Print Weekly Report</button></div><div class="weekly-paper" id="weeklyPaper" style="margin-top:12px"></div></div>
+<div class="attendance-pane" data-att-pane="warnings"><div class="att-table-wrap"><table class="att-table"><thead><tr><th>Member ID</th><th>Name</th><th>Position</th><th>Voice</th><th>Consecutive Absences</th><th>Action Level</th></tr></thead><tbody id="warningBody"></tbody></table></div></div>
+</div>
+</div></section>
+
+</template>
+<template data-original-section="rehearsals">
+<section class="portal-section active" id="section-rehearsals">
+<div class="portal-section-head"><div><h1>Rehearsals</h1><p class="member-muted" style="margin:6px 0 0">Schedule, prepare, track attendance and keep complete rehearsal records.</p></div><button class="portal-btn gold rehearsal-manage" hidden="" id="newRehearsalBtn" disabled type="button">+ Schedule Rehearsal</button></div>
+<div class="rehearsal-notice" hidden="" id="rehearsalNotice"></div>
+<div class="rehearsal-hero" id="nextRehearsalHero"><div><span class="rehearsal-eyebrow">NEXT REHEARSAL</span><h2 id="nextRehearsalTitle">No rehearsal scheduled</h2><p id="nextRehearsalMeta">Leadership has not published the next rehearsal yet.</p></div><div class="rehearsal-date-badge"><strong id="nextRehearsalDay">—</strong><span id="nextRehearsalMonth">—</span></div></div>
+<div class="rehearsal-stats"><div class="rehearsal-stat"><span>Upcoming</span><strong id="rehUpcomingCount">0</strong></div><div class="rehearsal-stat"><span>This Week</span><strong id="rehWeekCount">0</strong></div><div class="rehearsal-stat"><span>Mandatory</span><strong id="rehMandatoryCount">0</strong></div><div class="rehearsal-stat"><span>Completed</span><strong id="rehCompletedCount">0</strong></div></div>
+<div class="portal-panel reh-toolbar-panel" hidden="" id="rehearsalAdminTools"><div class="reh-toolbar"><input class="field" id="rehSearch" placeholder="Search rehearsal, venue, person in charge..." disabled><select class="field" id="rehTypeFilter" disabled><option value="all">All types</option><option>General Rehearsal</option><option>Friday Practice</option><option>Sunday Practice</option><option>Wednesday Practice</option><option>Sectional Rehearsal</option><option>Special Rehearsal</option><option>Recording Preparation</option><option>Performance Preparation</option><option>Leadership Rehearsal</option><option>Other</option></select><select class="field" id="rehMandatoryFilter" disabled><option value="all">Mandatory &amp; optional</option><option value="mandatory">Mandatory only</option><option value="optional">Optional only</option></select></div></div>
+<div class="rehearsal-layout"><div class="portal-panel"><div class="rehearsal-panel-head"><div><h2>Rehearsal Schedule &amp; Records</h2><span>Upcoming, completed and cancelled rehearsals remain available for reference.</span></div><div class="reh-filter"><button class="reh-filter-btn active" data-reh-filter="upcoming" disabled type="button">Upcoming</button><button class="reh-filter-btn" data-reh-filter="completed" disabled type="button">Completed</button><button class="reh-filter-btn" data-reh-filter="cancelled" disabled type="button">Cancelled</button><button class="reh-filter-btn" data-reh-filter="all" disabled type="button">All</button></div></div><div class="rehearsal-list" id="rehearsalList"></div></div><div class="portal-panel rehearsal-side-card"><h2>Rehearsal Guide</h2><div class="rehearsal-guide-item"><strong>Be prepared</strong><span>Check songs, voice section, venue, dress and reporting time before rehearsal.</span></div><div class="rehearsal-guide-item"><strong>Communicate early</strong><span>If you cannot attend, use “I Cannot Attend” before the rehearsal so leadership can review your reason.</span></div><div class="rehearsal-guide-item"><strong>Attendance applies</strong><span>Rehearsal attendance contributes to the official attendance record.</span></div></div></div>
+<div class="portal-panel rehearsal-manage" hidden="" id="rehearsalManagement"><div class="rehearsal-panel-head"><div><h2 id="rehearsalFormTitle">Schedule Rehearsal</h2><span id="rehPermissionNote">Leadership scheduling controls.</span></div></div><form class="rehearsal-form" id="rehearsalForm" autocomplete="off"><input id="rehEditId" name="id" type="hidden" disabled><div><label class="member-label">Rehearsal Title</label><input class="field" name="title" placeholder="e.g. Friday General Rehearsal" required="" disabled></div><div><label class="member-label">Rehearsal Type</label><select class="field" name="type" required="" disabled><option>General Rehearsal</option><option>Friday Practice</option><option>Sunday Practice</option><option>Wednesday Practice</option><option>Sectional Rehearsal</option><option>Special Rehearsal</option><option>Recording Preparation</option><option>Performance Preparation</option><option>Leadership Rehearsal</option><option>Other</option></select></div><div><label class="member-label">Date</label><input class="field" name="date" required="" type="date" disabled></div><div><label class="member-label">Venue</label><input class="field" name="venue" placeholder="e.g. BRICOSS Main Hall" required="" disabled></div><div><label class="member-label">Location</label><input class="field" name="location" placeholder="e.g. Maddu, Gomba" disabled></div><div><label class="member-label">Person in Charge</label><select class="field" id="rehPersonInCharge" name="person_in_charge" disabled><option value="">Select person in charge</option></select></div><div><label class="member-label">Start Time</label><input class="field" name="start" required="" type="time" disabled></div><div><label class="member-label">End Time</label><input class="field" name="end" required="" type="time" disabled></div><div><label class="member-label">Target Group</label><select class="field" name="section" disabled><option>All Members</option><option>Boys</option><option>Girls</option><option>Soprano</option><option>Mezzo-Soprano</option><option>Alto</option><option>Contralto</option><option>Countertenor</option><option>Tenor</option><option>Baritone</option><option>Bass</option><option>Leadership</option><option>Selected Members</option></select></div><div><label class="member-label">Selected Members</label><input class="field" name="selected_members" placeholder="Names or Member IDs, separated by commas" disabled></div><div><label class="member-label">Uniform / Dress</label><input class="field" name="dress" placeholder="e.g. Choir T-shirt / School uniform" disabled></div><div><label class="member-label">Equipment / Resources</label><input class="field" name="equipment" placeholder="e.g. Keyboard, microphones, lyric sheets" disabled></div><div class="full"><label class="member-label">Songs / Focus</label><textarea class="field" name="focus" placeholder="Songs or items to prepare" rows="2" disabled></textarea></div><div class="full"><label class="member-label">Preparation Notes / Instructions</label><textarea class="field" name="notes" placeholder="Reporting time, special preparation and other instructions" rows="3" disabled></textarea></div><label class="reh-check"><input checked name="mandatory" type="checkbox" disabled> <span>This rehearsal is compulsory</span></label><label class="reh-check"><input checked name="published" type="checkbox" disabled> <span>Publish immediately to members</span></label><label class="reh-check"><input checked name="notify_members" type="checkbox" disabled> <span>Notify affected members</span></label><div class="full rehearsal-form-actions"><button class="portal-btn" type="submit" disabled>Save Rehearsal</button><button class="portal-btn secondary" hidden="" id="cancelRehearsalEdit" type="button" disabled>Cancel Edit</button></div></form></div>
+<div class="portal-panel rehearsal-manage" hidden="" id="rehearsalRecordsPanel"><div class="rehearsal-panel-head"><div><h2>Rehearsal Records</h2><span>Permanent summary of rehearsal activity and attendance.</span></div></div><div class="reh-record-grid"><div><span>Total Rehearsals</span><strong id="rehRecordsTotal">0</strong></div><div><span>Completed</span><strong id="rehRecordsCompleted">0</strong></div><div><span>Cancelled</span><strong id="rehRecordsCancelled">0</strong></div><div><span>Average Attendance</span><strong id="rehAvgAttendance">—</strong></div></div><h3 class="reh-subheading">Absence Requests</h3><div id="rehAbsenceRequests"></div></div>
+<div class="reh-modal" hidden="" id="rehViewModal"><div class="reh-modal-card"><div class="reh-modal-head"><h2 id="rehViewTitle">Rehearsal</h2><button data-reh-close="rehViewModal" type="button" disabled>×</button></div><div id="rehViewBody"></div></div></div>
+<div class="reh-modal" hidden="" id="rehCompleteModal"><div class="reh-modal-card"><div class="reh-modal-head"><h2>Complete Rehearsal</h2><button data-reh-close="rehCompleteModal" type="button" disabled>×</button></div><form class="rehearsal-form" id="rehCompleteForm" autocomplete="off"><input name="id" type="hidden" disabled><div><label class="member-label">Actual Start</label><input class="field" name="actual_start" type="time" disabled></div><div><label class="member-label">Actual End</label><input class="field" name="actual_end" type="time" disabled></div><div class="full"><label class="member-label">Songs / Work Covered</label><textarea class="field" name="covered" required="" rows="3" disabled></textarea></div><div class="full"><label class="member-label">Items Needing More Work</label><textarea class="field" name="needs_work" rows="2" disabled></textarea></div><div class="full"><label class="member-label">Issues Encountered</label><textarea class="field" name="issues" rows="2" disabled></textarea></div><div class="full"><label class="member-label">Follow-up / Next Rehearsal Recommendation</label><textarea class="field" name="follow_up" rows="2" disabled></textarea></div><div class="full"><button class="portal-btn" type="submit" disabled>Save Completion Report</button></div></form></div></div>
+<div class="reh-modal" hidden="" id="rehAbsenceModal"><div class="reh-modal-card small"><div class="reh-modal-head"><h2 id="rehAbsenceTitle">I Cannot Attend</h2><button data-reh-close="rehAbsenceModal" type="button" disabled>×</button></div><form id="rehAbsenceForm" autocomplete="off"><input name="rehearsal_id" type="hidden" disabled><label class="member-label">Reason</label><select class="field" name="reason" required="" disabled><option value="">Select reason</option><option>Illness</option><option>School duty / class</option><option>Family matter</option><option>Travel / transport</option><option>Official permission</option><option>Other</option></select><label class="member-label" style="margin-top:12px">Additional note</label><textarea class="field" name="note" placeholder="Briefly explain if necessary" rows="3" disabled></textarea><button class="portal-btn" style="margin-top:14px" type="submit" disabled>Send Absence Request</button></form></div></div>
+</section>
+
+</template>
+<template data-original-section="events">
+<section class="portal-section active" id="section-events">
+<div class="portal-section-head"><div><h1>Events &amp; Tasks</h1><p class="member-muted" style="margin:6px 0 0">Choir programmes, performances, trips and duties assigned to you.</p></div><div class="evt-head-actions"><button class="portal-btn gold" hidden="" id="newEventBtn" disabled type="button">+ New Event</button><button class="portal-btn" hidden="" id="newTaskBtn" disabled type="button">+ Assign Task</button></div></div>
+<div class="evt-notice" hidden="" id="eventTaskNotice"></div>
+<div class="evt-summary-grid">
+<div class="portal-stat"><span>Upcoming Events</span><strong id="evtUpcomingCount">0</strong><span>Visible to your account</span></div>
+<div class="portal-stat"><span>My Pending Tasks</span><strong id="taskPendingCount">0</strong><span>Not completed yet</span></div>
+<div class="portal-stat"><span>Due This Week</span><strong id="taskDueWeekCount">0</strong><span>Tasks needing attention</span></div>
+<div class="portal-stat"><span>Completed Tasks</span><strong id="taskCompletedCount">0</strong><span>Your completed duties</span></div>
+</div>
+<div class="evt-tabs"><button class="evt-tab active" data-evt-tab="events" disabled type="button">Events</button><button class="evt-tab" data-evt-tab="tasks" disabled type="button">My Tasks</button><button class="evt-tab" data-evt-tab="alltasks" hidden="" id="allTasksTab" disabled type="button">All Tasks</button></div>
+<div class="evt-view active" id="eventsView">
+<div class="evt-manager-counts" id="evtManagerCounts"><button type="button" data-event-view="all" disabled>All <strong id="evtCountAll">0</strong></button><button type="button" data-event-view="upcoming" disabled>Upcoming <strong id="evtCountUpcoming">0</strong></button><button type="button" data-event-view="past" disabled>Past <strong id="evtCountPast">0</strong></button><button type="button" data-event-view="completed" disabled>Completed <strong id="evtCountCompleted">0</strong></button><button type="button" data-event-view="cancelled" disabled>Cancelled <strong id="evtCountCancelled">0</strong></button></div><div class="evt-toolbar portal-panel"><input class="field" id="eventSearch" placeholder="Search all events by title, venue or programme" disabled><select class="field" id="eventFilter" disabled><option value="all">All Events</option><option value="upcoming">Upcoming Events</option><option value="past">Past Events</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select></div>
+<div class="evt-feature-wrap" hidden="" id="eventFeaturedWrap"><div class="evt-section-label">NEXT EVENT</div><div id="eventFeatured"></div></div>
+<div class="evt-grid" id="eventList"></div>
+</div>
+<div class="evt-view" id="tasksView">
+<div class="evt-toolbar portal-panel"><input class="field" id="taskSearch" placeholder="Search your tasks" disabled><select class="field" id="taskFilter" disabled><option value="open">Pending / In progress</option><option value="all">All tasks</option><option value="completed">Completed</option><option value="overdue">Overdue</option></select></div>
+<div class="task-grid" id="myTaskList"></div>
+</div>
+<div class="evt-view" id="allTasksView">
+<div class="evt-toolbar portal-panel"><input class="field" id="allTaskSearch" placeholder="Search all assigned duties" disabled><select class="field" id="allTaskFilter" disabled><option value="open">Open tasks</option><option value="all">All tasks</option><option value="completed">Completed</option><option value="overdue">Overdue</option></select></div>
+<div class="task-grid" id="allTaskList"></div>
+</div>
+<div class="portal-panel evt-management" hidden="" id="eventManagement" style="display:none!important;" data-soh-popup-only-v17="event">
+<div class="evt-management-head"><div><h2 id="eventFormTitle">Create Choir Event</h2><span id="eventPermissionNote">Leadership event controls.</span></div></div>
+<form class="evt-form" id="eventForm" autocomplete="off">
+<input id="eventEditId" name="id" type="hidden" disabled>
+<div class="full"><label class="member-label">Event Title</label><input class="field" maxlength="140" name="title" placeholder="e.g. Sabbath Worship at Maddu SDA Church" required="" disabled></div>
+<div><label class="member-label">Event Type</label><select class="field" name="type" required="" disabled><option>Performance</option><option>Church Invitation</option><option>Camp Meeting</option><option>Evangelism</option><option>Recording Session</option><option>Choir Meeting</option><option>Leadership Meeting</option><option>Trip / Tour</option><option>Wedding Ministry</option><option>Funeral Ministry</option><option>School Function</option><option>Community Outreach</option><option>Other</option></select></div>
+<div><label class="member-label">Audience</label><select class="field" id="eventAudience" name="audience" disabled><option value="all">All Members</option><option value="leadership">Leadership Only</option><option value="position">Specific Position</option><option value="voice">Specific Voice Section</option><option value="class">Specific Class</option><option value="selected">Selected Members</option></select></div>
+<div hidden="" id="eventAudienceValueWrap"><label class="member-label" id="eventAudienceValueLabel">Audience value</label><input class="field" id="eventAudienceValue" name="audience_value" disabled></div>
+<div><label class="member-label">Date</label><input class="field" name="date" required="" type="date" disabled></div>
+<div><label class="member-label">Start Time</label><input class="field" name="start" required="" type="time" disabled></div>
+<div><label class="member-label">End Time</label><input class="field" name="end" type="time" disabled></div>
+<div><label class="member-label">Venue</label><input class="field" maxlength="180" name="venue" placeholder="Venue" required="" disabled></div>
+<div><label class="member-label">Location</label><input class="field" maxlength="180" name="location" placeholder="Town / district / country" disabled></div>
+<div><label class="member-label">Public subtitle</label><input class="field" maxlength="180" name="subtitle" placeholder="e.g. Special Ministration" disabled></div>
+<div><label class="member-label">Theme / tags</label><input class="field" maxlength="180" name="theme" placeholder="e.g. Worship · Music · Fellowship" disabled></div>
+<div><label class="member-label">Homepage destination</label><select class="field" name="public_group" disabled><option value="upcoming">Upcoming Events</option><option value="charity">Charity &amp; Outreach</option><option value="past">Past Events</option></select><small>Choose which homepage section should display this event. Every choice remains available on the public Events page.</small></div>
+<div class="evt-check"><input id="eventLivestream" name="livestream_enabled" type="checkbox" disabled><label for="eventLivestream">Enable livestream for this event</label></div>
+<div class="full"><label class="member-label">YouTube Video / Live URL</label><input class="field" name="youtube_live_url" placeholder="https://www.youtube.com/watch?v=..." disabled><small class="member-muted">Paste any valid YouTube video, Live, youtu.be, Shorts or embed link. The Event Details popup always shows Watch Live; this link controls the video shown on the dedicated Watch Live page.</small></div>
+<div><label class="member-label">Dress / Uniform</label><input class="field" maxlength="140" name="dress" placeholder="e.g. Full choir uniform" disabled></div>
+<div class="full"><label class="member-label">Event Image / Poster</label><input accept="image/*" class="field" id="portalEventImage" type="file" disabled><small class="member-muted">Upload a poster or event photo (max 4 MB). It will also appear on the public Events page.</small><div id="portalEventImagePreview" style="margin-top:8px"></div></div>
+<div class="full"><label class="member-label">Programme / Instructions</label><textarea class="field" maxlength="3000" name="description" placeholder="Meeting time, transport, songs, programme and other instructions..." rows="4" disabled></textarea></div>
+<div class="evt-check"><input checked id="eventMandatory" name="mandatory" type="checkbox" disabled><label for="eventMandatory">Attendance is compulsory</label></div>
+<div class="evt-check"><input checked id="eventPublished" name="published" type="checkbox" disabled><label for="eventPublished">Publish to members</label></div>
+<div class="full evt-form-actions"><button class="portal-btn" type="submit" disabled>Save Event</button><button class="evt-secondary-btn" hidden="" id="cancelEventEdit" type="button" disabled>Cancel Edit</button></div>
+</form>
+</div>
+<div class="portal-panel evt-management" hidden="" id="taskManagement" style="display:none!important;" data-soh-popup-only-v17="task">
+<div class="evt-management-head"><div><h2 id="taskFormTitle">Assign Duty / Task</h2><span>Assign duties to a member, position, voice section, class or the whole choir.</span></div></div>
+<form class="evt-form" id="taskForm" autocomplete="off">
+<input id="taskEditId" name="id" type="hidden" disabled>
+<div class="full"><label class="member-label">Task Title</label><input class="field" maxlength="140" name="title" placeholder="e.g. Prepare uniforms for Sabbath performance" required="" disabled></div>
+<div><label class="member-label">Assign To</label><select class="field" id="taskAssigneeType" name="assignee_type" disabled><option value="selected">Specific Member(s)</option><option value="position">Choir Position</option><option value="voice">Voice Section</option><option value="class">Class</option><option value="all">All Members</option></select></div>
+<div id="taskAssigneeValueWrap"><label class="member-label" id="taskAssigneeValueLabel">Member ID / username</label><input class="field" id="taskAssigneeValue" name="assignee_value" placeholder="e.g. SOH-2026-001" required="" disabled></div>
+<div><label class="member-label">Priority</label><select class="field" name="priority" disabled><option value="normal">Normal</option><option value="important">Important</option><option value="urgent">Urgent</option></select></div>
+<div><label class="member-label">Due Date</label><input class="field" name="due_date" required="" type="date" disabled></div>
+<div><label class="member-label">Related Event (optional)</label><select class="field" id="taskEventSelect" name="event_id" disabled><option value="">None</option></select></div>
+<div class="full"><label class="member-label">Instructions</label><textarea class="field" maxlength="2500" name="description" placeholder="Explain exactly what should be done..." rows="4" disabled></textarea></div>
+<div class="full evt-form-actions"><button class="portal-btn" type="submit" disabled>Assign Task</button><button class="evt-secondary-btn" hidden="" id="cancelTaskEdit" type="button" disabled>Cancel Edit</button></div>
+</form>
+</div>
+</section>
+
+</template>
+<template data-original-section="announcements">
+<section class="portal-section active" id="section-announcements">
+<div class="portal-section-head"><div><h1>Announcements</h1><p class="member-muted" style="margin:6px 0 0">Official member notices, rehearsal updates and leadership information.</p></div><button class="portal-btn gold" hidden="" id="newAnnouncementBtn" disabled type="button">+ Create Announcement</button></div>
+<div class="ann-notice" hidden="" id="announcementNotice"></div>
+<div class="ann-pinned-wrap" hidden="" id="pinnedAnnouncementWrap"><div class="ann-section-label">PINNED / FEATURED</div><div id="pinnedAnnouncement"></div></div>
+<div class="ann-toolbar portal-panel">
+<div class="ann-filter-row"><button class="ann-filter active" data-ann-filter="all" disabled type="button">All</button><button class="ann-filter" data-ann-filter="unread" disabled type="button">Unread</button><button class="ann-filter" data-ann-filter="important" disabled type="button">Important</button><button class="ann-filter" data-ann-filter="urgent" disabled type="button">Urgent</button><button class="ann-filter" data-ann-filter="leadership" disabled type="button">Leadership</button><button class="ann-filter" data-ann-filter="rehearsals" disabled type="button">Rehearsals</button><button class="ann-filter" data-ann-filter="events" disabled type="button">Events</button></div>
+<div class="ann-search-row"><input class="field" id="announcementSearch" placeholder="Search announcements" disabled><select class="field" id="announcementSort" disabled><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select></div>
+</div>
+<div class="ann-feed" id="announcementFeed"></div>
+<div class="portal-panel ann-management" hidden="" id="announcementManagement">
+<div class="ann-management-head"><div><h2 id="announcementFormTitle">Create Announcement</h2><span id="announcementPermissionNote">Leadership announcement controls.</span></div></div>
+<form class="ann-form" id="announcementForm" autocomplete="off">
+<input id="announcementEditId" name="id" type="hidden" disabled>
+<div class="full"><label class="member-label">Title</label><input class="field" maxlength="120" name="title" placeholder="e.g. Change of Friday rehearsal time" required="" disabled></div>
+<div class="full"><label class="member-label">Announcement / Message</label><textarea class="field" maxlength="4000" name="message" placeholder="Write the full announcement..." required="" rows="6" disabled></textarea></div>
+<div><label class="member-label">Priority</label><select class="field" id="announcementPriority" name="priority" disabled><option value="normal">Normal</option><option value="important">Important</option><option value="urgent">Urgent</option></select></div>
+<div><label class="member-label">Category</label><select class="field" name="category" disabled><option value="general">General</option><option value="rehearsals">Rehearsals</option><option value="events">Events</option><option value="music">Music</option><option value="uniform">Uniform</option><option value="welfare">Welfare</option><option value="leadership">Leadership</option><option value="other">Other</option></select></div>
+<div><label class="member-label">Audience</label><select class="field" id="announcementAudience" name="audience" disabled><option value="all">All Members</option><option value="public">Public / Everyone</option><option value="leadership">Leadership Only</option><option value="position">Specific Position</option><option value="voice">Specific Voice Section</option><option value="class">Specific Class</option><option value="selected">Selected Members</option></select></div>
+<div hidden="" id="announcementAudienceValueWrap"><label class="member-label" id="announcementAudienceValueLabel">Audience value</label><input class="field" id="announcementAudienceValue" name="audience_value" placeholder="Enter value" disabled></div>
+<div><label class="member-label">Publish</label><select class="field" id="announcementPublishMode" name="publish_mode" disabled><option value="now">Publish now</option><option value="schedule">Schedule</option><option value="draft">Save as draft</option></select></div>
+<div hidden="" id="announcementScheduleWrap"><label class="member-label">Publish date &amp; time</label><input class="field" name="publish_at" type="datetime-local" disabled></div>
+<div><label class="member-label">Expiry date (optional)</label><input class="field" name="expiry" type="date" disabled></div>
+<div><label class="member-label">Attachment (optional)</label><input accept="image/jpeg,image/png,application/pdf,.doc,.docx" class="field" id="announcementAttachment" name="attachment" type="file" disabled><small class="ann-help">Image/PDF/document, maximum 2 MB in this testing version.</small></div>
+<div class="full ann-check-row"><label class="reh-check"><input id="announcementPinned" name="pinned" type="checkbox" disabled> <span>Pin this announcement to the top</span></label><label class="reh-check"><input checked name="notify" type="checkbox" disabled> <span>Show as a new/unread notice to the intended audience</span></label></div>
+<div class="full ann-form-actions"><button class="portal-btn" type="submit" disabled>Save Announcement</button><button class="portal-btn secondary" hidden="" id="cancelAnnouncementEdit" type="button" disabled>Cancel Edit</button></div>
+</form>
+</div>
+</section>
+
+</template>
+<template data-original-section="resources">
+<section class="portal-section active" id="section-resources">
+<div class="portal-section-head"><div><h1>Resources</h1><p class="member-muted" style="margin:6px 0 0">Member-only lyrics, rehearsal materials, voice parts and internal choir documents.</p></div><button class="portal-btn gold" hidden="" id="newResourceBtn" disabled type="button">+ Add Resource</button></div>
+<div class="res-notice" hidden="" id="resourceNotice"></div>
+<div class="res-summary-grid">
+<div class="portal-stat"><span>Available Resources</span><strong id="resourceTotal">0</strong><span>Visible to your account</span></div>
+<div class="portal-stat"><span>New This Month</span><strong id="resourceNewMonth">0</strong><span>Recently added</span></div>
+<div class="portal-stat"><span>My Favourites</span><strong id="resourceFavouriteCount">0</strong><span>Saved for quick access</span></div>
+<div class="portal-stat"><span>Categories</span><strong id="resourceCategoryCount">0</strong><span>Resource groups available</span></div>
+</div>
+<div class="res-toolbar portal-panel">
+<div class="res-search-row"><input class="field" id="resourceSearch" placeholder="Search lyrics, practice audio, documents..." disabled><select class="field" id="resourceSort" disabled><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="title">Title A–Z</option></select></div>
+<div class="res-filter-row"><button class="res-filter active" data-res-filter="all" disabled type="button">All</button><button class="res-filter" data-res-filter="favourites" disabled type="button">★ Favourites</button><button class="res-filter" data-res-filter="lyrics" disabled type="button">Lyrics</button><button class="res-filter" data-res-filter="audio" disabled type="button">Practice Audio</button><button class="res-filter" data-res-filter="voice" disabled type="button">Voice Parts</button><button class="res-filter" data-res-filter="sheet" disabled type="button">Sheet Music</button><button class="res-filter" data-res-filter="documents" disabled type="button">Documents</button><button class="res-filter" data-res-filter="rehearsal" disabled type="button">Rehearsal Notes</button></div>
+</div>
+<div class="res-feature-wrap" hidden="" id="featuredResourceWrap"><div class="res-section-label">PINNED RESOURCE</div><div id="featuredResource"></div></div>
+<div class="res-grid" id="resourceFeed"></div>
+<div class="portal-panel res-management" hidden="" id="resourceManagement">
+<div class="res-management-head"><div><h2 id="resourceFormTitle">Add Resource</h2><span id="resourcePermissionNote">Leadership resource controls.</span></div></div>
+<form class="res-form" id="resourceForm" autocomplete="off">
+<input id="resourceEditId" name="id" type="hidden" disabled>
+<div class="full"><label class="member-label">Resource Title</label><input class="field" maxlength="140" name="title" placeholder="e.g. Yahweh – Alto Practice Part" required="" disabled></div>
+<div><label class="member-label">Resource Type</label><select class="field" id="resourceType" name="type" required="" disabled><option value="lyrics">Lyrics</option><option value="audio">Practice Audio</option><option value="voice">Voice Part Audio</option><option value="sheet">Sheet Music</option><option value="backing">Instrumental / Backing Track</option><option value="documents">Constitution &amp; Policies</option><option value="forms">Forms &amp; Documents</option><option value="rehearsal">Rehearsal Notes</option><option value="other">Other</option></select></div>
+<div><label class="member-label">Song / Topic (optional)</label><input class="field" name="topic" placeholder="e.g. Yahweh" disabled></div>
+<div><label class="member-label">Audience</label><select class="field" id="resourceAudience" name="audience" disabled><option value="all">All Members</option><option value="leadership">Leadership Only</option><option value="position">Specific Position</option><option value="voice">Specific Voice Section</option><option value="class">Specific Class</option><option value="selected">Selected Members</option></select></div>
+<div hidden="" id="resourceAudienceValueWrap"><label class="member-label" id="resourceAudienceValueLabel">Audience value</label><input class="field" id="resourceAudienceValue" name="audience_value" placeholder="Enter value" disabled></div>
+<div class="full"><label class="member-label">Description / Instructions</label><textarea class="field" maxlength="2500" name="description" placeholder="Explain how this resource should be used..." rows="4" disabled></textarea></div>
+<div class="full" id="resourceTextWrap"><label class="member-label">Lyrics / Written Content (optional)</label><textarea class="field" maxlength="12000" name="text_content" placeholder="Paste lyrics, rehearsal notes or written material here..." rows="8" disabled></textarea></div>
+<div><label class="member-label">Upload File (optional)</label><input accept="audio/*,image/jpeg,image/png,application/pdf,.doc,.docx,.txt" class="field" id="resourceFile" name="file" type="file" disabled><small class="res-help">For local testing, uploaded files must be 2 MB or less.</small></div>
+<div><label class="member-label">External Link (optional)</label><input class="field" name="external_url" placeholder="https://..." type="url" disabled><small class="res-help">Use this for a larger file stored elsewhere.</small></div>
+<div><label class="member-label">Expiry Date (optional)</label><input class="field" name="expiry" type="date" disabled></div>
+<div class="res-checks"><label class="reh-check"><input id="resourceFeatured" name="featured" type="checkbox" disabled> <span>Pin / feature this resource</span></label><label class="reh-check"><input checked name="downloadable" type="checkbox" disabled> <span>Allow members to download/open</span></label></div>
+<div class="full res-form-actions"><button class="portal-btn" type="submit" disabled>Save Resource</button><button class="portal-btn secondary" hidden="" id="cancelResourceEdit" type="button" disabled>Cancel Edit</button></div>
+</form>
+</div>
+</section>
+
+</template>
+<template data-original-section="leadership">
+<section class="portal-section active" id="section-leadership-chat">
+<div class="portal-section-head"><div><h1>Leadership Chat</h1><p class="member-muted">Private conversations for the Patron and members holding choir positions.</p></div></div>
+<div class="portal-panel leadership-chat-app">
+<aside class="leadership-chat-sidebar">
+<div class="leadership-chat-sidehead"><strong>Chats</strong><button class="portal-btn mini" id="leadershipNewChatBtn" type="button" disabled>+ New</button></div>
+<button class="leadership-conversation active" data-chat="leadership-group" type="button" disabled><span class="chat-avatar">LC</span><span><b>Leadership Group</b><small>All verified leaders + Patron</small></span></button>
+<div id="leadershipDirectChats"></div>
+</aside>
+<div class="leadership-chat-main">
+<div class="leadership-chat-top"><div><strong id="leadershipChatTitle">Leadership Group</strong><small id="leadershipChatSubtitle">Private leadership room</small></div><span class="chat-presence" id="leadershipChatPresence">Leadership only</span></div>
+<div class="leadership-chat-messages" id="leadershipChatMessages"></div>
+<form class="leadership-chat-form" id="leadershipChatForm" autocomplete="off">
+<select class="field" id="leadershipChatType" disabled><option value="Message">Message</option><option value="Review">Review / Feedback</option><option value="Decision">Leadership Decision</option></select>
+<textarea class="field" id="leadershipChatText" placeholder="Type a message to your leaders..." required="" disabled></textarea>
+<button class="portal-btn" type="submit" disabled>Send</button>
+</form>
+</div>
+</div>
+<div class="v30-modal" id="leadershipNewChatModal"><div class="v30-card"><button class="v30-x" id="leadershipNewChatClose" type="button" disabled>×</button><h2>Start Private Chat</h2><p class="member-muted">Choose a leader. Only you and that person will see this conversation.</p><div class="leadership-leader-picker" id="leadershipLeaderPicker"></div></div></div>
+</section>
+</template>
+<template data-original-section="elections">
+<main class="ea-shell active">
+    <header class="ea-head">
+      <div>
+        <p>ELECTION ADMINISTRATION</p>
+        <h1>Choir Election Control Centre</h1>
+        <span>Create elections, manage categories and nominees, issue temporary voting IDs and review turnout/results.</span>
+      </div>
+      <button id="refreshAdmin" type="button" disabled>Refresh</button>
+    </header>
+
+    <section id="adminMessage" class="ea-message" hidden></section>
+
+    <section class="ea-card ea-create" id="createElectionCard">
+      <div>
+        <p class="ea-kicker">NEW ELECTION</p>
+        <h2>Create Election</h2>
+      </div>
+      <form id="createElectionForm" autocomplete="off">
+        <input id="newElectionTitle" placeholder="Choir Elections 2026" value="Choir Elections 2026" required disabled>
+        <input id="newElectionOpen" type="datetime-local" disabled>
+        <input id="newElectionClose" type="datetime-local" disabled>
+        <button type="submit" disabled>Create with 4 Default Posts</button>
+      </form>
+    </section>
+
+    <section id="adminWorkspace">
+      <section class="ea-toolbar ea-card">
+        <label>
+          Election
+          <select id="electionSelect" disabled></select>
+        </label>
+
+        <div class="ea-status-actions">
+          <button id="statusDraft" type="button" disabled>Draft</button>
+          <button id="statusOpen" class="good" type="button" disabled>Open Voting</button>
+          <button id="statusClosed" class="danger" type="button" disabled>Close Voting</button>
+        </div>
+      </section>
+
+      <nav class="ea-tabs" aria-label="Election administration sections">
+        <button type="button" class="active" data-ea-tab="categories" disabled>
+          <span>Nominees</span>
+          <b id="tabNomineeCount">—</b>
+        </button>
+
+        <button type="button" data-ea-tab="setup" disabled>
+          <span>Election Setup</span>
+        </button>
+
+        <button type="button" data-ea-tab="temporary" disabled>
+          <span>Temporary Voters</span>
+          <b id="tabTempCount">—</b>
+        </button>
+
+        <button type="button" data-ea-tab="results" disabled>
+          <span>Results</span>
+          <b id="tabVoteCount">—</b>
+        </button>
+      </nav>
+
+      <section class="ea-panel active" data-ea-panel="categories">
+        <section class="ea-card">
+          <div class="ea-section-head">
+            <div>
+              <p class="ea-kicker">CATEGORIES &amp; NOMINEES</p>
+              <h2>Ballot Categories</h2>
+              <span>
+                Add nominees from registered accounts, temporary election members,
+                or manually. Manual nominees can have their own uploaded profile picture.
+              </span>
+            </div>
+
+            <div class="ea-head-actions">
+              <button id="restoreDefaultPostsBtn" type="button" disabled>Load Default Categories</button>
+              <button id="addPostBtn" type="button" disabled>+ Add Category</button>
+            </div>
+          </div>
+
+          <div id="postsManager"></div>
+        </section>
+      </section>
+
+      <section class="ea-panel" data-ea-panel="setup" hidden>
+        <section class="ea-kpis" id="electionKpis"></section>
+
+        <section class="ea-card">
+          <div class="ea-section-head">
+            <div>
+              <p class="ea-kicker">SETTINGS</p>
+              <h2>Election Details</h2>
+              <span>
+                You control whether members can see the Vote option on the app/homepage and member menus.
+                Turning it off does not delete the election.
+              </span>
+            </div>
+            <button id="saveElectionSettings" type="button" disabled>Save Changes</button>
+          </div>
+
+          <div class="ea-grid settings-grid">
+            <label>Title<input id="editElectionTitle" disabled></label>
+            <label>Opens<input id="editElectionOpen" type="datetime-local" disabled></label>
+            <label>Closes<input id="editElectionClose" type="datetime-local" disabled></label>
+
+            <label>Results
+              <select id="editResultsVisibility" disabled>
+                <option value="after_close">Public after voting closes</option>
+                <option value="admin_only">Admin only</option>
+                <option value="live">Public live results</option>
+              </select>
+            </label>
+
+            <label class="wide">
+              Description
+              <textarea id="editElectionDescription" disabled></textarea>
+            </label>
+
+            <label class="check">
+              <input id="editRegisteredEnabled" type="checkbox" disabled>
+              Registered members may vote
+            </label>
+
+            <label class="check">
+              <input id="editTemporaryEnabled" type="checkbox" disabled>
+              Temporary election members may vote
+            </label>
+
+            <label class="check">
+              <input id="editPublicVisible" type="checkbox" disabled>
+              Election page visible publicly
+            </label>
+
+            <label class="check">
+              <input id="editShowVoteOption" type="checkbox" disabled>
+              Show Vote option on App Home and Member menus
+            </label>
+          </div>
+        </section>
+      </section>
+
+      <section class="ea-panel" data-ea-panel="temporary" hidden>
+        <section class="ea-card">
+          <div class="ea-section-head">
+            <div>
+              <p class="ea-kicker">TEMPORARY ELECTION MEMBERS</p>
+              <h2>Temporary Election IDs</h2>
+              <span>
+                Authorised choir members without full portal accounts can receive
+                a temporary voting ID and PIN. You may also add a profile picture.
+              </span>
+            </div>
+          </div>
+
+          <form id="tempVoterForm" class="temp-form" autocomplete="off">
+            <input id="tempVoterName" placeholder="Full name" required disabled>
+            <input id="tempVoterClass" value="S.4" placeholder="Class" disabled>
+
+            <select id="tempVoterSex" disabled>
+              <option value="">Sex (optional)</option>
+              <option>Male</option>
+              <option>Female</option>
+            </select>
+
+            <input id="tempVoterVoice" placeholder="Voice (optional)" disabled>
+
+            <label class="ea-file-field">
+              <span>Profile picture</span>
+              <input id="tempVoterPhoto" type="file" accept="image/jpeg,image/png,image/webp" disabled>
+            </label>
+
+            <button type="submit" disabled>Create Temporary ID</button>
+          </form>
+
+          <div id="tempPhotoPreview" class="ea-upload-preview" hidden></div>
+          <div id="newCredentials" class="credentials" hidden></div>
+          <div id="tempVotersManager"></div>
+        </section>
+      </section>
+
+      <section class="ea-panel" data-ea-panel="results" hidden>
+        <section class="ea-card ea-results-dashboard-card">
+          <div class="ea-results-topbar">
+            <div>
+              <p class="ea-kicker">TURNOUT &amp; RESULTS</p>
+              <h2>Election Results Dashboard</h2>
+              <span id="resultsAutoText">Live results update automatically.</span>
+            </div>
+
+            <div class="ea-results-top-actions">
+              <span class="ea-live-pill" id="resultsLivePill">
+                <i></i>
+                <b>LIVE RESULTS</b>
+              </span>
+
+              <button id="projectResultsBtn" class="ea-project-results-btn" type="button" disabled>▣ Project Results</button>
+              <button id="refreshResultsBtn" type="button" disabled>↻ Refresh Results</button>
+              <button id="exportResultsBtn" type="button" disabled>Export CSV</button>
+              <button id="printResultsBtn" type="button" disabled>Print</button>
+            </div>
+          </div>
+
+          <div id="adminResults"></div>
+        </section>
+      </section>
+    </section>
+
+    <div class="ea-modal" id="candidateEditModal" hidden>
+      <button class="ea-modal-backdrop" type="button" data-close-candidate-modal aria-label="Close" disabled></button>
+
+      <section class="ea-modal-card" role="dialog" aria-modal="true" aria-labelledby="candidateEditTitle">
+        <div class="ea-modal-head">
+          <div>
+            <p class="ea-kicker">EDIT NOMINEE</p>
+            <h2 id="candidateEditTitle">Nominee Details</h2>
+          </div>
+          <button type="button" class="ea-modal-close" data-close-candidate-modal disabled>×</button>
+        </div>
+
+        <div class="ea-edit-candidate-layout">
+          <div class="ea-edit-photo">
+            <img id="candidateEditPreview" src="/assets/logo.png" alt="Nominee profile picture">
+
+            <label class="ea-upload-button">
+              Change Profile Picture
+              <input id="candidateEditPhotoFile" type="file" accept="image/jpeg,image/png,image/webp" disabled>
+            </label>
+
+            <button type="button" class="ea-link-button" id="candidateClearPhoto" disabled>
+              Remove custom picture
+            </button>
+          </div>
+
+          <div class="ea-edit-fields">
+            <label>Name<input id="candidateEditName" disabled></label>
+            <label>Class / Form<input id="candidateEditClass" disabled></label>
+            <label>Voice / Section<input id="candidateEditVoice" disabled></label>
+            <label class="wide">
+              Short description
+              <textarea id="candidateEditDescription" disabled></textarea>
+            </label>
+          </div>
+        </div>
+
+        <div class="ea-modal-actions">
+          <button type="button" data-close-candidate-modal disabled>Cancel</button>
+          <button type="button" class="good" id="candidateSaveEdit" disabled>Save Nominee</button>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  
+</template>
+<template data-original-section="admissions">
+<main class="school-admin-shell active" id="schoolAdmissionsApp">
+ <div class="school-admin-pagehead"><div><p class="eyebrow">ADMISSIONS ADMINISTRATION</p><h1>School Applications</h1><p>Review submitted school applications, uploaded results and decisions. Only authorised staff can view or update records.</p></div><button type="button" id="schoolAdminRefresh" disabled>↻ Refresh</button></div>
+ <div id="schoolAdminAlert" role="status" aria-live="polite" class="school-admin-alert" hidden></div>
+ <div class="school-admin-stats" id="schoolAdminStats" aria-label="Application statistics"></div>
+ <div class="school-admin-toolbar"><label>Search by applicant, reference, class or phone<input type="search" id="schoolAdminSearch" placeholder="Search school applications…" autocomplete="off" disabled></label><label>Filter by status<select id="schoolAdminFilter" disabled><option value="">All statuses</option><option value="under_review">Under Review</option><option value="more_information_needed">More Information Required</option><option value="approved">Approved</option><option value="admitted">Admitted</option><option value="completed">Completed</option><option value="rejected">Rejected</option></select></label></div>
+ <div class="school-admin-layout">
+  <section class="school-admin-list-pane"><h2>Received Applications <span id="schoolAdminShown"></span></h2><div id="schoolAdminList" class="school-admin-list"><p>Loading applications…</p></div></section>
+  <section class="school-admin-detail-pane" id="schoolAdminDetail"><h2>Review an application</h2><p>Select an applicant from the list to view their details and update the admissions decision.</p></section>
+ </div>
+</main>
+
+</template>

@@ -237,7 +237,7 @@ async function modulePage(container,section){
  case 'music':
  case 'lyrics':{
   if(window.SOH_CATALOG_READY)await window.SOH_CATALOG_READY;
-  const {mountMusicEditor}=await import('./music-admin-editor.mjs?v=1');
+  const {mountMusicEditor}=await import('./music-admin-editor.mjs?v=2');
   return mountMusicEditor(container,{user,db,auth,getDocFromServer,doc,runTransaction,serverTimestamp,permitted,lock,lyricsOnly:section==='lyrics'});
  }
  case 'elections':
@@ -305,6 +305,10 @@ async function navigate(section){
   const pane=el('div'),refresh=()=>navigate(section);if(section!=='dashboard'||!admin)pane.append(intro(section));
   if(section==='dashboard')await dashboard(pane);
   else if(section==='profile')await profiles(pane,refresh);
+  else if(admin&&['members','elections','applications','admissions','attendance','rehearsals','events','media','bookings','uniforms','donations','announcements','resources','leadership','website','notifications'].includes(section)){
+   const {mountOriginalModule}=await import('./admin-original-modules.mjs?v=1');
+   await mountOriginalModule(pane,section,{db,user,content,personal,items,getDocsFromServer,collection,doc,addDoc,updateDoc,writeBatch,serverTimestamp,run,status,refresh,register,manage});
+  }
   else if(section==='members'||section==='roles'){
    if(section==='roles')pane.append(panel('Administrator access','The official verified Google account has administrator access. Member IDs grant registered member access only. The current authorization rules have not been changed.'));
    await register(pane,refresh);

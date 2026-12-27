@@ -35,7 +35,7 @@ export function normalizeCatalog(raw){
   if(names.has(key)||!id||ids.has(id))throw Error('Duplicate or invalid song title: '+title);
   if(album!=='Single'&&!albums.some(a=>a.name===album))throw Error('Choose an existing album for '+title+'.');
   names.add(key);ids.add(id);
-  const result={title,album,cover:art(s.cover,'Artwork for '+title),youtube:link(s.youtube,'YouTube link'),audio:link(s.audio,'Audio / download link'),howwe:link(s.howwe,'Howwe page'),listen:link(s.listen,'Streaming link'),lyrics:text(s.lyrics,'Lyrics',12000,{trim:false}),description:text(s.description,'Song description',4000,{trim:false}),release:s.release===true};
+  const result={title,album,cover:art(s.cover,'Artwork for '+title),youtube:link(s.youtube,'YouTube link'),audio:link(s.audio,'Audio / download link'),howwe:link(s.howwe,'Howwe page'),listen:link(s.listen,'Streaming link'),lyrics:text(s.lyrics,'Lyrics',12000,{trim:false}),lyricsAlign:['left','center','right'].includes(s.lyricsAlign)?s.lyricsAlign:'left',description:text(s.description,'Song description',4000,{trim:false}),release:s.release===true};
   if(result.youtube&&!youtubeId(result.youtube))throw Error('Enter a valid YouTube video link for '+title+'.');
   if(s.date)result.date=date(s.date,'Release date');
   // The release label is intentional; future dated releases still follow the existing public page logic.

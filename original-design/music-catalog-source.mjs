@@ -1,4 +1,4 @@
-import {decodeDocument} from './music-catalog-model.mjs?v=1';
+import {decodeDocument} from './music-catalog-model.mjs?v=2';
 // Public read, using Firestore's REST get. No sign-in, write capability or secret.
 const ENDPOINT='https://firestore.googleapis.com/v1/projects/spring-of-hope-choir/databases/(default)/documents/publicMusicCatalog/current?key=AIzaSyC-7B3C9pLWCSuhU8EFfwQrIF-OgUV3dTU';
 const CACHE_KEY='soh-published-music-catalog-v1';

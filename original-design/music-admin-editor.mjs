@@ -1,4 +1,4 @@
-import {normalizeCatalog,catalogPayload,decodeDocument,validArtwork,MAX_COVER_LENGTH} from './music-catalog-model.mjs?v=1';
+import {normalizeCatalog,catalogPayload,decodeDocument,validArtwork,MAX_COVER_LENGTH} from './music-catalog-model.mjs?v=2';
 let session=null;
 window.addEventListener('beforeunload',e=>{if(session?.dirty){e.preventDefault();e.returnValue=''}});
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
@@ -30,7 +30,7 @@ function writeCache(payload,revision){try{localStorage.setItem(cacheKey,JSON.str
 function metric(label,count,note){return append(el('div',undefined,'metric'),el('span',label),el('strong',String(count)),el('small',note,'kpi-note'))}
 function field(grid,label,key,value,type='text',config={}){
  const group=el('div',undefined,'music-edit-field'+(config.full?' full':'')),lab=el('label',label),input=el(type==='textarea'?'textarea':type==='select'?'select':'input');input.id='music-edit-'+key;lab.htmlFor=input.id;input.name=key;
- if(type==='select'){for(const option of config.options||[]){const o=el('option',option);o.value=option;input.append(o)}}else if(type!=='textarea')input.type=type;
+ if(type==='select'){for(const option of config.options||[]){const o=el('option',typeof option==='string'?option:option.label);o.value=typeof option==='string'?option:option.value;input.append(o)}}else if(type!=='textarea')input.type=type;
  if(type==='checkbox')input.checked=!!value;else input.value=value??'';
  input.required=!!config.required;input.readOnly=!!config.readonly;if(config.max)input.maxLength=config.max;if(config.placeholder)input.placeholder=config.placeholder;if(type==='textarea')input.rows=config.rows||4;
  group.append(lab,input);if(config.hint)group.append(el('small',config.hint,'music-field-hint'));grid.append(group);return input
@@ -142,10 +142,12 @@ export async function mountMusicEditor(container,opts){
    newRelease=field(grid,'Include in curated New Releases','newRelease',s.draft.newReleases.includes(prior.title),'checkbox');topPick=field(grid,'Include in curated Top Picks','topPick',s.draft.topPicks.includes(prior.title),'checkbox');
    description=field(grid,'Song description','description',prior.description,'textarea',{max:4000,full:true,rows:3});
   }
+  const alignment=field(grid,'Lyrics alignment','lyrics-align',prior.lyricsAlign||'left','select',{full:true,options:[{value:'left',label:'Left'},{value:'center',label:'Centre'},{value:'right',label:'Right'}],hint:'Applies to this song on the website and app after publishing.'});
   const lyrics=field(grid,'Lyrics','lyrics',prior.lyrics,'textarea',{max:12000,full:true,rows:9});
+  lyrics.style.textAlign=alignment.value;alignment.onchange=()=>{lyrics.style.textAlign=alignment.value};
   const save=el('button','Save to draft','music-add-button');save.type='submit';form.append(grid,feedback,append(el('footer',undefined,'music-modal-actions'),btn('Cancel',()=>d.close()),save));d.append(form);
   form.onsubmit=e=>{e.preventDefault();const next=clone(s.draft),index=next.songs.findIndex(x=>x.title===oldTitle);
-   let value={...prior,lyrics:lyrics.value};
+   let value={...prior,lyrics:lyrics.value,lyricsAlign:alignment.value};
    if(!lyricsOnly){value={...value,title:title.value.trim(),album:album.value,cover:cover.value,youtube:youtube.value,audio:audio.value,howwe:howwe.value,listen:listen.value,release:release.checked,date:date.value,description:description.value,writer:writer.value,producer:producer.value,genre:genre.value};
     if(oldTitle&&oldTitle!==value.title){next.newReleases=next.newReleases.filter(t=>t!==oldTitle);next.topPicks=next.topPicks.filter(t=>t!==oldTitle);if(next.featured===oldTitle)next.featured=value.title}
     next.newReleases=replaceSelection(next.newReleases,value.title,newRelease.checked);next.topPicks=replaceSelection(next.topPicks,value.title,topPick.checked)

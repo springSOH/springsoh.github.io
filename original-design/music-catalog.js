@@ -3,7 +3,7 @@ window.SOH_CATALOG = {"songs":[{"title":"Abadde Yesu","album":"Abadde Yesu","cov
 
 /* The checked-in catalogue remains the fallback until the secure admin publishes. */
 window.SOH_CATALOG_BASELINE=window.SOH_CATALOG;
-window.SOH_CATALOG_READY=import('/original-design/music-catalog-source.mjs?v=1')
+window.SOH_CATALOG_READY=import('/original-design/music-catalog-source.mjs?v=2')
  .then(m=>m.loadPublishedCatalog(window.SOH_CATALOG_BASELINE))
  .then(c=>{window.SOH_CATALOG=c;return c})
  .catch(()=>window.SOH_CATALOG);
