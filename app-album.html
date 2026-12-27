@@ -28,10 +28,72 @@ body.sohapp-body nav.soh-v3-public-nav>a svg{display:block!important;width:23px!
 body.sohapp-body nav.soh-v3-public-nav>a b{color:inherit!important;font:inherit!important}
 body.sohapp-body nav.soh-v3-public-nav>a::before,body.sohapp-body nav.soh-v3-public-nav>a::after{display:none!important}
 </style>
-<link rel="stylesheet" href="/app-restored/connected.css?v=2"></head><body class="sohapp-body" data-app-page="events">
+<link rel="stylesheet" href="/app-restored/connected.css?v=2"><style id="soh-album-dark-2027">
+/* Album-detail only: the same narrow dark canvas as Home and Music. */
+html:has(body.soh-album-app){background:#071710!important;overflow-x:clip!important;scroll-padding-top:90px}
+html body.sohapp-body.soh-album-app{--connected-max:520px;--alb-bg:#0b1c16;--alb-panel:#142c23;--alb-border:#365343;--alb-gold:#f6d46e;--alb-text:#fbfaf2;--alb-muted:#c2d3c7;background:#071710!important;color:var(--alb-text)!important;margin:0!important;padding:0!important;overflow-x:clip!important;overflow-y:visible!important;color-scheme:dark;font-family:Arial,sans-serif}
+html body.soh-album-app *,html body.soh-album-app *::before,html body.soh-album-app *::after{box-sizing:border-box}
+html body.soh-album-app .sohapp-shell{width:min(100%,520px)!important;max-width:520px!important;margin:0 auto!important;padding:0!important;min-height:100vh!important;overflow:clip!important;background:var(--alb-bg)!important;box-shadow:0 0 48px #020d0a80!important}
+html body.soh-album-app .connected-topbar{position:sticky!important;top:0!important;z-index:990!important;min-height:78px!important;height:78px!important;width:100%!important;padding:10px 14px!important;display:flex!important;align-items:center!important;gap:10px!important;background:linear-gradient(125deg,#052b20,#08503b)!important;border-bottom:1px solid var(--alb-border)!important}
+html body.soh-album-app .connected-topbar .sohapp-brand{gap:9px!important;min-width:0!important}
+html body.soh-album-app .connected-topbar .sohapp-brand img{width:46px!important;height:46px!important;flex-shrink:0}
+html body.soh-album-app .connected-topbar .sohapp-brand strong{color:var(--alb-text)!important;font:700 clamp(15px,4.5vw,23px)/1.1 Georgia,serif!important;white-space:normal!important}
+html body.soh-album-app .connected-topbar .sohapp-brand small{color:var(--alb-gold)!important;font-size:10px!important;letter-spacing:.07em!important}
+html body.soh-album-app .connected-header-action{width:42px;height:42px;color:var(--alb-text)!important;background:#0a3328;flex:none}
+html body.soh-album-app .connected-header-action svg{width:22px;height:22px}
+html body.soh-album-app .sohapp-main{min-width:0!important;background:var(--alb-bg)!important;padding:12px 12px calc(90px + env(safe-area-inset-bottom,0px))!important;color:var(--alb-text)!important;min-height:calc(100vh - 78px)!important}
+.soh-album-app #albumAppDetail{display:flex;flex-direction:column;gap:14px;min-width:0;max-width:100%;padding:0;margin:0;color:var(--alb-text);background:transparent}
+.soh-album-app #albumAppDetail a{text-decoration:none}
+.soh-album-app .album-back{align-self:flex-start;display:inline-flex;align-items:center;gap:7px;color:var(--alb-gold)!important;font-size:13px;font-weight:700;padding:8px 0;min-height:38px}
+.soh-album-app .album-hero{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr);align-items:center;gap:12px;padding:12px;background:linear-gradient(120deg,#0d3b2c,#154c38);border:1px solid #426b51;border-radius:15px}
+.soh-album-app .album-art{position:relative;width:100%;aspect-ratio:1;overflow:hidden;background:linear-gradient(140deg,#245442,#112d23);border-radius:9px;display:grid;place-items:center;isolation:isolate}
+.soh-album-app .album-art img{position:absolute;inset:0;display:block;width:100%!important;height:100%!important;object-fit:cover;border-radius:inherit;margin:0!important}
+.soh-album-app .album-art .art-note{font-size:28px;color:var(--alb-gold);opacity:.8}
+.soh-album-app .album-hero-copy{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.soh-album-app .album-artist{font:700 10px/1.3 Arial,sans-serif;color:var(--alb-gold)!important;letter-spacing:.06em;text-transform:uppercase;margin:0}
+.soh-album-app .album-hero h1{font:700 clamp(23px,6.4vw,35px)/1.04 Georgia,serif!important;overflow-wrap:anywhere;color:var(--alb-text)!important;margin:0!important}
+.soh-album-app .album-count{color:var(--alb-muted)!important;font:400 13px/1.5 Arial,sans-serif;margin:3px 0}
+.soh-album-app .album-download{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;padding:10px 12px;border:1px solid #e3b84d;border-radius:9px;background:linear-gradient(110deg,#f9dc80,#eeba39);color:#0d3020!important;font:750 13px/1.25 Arial,sans-serif;text-align:center;cursor:pointer}
+.soh-album-app .album-download[disabled]{opacity:.72;cursor:not-allowed}
+.soh-album-app .album-download svg,.soh-album-app .album-back svg{width:18px;height:18px;flex-shrink:0}
+.soh-album-app .album-download-row{grid-column:1/-1;display:flex;flex-direction:column;gap:6px}
+.soh-album-app .album-download-note{font:400 11px/1.4 Arial,sans-serif;color:var(--alb-muted)!important;text-align:center;margin:0!important}
+.soh-album-app .album-about{background:var(--alb-panel);border:1px solid var(--alb-border);border-radius:13px;padding:14px}
+.soh-album-app .album-about h2,.soh-album-app .album-tracks-heading h2{font:700 23px/1.15 Georgia,serif!important;color:var(--alb-gold)!important;margin:0!important}
+.soh-album-app .album-about p{font:400 13px/1.6 Arial,sans-serif;color:var(--alb-text)!important;margin:9px 0 0!important;white-space:pre-wrap}
+.soh-album-app .album-theme{display:inline-flex;padding:5px 10px;margin-top:10px;background:#244736;border-radius:30px;font:700 10px/1.4 Arial,sans-serif;color:var(--alb-gold);border:1px solid #456449}
+.soh-album-app .album-tracks-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.soh-album-app .album-track-section{min-width:0;display:flex;flex-direction:column;gap:9px}
+.soh-album-app .album-track-hint{font:400 12px/1.45 Arial,sans-serif;color:var(--alb-muted)!important;margin:0}
+.soh-album-app .album-view-toggle{display:inline-flex;gap:3px;background:#11291f;border:1px solid #44604d;border-radius:9px;padding:3px;flex:none}
+.soh-album-app .album-view-toggle button{display:grid;place-items:center;width:38px;height:36px;border:0;border-radius:6px;background:transparent;color:var(--alb-muted)!important;cursor:pointer}
+.soh-album-app .album-view-toggle button[aria-pressed="true"]{color:var(--alb-gold)!important;background:#28523c}
+.soh-album-app .album-view-toggle svg{width:20px;height:20px}
+.soh-album-app .album-track-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;list-style:none;margin:0!important;padding:0!important}
+.soh-album-app .album-track-list li{min-width:0;padding:0!important;margin:0!important}
+.soh-album-app .album-track{display:flex;align-items:center;gap:9px;min-width:0;height:100%;padding:6px;background:#142c23;border:1px solid var(--alb-border);border-radius:11px;color:var(--alb-text)!important}
+.soh-album-app .album-track .album-art{width:44%;max-width:89px;flex:none}
+.soh-album-app .album-number{position:absolute;z-index:2;top:4px;left:4px;display:grid;place-items:center;min-width:23px;height:23px;padding:0 3px;border-radius:50%;background:#092f24ed;color:#f8d56d;font:700 10px/1 Arial,sans-serif;border:1px solid #7b986e}
+.soh-album-app .album-song-info{display:flex;min-width:0;flex:1;flex-direction:column;gap:4px}
+.soh-album-app .album-song-info strong{font:700 13px/1.3 Arial,sans-serif;color:var(--alb-text)!important;overflow-wrap:anywhere}
+.soh-album-app .album-song-info small{font:400 11px/1.3 Arial,sans-serif;color:var(--alb-muted)!important;overflow-wrap:anywhere}
+.soh-album-app .album-track-arrow{font:700 17px/1 Arial,sans-serif;color:var(--alb-gold);flex-shrink:0}
+.soh-album-app .album-track-list[data-layout="list"]{grid-template-columns:1fr}
+.soh-album-app .album-track-list[data-layout="list"] .album-track{padding:8px 12px 8px 8px;gap:12px}
+.soh-album-app .album-track-list[data-layout="list"] .album-art{width:62px}
+.soh-album-app .album-track-list[data-layout="list"] .album-song-info strong{font-size:15px}
+.soh-album-app .album-track-list[data-layout="list"] .album-song-info small{font-size:12px}
+.soh-album-app .album-message{padding:18px;border:1px solid var(--alb-border);border-radius:12px;background:var(--alb-panel);color:var(--alb-muted)!important;font-size:14px;line-height:1.5;margin:0}
+.soh-album-app #albumAppDetail :focus-visible,.soh-album-app .connected-header-action:focus-visible{outline:2px solid var(--alb-gold);outline-offset:3px}
+html body.soh-album-app nav.sohapp-bottom-nav[data-soh-unified-nav="1"]{position:fixed!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;left:50%!important;right:auto!important;bottom:0!important;transform:translateX(-50%)!important;width:min(100%,520px)!important;max-width:520px!important;height:calc(68px + env(safe-area-inset-bottom,0px))!important;background:#073629!important;border-top:1px solid #3b5b46!important;border-radius:0!important;padding:5px 7px calc(5px + env(safe-area-inset-bottom,0px))!important;z-index:1000!important}
+html body.soh-album-app nav.sohapp-bottom-nav>a{background:transparent!important;color:#d5e4da!important;border-radius:10px!important}
+html body.soh-album-app nav.sohapp-bottom-nav>a.active{background:#0c4935!important;color:var(--alb-gold)!important}
+html body.soh-album-app nav.sohapp-bottom-nav>a b{color:inherit!important}
+@media(max-width:380px){.soh-album-app .album-track-list[data-layout="grid"] .album-track{flex-direction:column;align-items:stretch;padding:7px}.soh-album-app .album-track-list[data-layout="grid"] .album-art{width:100%;max-width:none}.soh-album-app .album-track-list[data-layout="grid"] .album-song-info{padding:2px 2px 4px}.soh-album-app .album-track-list[data-layout="grid"] .album-track-arrow{display:none}}
+</style></head><body class="sohapp-body soh-album-app" data-app-page="album">
 <!-- SOH_FROSTED_STARTUP_V1: same official logo as website header -->
 
-<div class="sohapp-shell"><header class="sohapp-topbar connected-topbar"><a class="sohapp-brand" href="/app.html"><img alt="Spring of Hope Choir logo" src="/assets/logo.webp"><span><strong>Spring of Hope Choir</strong><small>BRICOSS · Ready to Serve</small></span></a><a class="connected-header-action" href="/app-music.html?search=1" aria-label="Search music">⌕</a></header><main class="sohapp-main"><section id="restoredDetail" class="connected-detail" aria-live="polite"><h1>Album</h1><p>Loading…</p></section></main></div><nav class="sohapp-bottom-nav" data-soh-unified-nav="1" aria-label="Public navigation">
+<div class="sohapp-shell"><header class="sohapp-topbar connected-topbar"><a class="sohapp-brand" href="/app.html"><img alt="Spring of Hope Choir logo" src="/assets/logo.webp"><span><strong>Spring of Hope Choir</strong><small>BRICOSS · Ready to Serve</small></span></a><a class="connected-header-action" href="/app-music.html?search=1" aria-label="Search music"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></a></header><main class="sohapp-main"><section id="albumAppDetail"><p class="album-message">Loading album…</p></section></main></div><nav class="sohapp-bottom-nav" data-soh-unified-nav="1" aria-label="Public navigation">
   <a href="/app.html" data-nav="home"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v11H3z"/><path d="M9 21v-8h6v8"/></svg><b>Home</b></a>
   <a href="/app-music.html" data-nav="music" class="active" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13M9 8l12-2"/><circle cx="6" cy="19" r="3"/><circle cx="18" cy="17" r="3"/></svg><b>Music</b></a>
   <a href="/app-events.html" data-nav="events"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 15h8M8 18h5"/></svg><b>Events</b></a>
@@ -43,5 +105,100 @@ body.sohapp-body nav.soh-v3-public-nav>a::before,body.sohapp-body nav.soh-v3-pub
 
 
 <!-- SOH_UNIFIED_PUBLIC_NAV_20261031: common public nav -->
-<script src="/original-design/music-catalog.js?v=7"></script><script src="/original-design/events-catalog.js?v=1"></script><script src="/app-restored/connected.js?v=4"></script></body></html>
+<script src="/original-design/music-catalog.js?v=7"></script><script src="/original-design/events-catalog.js?v=1"></script><script src="/app-restored/connected.js?v=4"></script><script id="soh-album-live-2027">
+(async()=>{
+'use strict';
+const root=document.getElementById('albumAppDetail');
+if(!root)return;
+const ep=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=String(txt);return n;};
+const icons={
+ back:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7M5 12h14"/></svg>',
+ download:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></svg>',
+ grid:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>',
+ list:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>'
+};
+const decorate=(node,icon,label)=>{node.innerHTML=icons[icon];if(label)node.append(document.createTextNode(label));return node;};
+const normalize=x=>String(x??'').trim().toLowerCase();
+const descriptions={"Abadde Yesu":{"description":"Abadde Yesu is one of Spring of Hope Choir BRICOSS's foundational gospel projects. Across seven songs, the album reflects on the love of Christ, trust in God, hope, perseverance and the choir's early ministry journey.","theme":"Faith · Hope · Christ’s love"},"Jehovah":{"description":"Jehovah is a six-song gospel project centered on praise, gratitude, dependence on God and confidence in His provision. The album brings together worship, testimony and messages of encouragement.","theme":"Praise · Gratitude · Trust in God"},"Breaking Limits":{"description":"Breaking Limits is a three-song project built around faith, courage and moving beyond limitations through God. It presents a bold, youthful sound while keeping Spring of Hope Choir's gospel-ministry identity at the center.","theme":"Faith · Courage · Purpose"},"Seasons":{"description":"Seasons brings together Era Kale, Yahweh and Ndabirawa, three songs from Spring of Hope Choir BRICOSS that can be explored together in this album.","theme":"Worship · Gospel music"},"Single":{"description":"Individual releases from Spring of Hope Choir."}};
+const back=decorate(ep('a','album-back'),'back','Back to Albums');back.href='/app-music.html?tab=albums';
+root.replaceChildren(back,ep('p','album-message','Loading album…'));
+try{if(window.SOH_CATALOG_READY)await window.SOH_CATALOG_READY;}catch(_){}
+const catalogue=window.SOH_CATALOG||{};
+const albums=Array.isArray(catalogue.albums)?catalogue.albums:[];
+const songs=Array.isArray(catalogue.songs)?catalogue.songs:[];
+const params=new URLSearchParams(location.search);
+const requested=normalize(params.get('album')||params.get('name'));
+const tracks=songs.filter(s=>s&&normalize(s.album)===requested&&typeof s.title==='string'&&s.title.trim());
+const album=albums.find(a=>a&&normalize(a.name)===requested)||(requested==='single'&&tracks.length?{name:'Single',cover:tracks[0].cover}:null);
+if(!album){root.replaceChildren(back,ep('p','album-message','Album not found. Return to Albums to browse the music catalogue.'));return;}
+const albumName=String(album.name);
+const count=tracks.length+' '+(tracks.length===1?'song':'songs');
+const metadata=Object.prototype.hasOwnProperty.call(descriptions,albumName)?descriptions[albumName]:{};
+document.title=albumName+' | Spring of Hope Choir BRICOSS';
+function artwork(src,alt,index){
+ const box=ep('div','album-art');
+ const note=ep('span','art-note','♫');note.setAttribute('aria-hidden','true');box.append(note);
+ let url='';
+ if(typeof src==='string'&&src.trim()){
+  if(/^data:image\/(?:webp|jpeg|png);base64,[A-Za-z0-9+/]+={0,2}$/.test(src)&&src.length<=150000)url=src;
+  else try{const u=new URL(src,location.origin+'/');if(u.protocol==='https:'||u.origin===location.origin)url=u.href;}catch(_){}
+ }
+ if(url){const img=ep('img');img.alt=alt;img.width=300;img.height=300;img.loading=index>3?'lazy':'eager';img.addEventListener('error',()=>img.remove(),{once:true});img.src=url;box.append(img);}
+ if(index>0){const number=ep('span','album-number',String(index).padStart(2,'0'));number.setAttribute('aria-hidden','true');box.append(number);}
+ return box;
+}
+const hero=ep('section','album-hero');hero.append(artwork(album.cover||tracks[0]?.cover,albumName+' album artwork',0));
+const heroCopy=ep('div','album-hero-copy');
+heroCopy.append(ep('p','album-artist','Spring of Hope Choir BRICOSS'),ep('h1','',albumName),ep('p','album-count',count));
+hero.append(heroCopy);
+const downloadRow=ep('div','album-download-row');
+const pending=decorate(ep('button','album-download'),'download','Download Full Album');pending.type='button';pending.disabled=true;
+const downloadNote=ep('p','album-download-note','Checking album download…');downloadNote.setAttribute('aria-live','polite');
+downloadRow.append(pending,downloadNote);hero.append(downloadRow);
+const about=ep('section','album-about');
+about.append(ep('h2','','About this album'));
+about.append(ep('p','',typeof album.description==='string'&&album.description.trim()?album.description:metadata.description||'Explore '+count+' from '+albumName+' by Spring of Hope Choir BRICOSS.'));
+if(metadata.theme)about.append(ep('span','album-theme',metadata.theme));
+const section=ep('section','album-track-section');
+const heading=ep('div','album-tracks-heading');heading.append(ep('h2','','Songs ('+tracks.length+')'));
+const toggle=ep('div','album-view-toggle');toggle.setAttribute('role','group');toggle.setAttribute('aria-label','Track layout');
+const grid=decorate(ep('button'),'grid'), list=decorate(ep('button'),'list');
+for(const [btn,label] of [[grid,'Grid view'],[list,'List view']]){btn.type='button';btn.setAttribute('aria-label',label);btn.title=label;}
+toggle.append(grid,list);heading.append(toggle);
+const trackList=ep('ol','album-track-list');
+const setLayout=view=>{trackList.dataset.layout=view;grid.setAttribute('aria-pressed',String(view==='grid'));list.setAttribute('aria-pressed',String(view==='list'));};
+grid.addEventListener('click',()=>setLayout('grid'));list.addEventListener('click',()=>setLayout('list'));setLayout('grid');
+for(const [i,song] of tracks.entries()){
+ const item=ep('li'), link=ep('a','album-track');link.href='/app-song.html?song='+encodeURIComponent(song.title);link.setAttribute('aria-label','Open song '+(i+1)+': '+song.title);
+ const info=ep('span','album-song-info');info.append(ep('strong','',song.title),ep('small','',albumName));
+ const arrow=ep('span','album-track-arrow','›');arrow.setAttribute('aria-hidden','true');
+ link.append(artwork(song.cover,song.title+' artwork',i+1),info,arrow);item.append(link);trackList.append(item);
+}
+section.append(heading,ep('p','album-track-hint','Tap a song to open its full song page.'));
+if(tracks.length)section.append(trackList);else section.append(ep('p','album-message','No songs are listed in this album yet.'));
+root.replaceChildren(back,hero,about,section);
+// Only explicitly supplied and verified album archives are enabled. 
+// Each entry in album-downloads.json contains url, fileName, tracks (titles), and optional sizeBytes.
+try{
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),3500);
+ let manifest;
+ try{const res=await fetch('/app-restored/album-downloads.json',{cache:'no-cache',signal:controller.signal});if(!res.ok)throw Error('No manifest');manifest=await res.json();}finally{clearTimeout(timer);}
+ const entry=manifest?.version===1&&manifest.albums&&Object.prototype.hasOwnProperty.call(manifest.albums,albumName)?manifest.albums[albumName]:null;
+ if(!entry||!tracks.length||typeof entry.url!=='string'||!entry.url.trim()||typeof entry.fileName!=='string'||!/^[-\w .()]+\.zip$/i.test(entry.fileName)||!Array.isArray(entry.tracks))throw Error('No verified download');
+ const expected=tracks.map(s=>normalize(s.title)).sort(),actual=entry.tracks.map(normalize).sort();
+ if(expected.length!==actual.length||expected.some((title,i)=>title!==actual[i]))throw Error('Incomplete archive');
+ const url=new URL(entry.url,location.origin+'/');
+ if(url.protocol!=='https:'&&url.origin!==location.origin)throw Error('Unsafe archive URL');
+ if(url.username||url.password)throw Error('Unsafe archive URL');
+ const download=decorate(ep('a','album-download'),'download','Download Full Album');download.href=url.href;download.download=entry.fileName;download.rel='noopener';
+ pending.replaceWith(download);
+ const mb=Number(entry.sizeBytes);downloadNote.textContent='ZIP · '+count+(Number.isFinite(mb)&&mb>0?' · '+(mb/1e6).toFixed(1)+' MB':'');
+}catch(_){downloadNote.textContent='Full album ZIP not available yet. Individual song pages remain available.';}
+})().catch(()=>{
+ const root=document.getElementById('albumAppDetail');if(!root)return;
+ const link=document.createElement('a');link.href='/app-music.html?tab=albums';link.className='album-back';link.textContent='← Back to Albums';
+ const msg=document.createElement('p');msg.className='album-message';msg.textContent='Unable to load album. Please try again.';
+ root.replaceChildren(link,msg);
+});
+</script></body></html>
 
