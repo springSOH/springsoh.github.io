@@ -221,6 +221,11 @@ html body.sohapp-body.soh-music-mockup[data-app-page="music"] #musicInquiryDialo
 }
 </style>
 <script defer src="/original-design/music-inquiry.js?v=1"></script>
+<style>
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] #popularSongs .connected-card{min-height:68px!important}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] #popularSongs .connected-card .popular-views{color:var(--music-gold,#f5d16a)!important;display:block!important;font-weight:600!important}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] .popular-view-note{font-size:11px!important;color:var(--music-muted,#c2d3c7)!important;margin:6px 0 0!important}
+</style>
 </head>
 <body class="sohapp-body soh-music-mockup" data-app-page="music">
 <!-- SOH_FROSTED_STARTUP_V1: same official logo as website header -->
@@ -269,7 +274,7 @@ html body.sohapp-body.soh-music-mockup[data-app-page="music"] #musicInquiryDialo
       <h2>Popular Now</h2>
       <button class="music-see-all" id="seeAllPopular" type="button" aria-expanded="false" aria-controls="popularSongs">See All <span aria-hidden="true">›</span></button>
     </div>
-    <div class="music-popular-list" id="popularSongs" aria-live="polite"></div>
+    <div class="music-popular-list" id="popularSongs" aria-live="polite"></div><p class="popular-view-note">Views on this device.</p>
   </section>
   <section class="sohapp-section music-catalogue" id="sohComingSoonSection" hidden>
  <div class="sohapp-section-head music-section-head"><div><p>UPCOMING MUSIC</p><h2>Coming Soon</h2></div><span class="sohapp-count-badge" id="sohComingCount">0</span></div>
@@ -341,7 +346,7 @@ html body.sohapp-body.soh-music-mockup[data-app-page="music"] #musicInquiryDialo
 
 <!-- SOH_UNIFIED_PUBLIC_NAV_20261031: common public nav -->
 
-<script src="/original-design/music-catalog.js?v=7"></script><script src="/original-design/events-catalog.js?v=1"></script><script src="/app-restored/connected.js?v=4"></script><script>
+<script src="/original-design/music-catalog.js?v=7"></script><script src="/original-design/events-catalog.js?v=1"></script><script src="/app-restored/connected.js?v=5"></script><script>
 (()=>{const tabs=document.querySelector('.music-category-tabs');const order=['featured','songs','albums','videos','favourites','new','performances','behind-scenes','coming'];order.forEach(k=>{const b=tabs.querySelector('[data-music-tab="'+k+'"]');if(b)tabs.append(b)});const sync=()=>{const k=tabs.querySelector('.active')?.dataset.musicTab||new URLSearchParams(location.search).get('tab')||'featured';document.body.dataset.catalogLayout=['albums','videos','performances','behind-scenes','new','coming'].includes(k)?'art':'compact';document.body.dataset.catalogVideo=['videos','performances','behind-scenes'].includes(k)?'yes':'no'};new MutationObserver(sync).observe(tabs,{subtree:true,attributes:true,attributeFilter:['class']});sync()})();
 </script><script id="soh-music-dialog-2027">(()=>{'use strict';
 const dialog=document.getElementById('musicInquiryDialog'),trigger=document.getElementById('requestMissingSong'),form=document.getElementById('musicInquiryForm'),status=document.getElementById('musicInquiryStatus'),submit=form.querySelector('button[type=submit]'),cancel=dialog.querySelector('.music-inquiry-cancel'),fallback=document.getElementById('musicInquiryFallback');

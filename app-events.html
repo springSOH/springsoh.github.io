@@ -31,6 +31,21 @@
 .event-dialog{width:min(500px,calc(100% - 24px));max-height:85dvh;overflow:auto;padding:0;border:1px solid var(--edge);border-radius:16px;background:#10271e;color:var(--cream);box-shadow:0 18px 50px #0009}.event-dialog::backdrop{background:#000b;backdrop-filter:blur(3px)}.dialog-header{position:sticky;top:0;z-index:2;background:#133b2b;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px;border-bottom:1px solid var(--edge)}.dialog-header h2{font:700 23px/1.2 Georgia,serif;color:var(--gold)}.dialog-close{display:grid;place-items:center;width:38px;height:38px;flex:none;border:1px solid var(--edge);border-radius:9px;background:#10291f;font-size:24px;color:var(--cream)}.dialog-body{display:flex;flex-direction:column;gap:13px;padding:15px}.dialog-body .event-cover{border-radius:10px;overflow:hidden;position:relative}.dialog-body .event-image{width:100%;max-height:250px;object-fit:contain;display:block;background:#102c22}.dialog-body .cover-note{display:block;font-size:11px;color:var(--muted);margin-top:5px}.dialog-body p{font-size:14px;color:var(--muted);white-space:pre-line}.dialog-actions{display:flex;gap:8px;flex-wrap:wrap}.dialog-body .event-list{margin-top:3px}.dialog-body .event-card .event-image{height:110px;object-fit:cover}.dialog-body .event-card .cover-note{position:static;padding:5px 8px}
 @media(max-width:380px){.event-header{gap:7px;padding-inline:10px}.event-brand img{width:40px;height:40px}.event-brand h1{font-size:26px}.event-brand small{font-size:8px;letter-spacing:.045em}.icon-action{width:34px}.event-main{padding-inline:10px;gap:13px}.event-tab{font-size:11px;gap:4px}.event-tab svg{width:17px;height:17px}.event-auditions{padding:15px 12px}.event-auditions .hero-mic{width:77px;height:77px;right:13px}.event-action{gap:6px;padding:11px 8px}.event-action strong{font-size:14px}.event-action small{font-size:10px}.event-action>svg:first-child{width:21px;height:21px}.event-action .arrow{display:none}.calendar-programme{gap:7px}.calendar-programme .event-btn{font-size:11px;padding:7px}.event-btn{font-size:11px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style><style>
+.event-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:stretch}
+.event-list>.empty-event,.event-list>.cal-notice{grid-column:1/-1}
+.event-list>.event-card{display:flex;flex-direction:column;border-radius:10px}
+.event-list>.event-card .event-image{height:auto;aspect-ratio:4/3;object-fit:cover}
+.event-list>.event-card .event-card-body{flex:1;padding:8px 7px;gap:5px;min-width:0}
+.event-list>.event-card .event-card-title{font:700 clamp(13px,3.3vw,16px)/1.18 Georgia,serif;overflow-wrap:anywhere}
+.event-list>.event-card .event-meta{font-size:10px;line-height:1.35;gap:3px;overflow-wrap:anywhere;min-width:0}
+.event-list>.event-card .event-meta svg{width:12px;height:12px}
+.event-list>.event-card .cover-note{right:3px;bottom:3px;max-width:calc(100% - 6px);font-size:8px;padding:2px 3px;line-height:1.2;overflow-wrap:anywhere}
+.event-list>.event-card .event-card-foot{flex-direction:column;align-items:stretch;gap:4px;margin-top:auto;padding-top:4px}
+.event-list>.event-card .archive-tag{max-width:100%;font-size:9px;text-align:center;padding:4px 3px;overflow-wrap:anywhere}
+.event-list>.event-card .detail-btn{justify-content:center;min-height:36px;width:100%;padding:5px 0;font-size:10px;line-height:1.2;text-align:center}
+.event-list>.event-card .detail-btn svg{width:12px;height:12px}
+@media(max-width:380px){.event-list{gap:5px}.event-list>.event-card .event-card-body{padding:6px 4px}.event-list>.event-card .event-card-title{font-size:12px}}
 </style></head>
 <body class="sohapp-body" data-app-page="events">
 <div class="event-shell">

@@ -105,7 +105,7 @@ html body.soh-album-app nav.sohapp-bottom-nav>a b{color:inherit!important}
 
 
 <!-- SOH_UNIFIED_PUBLIC_NAV_20261031: common public nav -->
-<script src="/original-design/music-catalog.js?v=7"></script><script src="/original-design/events-catalog.js?v=1"></script><script src="/app-restored/connected.js?v=4"></script><script id="soh-album-live-2027">
+<script src="/original-design/music-catalog.js?v=7"></script><script src="/original-design/events-catalog.js?v=1"></script><script src="/app-restored/connected.js?v=5"></script><script id="soh-album-live-2027">
 (async()=>{
 'use strict';
 const root=document.getElementById('albumAppDetail');
@@ -169,7 +169,7 @@ const trackList=ep('ol','album-track-list');
 const setLayout=view=>{trackList.dataset.layout=view;grid.setAttribute('aria-pressed',String(view==='grid'));list.setAttribute('aria-pressed',String(view==='list'));};
 grid.addEventListener('click',()=>setLayout('grid'));list.addEventListener('click',()=>setLayout('list'));setLayout('grid');
 for(const [i,song] of tracks.entries()){
- const item=ep('li'), link=ep('a','album-track');link.href='/app-song.html?song='+encodeURIComponent(song.title);link.setAttribute('aria-label','Open song '+(i+1)+': '+song.title);
+ const item=ep('li'), link=ep('a','album-track');link.href='/app-song.html?song='+encodeURIComponent(song.title)+'&selected=1';link.setAttribute('aria-label','Open song '+(i+1)+': '+song.title);
  const info=ep('span','album-song-info');info.append(ep('strong','',song.title),ep('small','',albumName));
  const arrow=ep('span','album-track-arrow','›');arrow.setAttribute('aria-hidden','true');
  link.append(artwork(song.cover,song.title+' artwork',i+1),info,arrow);item.append(link);trackList.append(item);

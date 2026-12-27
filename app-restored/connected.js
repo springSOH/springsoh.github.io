@@ -5,7 +5,7 @@ if(window.SOH_CATALOG_READY)await window.SOH_CATALOG_READY;
 const c=window.SOH_CATALOG||{}, songs=c.songs||[], albums=c.albums||[], events=(window.SOH_EVENTS||[]).filter(e=>e.published===true);
 const esc=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
 const path=(p,k,v)=>p+'?'+k+'='+encodeURIComponent(v);
-const songLink=s=>path('/app-song.html','song',s.title), albumLink=a=>path('/app-album.html','album',a.name), eventLink=e=>path('/app-event-detail.html','id',e.id);
+const songLink=s=>path('/app-song.html','song',s.title)+'&selected=1', albumLink=a=>path('/app-album.html','album',a.name), eventLink=e=>path('/app-event-detail.html','id',e.id);
 const imageUrl=s=>{if(typeof s==='string'&&/^data:image\/(?:webp|jpeg|png);base64,[A-Za-z0-9+/]+={0,2}$/.test(s)&&s.length<=150000)return s;try{const u=new URL(s||'/assets/logo.webp',location.origin);if(u.protocol==='https:'||u.origin===location.origin)return u.href}catch{}return '/assets/logo.webp'};
 const image=s=>esc(imageUrl(s));
 document.addEventListener('error',e=>{if(e.target.tagName==='IMG'&&!e.target.dataset.fallback){e.target.dataset.fallback='1';e.target.src='/assets/logo.webp'}},true);
@@ -24,7 +24,8 @@ const releases=[...new Set([latestVideo?.title,...(c.newReleases||[]),...latest.
 const upcoming=events.filter(e=>e.date>=now&&!['cancelled','canceled'].includes(e.status)).sort((a,b)=>a.date.localeCompare(b.date));
 const past=events.filter(e=>e.date<now).sort((a,b)=>b.date.localeCompare(a.date));
 let fav=[];try{const read=k=>{const x=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(x)?x:[]};const saved=read('soh-preview-favourites'),old=read('soh-app-favourites');fav=[...new Set([...saved,...old])];if(old.length){localStorage.setItem('soh-preview-favourites',JSON.stringify(fav));localStorage.removeItem('soh-app-favourites')}}catch{}
-const songCard=s=>'<a class="connected-card" href="'+esc(songLink(s))+'"><img loading="lazy" src="'+image(s.cover)+'" alt=""><span><strong>'+esc(s.title)+'</strong><small>'+esc(s.album||'Spring of Hope Choir')+'</small></span><b aria-hidden="true">›</b></a>';
+const viewLabel=title=>{try{const a=JSON.parse(localStorage.getItem('soh-preview-song-activity-v1')||'{}');const v=a?.[title]?.views,n=Number.isSafeInteger(v)&&v>=0?v:0;return new Intl.NumberFormat('en-UG').format(n)+(n===1?' view':' views')}catch{return '0 views'}};
+const songCard=(s,showViews=false)=>'<a class="connected-card" href="'+esc(songLink(s))+'"><img loading="lazy" src="'+image(s.cover)+'" alt=""><span><strong>'+esc(s.title)+'</strong><small>'+esc(s.album||'Spring of Hope Choir')+'</small>'+(showViews===true?'<small class="popular-views">'+esc(viewLabel(s.title))+'</small>':'')+'</span><b aria-hidden="true">›</b></a>';
 const albumCard=a=>'<a class="connected-card" href="'+esc(albumLink(a))+'"><img loading="lazy" src="'+image(a.cover)+'" alt=""><span><strong>'+esc(a.name)+'</strong><small>'+songs.filter(s=>s.album===a.name).length+' songs</small></span><b aria-hidden="true">›</b></a>';
 const eventCard=e=>'<a class="connected-card connected-event" href="'+esc(eventLink(e))+'"><img loading="lazy" src="'+image(e.image)+'" alt=""><span><small>'+esc(date(e.date))+'</small><strong>'+esc(e.title)+'</strong><small>'+esc(e.venue||e.location)+'</small></span><b aria-hidden="true">›</b></a>';
 const empty=(msg)=>'<p class="connected-empty">'+esc(msg)+'</p>';
@@ -59,6 +60,8 @@ if($('musicSearch')){
  fill('musicHero','<div class="connected-feature"><a class="connected-feature-art" href="'+esc(songLink(s))+'"><img src="'+image(s.cover)+'" alt="'+esc(s.title)+' artwork"></a><div><small>FEATURED RELEASE</small><h2>'+esc(s.title)+'</h2><p>'+esc(s.description||'Listen, watch or read lyrics on the official song page.')+'</p><a class="connected-button" href="'+esc(songLink(s))+'">Explore Song →</a></div></div><div class="connected-carousel-controls"><button id="featurePrev" type="button" aria-label="Previous song">‹</button><span>'+ (index+1)+' / '+carousel.length+'</span><button id="featureNext" type="button" aria-label="Next song">›</button></div>');
  $('featurePrev').onclick=()=>{index=(index+carousel.length-1)%carousel.length;renderHero()};$('featureNext').onclick=()=>{index=(index+1)%carousel.length;renderHero()};
  };
+ const renderPopular=()=>fill('popularSongs',(c.topPicks||[]).map(byTitle).filter(Boolean).slice(0,topExpanded?undefined:3).map(s=>songCard(s,true)).join(''));
+ window.addEventListener('pageshow',renderPopular);window.addEventListener('storage',e=>{if(e.key==='soh-preview-song-activity-v1'||e.key===null)renderPopular()});
  const render=()=>{
  const query=$('musicSearch').value.trim().toLowerCase(),featured=tab==='featured'&&!query;
  all('[data-music-tab]').forEach(b=>{let active=b.dataset.musicTab===tab;b.classList.toggle('active',active);b.setAttribute('aria-pressed',active)});
@@ -67,7 +70,7 @@ if($('musicSearch')){
  show('newReleasesSection',featured&&releases.length>0);show('popularSection',featured&&(c.topPicks||[]).length>0);show('sohComingSoonSection',false);show('musicHero',carousel.length>0);show('musicResultsSection',!featured);
  if(!$('featurePrev'))renderHero();
  fill('newReleaseSongs',releases.slice(0,expanded?releases.length:4).map(songCard).join(''));
- fill('popularSongs',(c.topPicks||[]).map(byTitle).filter(Boolean).slice(0,topExpanded?undefined:3).map(songCard).join(''));
+ renderPopular();
  text('musicResultTitle',({featured:'Songs',songs:'All Songs',new:'New Releases',albums:'Albums',videos:'Music Videos',performances:'Live Performances','behind-scenes':'Behind the Scenes',coming:'Coming Soon',favourites:'Favourites'})[tab]);
  if(tab==='performances'||tab==='behind-scenes'){text('musicCount',0);fill('musicResults',empty(tab==='performances'?'No individual live performance videos are listed yet.':'No individual behind-the-scenes videos are listed yet.')+'<a class="connected-button" href="'+(tab==='performances'?'https://www.youtube.com/@SpringOfHopechoir_BRICOSS':'https://www.tiktok.com/@springofhopechoirbricoss')+'">Visit official channel</a>');return}
  text('musicCount',list.length);fill('musicResults',list.map(tab==='albums'?albumCard:songCard).join('')||empty(tab==='coming'?'No upcoming music releases are currently listed.':tab==='favourites'?'Save songs to favourites from their song pages.':'No matching results.'));

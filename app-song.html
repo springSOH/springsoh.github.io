@@ -291,8 +291,8 @@ body.soh-app-song .app-bottom-nav a.active{background:#0c4935;color:var(--app-go
 <!-- EXISTING CATALOGUE AND WORKING FEATURES -->
 
 <script defer src="/original-design/music-catalog.js?v=8"></script>
-<script defer src="/original-design/song-autoplay.js?v=3"></script>
-<script defer src="/original-design/preview-song.js?v=25"></script>
+<script defer src="/original-design/song-autoplay.js?v=4"></script>
+<script defer src="/original-design/preview-song.js?v=26"></script>
 
 <script id="soh-app-song-layout-2027">
 (function(){
@@ -313,7 +313,7 @@ function image(src,alt,fallback,loading='lazy'){
  e.addEventListener('error',()=>{if(e.src!==fallbackUrl&&e.dataset.fallback!=='1'){e.dataset.fallback='1';e.src=fallbackUrl;}else if(e.src!==logo){e.src=logo;}else{e.remove();}});
  e.src=safeImage(src);return e;
 }
-const appSong=(s,play=false)=>'/app-song.html?song='+encodeURIComponent(s.title)+'&from_promo=1'+(play?'&playnext=video#video':'');
+const appSong=s=>'/app-song.html?song='+encodeURIComponent(s.title)+'&selected=1';
 const albumLink=s=>'/app-album.html?album='+encodeURIComponent(s.album);
 function validVideo(raw){try{const u=new URL(raw);if(u.protocol!=='https:')return '';let id='';if(u.hostname==='youtu.be')id=u.pathname.split('/')[1];else if(['youtube.com','www.youtube.com','m.youtube.com','youtube-nocookie.com','www.youtube-nocookie.com'].includes(u.hostname))id=u.searchParams.get('v')||(/^\/(?:shorts|embed|live)\/([\w-]+)/.exec(u.pathname)||[])[1];return /^[\w-]{11}$/.test(id||'')?id:'';}catch(_){return '';}}
 function eligible(c){if(window.SOHSongAutoplay?.queue)return window.SOHSongAutoplay.queue(c);const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Kampala',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const day=Object.fromEntries(today.map(p=>[p.type,p.value]));const date=day.year+'-'+day.month+'-'+day.day;return (c.songs||[]).filter(s=>{const a=String(s.status||'').toLowerCase(),d=String(s.date||s.releaseDate||'');return s.published!==false&&s.released!==false&&!s.coming&&!s.comingSoon&&!['upcoming','coming soon','scheduled','draft','unreleased'].includes(a)&&(!/^\d{4}-\d{2}-\d{2}/.test(d)||d.slice(0,10)<=date);});}

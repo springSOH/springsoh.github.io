@@ -1,6 +1,6 @@
 (function () {
   "use strict";
-  const PREF = "soh-song-autoplay-v1", DELAY = 5000;
+  const PREF = "soh-song-autoplay-v1", APP_PREF="soh-app-video-autoplay-v2", DELAY = 5000;
   const modeLabel = mode => mode === "video" ? "Video" : "Audio";
   const isMode = mode => mode === "video" || mode === "audio";
   const published = (s, today) => {
@@ -27,7 +27,7 @@
     }
     return null;
   }
-  const readPreference = () => {try{return localStorage.getItem(PREF) !== "off"}catch{return true}};
+  const readPreference = (appMode=false) => {try{return appMode?localStorage.getItem(APP_PREF)==="on":localStorage.getItem(PREF)!=="off"}catch{return !appMode}};
   let youtubeAPIPromise=null;
   function loadYouTubeAPI() {
     if (window.YT?.Player) return Promise.resolve(window.YT);
@@ -47,16 +47,16 @@
     }).catch(error=>{youtubeAPIPromise=null;throw error});
     return youtubeAPIPromise;
   }
-  function mount(root,current,{catalog,songUrl,youtubeId,startMode="",transition,signal,viewLabel=null}) {
+  function mount(root,current,{catalog,songUrl,youtubeId,startMode="",transition,signal,viewLabel=null,appMode=false}) {
     const songs=queue(catalog), audio=root.querySelector(".song-audio-section audio"), frame=root.querySelector("#video iframe.song-video-frame");
     const actions=root.querySelector(".song-actions");
     if (!actions) return;
-    let enabled=readPreference(), mode=isMode(startMode)&&supported(current,startMode,youtubeId)?startMode:preferredMode(current,youtubeId);
+    let enabled=readPreference(appMode), mode=isMode(startMode)&&supported(current,startMode,youtubeId)?startMode:preferredMode(current,youtubeId);
     let next=null, previous=null, player=null, playerReady=false, apiFailed=false, playingMode="", timer=null, deadline=0, unloading=false;
     let pendingVideo=startMode==="video", videoStartTimer=null;
     const listen=(el,event,fn,options={})=>el.addEventListener(event,fn,{...options,signal});
-    const direction=(step,background=false)=>neighbour(songs,current,background?"audio":mode,step,youtubeId);
-    const targetModeFor=(target,background=false)=>background?"audio":supported(target,mode,youtubeId)?mode:preferredMode(target,youtubeId);
+    const direction=(step,background=false)=>neighbour(songs,current,appMode?"video":background?"audio":mode,step,youtubeId);
+    const targetModeFor=(target,background=false)=>appMode?(supported(target,"video",youtubeId)?"video":""):background?"audio":supported(target,mode,youtubeId)?mode:preferredMode(target,youtubeId);
     const panel=document.createElement("section");panel.className="soh-up-next";panel.id="up-next";panel.setAttribute("aria-labelledby","soh-up-next-heading");
     panel.innerHTML='<div class="soh-up-next-heading"><h2 id="soh-up-next-heading">Up next</h2><button type="button" class="soh-autoplay-toggle" role="switch" aria-checked="true"><span class="soh-autoplay-switch" aria-hidden="true"></span><span>Autoplay</span><strong data-autoplay-state>On</strong></button></div><div class="soh-up-next-body"><img class="soh-up-next-cover" alt=""><div class="soh-up-next-info"><strong data-next-title></strong><span data-next-album></span><span data-next-mode></span></div><div class="soh-up-next-actions"><button type="button" data-previous aria-label="Previous song" title="Previous song">‹ Previous</button><button type="button" data-cancel-next hidden>Cancel</button><button type="button" data-play-next>Play next ›</button></div></div><div class="soh-up-next-countdown" hidden><div class="soh-up-next-track" aria-hidden="true"><span></span></div><span data-countdown-text></span></div><p class="soh-up-next-note" role="status" aria-live="polite"></p>';
     actions.before(panel);
@@ -96,10 +96,11 @@
     function navigate(target,auto=false) {
       if(!target||unloading)return;
       if(feedbackBusy(auto)){stop("Finish or clear your comment or report before changing songs.");return}
-      if(auto&&!enabled){stop();return}
+      if(auto&&(!enabled||(appMode&&document.hidden))){stop();return}
       const targetMode=targetModeFor(target,document.hidden);
       if(!targetMode)return;
       const url=new URL(songUrl(target),location.href);
+      if(appMode&&!auto){url.searchParams.set("selected","1");url.searchParams.delete("from_promo");url.searchParams.delete("playnext");url.hash="";unloading=true;stop();location.assign(url.href);return;}
       url.searchParams.set("from_promo","1");url.searchParams.set("playnext",targetMode);url.hash=targetMode==="video"?"video":"audio";
       unloading=true;stop();
       if(typeof transition==="function"){
@@ -109,7 +110,7 @@
       }else location.assign(url.href);
     }
     function tick() {
-      if(!enabled){stop();return}
+      if(!enabled||(appMode&&document.hidden)){stop();return}
       if(feedbackBusy()){stop("Autoplay paused while you use comments or reports.");return}
       const remaining=Math.max(0,deadline-Date.now());
       $("[data-countdown-text]").textContent="Playing in "+Math.ceil(remaining/1000)+"s";
@@ -119,7 +120,7 @@
     function ended(endedMode) {
       if(playingMode!==endedMode)return;
       playingMode="";
-      if(!enabled||unloading||timer!==null)return;
+      if(!enabled||unloading||timer!==null||(appMode&&(endedMode!=="video"||document.hidden)))return;
       mode=endedMode;render();
       if(!next){if(document.hidden)message("No more songs with audio available for background listening.");return;}
       if(feedbackBusy()){message("Autoplay paused while you use comments or reports.");return}
@@ -142,8 +143,8 @@
       mode=newMode;playerNotice(newMode,"");stop();render();
     }
     toggle.addEventListener("click",()=>{
-      enabled=!enabled;try{localStorage.setItem(PREF,enabled?"on":"off")}catch{}
-      if(!enabled)stop("Autoplay is off.");else message("Autoplay is on. Songs will continue after playback ends.");
+      enabled=!enabled;try{localStorage.setItem(appMode?APP_PREF:PREF,enabled?"on":"off")}catch{}
+      if(!enabled)stop("Autoplay is off.");else message(appMode?"Autoplay is on. Videos will continue after playback ends.":"Autoplay is on. Songs will continue after playback ends.");
       render();
     });
     nextButton.addEventListener("click",()=>navigate(next));
@@ -156,7 +157,7 @@
       if(pendingVideo&&document.hidden)fallbackAudio("Continuing with audio while this tab is in the background.");
       if(timer!==null)tick();else render();
     });
-    listen(window,"storage",e=>{if(e.key===PREF){enabled=readPreference();if(!enabled)stop("Autoplay is off.");render();}});
+    listen(window,"storage",e=>{if(e.key===(appMode?APP_PREF:PREF)){enabled=readPreference(appMode);if(!enabled)stop("Autoplay is off.");render();}});
     listen(window,"pagehide",()=>{unloading=true;stop();clearTimeout(videoStartTimer)});
     listen(window,"pageshow",e=>{if(e.persisted){unloading=false;playingMode=audio&&!audio.paused?"audio":"";render()}});
     render();
@@ -165,7 +166,7 @@
     if(isMode(startMode)){
       const url=new URL(location.href);url.searchParams.delete("playnext");history.replaceState(history.state,"",url.href);
     }
-    function reveal(section){if(section&&!document.hidden)section.scrollIntoView({block:"start",behavior:"instant"})}
+    function reveal(section){if(appMode){if(!document.hidden)window.scrollTo({top:0,behavior:"instant"});return}if(section&&!document.hidden)section.scrollIntoView({block:"start",behavior:"instant"})}
     function startAudio(){
       if(!audio||unloading||signal?.aborted)return;
       mode="audio";render();reveal(audio.closest(".song-audio-section"));
@@ -174,6 +175,7 @@
     function fallbackAudio(reason){
       if(!pendingVideo||unloading||signal?.aborted)return;
       pendingVideo=false;clearTimeout(videoStartTimer);
+      if(appMode){playerNotice("video","Tap Play if the video did not start. Audio will not start automatically.");return;}
       if(playerReady){try{player.pauseVideo()}catch{}}
       if(audio){playerNotice("video",reason);startAudio();}
       else playerNotice("video","Press Play to continue watching. Audio is not available for this song.");
@@ -182,7 +184,7 @@
       listen(audio,"play",()=>started("audio"));
       listen(audio,"ended",()=>ended("audio"));
       listen(audio,"error",()=>{if(playingMode==="audio"){playingMode="";stop("Audio could not continue. Choose the next song or try again.")}});
-      if(startMode==="audio")startAudio();
+      if(startMode==="audio"&&!appMode)startAudio();
     }
     if(frame){
       if(pendingVideo&&document.hidden)fallbackAudio("Continuing with audio while this tab is in the background.");
@@ -198,7 +200,7 @@
               const r=frame.getBoundingClientRect(),h=Math.max(0,Math.min(r.bottom,innerHeight)-Math.max(r.top,0)),w=Math.max(0,Math.min(r.right,innerWidth)-Math.max(r.left,0));
               // YouTube autoplay is only allowed when more than half the player is visible.
               if(document.hidden||!r.height||!r.width||h*w/(r.height*r.width)<=0.5){fallbackAudio("Continuing with audio because the video is not fully visible.");return;}
-              try{player.playVideo();videoStartTimer=setTimeout(()=>fallbackAudio("Video did not start automatically. Continuing with audio."),8000)}catch{fallbackAudio("Video could not start automatically. Continuing with audio.")}
+              try{if(appMode){player.unMute();player.setVolume(100);}player.playVideo();videoStartTimer=setTimeout(()=>fallbackAudio("Video did not start automatically. Continuing with audio."),8000)}catch{fallbackAudio("Video could not start automatically. Continuing with audio.")}
             }
           },
           onStateChange:e=>{

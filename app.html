@@ -320,7 +320,7 @@ html body.sohapp-body.soh-home[data-app-page="home"] .sohapp-shell > .sohapp-top
 <!-- SOH_UNIFIED_PUBLIC_NAV_20261031: common public nav -->
   
 
-<script src="/original-design/music-catalog.js?v=7"></script><script src="/original-design/events-catalog.js?v=1"></script><script src="/app-restored/connected.js?v=4"></script><script id="soh-home-dark-artwork">(()=>{'use strict';
+<script src="/original-design/music-catalog.js?v=7"></script><script src="/original-design/events-catalog.js?v=1"></script><script src="/app-restored/connected.js?v=5"></script><script id="soh-home-dark-artwork">(()=>{'use strict';
 const title=document.getElementById('sohappFeaturedTitle'),art=document.getElementById('sohappFeaturedArt'),link=document.getElementById('sohappFeaturedArtLink');if(!title||!art||!link)return;
 let expected='';
 const valid=raw=>{if(typeof raw!=='string'||!raw)return '';if(/^data:image\/(?:webp|jpeg|png);base64,[A-Za-z0-9+/]+={0,2}$/.test(raw)&&raw.length<=150000)return raw;try{const u=new URL(raw,location.origin);if(u.protocol==='https:'||u.origin===location.origin)return u.href}catch{}return ''};
