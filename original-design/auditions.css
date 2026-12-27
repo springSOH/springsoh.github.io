@@ -43,3 +43,51 @@
 .aud-dialog .aud-actions{margin-top:15px}
 @media(max-width:860px){.aud-wrap{padding:32px 20px}.aud-hero{grid-template-columns:1fr;gap:26px}.aud-steps{grid-template-columns:1fr;margin-top:24px}.aud-hero p{font-size:16px}.aud-hero h1{font-size:57px}}
 @media(max-width:480px){.aud-form{grid-template-columns:1fr}.aud-dialog-body{padding:18px}.aud-dialog header{padding:16px}.aud-hero h1{font-size:44px}.aud-actions{flex-direction:column}.aud-points{gap:10px}}
+
+
+/* Full-viewport opening section, aligned with the homepage's horizontal margins. */
+body.auditions-page #auditions-main.aud-wrap{
+  box-sizing:border-box;width:100%!important;max-width:none!important;
+  margin:0!important;padding:0!important;
+  --aud-gutter:clamp(24px,3.8vw,84px);
+}
+body.auditions-page #auditions-main>.aud-hero{
+  box-sizing:border-box;width:100%;max-width:none;margin:0;
+  padding:clamp(24px,3.4vh,38px) var(--aud-gutter);
+  min-height:calc(100vh - var(--aud-header-height,142px));
+  min-height:calc(100svh - var(--aud-header-height,142px));
+  grid-template-columns:minmax(0,.91fr) minmax(0,1.09fr);
+  column-gap:clamp(30px,3.4vw,68px);align-items:center;align-content:center;
+}
+body.auditions-page .aud-hero>div{min-width:0}
+body.auditions-page .aud-hero h1{
+  font-size:clamp(52px,5.65vw,116px);line-height:.98;
+  margin-bottom:24px;letter-spacing:-.025em;
+}
+body.auditions-page .aud-hero .aud-kicker{
+  font-size:clamp(14px,1.05vw,20px);
+}
+body.auditions-page .aud-hero>div:first-child>p{
+  font-size:clamp(17px,1.25vw,23px);line-height:1.55;max-width:760px;
+}
+body.auditions-page .aud-hero .aud-note{font-size:clamp(14px,1vw,17px)}
+body.auditions-page .aud-hero .aud-video-card{
+  box-sizing:border-box;width:100%;justify-self:center;
+  max-width:max(460px,calc((100svh - var(--aud-header-height,142px) - 212px) * 16 / 9));
+}
+body.auditions-page .aud-hero .aud-video-body{padding:clamp(16px,1.3vw,24px)}
+body.auditions-page .aud-hero .aud-btn{min-height:48px;font-size:clamp(14px,.92vw,17px)}
+body.auditions-page #auditions-main>.aud-steps{
+  box-sizing:border-box;width:100%;max-width:none;margin:0;
+  padding:30px var(--aud-gutter) 46px;
+}
+@media(max-width:860px){
+  body.auditions-page #auditions-main.aud-wrap{--aud-gutter:clamp(16px,4vw,28px)}
+  body.auditions-page #auditions-main>.aud-hero{
+    min-height:0;grid-template-columns:minmax(0,1fr);gap:26px;
+    padding:32px var(--aud-gutter) 24px;
+  }
+  body.auditions-page .aud-hero h1{font-size:clamp(44px,9vw,72px)}
+  body.auditions-page .aud-hero .aud-video-card{max-width:none}
+  body.auditions-page #auditions-main>.aud-steps{padding:8px var(--aud-gutter) 36px}
+}
