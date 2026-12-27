@@ -173,6 +173,17 @@ html body.sohapp-body.soh-home[data-app-page="home"] .sohapp-sheet-actions>*{bac
 @media(max-width:335px){html body.sohapp-body.soh-home[data-app-page="home"] .soh-v3-latest-card.soh-latest-detail{grid-template-columns:1fr!important}html body.sohapp-body.soh-home[data-app-page="home"] #sohappFeaturedArtLink{max-width:180px!important;margin:auto!important}html body.sohapp-body.soh-home[data-app-page="home"] .home-updates-banner{grid-template-columns:32px 1fr!important}html body.sohapp-body.soh-home[data-app-page="home"] .home-subscribe-toggle{grid-column:2}}
 
 </style>
+
+<style id="soh-home-sticky-header">
+/* Home only: keep the header visible without creating a nested scroll container. */
+html:has(body.sohapp-body.soh-home[data-app-page="home"]){scroll-padding-top:78px;overflow-x:clip!important}
+html body.sohapp-body.soh-home[data-app-page="home"]{overflow-x:clip!important;overflow-y:visible!important}
+html body.sohapp-body.soh-home[data-app-page="home"] .sohapp-shell{overflow:hidden!important;overflow:clip!important}
+html body.sohapp-body.soh-home[data-app-page="home"] .sohapp-shell > .sohapp-topbar.home-topbar{
+  position:sticky!important;top:0!important;z-index:990!important;
+  width:100%!important;box-sizing:border-box!important;
+}
+</style>
 </head>
 <body class="sohapp-body soh-home" data-app-page="home">
 <!-- SOH_FROSTED_STARTUP_V1: same official logo as website header -->
