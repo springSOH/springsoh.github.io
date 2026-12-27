@@ -1,0 +1,45 @@
+.auditions-page{background:#f3f4ed;color:#093e30}
+.aud-wrap{max-width:1440px;margin:0 auto;padding:64px 44px 56px}
+.aud-hero{display:grid;grid-template-columns:1fr 1.04fr;align-items:center;gap:52px}
+.aud-kicker{font-size:14px;letter-spacing:2.6px;font-weight:800;color:#987124;margin:0 0 16px}
+.aud-hero h1{font-family:Georgia,serif;font-size:clamp(44px,5.1vw,82px);line-height:.99;margin:0 0 24px;color:#073e30;font-weight:800}
+.aud-hero h1 em{display:block;color:#b88b23;font-style:italic}
+.aud-hero p{font-size:18px;line-height:1.65;max-width:630px;margin:0 0 22px}
+.aud-points{display:flex;gap:20px;flex-wrap:wrap;font-weight:700;font-size:14px;margin:20px 0}
+.aud-note{padding:16px 19px;background:#eaf0e5;border:1px solid #d5e0d2;border-radius:10px;line-height:1.6;font-size:14px}
+.aud-video-card{background:#fff;border:1px solid #d7ded4;border-radius:17px;overflow:hidden;box-shadow:0 10px 32px #093e3010}
+.aud-video{aspect-ratio:16/9;background:#102e25;position:relative}
+.aud-video iframe{width:100%;height:100%;border:0;display:block}
+.aud-video-body{padding:20px}
+.aud-video-body p{font-size:13px;color:#64756e;margin:0 0 15px}
+.aud-video-body a:not(.aud-btn){color:#0b5b42;font-size:13px;display:inline-block;margin-bottom:12px;text-decoration:underline}
+.aud-actions{display:flex;gap:12px;flex-wrap:wrap}
+.aud-btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:46px;padding:12px 20px;border-radius:9px;border:1px solid #c6d2c9;background:#fff;color:#074232;cursor:pointer;font:700 15px system-ui,sans-serif;text-decoration:none;flex:1}
+.aud-btn.gold{background:linear-gradient(120deg,#f5d369,#e8b43b);border-color:#e5b541;color:#123c28}
+.aud-btn.green{background:#0a5741;color:white;border-color:#0a5741}
+.aud-btn:disabled{opacity:.6;cursor:wait}
+.aud-steps{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:42px}
+.aud-step{padding:24px;background:#fff;border:1px solid #dbe1d8;border-radius:14px}
+.aud-step h2{font:700 23px Georgia,serif;color:#0b4535;margin:0 0 10px}
+.aud-step p{font-size:15px;line-height:1.6;margin:0;color:#405a50}
+.aud-dialog{color:#123f31;background:#fff;border:1px solid #dbe4dc;box-shadow:0 15px 60px #001d2170;border-radius:17px;width:min(590px,calc(100% - 24px));max-height:calc(100dvh - 30px);padding:0;overflow:auto;position:fixed;inset:0;margin:auto;z-index:99999}
+.aud-dialog::backdrop{background:#042e27a8;backdrop-filter:blur(3px)}
+.aud-dialog header{position:static!important;display:flex;align-items:center;justify-content:space-between;background:#fff!important;padding:20px 24px;border-bottom:1px solid #e1e5de}
+.aud-dialog h2{font:700 25px Georgia,serif;color:#0b4535;margin:0}
+.aud-dialog .aud-close{border:0;border-radius:50%;background:#e9f0e9;width:36px;height:36px;color:#0a4837;font-size:24px;cursor:pointer;flex-shrink:0}
+.aud-dialog-body{padding:23px 24px 26px}.aud-dialog-body p{line-height:1.5;color:#4e655a;margin:0 0 14px}
+.aud-option{display:block;width:100%;text-align:left;padding:20px;background:#f5f7f1;border:1px solid #d9e3d8;border-radius:12px;margin:12px 0;color:#0a4233;cursor:pointer;text-decoration:none}
+.aud-option strong{display:block;font-size:17px;margin-bottom:6px}.aud-option span{font-size:14px;color:#536c60}
+.aud-form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.aud-form label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700}
+.aud-form label.wide,.aud-form .wide{grid-column:1/-1}
+.aud-form input,.aud-form select{box-sizing:border-box;width:100%;min-height:44px;padding:10px;border:1px solid #cbd8cd;border-radius:8px;background:white;color:#0a4033;font:inherit}
+.aud-form .aud-check{display:flex;flex-direction:row;align-items:flex-start;gap:9px;font-weight:400;line-height:1.5}
+.aud-form .aud-check input{width:18px;min-height:18px;flex-shrink:0;margin-top:2px}
+.aud-message{font-size:14px;color:#0b513c;min-height:1em;overflow-wrap:anywhere}
+.aud-message.error{color:#a12a21}
+.aud-ref{padding:14px;border:1px solid #e2d5a4;border-radius:8px;background:#fcf7e6;font-size:15px;overflow-wrap:anywhere;user-select:all;margin:14px 0;font-weight:800}
+.aud-success{text-align:center}.aud-success .aud-checkmark{font-size:36px;color:#0b684b;background:#e1f1e3;width:68px;height:68px;border-radius:50%;margin:0 auto 16px;padding-top:8px}
+.aud-dialog .aud-actions{margin-top:15px}
+@media(max-width:860px){.aud-wrap{padding:32px 20px}.aud-hero{grid-template-columns:1fr;gap:26px}.aud-steps{grid-template-columns:1fr;margin-top:24px}.aud-hero p{font-size:16px}.aud-hero h1{font-size:57px}}
+@media(max-width:480px){.aud-form{grid-template-columns:1fr}.aud-dialog-body{padding:18px}.aud-dialog header{padding:16px}.aud-hero h1{font-size:44px}.aud-actions{flex-direction:column}.aud-points{gap:10px}}

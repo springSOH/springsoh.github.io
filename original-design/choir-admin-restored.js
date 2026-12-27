@@ -152,7 +152,7 @@ const descriptions={
  dashboard:'Manage members, rehearsals, music and the choir’s ministry from one place.',
  profile:'Your Spring of Hope Choir Patron account and membership information.',members:'Issue Member IDs, review registration and manage access.',
  elections:'Manage ballot categories, candidates, voters and election results.',
- applications:'Review public applications to join the choir.',admissions:'Review BRICOSS school applications.',
+ auditions:'Review new and continuing choir audition registrations.',applications:'Review public applications to join the choir.',admissions:'Review BRICOSS school applications.',
  attendance:'Record and review attendance for registered members.',rehearsals:'Plan and publish rehearsal notices.',
  events:'Manage private event notices, assigned tasks and review the public calendar.',
  music:'Add and edit albums, songs, artwork, lyrics and links, then publish to the website and app.',
@@ -165,7 +165,7 @@ const descriptions={
  social:'Review social media account performance.',roles:'Review administrator access and member registrations.',
  faqknowledge:'Manage FAQ and support knowledge.',settings:'Review website and operational settings.',audit:'Review administrative activity and audit history.'
 };
-const liveSections=new Set(['dashboard','profile','members','attendance','rehearsals','events','uniforms','announcements','resources','roles']);
+const liveSections=new Set(['dashboard','profile','members','auditions','attendance','rehearsals','events','uniforms','announcements','resources','roles']);
 const partialSections=new Set(['music','lyrics','website','reports','content','notifications','faqknowledge','media']);
 function intro(section){const h=el('header',undefined,'section-intro'),copy=el('div');copy.append(el('h1',section==='dashboard'?'Administration Dashboard':labels[section]),el('p',descriptions[section]||''));const mode=el('span',liveSections.has(section)?'Private portal':partialSections.has(section)?'Available tools':'Reconnection required','mode'+(liveSections.has(section)||partialSections.has(section)?'':' pending'));h.append(copy,mode);return h}
 function link(label,href){const a=el('a',label,'admin-link');a.href=href;return a}
@@ -305,6 +305,7 @@ async function navigate(section){
   const pane=el('div'),refresh=()=>navigate(section);if(section!=='dashboard'||!admin)pane.append(intro(section));
   if(section==='dashboard')await dashboard(pane);
   else if(section==='profile')await profiles(pane,refresh);
+  else if(admin&&section==='auditions'){const {mountAuditionsAdmin}=await import('./auditions-admin.mjs?v=1');await mountAuditionsAdmin(pane,{db,run,refresh,status,permitted});}
   else if(admin&&['members','elections','applications','admissions','attendance','rehearsals','events','media','bookings','uniforms','donations','announcements','resources','leadership','website','notifications'].includes(section)){
    const {mountOriginalModule}=await import('./admin-original-modules.mjs?v=1');
    await mountOriginalModule(pane,section,{db,user,content,personal,items,getDocsFromServer,collection,doc,addDoc,updateDoc,writeBatch,serverTimestamp,run,status,refresh,register,manage});
