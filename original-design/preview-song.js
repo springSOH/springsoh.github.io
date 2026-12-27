@@ -4,8 +4,9 @@ if(window.SOH_CATALOG_READY)await window.SOH_CATALOG_READY;
 const C=window.SOH_CATALOG;if(!C)return;
 const $=(s,r=document)=>r.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const byTitle=t=>C.songs.find(s=>s.title.toLowerCase()===String(t||"").toLowerCase());
-const songUrl=s=>"soh-web-song.html?song="+encodeURIComponent(s.title)+"&report=2&layout=20261226";
-const albumUrl=a=>window.SOH_ALBUM_URL?window.SOH_ALBUM_URL(a):"music.html#albums";
+const isAppSong=document.body.classList.contains("soh-app-song");
+const songUrl=s=>(isAppSong?"app-song.html?song=":"soh-web-song.html?song=")+encodeURIComponent(s.title)+"&report=2&layout=20261226";
+const albumUrl=a=>isAppSong?"app-album.html?album="+encodeURIComponent(a):window.SOH_ALBUM_URL?window.SOH_ALBUM_URL(a):"music.html#albums";
 const image=(s,attrs="")=>`<img src="${esc(s.cover)}" alt="${esc(s.title||s.name)} artwork" ${attrs}>`;
 const getLocal=key=>{try{const data=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(data)?data:[]}catch{return[]}};
 function toggle(key,title){const a=new Set(getLocal(key));const has=a.has(title);has?a.delete(title):a.add(title);try{localStorage.setItem(key,JSON.stringify([...a]));return !has}catch{return null}}
@@ -216,7 +217,10 @@ ${related.length?`<section class="song-keep-listening"><h2>More from ${esc(s.alb
    else media=newAudio;
  }else if(media){media.removeAttribute("src");media.load();}
  mountSharedSongReport(root,s);bindReactions(root,s,signal);bindAudio(root,signal);
- window.SOHSongAutoplay?.mount(root,s,{catalog:C,songUrl,youtubeId,startMode,transition:changeSong,signal,viewLabel:document.body.classList.contains("soh-public-song-v2")?songViewLabel:null});
+ // App-only layout event: reorder the embedded video before the autoplay API binds it.
+ const appDetails=isAppSong?{song:s,catalog:C,startMode,signal,viewLabel:songViewLabel}:null;
+ if(appDetails)root.dispatchEvent(new CustomEvent("soh-app-song-layout",{bubbles:true,detail:appDetails}));
+ window.SOHSongAutoplay?.mount(root,s,{catalog:C,songUrl,youtubeId,startMode,transition:changeSong,signal,viewLabel:(isAppSong||document.body.classList.contains("soh-public-song-v2"))?songViewLabel:null});
  layoutPublicSong(root,s,related,signal);
  const commentRoot=root;
  import(document.body.classList.contains("soh-public-song-v2")?"./guest-comments.mjs?v=6":"./guest-comments.mjs?v=5").then(m=>{if(!signal.aborted)return m.mountGuestComments(commentRoot,s.title,null,{signal});}).catch(()=>{if(signal.aborted)return;const el=$("#guestCommentStatus",commentRoot);if(el)el.textContent="Comments are temporarily unavailable. Please try again later.";});
@@ -224,6 +228,7 @@ const toggleLyrics=()=>{const dialog=$("#lyricsDialog",root);if(dialog){if(!dial
 $("#lyricsToggle").addEventListener("click",toggleLyrics);$("#commentToggle").addEventListener("click",()=>{const p=$("#commentPanel"),b=$("#commentToggle");p.hidden=!p.hidden;b.textContent=p.hidden?"See all ⌄":"Hide comments ⌃";b.setAttribute("aria-expanded",String(!p.hidden))});
 $("#songDownload").addEventListener("click",()=>$("#downloadDialog").showModal());
 if(location.hash==="#lyrics"){toggleLyrics();if(!$("#lyricsDialog",root))requestAnimationFrame(()=>$("#lyrics").scrollIntoView())}else if(location.hash==="#song-comment"){requestAnimationFrame(()=>$("#song-comment").scrollIntoView())}
+ if(appDetails)root.dispatchEvent(new CustomEvent("soh-app-song-ready",{bubbles:true,detail:appDetails}));
 }
  function changeSong(song,mode,url){
    history.pushState(null,"",url);
