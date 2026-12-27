@@ -23,7 +23,7 @@
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#003c2e">
+<meta name="theme-color" content="#0b1c16">
 <meta name="description" content="Listen to music from Spring of Hope Choir BRICOSS. Explore songs, albums, videos and favourites.">
 <meta name="mobile-web-app-capable" content="yes">
 <title>Music | Spring of Hope Choir BRICOSS</title>
@@ -101,7 +101,127 @@ html body.sohapp-body.soh-music-mockup[data-catalog-video="yes"] #musicResults .
 @media(max-width:350px){html body.sohapp-body.soh-music-mockup #musicResults .connected-card{grid-template-columns:32px minmax(0,1fr)!important}html body.sohapp-body.soh-music-mockup #musicResults .connected-card img{width:32px!important;height:32px!important}html body.sohapp-body.soh-music-mockup #musicResults .connected-card b{display:none}}
 html body.sohapp-body.soh-music-mockup .music-category-tabs:not(.expanded) button[data-music-tab]{display:flex!important}
 html body.sohapp-body.soh-music-mockup #musicResults .connected-card img{align-self:center!important;object-fit:cover!important;max-height:none!important;min-height:42px!important}
-</style></head>
+</style><style id="soh-music-dark-2027">
+/* Approved Music-only design. Shared app styles and catalogue logic remain untouched. */
+html:has(body.soh-music-mockup[data-app-page="music"]){background:#071710!important;overflow-x:clip!important;scroll-padding-top:84px}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"]{--connected-max:520px;--music-dark:#0b1c16;--music-panel:#142c23;--music-border:#365343;--music-gold:#f6d46e;--music-light:#fbfaf2;--music-muted:#c2d3c7;background:#071710!important;color:var(--music-light)!important;margin:0!important;padding:0!important;overflow-x:clip!important;overflow-y:visible!important;color-scheme:dark}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] .music-app-shell{width:min(100%,520px)!important;max-width:520px!important;margin:0 auto!important;padding:0!important;background:var(--music-dark)!important;min-height:100vh!important;overflow:clip!important;box-shadow:0 0 48px #020d0a80!important}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] .music-app-shell>.music-topbar{position:sticky!important;top:0!important;z-index:990!important;width:100%!important;min-height:78px!important;height:78px!important;box-sizing:border-box!important;padding:10px 14px!important;gap:8px!important;border-bottom:1px solid var(--music-border)!important;background:linear-gradient(125deg,#052b20,#08503b)!important}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] .music-heading-group{min-width:0!important}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] .music-heading-group h1{font:700 35px/1 Georgia,serif!important;letter-spacing:-.02em!important;color:var(--music-light)!important;margin:0 0 5px!important}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] .music-heading-group p{color:var(--music-gold)!important;font:750 clamp(9px,2.35vw,11px)/1.25 Arial,sans-serif!important;letter-spacing:.12em!important;white-space:normal!important;margin:0!important}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] .music-header-actions{gap:5px!important;flex-shrink:0}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] :is(.music-refresh,.music-notify){color:var(--music-light)!important;width:42px!important;height:42px!important;display:grid!important;place-items:center!important}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] .music-refresh{border:1px solid #527b66!important;background:#0a3328!important;font-size:23px!important}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] .music-app-main{box-sizing:border-box!important;padding:12px 12px calc(90px + env(safe-area-inset-bottom,0px))!important;border-radius:0!important;background:var(--music-dark)!important;color:var(--music-light)!important;gap:16px!important;min-height:calc(100vh - 78px)!important}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] .music-app-main>section{min-width:0!important;max-width:100%!important;margin:0!important}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] .music-search-field{margin:0!important}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] .music-search-field input{height:45px!important;background:#112a20!important;border:1px solid #456552!important;border-radius:13px!important;color:var(--music-light)!important;box-shadow:none!important;padding:10px 12px 10px 42px!important;font-size:14px!important}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] .music-search-field input::placeholder{color:var(--music-muted)!important;opacity:1!important}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] .music-search-field>svg{stroke:var(--music-light)!important;width:20px!important;height:20px!important;left:12px!important}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] #musicHero:not([hidden]){display:block!important;background:linear-gradient(125deg,#102e24,#0e4835)!important;color:var(--music-light)!important;border:1px solid #426c55!important;border-radius:14px!important;padding:10px!important;box-shadow:none!important;margin:0!important;min-height:0!important}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] #musicHero .connected-feature{display:grid!important;grid-template-columns:minmax(0,45%) minmax(0,1fr)!important;gap:12px!important;align-items:center!important}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] #musicHero .connected-feature>div{min-width:0!important}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] #musicHero .connected-feature-art img{display:block!important;width:100%!important;height:auto!important;aspect-ratio:1!important;object-fit:cover!important;border-radius:9px!important}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] #musicHero .connected-feature small{color:var(--music-gold)!important;font:800 10px/1.3 Arial,sans-serif!important;letter-spacing:.09em!important}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] #musicHero .connected-feature h2{font:700 clamp(20px,5.2vw,28px)/1.08 Georgia,serif!important;color:var(--music-light)!important;margin:6px 0!important;overflow-wrap:anywhere}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] #musicHero .connected-feature p{color:var(--music-muted)!important;font:400 12px/1.4 Arial,sans-serif!important;margin:7px 0 11px!important}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] #musicHero .connected-feature .connected-button{background:linear-gradient(110deg,#f7d66e,#eebd3e)!important;color:#103426!important;padding:10px 12px!important;border:0!important;border-radius:8px!important;font:750 12px/1.25 Arial,sans-serif!important;white-space:normal!important;min-height:38px;display:inline-flex;align-items:center}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] #musicHero .connected-carousel-controls{display:flex!important;justify-content:flex-end!important;align-items:center!important;gap:12px!important;margin:8px 0 0!important;color:var(--music-gold)!important;font-weight:750!important}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] #musicHero .connected-carousel-controls button{width:38px!important;height:36px!important;background:#102f25!important;border-color:#668b75!important;color:var(--music-light)!important;border-radius:8px!important}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] .music-category-tabs{display:grid!important;grid-template-columns:repeat(20,minmax(0,1fr))!important;grid-auto-flow:row!important;gap:5px 0!important;margin:0!important;padding:0!important;overflow:visible!important;background:transparent!important}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] .music-category-tabs button[data-music-tab]{grid-column:span 4;order:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important;min-width:0!important;max-width:100%!important;width:100%!important;height:auto!important;min-height:64px!important;padding:5px 2px!important;border:1px solid transparent!important;border-radius:10px!important;background:transparent!important;color:var(--music-light)!important;box-shadow:none!important;white-space:normal!important;text-align:center!important;font:600 11px/1.19 Arial,sans-serif!important}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] .music-category-tabs button[data-music-tab]:nth-child(n+6){grid-column:span 5}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] .music-category-tabs button[data-music-tab] svg{display:block!important;width:23px!important;height:23px!important;min-width:23px!important;flex-shrink:0!important;fill:none!important;stroke:currentColor!important}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] .music-category-tabs button[data-music-tab] .music-tab-label{color:inherit!important;font:inherit!important;line-height:1.2!important;max-width:100%;white-space:normal!important;overflow-wrap:anywhere}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] .music-category-tabs button[data-music-tab].active{background:#164332!important;color:var(--music-gold)!important;border-color:#3c6a4e!important;font-weight:750!important}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] .music-category-tabs button[data-music-tab]:not(.active):hover{background:#17372a!important}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] .music-category-tabs button[data-music-tab]:focus-visible{outline:2px solid var(--music-gold)!important;outline-offset:-2px}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] .music-discovery,html body.sohapp-body.soh-music-mockup[data-app-page="music"] .music-catalogue{padding:0!important;margin:0!important;box-shadow:none!important;border:0!important;background:transparent!important}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] .music-section-head{margin:0 0 10px!important;gap:8px!important}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] .music-section-head h2{color:var(--music-gold)!important;font:700 clamp(23px,5.2vw,29px)/1.08 Georgia,serif!important;letter-spacing:-.02em!important;margin:0!important}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] .music-section-head p{color:var(--music-muted)!important;font-size:10px!important}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] .music-see-all{color:var(--music-gold)!important;font-size:12px!important;padding:9px 0!important}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] .music-see-all span{color:inherit!important}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] .music-catalogue .sohapp-count-badge{background:#1e3c2e!important;border-color:#42624f!important;color:var(--music-gold)!important}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] :is(#newReleaseSongs,#popularSongs,#musicResults,#sohComingSoonGrid) .connected-card{background:var(--music-panel)!important;border:1px solid var(--music-border)!important;color:var(--music-light)!important;box-shadow:none!important;text-decoration:none!important}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] :is(#newReleaseSongs,#popularSongs,#musicResults,#sohComingSoonGrid) .connected-card strong{color:var(--music-light)!important;font:700 13px/1.25 Arial,sans-serif!important;overflow-wrap:anywhere}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] :is(#newReleaseSongs,#popularSongs,#musicResults,#sohComingSoonGrid) .connected-card small{color:var(--music-muted)!important;font:400 11px/1.25 Arial,sans-serif!important}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] :is(#popularSongs,#musicResults,#sohComingSoonGrid) .connected-card b{background:#f5cd60!important;color:#123426!important;border-radius:50%!important;text-align:center!important}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] #newReleaseSongs{display:grid!important;grid-auto-flow:column!important;grid-template-columns:none!important;grid-auto-columns:calc((100% - 16px)/3)!important;gap:8px!important;padding:0 0 6px!important;margin:0!important;overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#436250 transparent}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] #newReleaseSongs .connected-card{display:flex!important;flex-direction:column!important;align-items:stretch!important;border:0!important;padding:0!important;margin:0!important;gap:6px!important;background:transparent!important;min-width:0!important;max-width:none!important;width:100%!important;scroll-snap-align:start}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] #newReleaseSongs .connected-card img{width:100%!important;height:auto!important;aspect-ratio:1!important;object-fit:cover!important;border-radius:9px!important}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] #newReleaseSongs .connected-card span{gap:3px!important}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] #popularSongs{gap:7px!important}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] #popularSongs .connected-card{display:grid!important;grid-template-columns:44px minmax(0,1fr) 30px!important;gap:9px!important;align-items:center!important;min-height:57px!important;border-radius:10px!important;padding:6px 8px!important;margin:0!important}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] #popularSongs .connected-card img{width:44px!important;height:44px!important;border-radius:6px!important}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] #popularSongs .connected-card span{gap:3px!important}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] #popularSongs .connected-card b{width:30px!important;height:30px!important;line-height:29px!important;font-size:22px!important}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] #musicResults:not([hidden]){gap:8px!important}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] #musicResults .connected-card{border-radius:10px!important}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] #musicResults .connected-card b{color:#123426!important}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] :is(#musicResults,#sohComingSoonGrid) .connected-empty{background:var(--music-panel)!important;border-color:var(--music-border)!important;color:var(--music-muted)!important;font-size:13px!important;grid-column:1/-1}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] :is(#musicResults,#sohComingSoonGrid)>.connected-button{background:#194736!important;border:1px solid var(--music-border)!important;color:var(--music-gold)!important}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] .music-missing-box{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;flex-wrap:wrap!important;background:linear-gradient(120deg,#142c23,#1c3c2d)!important;border:1px solid #477056!important;border-radius:12px!important;padding:12px!important;box-shadow:none!important;margin:0!important}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] .music-inquiry-summary{display:flex!important;align-items:center!important;gap:10px!important;min-width:0!important;flex:1 1 190px}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] .music-inquiry-icon{width:40px!important;height:40px!important;flex:0 0 40px!important;display:grid!important;place-items:center!important;color:var(--music-gold)!important;background:#294739!important;border-radius:9px!important}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] #musicMissingHeading{font:700 22px/1.1 Georgia,serif!important;margin:0 0 5px!important;color:var(--music-light)!important}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] .music-missing-box p{color:var(--music-muted)!important;font:400 12px/1.4 Arial,sans-serif!important;margin:0!important}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] #requestMissingSong{color:#123426!important;background:linear-gradient(110deg,#f7d66e,#eebd3e)!important;border:0!important;border-radius:9px!important;min-height:41px!important;font:750 12px/1.2 Arial,sans-serif!important;padding:9px 12px!important;white-space:normal!important}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] .music-platforms{padding:13px!important;margin:0!important;border:1px solid var(--music-border)!important;border-radius:12px!important;background:var(--music-panel)!important;color:var(--music-light)!important;box-shadow:none!important}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] .music-platforms>span{color:var(--music-gold)!important;font-size:10px!important}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] .music-platforms h2{color:var(--music-light)!important;font:700 22px/1.15 Georgia,serif!important;margin:5px 0 7px!important}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] .music-platforms p{color:var(--music-muted)!important;font-size:12px!important;line-height:1.4!important}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] .music-platforms .sohapp-social-promo-actions{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important;margin-top:10px!important}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] .music-platforms .sohapp-social-promo-actions a{display:flex!important;justify-content:center!important;align-items:center!important;gap:5px!important;color:var(--music-light)!important;background:#103e2d!important;border:1px solid #557561!important;border-radius:20px!important;font:700 12px/1.25 Arial,sans-serif!important;min-height:38px!important;padding:6px 4px!important}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] .music-platforms .sohapp-social-promo-actions svg{width:17px;height:17px;flex-shrink:0}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] nav.sohapp-bottom-nav[data-soh-unified-nav="1"]{position:fixed!important;left:50%!important;right:auto!important;bottom:0!important;transform:translateX(-50%)!important;width:min(100%,520px)!important;max-width:520px!important;height:calc(68px + env(safe-area-inset-bottom,0px))!important;background:#073629!important;border-top:1px solid #3b5b46!important;border-radius:0!important;padding:5px 7px calc(5px + env(safe-area-inset-bottom,0px))!important;z-index:1000!important}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] nav.sohapp-bottom-nav>a{background:transparent!important;color:#d5e4da!important;border-radius:10px!important}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] nav.sohapp-bottom-nav>a.active{background:#0c4935!important;color:var(--music-gold)!important}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] nav.sohapp-bottom-nav>a b{color:inherit!important}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] :is(#musicHero,#musicResultsSection,#musicInquiryDialog) [hidden]{display:none!important}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] #musicInquiryDialog{box-sizing:border-box;width:min(calc(100% - 28px),460px);max-height:calc(100dvh - 36px);margin:auto;padding:0;background:#0e2c23;color:var(--music-light);border:1px solid #547c62;border-radius:18px;box-shadow:0 18px 60px #0009;overflow:auto;overscroll-behavior:contain}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] #musicInquiryDialog:not([open]){display:none!important}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] #musicInquiryDialog::backdrop{background:#020e0bc2;backdrop-filter:blur(2px)}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] #musicInquiryDialog .music-inquiry-modal-inner{position:relative;padding:18px 18px 14px}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] #musicInquiryDialog .music-inquiry-close{position:absolute;top:7px;right:7px;display:grid;place-items:center;width:42px;height:42px;background:transparent;border:0;color:var(--music-light);border-radius:9px}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] #musicInquiryDialog .music-inquiry-modal-heading{text-align:center;margin:0 0 16px}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] #musicInquiryDialog .music-inquiry-modal-icon{display:grid;place-items:center;color:var(--music-gold);margin:0 auto 5px}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] #musicInquiryDialog h2{font:700 29px/1.08 Georgia,serif;color:var(--music-light);margin:0 0 6px}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] #musicInquiryDialog #musicInquiryIntro{font:400 13px/1.4 Arial,sans-serif;color:var(--music-muted);margin:0}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] #musicInquiryDialog .music-inquiry-field{min-width:0;margin:0 0 10px}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] #musicInquiryDialog .music-inquiry-field label{display:block;font:700 12px/1.25 Arial,sans-serif;color:var(--music-light);margin:0 0 5px}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] #musicInquiryDialog .music-inquiry-field label span{font-weight:400;color:var(--music-muted)}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] #musicInquiryDialog :is(input,select,textarea){box-sizing:border-box;display:block;width:100%;min-height:43px;background:#14392b;border:1px solid #608470;border-radius:8px;color:var(--music-light);font:400 16px/1.35 Arial,sans-serif;padding:9px 10px}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] #musicInquiryDialog :is(input,textarea)::placeholder{color:#bbcec1;opacity:1}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] #musicInquiryDialog textarea{min-height:88px;resize:vertical}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] #musicInquiryDialog #musicInquiryCount{color:var(--music-muted);text-align:right;font:400 11px/1.25 Arial,sans-serif;margin-top:4px}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] #musicInquiryDialog .music-inquiry-contact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] #musicInquiryDialog .music-inquiry-private{display:flex;align-items:center;gap:6px;color:var(--music-muted);font:400 11px/1.35 Arial,sans-serif;margin:1px 0 12px}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] #musicInquiryDialog .music-inquiry-private svg{color:var(--music-gold);flex-shrink:0}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] #musicInquiryDialog .soh-music-support-submit{display:block;width:100%;min-height:46px;background:linear-gradient(110deg,#f7d66e,#eebd3e);color:#123426;border:0;border-radius:9px;font:750 14px/1.2 Arial,sans-serif;padding:10px}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] #musicInquiryDialog .soh-music-support-submit:disabled{opacity:.65;cursor:wait}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] #musicInquiryDialog #musicInquiryStatus{padding:10px;margin:9px 0 0;background:#183f2d;border-radius:8px;color:var(--music-light);font:400 13px/1.4 Arial,sans-serif}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] #musicInquiryDialog #musicInquiryStatus[data-state="success"]{background:#1c4a30;color:#e7f9eb;border:1px solid #78ae84}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] #musicInquiryDialog #musicInquiryStatus[data-state="error"]{background:#4b2a20;color:#ffe8c4;border:1px solid #b98855}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] #musicInquiryDialog .music-inquiry-cancel{display:block;width:100%;min-height:40px;margin-top:4px;background:transparent;border:0;color:var(--music-light);font:600 13px Arial,sans-serif}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] #musicInquiryDialog .music-inquiry-fallback{color:var(--music-muted);font-size:11px;line-height:1.4;text-align:center;margin:2px 0 0}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] #musicInquiryDialog .music-inquiry-fallback a{color:var(--music-gold)}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] :is(button,input,select,textarea,a):focus-visible{outline:2px solid var(--music-gold)!important;outline-offset:2px}
+@media(max-width:380px){
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] .music-heading-group h1{font-size:32px!important}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] .music-heading-group p{letter-spacing:.06em!important}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] :is(.music-refresh,.music-notify){width:35px!important;height:40px!important}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] #musicHero .connected-feature{grid-template-columns:minmax(0,40%) minmax(0,1fr)!important;gap:9px!important}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] .music-category-tabs button[data-music-tab]{font-size:10px!important;min-height:62px!important}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] #musicResults:not([hidden]){grid-template-columns:1fr!important}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"][data-catalog-layout="art"] #musicResults:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] #requestMissingSong{flex:1 1 100%;width:100%!important}
+html body.sohapp-body.soh-music-mockup[data-app-page="music"] #musicInquiryDialog .music-inquiry-contact{grid-template-columns:1fr;gap:0}
+}
+</style>
+<script defer src="/original-design/music-inquiry.js?v=1"></script>
+</head>
 <body class="sohapp-body soh-music-mockup" data-app-page="music">
 <!-- SOH_FROSTED_STARTUP_V1: same official logo as website header -->
 
@@ -123,11 +243,15 @@ html body.sohapp-body.soh-music-mockup #musicResults .connected-card img{align-s
   </div>
   <section id="musicHero" class="sohapp-music-hero music-featured" aria-label="Featured song slider" tabindex="0" hidden></section>
   <div class="sohapp-tabs music-category-tabs" role="group" aria-label="Music sections">
-    <button class="sohapp-tab active" data-music-tab="featured" type="button">Featured</button><button class="sohapp-tab" data-music-tab="songs" type="button"><span aria-hidden="true">♫</span> Songs</button>
-    <button class="sohapp-tab" data-music-tab="new" type="button">New Releases</button><button class="sohapp-tab" data-music-tab="albums" type="button"><span aria-hidden="true">▣</span> Albums</button>
-    <button class="sohapp-tab" data-music-tab="videos" type="button"><span aria-hidden="true">▹</span> Videos</button>
-    <button class="sohapp-tab" data-music-tab="performances" type="button">Performances</button><button class="sohapp-tab" data-music-tab="behind-scenes" type="button">Behind the Scenes</button><button class="sohapp-tab" data-music-tab="coming" type="button"><span aria-hidden="true">◷</span> Coming Soon</button>
-    <button class="sohapp-tab" data-music-tab="favourites" type="button"><span aria-hidden="true">♡</span> Favourites</button>
+    <button class="sohapp-tab active" data-music-tab="featured" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" width="24" height="24" focusable="false" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.6 6.4L21 11l-6.4 2.6L12 20l-2.6-6.4L3 11l6.4-2.6z"/><path d="M20 2v4m-2-2h4M4 18v4m-2-2h4"/></svg><span class="music-tab-label">Featured</span></button>
+    <button class="sohapp-tab" data-music-tab="songs" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" focusable="false" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13M9 8l12-2"/><circle cx="6" cy="19" r="3"/><circle cx="18" cy="17" r="3"/></svg><span class="music-tab-label">Songs</span></button>
+    <button class="sohapp-tab" data-music-tab="albums" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" focusable="false" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="8" ry="3.5"/><path d="M4 5.5v6.5c0 2 3.6 3.5 8 3.5s8-1.5 8-3.5V5.5M4 12v6.5c0 2 3.6 3.5 8 3.5s8-1.5 8-3.5V12"/></svg><span class="music-tab-label">Albums</span></button>
+    <button class="sohapp-tab" data-music-tab="videos" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" focusable="false" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="15" rx="2"/><path d="m10 8 5 3.5-5 3.5z"/></svg><span class="music-tab-label">Videos</span></button>
+    <button class="sohapp-tab" data-music-tab="favourites" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" focusable="false" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 5.6c-2.4-2.5-6.5-2-8.8.7-2.3-2.7-6.4-3.2-8.8-.7-2.7 2.8-2.4 7.2.5 10.1L12 22l8.3-6.3c2.9-2.9 3.2-7.3.5-10.1z"/></svg><span class="music-tab-label">Favourites</span></button>
+    <button class="sohapp-tab" data-music-tab="new" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" focusable="false" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><span class="music-tab-label">New Releases</span></button>
+    <button class="sohapp-tab" data-music-tab="performances" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" focusable="false" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11v1a7 7 0 0 0 14 0v-1M12 19v3M8 22h8"/></svg><span class="music-tab-label">Performances</span></button>
+    <button class="sohapp-tab" data-music-tab="behind-scenes" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" focusable="false" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="m3 9-1-5L19 1l2 5-18 3M6 3l3 5M12 2l3 5M8 14h8"/></svg><span class="music-tab-label">Behind the Scenes</span></button>
+    <button class="sohapp-tab" data-music-tab="coming" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" focusable="false" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="music-tab-label">Coming Soon</span></button>
   </div>
 
   <!-- New releases are real songs from the catalogue, not a fabricated album. -->
@@ -159,20 +283,48 @@ html body.sohapp-body.soh-music-mockup #musicResults .connected-card img{align-s
     <div id="musicResults" class="sohapp-list"></div>
   </section>
   <section class="music-missing-box" aria-labelledby="musicMissingHeading">
-  <div><span>CAN'T FIND A SONG?</span><h2 id="musicMissingHeading">Missing a Song?</h2><p>Tell us which Spring of Hope Choir song is missing, or report incorrect song information.</p></div>
-  <button id="requestMissingSong" type="button">⚑ Report a Missing Song</button></section>
+    <div class="music-inquiry-summary">
+      <span class="music-inquiry-icon"><svg viewBox="0 0 24 24" width="27" height="27" focusable="false" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-3a9 9 0 0 1 18 0v3M3 14v4a2 2 0 0 0 2 2h2v-8H5a2 2 0 0 0-2 2zm18 0v4a2 2 0 0 1-2 2h-2v-8h2a2 2 0 0 1 2 2z"/></svg></span>
+      <div><h2 id="musicMissingHeading">Song Inquiry</h2><p>Missing a song or found incorrect information? Need lyrics?</p></div>
+    </div>
+    <button id="requestMissingSong" type="button" aria-haspopup="dialog" aria-controls="musicInquiryDialog">Send a Song Inquiry</button>
+  </section>
   
   <section class="sohapp-social-promo music-platforms">
     <span>FOLLOW THE CHOIR</span><h2>Listen on our official platforms</h2>
     <p>Find more music and performances from Spring of Hope Choir BRICOSS.</p>
     <div class="sohapp-social-promo-actions">
-      <a href="https://www.youtube.com/@SpringOfHopechoir_BRICOSS?sub_confirmation=1" target="_blank" rel="noopener noreferrer" data-social="youtube">YouTube</a>
-      <a href="https://www.tiktok.com/@springofhopechoirbricoss" target="_blank" rel="noopener noreferrer" data-social="tiktok">TikTok</a>
-      <a href="https://play.mdundo.com/artist/337148/Spring-Of-Hope-Choir-BRICOSS" target="_blank" rel="noopener noreferrer" data-social="mdundo">Mdundo</a>
+      <a href="https://www.youtube.com/@SpringOfHopechoir_BRICOSS?sub_confirmation=1" target="_blank" rel="noopener noreferrer" data-social="youtube"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg>YouTube</a>
+      <a href="https://www.tiktok.com/@springofhopechoirbricoss" target="_blank" rel="noopener noreferrer" data-social="tiktok"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3v12a5 5 0 1 1-5-5M13 3c1 4 3 5 7 5"/></svg>TikTok</a>
+      <a href="https://play.mdundo.com/artist/337148/Spring-Of-Hope-Choir-BRICOSS" target="_blank" rel="noopener noreferrer" data-social="mdundo"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19v-5M8 19V9M13 19V5M18 19V11"/></svg>Mdundo</a>
     </div>
   </section>
 </main>
 </div>
+<dialog id="musicInquiryDialog" aria-labelledby="musicInquiryHeading" aria-describedby="musicInquiryIntro">
+  <div class="music-inquiry-modal-inner">
+    <button class="music-inquiry-close" type="button" aria-label="Close song inquiry"><svg viewBox="0 0 24 24" width="24" height="24" focusable="false" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    <div class="music-inquiry-modal-heading">
+      <span class="music-inquiry-modal-icon"><svg viewBox="0 0 24 24" width="33" height="33" focusable="false" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg></span>
+      <h2 id="musicInquiryHeading">Song Inquiry</h2>
+      <p id="musicInquiryIntro">Help us improve our music catalogue.</p>
+    </div>
+    <form class="soh-music-support-form" id="musicInquiryForm" method="post">
+      <div class="music-inquiry-field"><label for="musicInquiryType">Inquiry type *</label><select name="category" id="musicInquiryType" required><option value="missing-song">Missing song</option><option value="lyrics-request">Request lyrics</option><option value="song-correction">Correct song information</option><option value="music-other">Other music inquiry</option></select></div>
+      <div class="music-inquiry-field" id="musicInquirySongField"><label for="musicInquirySong">Song title <span>(if known)</span></label><input name="songTitle" id="musicInquirySong" placeholder="Enter song title" maxlength="100"></div>
+      <div class="music-inquiry-field"><label for="musicInquiryMessage">Details *</label><textarea name="description" id="musicInquiryMessage" placeholder="Tell us what is missing or incorrect…" maxlength="500" required rows="3"></textarea><div id="musicInquiryCount">0 / 500</div></div>
+      <div class="music-inquiry-contact">
+        <div class="music-inquiry-field"><label for="musicInquiryName">Your name <span>(optional)</span></label><input name="name" id="musicInquiryName" placeholder="Enter your name" autocomplete="name" maxlength="80"></div>
+        <div class="music-inquiry-field"><label for="musicInquiryContact">Phone or email <span>(optional)</span></label><input name="contact" id="musicInquiryContact" placeholder="For a reply" maxlength="254"></div>
+      </div>
+      <p class="music-inquiry-private"><svg viewBox="0 0 24 24" width="15" height="15" focusable="false" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> Your inquiry is private.</p>
+      <button class="soh-music-support-submit" type="submit" disabled>Submit inquiry</button>
+      <p id="musicInquiryStatus" role="status" aria-live="polite" hidden></p>
+      <button class="music-inquiry-cancel" type="button">Cancel</button>
+    </form>
+    <p id="musicInquiryFallback" class="music-inquiry-fallback">If the form does not load, <a href="/music.html#music-support">use the website inquiry form</a>.</p>
+  </div>
+</dialog>
 <nav class="sohapp-bottom-nav" data-soh-unified-nav="1" aria-label="Public navigation">
   <a href="/app.html" data-nav="home"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v11H3z"/><path d="M9 21v-8h6v8"/></svg><b>Home</b></a>
   <a href="/app-music.html" data-nav="music" class="active" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13M9 8l12-2"/><circle cx="6" cy="19" r="3"/><circle cx="18" cy="17" r="3"/></svg><b>Music</b></a>
@@ -190,6 +342,17 @@ html body.sohapp-body.soh-music-mockup #musicResults .connected-card img{align-s
 <!-- SOH_UNIFIED_PUBLIC_NAV_20261031: common public nav -->
 
 <script src="/original-design/music-catalog.js?v=7"></script><script src="/original-design/events-catalog.js?v=1"></script><script src="/app-restored/connected.js?v=4"></script><script>
-(()=>{const tabs=document.querySelector('.music-category-tabs');const order=['featured','songs','new','albums','videos','favourites','performances','behind-scenes','coming'];order.forEach(k=>{const b=tabs.querySelector('[data-music-tab="'+k+'"]');if(b)tabs.append(b)});const sync=()=>{const k=tabs.querySelector('.active')?.dataset.musicTab||new URLSearchParams(location.search).get('tab')||'featured';document.body.dataset.catalogLayout=['albums','videos','performances','behind-scenes','new','coming'].includes(k)?'art':'compact';document.body.dataset.catalogVideo=['videos','performances','behind-scenes'].includes(k)?'yes':'no'};new MutationObserver(sync).observe(tabs,{subtree:true,attributes:true,attributeFilter:['class']});sync()})();
-</script></body>
+(()=>{const tabs=document.querySelector('.music-category-tabs');const order=['featured','songs','albums','videos','favourites','new','performances','behind-scenes','coming'];order.forEach(k=>{const b=tabs.querySelector('[data-music-tab="'+k+'"]');if(b)tabs.append(b)});const sync=()=>{const k=tabs.querySelector('.active')?.dataset.musicTab||new URLSearchParams(location.search).get('tab')||'featured';document.body.dataset.catalogLayout=['albums','videos','performances','behind-scenes','new','coming'].includes(k)?'art':'compact';document.body.dataset.catalogVideo=['videos','performances','behind-scenes'].includes(k)?'yes':'no'};new MutationObserver(sync).observe(tabs,{subtree:true,attributes:true,attributeFilter:['class']});sync()})();
+</script><script id="soh-music-dialog-2027">(()=>{'use strict';
+const dialog=document.getElementById('musicInquiryDialog'),trigger=document.getElementById('requestMissingSong'),form=document.getElementById('musicInquiryForm'),status=document.getElementById('musicInquiryStatus'),submit=form.querySelector('button[type=submit]'),cancel=dialog.querySelector('.music-inquiry-cancel'),fallback=document.getElementById('musicInquiryFallback');
+const close=()=>dialog.close();
+trigger.addEventListener('click',event=>{
+ if(typeof dialog.showModal!=='function'){location.href='/music.html#music-support';return}
+ event.preventDefault();event.stopImmediatePropagation();if(!dialog.open)dialog.showModal();
+},{capture:true});
+dialog.querySelector('.music-inquiry-close').addEventListener('click',close);cancel.addEventListener('click',close);
+dialog.addEventListener('close',()=>trigger.focus({preventScroll:true}));
+const sync=()=>{cancel.textContent=status.dataset.state==='success'&&!status.hidden?'Done':'Cancel';if(!submit.disabled)fallback.hidden=true;};
+new MutationObserver(sync).observe(status,{attributes:true,attributeFilter:['data-state','hidden']});new MutationObserver(sync).observe(submit,{attributes:true,attributeFilter:['disabled']});sync();
+})();</script></body>
 </html>
