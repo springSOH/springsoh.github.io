@@ -73,7 +73,7 @@ let receipt=null;try{receipt=JSON.parse(sessionStorage.getItem(AUD_KEY)||'null')
 const auditionMode=new URLSearchParams(location.search).get('audition')==='2027'||(!!receipt&&location.hash.includes('sohReturn'));
 const JOURNEY_KEY=auditionMode?'soh-audition-application-journey-v3':'soh-application-journey-v3';
 const auditionData=()=>import(new URL('original-design/auditions-data.mjs?v=1',location.href));
-const auditionUI=()=>import(new URL('original-design/auditions-ui.mjs?v=1',location.href));
+const auditionUI=()=>import(new URL('original-design/auditions-ui.mjs?v=2',location.href));
 async function auditionLink(kind,ref,status){if(!auditionMode||!receipt||!ref)return true;try{const m=await auditionData();await m.linkAudition(receipt,kind,ref,status);return true}catch{return false}}
 async function registerNew(form){if(receipt)return receipt;const m=await auditionData();receipt=await m.registerAudition({...state,sex:state.gender,guardianRelationship:'',consent:form.querySelector('[name=auditionConsent]').checked},'New');try{sessionStorage.setItem(AUD_KEY,JSON.stringify(receipt))}catch{}return receipt}
 
@@ -142,7 +142,8 @@ async function submit(){
   if(!/^SOH-JOIN-\d{8}-[A-F0-9]{20}$/.test(r.reference||''))throw new Error('The choir application receipt could not be confirmed. Contact the choir before creating a new application.');
   const phone=state.phone;try{sessionStorage.removeItem(JOURNEY_KEY);}catch(_){}
   sohReceipt(host,r,phone);
-  if(auditionMode&&receipt){const ok=await auditionLink('choir',r.reference,'Submitted');try{const ui=await auditionUI();ui.showReceipt(receipt,{final:true,choirReference:r.reference,warning:ok?'':'The choir application succeeded, but its audition link could not be confirmed. Keep both references so administration can match them.'});}catch{}if(ok){try{sessionStorage.removeItem(AUD_KEY)}catch{}}}
+  if(auditionMode){const back=host.querySelector('.soh-report-home');if(back){back.href='auditions.html';back.textContent='Back to Auditions';}}
+  if(auditionMode&&receipt){const ok=await auditionLink('choir',r.reference,'Submitted');try{const ui=await auditionUI();ui.showReceipt(receipt,{final:true,choirReference:r.reference,warning:ok?'':'The choir application succeeded, but its audition link could not be confirmed. Keep both references so administration can match them.'});}catch{}try{sessionStorage.removeItem(AUD_KEY)}catch{}}
 
  }catch(e){showMsg(msg,e.message,true);}finally{busy=false;btn.disabled=false;btn.textContent='Submit Application';}
 }
