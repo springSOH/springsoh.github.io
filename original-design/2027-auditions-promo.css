@@ -1,0 +1,20 @@
+/* 2027 audition promotion: public navigation and homepage only. */
+body .soh81-header .soh81-nav>a.soh-auditions-nav{color:#f6c64b!important;font-weight:800!important;white-space:nowrap!important;text-decoration:none!important}
+body .soh81-header .soh81-nav>a.soh-auditions-nav:hover,body .soh81-header .soh81-nav>a.soh-auditions-nav:focus-visible{border-bottom-color:#f6c64b!important}
+body .soh81-header .soh81-mobile-panel a.soh-auditions-nav{background:#edba31!important;color:#073d2e!important;font-weight:800!important}
+body.soh-cinematic-preview .soh-cinematic-copy{max-width:960px}
+body.soh-cinematic-preview .soh-cinematic-actions>a.soh-auditions-hero{background:linear-gradient(120deg,#f5d360,#e8b337)!important;color:#093b2a!important;border-color:#f4cc5e!important;box-shadow:0 5px 18px #001c1633}
+body.soh-cinematic-preview .soh-cinematic-actions>a[href="music.html"]{background:#0d6438}
+.soh-auditions-promo{text-align:center;color:#073e30}
+.soh-auditions-promo img{display:block;box-sizing:border-box;width:70px;height:70px;object-fit:contain;margin:14px auto 8px;border-radius:50%;background:white}
+.soh-auditions-promo .soh-ux-kicker{padding:0 24px;line-height:1.4}
+body .soh-ux-modal .soh-auditions-promo h2{font:700 clamp(30px,5vw,43px)/1.02 Georgia,serif;color:#073e30;margin:10px 0 10px}
+.soh-auditions-promo h2 em{display:block;color:#b48721;font-style:italic}
+.soh-auditions-promo .soh-auditions-tagline{font:700 15px/1.4 Georgia,serif;color:#456052;margin-bottom:14px}
+.soh-auditions-promo .soh-auditions-eligibility{background:#eff4eb;color:#204536;border:1px solid #dae5d9;border-radius:10px;padding:13px;line-height:1.5;margin:14px 0}
+.soh-auditions-promo .soh-auditions-eligibility strong{color:#093d2e;display:block;margin-top:5px}
+.soh-auditions-promo .soh-ux-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+.soh-auditions-promo .soh-ux-actions a{font-size:14px;padding:12px 10px;text-align:center;min-width:0}
+.soh-auditions-promo .soh-ux-actions .soh-auditions-track{background:transparent;border:1px solid #87a697;color:#084b35}
+.soh-auditions-promo .soh-auditions-get-app{display:inline-flex;align-items:center;gap:7px;min-height:36px;color:#14513d;font-size:13px;font-weight:700;text-decoration:none;border:1px solid #c4d6ca;border-radius:8px;padding:6px 14px;box-sizing:border-box;margin:11px auto 0}
+@media(max-width:520px){.soh-auditions-promo img{width:58px;height:58px;margin:10px auto 6px}.soh-auditions-promo .soh-ux-kicker{font-size:10px}.soh-auditions-promo .soh-ux-actions{grid-template-columns:1fr}.soh-auditions-promo .soh-ux-actions a{min-height:42px}.soh-auditions-promo .soh-auditions-eligibility{padding:10px}.soh-auditions-promo .soh-auditions-tagline{font-size:13px}}
