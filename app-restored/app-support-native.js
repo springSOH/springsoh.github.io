@@ -4,7 +4,7 @@ const ENDPOINT='https://script.google.com/macros/s/AKfycbxZuOWV2wokWlPpCDa-ZBYJF
 KEY='soh-support-donation-receipt-v1',PENDING='soh-app-donation-pending-v1',REF=/^SOH-DON-\d{8}-[A-F0-9]{20}$/,TOKEN=/^[a-f0-9]{64}$/;
 const $=id=>document.getElementById(id),form=$('nativeDonationForm'),amount=$('nativeAmount'),choice=$('supportChoose'),details=$('supportDetails'),receiptView=$('supportReceipt'),msg=$('nativeDonationMessage'),status=$('nativeReceiptMessage'),submit=$('nativeDonationSubmit'),
 causes=[...document.querySelectorAll('[data-purpose]')],presets=[...document.querySelectorAll('[data-amount]')],validPurposes=causes.map(b=>b.dataset.purpose),
-from=window.SOH_NATIVE_SUPPORT.from,home=from==='more'?'/app-more.html':'/app.html',back=$('nativeBack'),nonce=()=>crypto.randomUUID?.()||[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join(''),
+from=window.SOH_NATIVE_SUPPORT.from,home=from==='more'?'/app-more.html':from==='members'?'/app-members.html?screen=track&type=donation':'/app.html',back=$('nativeBack'),nonce=()=>crypto.randomUUID?.()||[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join(''),
 money=n=>'UGX '+Math.max(0,Number(n)||0).toLocaleString('en-UG'),
 labels={'Confirmed':'Payment confirmed','Failed':'Payment unsuccessful','Cancelled':'Payment cancelled','Awaiting verification':'Awaiting payment verification'};
 let stage='choose',receipt=null,busy=false,checking=false,returnArmed=false,returnShown=false,attempted=false,requestId=nonce(),payloadKey='';

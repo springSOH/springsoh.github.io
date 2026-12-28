@@ -1,5 +1,5 @@
 (()=>{'use strict';
-const q=new URLSearchParams(location.search),from=q.get('from')==='more'?'more':'home',home=from==='more'?'/app-more.html':'/app.html';
+const q=new URLSearchParams(location.search),from=['more','members'].includes(q.get('from'))?q.get('from'):'home',home=from==='more'?'/app-more.html':from==='members'?'/app-members.html':'/app.html';
 const initial=q.get('screen'),screen=location.hash.includes('sohReturn')?'apply':['apply','track'].includes(initial)?initial:'intro';
 function route(view){const params=new URLSearchParams({from});if(view!=='intro')params.set('screen',view);return '/app-join.html?'+params}
 const views={intro:'joinIntro',apply:'joinApplication',track:'joinTrack'};
@@ -14,7 +14,7 @@ window.SOH_NATIVE_JOIN={
   const title=document.getElementById('applyTitle'),steps=document.getElementById('joinStepper');if(title)title.textContent='Application Status';if(steps)steps.hidden=true;back.href=route('intro');
   host.classList.add('native-receipt-card');
   const heading=host.querySelector('.soh-report-body h2');if(heading)heading.textContent='Application received';
-  const track=host.querySelector('.soh-report-action'),returnHome=host.querySelector('.soh-report-home');if(track){track.href=route('track');track.textContent='Track Application →'}if(returnHome){returnHome.href='/app.html';returnHome.textContent='Back to Home'}
+  const track=host.querySelector('.soh-report-action'),returnHome=host.querySelector('.soh-report-home');if(track){track.href=from==='members'?'/app-members.html?screen=track':route('track');track.textContent='Track Application →'}if(returnHome){returnHome.href=home;returnHome.textContent=from==='members'?'Back to Members':'Back to Home'}
   const progress=document.createElement('section');progress.className='native-receipt-progress';progress.innerHTML='<h3>Application progress</h3><ol class="rec-timeline"><li><strong>Submitted</strong><p>Your application has been received.</p></li><li><strong>Under review</strong><p>The choir leadership reviews your application.</p></li><li><strong>Decision</strong><p>You will be notified of the outcome.</p></li></ol>';
   const pos=host.querySelector('.soh-report-action');if(pos)pos.before(progress);
   progress.querySelectorAll('li').forEach((li,i)=>{const n=Number(info.step);li.classList.toggle('soh-timeline-complete',i<n);li.classList.toggle('soh-timeline-current',i===n);if(i===n)li.setAttribute('aria-current','step')});

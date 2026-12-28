@@ -4,14 +4,14 @@
 <link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/app-restored/app-native-forms.css?v=1">
 <script>
 (()=>{'use strict';
- const q=new URLSearchParams(location.search),from=q.get('from')==='more'?'more':'home';let support=q.get('mode')==='support';
+ const q=new URLSearchParams(location.search),from=['members','more'].includes(q.get('from'))?q.get('from'):'home';let support=q.get('mode')==='support';
  if(!support&&q.has('url')){try{
   const u=new URL(q.get('url'),location.origin);
   const allowed=['/booking.html','/community.html','/support.html','/get-our-app.html','/member-login.html','/join-choir.html','/tracking.html','/application-track.html','/booking-track.html','/music.html','/events.html','/about.html','/media.html','/faq.html','/charity.html'];
   if(u.origin===location.origin&&allowed.includes(u.pathname)){
    if(u.pathname==='/support.html')support=true;
    else if(u.pathname==='/join-choir.html'&&!u.searchParams.has('audition')){location.replace('/app-join.html?screen=apply&from='+from+u.hash);return}
-   else if(u.pathname==='/application-track.html'){location.replace('/app-join.html?screen=track&from='+from);return}
+   else if(['/tracking.html','/application-track.html','/booking-track.html'].includes(u.pathname)){location.replace('/app-members.html?screen=track'+(u.pathname==='/booking-track.html'?'&type=booking':''));return}else if(u.pathname==='/member-login.html'){location.replace('/app-members.html?screen=signin');return}
    else{location.replace(u.pathname+u.search+u.hash);return}
   }
  }catch{}}
@@ -19,7 +19,7 @@
  else{document.documentElement.classList.add('native-unavailable-route');}
 })();
 </script>
-<script defer src="/app-restored/app-support-native.js?v=2"></script>
+<script defer src="/app-restored/app-support-native.js?v=3"></script>
 </head>
 <body class="native-app" data-native-flow="support">
 <div class="native-shell">
