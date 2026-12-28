@@ -221,7 +221,7 @@ html body.sohapp-body.soh-home[data-app-page="home"] .sohapp-shell > .sohapp-top
       </section>
       <section class="home-auditions" aria-label="2027 Grand Auditions">
  <div class="home-audition-intro"><span class="home-audition-emblem" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/></svg></span><div><div class="home-audition-kicker">REGISTRATION IS FREE</div><h2>2027 Grand <em>Auditions</em></h2><p>New &amp; continuing members · S.1–S.3 and S.5</p></div></div>
- <div class="home-audition-actions"><a class="home-audition-primary" href="/auditions.html">Apply for Auditions →</a><a class="home-audition-secondary" href="/auditions.html?open=track">Track Application</a></div>
+ <div class="home-audition-actions"><a class="home-audition-primary" href="/app-auditions.html">Apply for Auditions →</a><a class="home-audition-secondary" href="/app-auditions.html?open=track">Track Application</a></div>
  </section>
       <section class="sohapp-featured home-dynamic-featured soh-v3-latest" data-soh-edit-key="home.featured" id="sohappFeatured" aria-label="Our latest release">
         <div class="soh-v3-latest-head"><h2>Our Latest Release</h2><a href="/app-music.html">View all <span aria-hidden="true">→</span></a></div>
@@ -327,6 +327,6 @@ const valid=raw=>{if(typeof raw!=='string'||!raw)return '';if(/^data:image\/(?:w
 const ready=()=>{const ok=!!expected&&art.src===expected&&art.complete&&art.naturalWidth>1;link.classList.toggle('soh-thumb-ready',ok);if(ok)link.removeAttribute('data-cover-message')};
 const update=()=>{const song=window.SOH_CATALOG?.songs?.find(s=>s.title===title.textContent.trim());if(!song)return;const source=valid(song.cover);if(!source){link.dataset.coverMessage='Artwork unavailable';return}if(expected!==source||art.src!==source){expected=source;link.classList.remove('soh-thumb-ready');link.dataset.coverMessage='Loading artwork…';art.alt=song.title+' artwork';art.src=source}ready()};
 art.addEventListener('load',ready);art.addEventListener('error',()=>{link.classList.remove('soh-thumb-ready');link.dataset.coverMessage='Artwork unavailable'});new MutationObserver(update).observe(title,{childList:true,subtree:true,characterData:true});Promise.resolve(window.SOH_CATALOG_READY).then(update,()=>{});update();
-})();</script></body>
+})();</script><script defer src="/app-restored/booking-popup.js?v=1"></script></body>
 </html>
 
