@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.springofhopechoir.bricoss",
+      "sha256_cert_fingerprints": [
+        "D3:AA:CE:AC:B7:8A:35:69:75:60:91:5A:83:8C:DF:7D:83:93:21:4A:BA:D6:21:8E:DD:3C:2B:92:01:51:87:51"
+      ]
+    }
+  }
+]
