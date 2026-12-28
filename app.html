@@ -185,7 +185,7 @@ html body.sohapp-body.soh-home[data-app-page="home"] .sohapp-shell > .sohapp-top
 }
 </style>
 <link rel="stylesheet" href="/app-restored/subscribe-popup.css?v=1">
-<link rel="stylesheet" href="/app-restored/take-part.css?v=1"></head>
+<link rel="stylesheet" href="/app-restored/take-part.css?v=2"></head>
 <body class="sohapp-body soh-home" data-app-page="home">
 <!-- SOH_FROSTED_STARTUP_V1: same official logo as website header -->
 
@@ -339,7 +339,7 @@ const valid=raw=>{if(typeof raw!=='string'||!raw)return '';if(/^data:image\/(?:w
 const ready=()=>{const ok=!!expected&&art.src===expected&&art.complete&&art.naturalWidth>1;link.classList.toggle('soh-thumb-ready',ok);if(ok)link.removeAttribute('data-cover-message')};
 const update=()=>{const song=window.SOH_CATALOG?.songs?.find(s=>s.title===title.textContent.trim());if(!song)return;const source=valid(song.cover);if(!source){link.dataset.coverMessage='Artwork unavailable';return}if(expected!==source||art.src!==source){expected=source;link.classList.remove('soh-thumb-ready');link.dataset.coverMessage='Loading artwork…';art.alt=song.title+' artwork';art.src=source}ready()};
 art.addEventListener('load',ready);art.addEventListener('error',()=>{link.classList.remove('soh-thumb-ready');link.dataset.coverMessage='Artwork unavailable'});new MutationObserver(update).observe(title,{childList:true,subtree:true,characterData:true});Promise.resolve(window.SOH_CATALOG_READY).then(update,()=>{});update();
-})();</script><script defer src="/app-restored/booking-popup.js?v=1"></script><script defer src="/app-restored/subscribe-popup.js?v=1"></script><script defer src="/app-restored/take-part.js?v=1"></script></body>
+})();</script><script defer src="/app-restored/booking-popup.js?v=1"></script><script defer src="/app-restored/subscribe-popup.js?v=1"></script><script defer src="/app-restored/take-part.js?v=2"></script></body>
 </html>
 
 

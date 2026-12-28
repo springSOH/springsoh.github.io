@@ -36,7 +36,7 @@ function post(data,timeout=45000){return new Promise((resolve,reject)=>{
  let timer,done=false;function finish(fn,value){if(done)return;done=true;clearTimeout(timer);window.removeEventListener('message',receive);frame.remove();bridge.remove();fn(value)}
  function receive(e){if(!/^https:\/\/(?:script\.google\.com|script\.googleusercontent\.com|[a-z0-9-]+-script\.googleusercontent\.com|[a-z0-9-]+\.script\.googleusercontent\.com)$/i.test(e.origin))return;
   const r=e.data;if(!r||r.type!=='BRICOSS_ADMISSIONS_RESPONSE'||r.protocol!==2||r.nonce!==id||r.action!==data.action||typeof r.ok!=='boolean')return;finish(r.ok?resolve:reject,r.ok?r:Error(r.message||'The donation request could not be confirmed.'))}
- window.addEventListener('message',receive);timer=setTimeout(()=>finish(reject,Error('The donation service did not confirm your request. Please retry with the same details. Do not pay until a reference is recorded.')),timeout);
+ window.addEventListener('message',receive);timer=setTimeout(()=>finish(reject,Object.assign(Error('We are still waiting for the donation reference. Your details remain here. Please retry with the same details. Do not pay until you receive a reference.'),{unconfirmed:true})),timeout);
  document.body.append(frame,bridge);try{HTMLFormElement.prototype.submit.call(bridge)}catch(e){finish(reject,Error('Unable to connect to the donation service. Please try again.'))}
 })}
 function save(){try{sessionStorage.setItem(KEY,JSON.stringify(receipt))}catch{}}
@@ -60,7 +60,7 @@ async function checkStatus(scroll=false){
  if(r.status==='Confirmed'&&(!/^\d+$/.test(String(r.amount))||!Number.isSafeInteger(Number(r.amount))||Number(r.amount)<=0||!r.paymentReference))throw Error('The payment confirmation is incomplete.');
  receipt.state=r.status;if(r.status==='Confirmed'){receipt.verifiedAmount=Number(r.amount);receipt.paymentReference=String(r.paymentReference)}
  save();renderReceipt(scroll);setMessage(status,'Payment status updated.','success');
- }catch(e){setMessage(status,e.message+' Please check again later.','error')}
+ }catch(e){setMessage(status,e.message+' Please check again later.',e.unconfirmed?'pending':'error')}
  finally{checking=false;$('nativeCheckPayment').disabled=false}
 }
 $('nativeCheckPayment').onclick=()=>checkStatus();
@@ -87,7 +87,7 @@ form.addEventListener('submit',async e=>{
   if(!REF.test(r.reference||'')||!TOKEN.test(r.token||'')||String(r.amount)!==fields.amount)throw Error('The donation reference could not be confirmed. Please contact the choir office before paying.');
   receipt={reference:r.reference,token:r.token,intended:Number(r.amount),purpose:fields.purpose,state:'Awaiting verification',expires:Date.now()+86400000,checkoutStarted:false};
   save();try{sessionStorage.removeItem(PENDING)}catch{}setMessage(msg,'');renderReceipt();
- }catch(e){setMessage(msg,e.message||'Unable to confirm the request. Please try again.','error')}
+ }catch(e){setMessage(msg,e.message||'Unable to confirm the request. Please try again.',e.unconfirmed?'pending':'error')}
  finally{freeze(false);submit.textContent='Proceed to Payment →'}
 });
 document.querySelector('.native-bottom-nav').addEventListener('click',e=>{if(busy)e.preventDefault()});

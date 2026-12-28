@@ -7,11 +7,12 @@ function sohPost(data,timeout=35000){
   field.type="hidden";field.name="payload";field.value=JSON.stringify({...data,responseNonce:nonce,protocol:2});form.append(field);
   let timer;const clean=()=>{clearTimeout(timer);window.removeEventListener("message",receive);f.remove();form.remove();};
   function receive(e){if(!/^https:\/\/(?:script\.google\.com|script\.googleusercontent\.com|[a-z0-9-]+-script\.googleusercontent\.com|[a-z0-9-]+\.script\.googleusercontent\.com)$/i.test(e.origin))return;const r=e.data;if(!r||r.type!=="BRICOSS_ADMISSIONS_RESPONSE"||r.protocol!==2||r.nonce!==nonce||r.action!==data.action||typeof r.ok!=="boolean")return;clean();r.ok?resolve(r):reject(new Error(r.message||"The request could not be confirmed."));}
-  window.addEventListener("message",receive);timer=setTimeout(()=>{clean();reject(new Error("The application service did not respond. Please try again; your details remain on this page."));},timeout);
+  window.addEventListener("message",receive);timer=setTimeout(()=>{clean();reject(Object.assign(new Error(window.SOH_NATIVE_JOIN?"We could not confirm the connection yet. Your details remain here. This is not a decision on your application. Please try again or contact the choir office.":"The application service did not respond. Please try again; your details remain on this page."),{unconfirmed:true}));},timeout);
   document.body.append(f,form);try{HTMLFormElement.prototype.submit.call(form);}catch(e){clean();reject(e);}
  });
 }
-async function sohHealth(){const r=await sohPost({action:"choirHealth"});if(r.integrationVersion!=="3")throw new Error("The application service is not yet ready.");}
+let sohHealthConfirmed=0;
+async function sohHealth(){if(window.SOH_NATIVE_JOIN&&Date.now()-sohHealthConfirmed<120000)return;const r=await sohPost({action:"choirHealth"});if(r.integrationVersion!=="3")throw new Error("The application service is not yet ready.");sohHealthConfirmed=Date.now();}
 /* Confirmed status reports; never display applicant details returned by a lookup. */
 const sohReportEscape=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sohReferencePattern=/^SOH-JOIN-\d{8}-[A-F0-9]{20}$/;
@@ -91,18 +92,18 @@ async function startSchoolTransfer(f,msg){
  if(!f.querySelector('[name=transferConsent]').checked){showMsg(msg,'Please confirm permission to share your basic details with BRICOSS.',true);return;}
  const btn=f.querySelector('[type=submit]');busy=true;btn.disabled=true;btn.textContent='Opening school admission…';showMsg(msg,'Connecting securely to BRICOSS…');
  try{await sohHealth();saveJourney();if(!sessionStorage.getItem(JOURNEY_KEY))throw new Error('Please allow this tab to save the temporary application before continuing.');const r=await sohPost({action:'handoffStart',...stateFields(),journeyId,transferConsent:true});if(!/^[a-f0-9]{64}$/.test(r.token||''))throw new Error('The school transfer was not confirmed.');const schoolLink=joinPolicy.schoolUrl+'?from=soh#soh='+r.token;if(window.SOH_NATIVE_JOIN?.screen==='apply')window.SOH_NATIVE_JOIN.schoolHandoff(schoolLink,msg);else location.assign(schoolLink);}
- catch(e){showMsg(msg,e.message,true);}finally{busy=false;btn.disabled=false;btn.textContent='Continue';}
+ catch(e){showMsg(msg,e.message,!e.unconfirmed);}finally{busy=false;btn.disabled=false;btn.textContent='Continue';}
 }
 async function schoolLookup(ref,phone,msg){
  if(busy)return false;busy=true;showMsg(msg,'Checking school application…');
  try{await sohHealth();const r=await sohPost({action:'choirSchoolStatus',reference:ref,phone});state.schoolApplicationReference=r.reference;state.schoolApplicantPhone=phone;state.schoolVerified=r.status==='Admission offered';state.schoolStatus=r.status;saveJourney();const linked=await auditionLink('school',r.reference,r.status);showMsg(msg,'School application: '+r.status+'. '+(state.schoolVerified?'You may submit the choir application.':'Final choir submission awaits an admission offer.')+(!linked?' The audition link could not be saved. Keep your school reference.':''));return true;}
- catch(e){state.schoolVerified=false;showMsg(msg,e.message,true);return false;}finally{busy=false;}
+ catch(e){state.schoolVerified=false;showMsg(msg,e.message,!e.unconfirmed);return false;}finally{busy=false;}
 }
 async function resumeSchool(){
  const token=new URLSearchParams(location.hash.slice(1)).get('sohReturn');if(!token)return;
  const msg=document.createElement('div');msg.className='soh87-note';msg.textContent='Restoring your choir application…';host.prepend(msg);if(!state.fullName||!state.phone){showMsg(msg,'Your previous choir draft is no longer available. Re-enter your details and verify your existing BRICOSS application at Step 2.',true);history.replaceState(null,'',location.pathname+location.search);return;}
  try{await sohHealth();const r=await sohPost({action:'handoffReturn',token,journeyId});state.schoolApplicationReference=r.reference;state.schoolApplicantPhone=r.phone;state.schoolStatus=r.status;state.schoolVerified=r.status==='Admission offered';state.step=3;await auditionLink('school',r.reference,r.status);history.replaceState(null,'',location.pathname+(auditionMode?'?audition=2027'+(auditionApp?'&from=app':''):location.search));render();}
- catch(e){showMsg(msg,e.message+' You can resume at School Eligibility with your school reference and phone number.',true);}
+ catch(e){showMsg(msg,e.message+' You can resume at School Eligibility with your school reference and phone number.',!e.unconfirmed);}
 }
 
 function render(){saveJourney();stepper();if(window.SOH_NATIVE_JOIN?.screen==='apply')window.scrollTo({top:0,behavior:'instant'});if(state.step===1)return personal();if(state.step===2)return eligibility();if(state.step===3)return choir();if(state.step===4)return commitment();if(state.step===5)return review();}
@@ -149,7 +150,7 @@ async function submit(){
   if(auditionMode){const back=host.querySelector('.soh-report-home');if(back){back.href=auditionReturn;back.textContent='Back to Auditions';}}
   if(auditionMode&&receipt){const ok=await auditionLink('choir',r.reference,'Submitted');try{const ui=await auditionUI();ui.showReceipt(receipt,{final:true,returnTo:auditionReturn,choirReference:r.reference,warning:ok?'':'The choir application succeeded, but its audition link could not be confirmed. Keep both references so administration can match them.'});}catch{}try{sessionStorage.removeItem(AUD_KEY);sessionStorage.removeItem(AUD_APP_KEY)}catch{}}
 
- }catch(e){showMsg(msg,e.message,true);}finally{busy=false;btn.disabled=false;btn.textContent='Submit Application';}
+ }catch(e){showMsg(msg,e.message,!e.unconfirmed);}finally{busy=false;btn.disabled=false;btn.textContent='Submit Application';}
 }
 restoreJourney();
 render();
@@ -168,7 +169,7 @@ resumeSchool();
   if(!/^[+\d\s()-]+$/.test(number)||digits.length<7||digits.length>15){phone.setCustomValidity('Enter the registered phone number, for example a 10-digit Ugandan number.');phone.reportValidity();return;}
   btn.disabled=true;ref.disabled=true;phone.disabled=true;btn.textContent='Checking status…';out.className='soh-report-loading';out.textContent='Checking your application securely…';sohTimeline(-1);
   try{await sohHealth();const r=await sohPost({action:'choirTrack',reference:code,phone:number});if(r.reference!==code)throw new Error('The application reference could not be confirmed. Please try again.');sohTrackingReport(out,r);}
-  catch(error){out.textContent=error.message;out.className='soh-report-error';sohTimeline(-1);}
+  catch(error){out.textContent=error.message;out.className=error.unconfirmed&&window.SOH_NATIVE_JOIN?'soh87-note':'soh-report-error';sohTimeline(-1);}
   finally{btn.disabled=false;ref.disabled=false;phone.disabled=false;btn.textContent='Check Status →';}
  });
 })();
