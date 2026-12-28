@@ -14,7 +14,7 @@ function status(msg=''){$('status').textContent=msg}
 function card(title){return append(el('section',undefined,'card'),el('h2',title))}
 function field(form,name,label,type='text',value='',max=200,required=true){const id='field-'+name;const l=el('label',label);l.htmlFor=id;const input=el(type==='textarea'?'textarea':'input');input.id=id;input.name=name;if(type!=='textarea')input.type=type;input.value=value;input.maxLength=max;input.required=required;form.append(l,input);return input}
 function submit(form,label,fn){const b=el('button',label);b.type='submit';form.append(append(el('div',undefined,'actions'),b));form.onsubmit=e=>{e.preventDefault();run(fn);};}
-async function permitted(){const u=auth.currentUser;if(!u)return false;const t=await getIdTokenResult(u);if(t.claims.email_verified!==true)return false;const isAdmin=t.claims.email===adminEmail&&t.signInProvider==='google.com';if(admin!==isAdmin){if(isAdmin)location.replace('admin-dashboard.html'+(new URLSearchParams(location.search).get('embedded')==='1'?'?from=app&embedded=1':new URLSearchParams(location.search).get('from')==='app'?'?from=app':''));else if(admin)location.replace('member-dashboard.html'+(new URLSearchParams(location.search).get('embedded')==='1'?'?from=app&embedded=1':new URLSearchParams(location.search).get('from')==='app'?'?from=app':''));return false;}if(admin)return true;const m=await getDocFromServer(doc(db,'choirMembers',u.uid));if(!m.exists())return false;const d=m.data();const i=await getDocFromServer(doc(db,'memberInvites',d.inviteKey));if(!i.exists()||i.data().active!==true||i.data().claimedBy!==u.uid||d.email!==t.claims.email)return false;member=d;return true}
+async function permitted(){const u=auth.currentUser;if(!u)return false;const t=await getIdTokenResult(u);if(t.claims.email_verified!==true)return false;const isAdmin=t.claims.email===adminEmail&&['google.com','password'].includes(t.signInProvider);if(admin!==isAdmin){if(isAdmin)location.replace('admin-dashboard.html'+(new URLSearchParams(location.search).get('embedded')==='1'?'?from=app&embedded=1':new URLSearchParams(location.search).get('from')==='app'?'?from=app':''));else if(admin)location.replace('member-dashboard.html'+(new URLSearchParams(location.search).get('embedded')==='1'?'?from=app&embedded=1':new URLSearchParams(location.search).get('from')==='app'?'?from=app':''));return false;}if(admin)return true;const m=await getDocFromServer(doc(db,'choirMembers',u.uid));if(!m.exists())return false;const d=m.data();const i=await getDocFromServer(doc(db,'memberInvites',d.inviteKey));if(!i.exists()||i.data().active!==true||i.data().claimedBy!==u.uid||d.email!==t.claims.email)return false;member=d;return true}
 function lock(msg){epoch++;view.replaceChildren();$('portal').hidden=true;$('gate').hidden=false;$('gate-message').textContent=msg;}
 async function run(fn){if(busy)return;busy=true;status();try{if(!await permitted()){lock('Your membership is not active. Return to sign in.');return}await fn();}catch(e){if(e.code==='permission-denied'){lock('Access could not be verified. Return to sign in.');}else status('Unable to complete the action. Please try again.');}finally{busy=false}}
 async function items(ref){const snap=await getDocsFromServer(admin?ref:query(ref,where('archived','==',false)));return snap.docs.filter(x=>!x.data().archived).sort((a,b)=>(b.data().updatedAt?.seconds||0)-(a.data().updatedAt?.seconds||0))}
@@ -25,7 +25,7 @@ function editBox(ref,refresh,snap){const d=snap?.data()||{},c=card(snap?'Edit re
 async function manage(ref,title,container,refresh){const rows=await items(ref),c=card(title);if(!rows.length)c.append(el('p','No records yet.'));for(const snap of rows){const r=record(snap);if(admin)r.append(append(el('div',undefined,'actions'),button('Edit',()=>{container.prepend(editBox(ref,refresh,snap));container.firstChild.scrollIntoView({block:'start'})},true),button('Archive',async()=>{if(confirm('Archive this record?')){await updateDoc(snap.ref,{archived:true,updatedAt:serverTimestamp()});await refresh();status('Archived.')}},true)));c.append(r)}if(admin)container.append(editBox(ref,refresh));container.append(c)}
 async function register(container,refresh){const c=card('Member ID administration'),f=el('form');c.append(el('p','Issue each member a private Member ID bound to their email address.'));const mail=field(f,'member-email','Member email address','email','',254);const phone=aliasAvailable?field(f,'member-phone','Official registered phone (optional)','tel','',25,false):null;submit(f,'Generate Member ID',async()=>{const email=mail.value.trim().toLowerCase();if(email===adminEmail){status('The official choir account already has administrator access.');return;}const id='SOH-'+Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,'0')).join('').toUpperCase();const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(id+'|'+email));const key=Array.from(new Uint8Array(h),v=>v.toString(16).padStart(2,'0')).join('');const b=writeBatch(db);b.set(doc(db,'registrationChecks',key),{active:true});b.set(doc(db,'memberInvites',key),{email,memberId:id,active:true,claimedBy:'',createdAt:serverTimestamp()});await b.commit();let aliasNote='';if(aliasAvailable)try{if(phone?.value.trim())await aliasRequest('adminLink',{idToken:await user.getIdToken(),email,memberId:id,phone:phone.value});else await aliasRequest('adminSync',{idToken:await user.getIdToken()});}catch{aliasNote=' The ID was issued; sign-in aliases still need syncing.';}await refresh();status('Member ID issued. Copy it from the register and share it privately.'+aliasNote);});c.append(f);container.append(c);const rows=await getDocsFromServer(collection(db,'memberInvites'));const list=card('Issued Member IDs');if(rows.empty)list.append(el('p','No Member IDs issued yet.'));for(const snap of rows.docs){const d=snap.data(),r=el('div',undefined,'record');append(r,el('h3',d.email),el('p',d.memberId+' · '+(!d.active?'Revoked':d.claimedBy?'Registered':'Available')));const actions=el('div',undefined,'actions');if(d.active){actions.append(button('Copy Member ID',async()=>{await navigator.clipboard.writeText(d.memberId);status('Member ID copied.');},true),button('Revoke',async()=>{if(!confirm('Revoke this Member ID and remove portal access?'))return;const b=writeBatch(db);b.update(snap.ref,{active:false});b.update(doc(db,'registrationChecks',snap.id),{active:false});await b.commit();await refresh();status('Member ID revoked.');},true));}r.append(actions);list.append(r)}container.append(list)}
 /* Patron profile: extra personal fields live in a separate, private document.
-   The existing display-name document and verified Google authorization are preserved. */
+   The existing display-name document and verified administrator authorization are preserved. */
 async function profiles(container,refresh){
  const account=user,ref=doc(db,'portalProfiles',account.uid),snapshot=await getDocFromServer(ref),data=snapshot.data()||{};
  const name=(typeof data.displayName==='string'&&data.displayName.trim())||account.displayName||'Administrator';
@@ -44,7 +44,7 @@ async function profiles(container,refresh){
  const details=[
   ['Full name',name],['Choir position','Patron'],['System access','Administrator'],['Sex',shown('sex')],
   ['Date of birth',dateLabel('dob')],['Age',age()],['Class',shown('class')],['Voice',shown('voice')],
-  ['Phone',connected&&Object.hasOwn(extra,'phone')?shown('phone'):account.phoneNumber||'Not provided'],['Email',email],['Username',value('username')||'Google sign-in'],['Date joined choir',dateLabel('joined')],
+  ['Phone',connected&&Object.hasOwn(extra,'phone')?shown('phone'):account.phoneNumber||'Not provided'],['Email',email],['Username',value('username')||'Not set'],['Date joined choir',dateLabel('joined')],
   ['Parent / Guardian',shown('guardian')],['Guardian phone',shown('guardianPhone')],['Account status','Active','profile-positive'],['Position verification','Not recorded']
  ];
  const intro=container.firstChild,headerActions=el('div',undefined,'profile-header-actions'),edit=el('button','Edit My Profile','profile-edit-button');
@@ -61,7 +61,7 @@ async function profiles(container,refresh){
   }}catch{}
  }
  const memberId=append(el('div',undefined,'profile-admin-id'),el('span','Member ID'),el('strong','Not assigned'));
- const verify=append(el('div',undefined,'profile-account-verified'),el('span','✓'),el('span','Verified Google account'));
+ const verify=append(el('div',undefined,'profile-account-verified'),el('span','✓'),el('span','Verified account'));
  photo.append(avatar,memberId,verify);
  const grid=el('dl',undefined,'profile-admin-details');
  for(const [label,value,state] of details){const item=el('div',undefined,'profile-detail');item.append(el('dt',label),el('dd',value,state||((value==='Not provided'||value==='Not recorded')?'profile-missing':'')));grid.append(item)}
@@ -69,13 +69,13 @@ async function profiles(container,refresh){
  if(!connected){
   const connection=append(el('aside',undefined,'notice'),el('strong','Private profile connection unavailable'),el('p','Your existing name remains editable. Additional fields cannot be saved until the private database connection is available.'),button('Retry connection',refresh,true));
   container.append(connection);
- }else container.append(el('p','Your profile details are private. Your Google sign-in email and photo, member ID and administrator access are managed separately.','profile-help'));
+ }else container.append(el('p','Your profile details are private. Your verified account email and photo, member ID and administrator access are managed separately.','profile-help'));
  const dialog=el('dialog',undefined,'profile-edit-dialog');dialog.id='profileEditModal';dialog.setAttribute('aria-labelledby','profile-edit-title');
  const title=el('h2','Edit Patron Profile');title.id='profile-edit-title';
  const close=el('button','×','profile-close');close.type='button';close.setAttribute('aria-label','Close profile editor');
  const heading=append(el('header',undefined,'profile-modal-head'),title,close);
  const form=el('form',undefined,'profile-edit-form'),editGrid=el('div',undefined,'profile-edit-grid');
- const explanation=el('p',connected?'Edit your private profile. Username is a display name only; your Google sign-in email, photo and administrator access do not change.':'Private profile storage is not connected. Only your name can currently be saved. Close this window and retry the connection before editing the other details.','profile-edit-note');
+ const explanation=el('p',connected?'Edit your private profile. Username is a display name only; your verified account email, photo and administrator access do not change.':'Private profile storage is not connected. Only your name can currently be saved. Close this window and retry the connection before editing the other details.','profile-edit-note');
  const controls={};
  function control(label,key,value,type='text',config={}){
   const group=el('div',undefined,'profile-edit-field'+(config.full?' full':'')),l=el('label',label),input=el(type==='select'?'select':'input');input.id='profile-edit-'+key;l.htmlFor=input.id;
@@ -98,7 +98,7 @@ async function profiles(container,refresh){
  };
  const privateControl=(label,key,placeholder)=>{const [initial,type,max]=privateFields[key];return control(label,key,initial,type,{disabled:!connected,max,placeholder})};
  privateControl('Phone','phone');
- control('Email (Google account)','email',email,'email',{readonly:true});
+ control('Verified email','email',email,'email',{readonly:true});
  privateControl('Username (display only)','username','Optional display name');
  privateControl('Sex','sex');
  privateControl('Date of birth','dob');
@@ -312,7 +312,7 @@ async function navigate(section){
    await mountOriginalModule(pane,section,{db,user,content,personal,items,getDocsFromServer,collection,doc,addDoc,updateDoc,writeBatch,serverTimestamp,run,status,refresh,register,manage});
   }
   else if(section==='members'||section==='roles'){
-   if(section==='roles')pane.append(panel('Administrator access','The official verified Google account has administrator access. Member IDs grant registered member access only. The current authorization rules have not been changed.'));
+   if(section==='roles')pane.append(panel('Administrator access','The official verified choir email has administrator access through Google or email and password. Member IDs grant registered member access only.'));
    await register(pane,refresh);
    if(section==='members')pane.append(notice('Additional member tools','Excel import, profile editing for other members and permanent account deletion from the original portal require reconnection. Member ID creation and revocation remain available.'));
   }
