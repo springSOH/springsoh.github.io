@@ -24,7 +24,8 @@ const releases=[...new Set([latestVideo?.title,...(c.newReleases||[]),...latest.
 const upcoming=events.filter(e=>e.date>=now&&!['cancelled','canceled'].includes(e.status)).sort((a,b)=>a.date.localeCompare(b.date));
 const past=events.filter(e=>e.date<now).sort((a,b)=>b.date.localeCompare(a.date));
 let fav=[];try{const read=k=>{const x=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(x)?x:[]};const saved=read('soh-preview-favourites'),old=read('soh-app-favourites');fav=[...new Set([...saved,...old])];if(old.length){localStorage.setItem('soh-preview-favourites',JSON.stringify(fav));localStorage.removeItem('soh-app-favourites')}}catch{}
-const viewLabel=title=>{try{const a=JSON.parse(localStorage.getItem('soh-preview-song-activity-v1')||'{}');const v=a?.[title]?.views,n=Number.isSafeInteger(v)&&v>=0?v:0;return new Intl.NumberFormat('en-UG').format(n)+(n===1?' view':' views')}catch{return '0 views'}};
+const metrics=$('musicSearch')?await import('/original-design/song-metrics.mjs?v=1'):null;
+const viewLabel=title=>metrics?metrics.viewLabel(title):'— views';
 const songCard=(s,showViews=false)=>'<a class="connected-card" href="'+esc(songLink(s))+'"><img loading="lazy" src="'+image(s.cover)+'" alt=""><span><strong>'+esc(s.title)+'</strong><small>'+esc(s.album||'Spring of Hope Choir')+'</small>'+(showViews===true?'<small class="popular-views">'+esc(viewLabel(s.title))+'</small>':'')+'</span><b aria-hidden="true">›</b></a>';
 const albumCard=a=>'<a class="connected-card" href="'+esc(albumLink(a))+'"><img loading="lazy" src="'+image(a.cover)+'" alt=""><span><strong>'+esc(a.name)+'</strong><small>'+songs.filter(s=>s.album===a.name).length+' songs</small></span><b aria-hidden="true">›</b></a>';
 const eventCard=e=>'<a class="connected-card connected-event" href="'+esc(eventLink(e))+'"><img loading="lazy" src="'+image(e.image)+'" alt=""><span><small>'+esc(date(e.date))+'</small><strong>'+esc(e.title)+'</strong><small>'+esc(e.venue||e.location)+'</small></span><b aria-hidden="true">›</b></a>';
@@ -52,32 +53,47 @@ if($('appHeroVideo')){
  fetch('/homepage-background.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(config=>{if(safeExternal(config.posterUrl)&&poster)poster.src=config.posterUrl;if(config.mode!=='video'||!safeExternal(config.videoUrl))return;source=config.videoUrl;toggle.hidden=false;update();const network=navigator.connection;if(config.autoplay!==false&&!motion.matches&&!network?.saveData&&!/^(slow-2g|2g)$/.test(network?.effectiveType||'')&&!document.hidden)play()}).catch(()=>{});
 }
 if($('musicSearch')){
- const tabs=['featured','songs','new','albums','videos','performances','behind-scenes','coming','favourites'];
+ const tabs=['featured','songs','new','albums','videos','coming','favourites'];
  let tab=tabs.includes(q.get('tab'))?q.get('tab'):q.get('tab')==='all'?'songs':'featured';
  let expanded=false,index=0,topExpanded=false;
- const carousel=[...new Set([latestVideo,...releases,...songs].filter(Boolean))];
+ const carousel=[...new Set([latestVideo,...releases,...songs.filter(s=>!s.date||s.date<=now)].filter(Boolean))];
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');let paused=motion.matches,timer=null,touch=null;
+ const hero=$('musicHero');
  const renderHero=()=>{const s=carousel[index];if(!s)return;
- fill('musicHero','<div class="connected-feature"><a class="connected-feature-art" href="'+esc(songLink(s))+'"><img src="'+image(s.cover)+'" alt="'+esc(s.title)+' artwork"></a><div><small>FEATURED RELEASE</small><h2>'+esc(s.title)+'</h2><p>'+esc(s.description||'Listen, watch or read lyrics on the official song page.')+'</p><a class="connected-button" href="'+esc(songLink(s))+'">Explore Song →</a></div></div><div class="connected-carousel-controls"><button id="featurePrev" type="button" aria-label="Previous song">‹</button><span>'+ (index+1)+' / '+carousel.length+'</span><button id="featureNext" type="button" aria-label="Next song">›</button></div>');
- $('featurePrev').onclick=()=>{index=(index+carousel.length-1)%carousel.length;renderHero()};$('featureNext').onclick=()=>{index=(index+1)%carousel.length;renderHero()};
+ fill('musicHero','<div class="connected-feature"><a class="connected-feature-art" href="'+esc(songLink(s))+'"><img src="'+image(s.cover)+'" alt="'+esc(s.title)+' artwork"></a><div><small>FEATURED RELEASE</small><h2>'+esc(s.title)+'</h2><p>'+esc(s.description||'Listen, watch or read lyrics on the official song page.')+'</p><a class="connected-button" href="'+esc(songLink(s))+'">Explore Song →</a></div></div><div class="connected-carousel-controls"><button id="featurePrev" type="button" aria-label="Previous song">‹</button><span>'+ (index+1)+' / '+carousel.length+'</span><button id="featurePause" type="button" aria-label="'+(paused?'Resume':'Pause')+' automatic slideshow">'+(paused?'▶ Play':'Ⅱ Pause')+'</button><button id="featureNext" type="button" aria-label="Next song">›</button></div>');
+ const move=d=>{index=(index+d+carousel.length)%carousel.length;renderHero();schedule()};
+ $('featurePrev').onclick=()=>move(-1);$('featureNext').onclick=()=>move(1);
+ $('featurePause').onclick=()=>{paused=!paused;const b=$('featurePause');b.textContent=paused?'▶ Play':'Ⅱ Pause';b.setAttribute('aria-label',(paused?'Resume':'Pause')+' automatic slideshow');schedule()};
  };
- const renderPopular=()=>fill('popularSongs',(c.topPicks||[]).map(byTitle).filter(Boolean).slice(0,topExpanded?undefined:3).map(s=>songCard(s,true)).join(''));
- window.addEventListener('pageshow',renderPopular);window.addEventListener('storage',e=>{if(e.key==='soh-preview-song-activity-v1'||e.key===null)renderPopular()});
+ function schedule(){clearInterval(timer);if(!paused&&!document.hidden&&!hero.hidden&&carousel.length>1)timer=setInterval(()=>{if(hero.contains(document.activeElement))return;index=(index+1)%carousel.length;renderHero()},5500)}
+ hero.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();index=(index+(e.key==='ArrowRight'?1:-1)+carousel.length)%carousel.length;renderHero();schedule();});
+ hero.addEventListener('touchstart',e=>{touch=e.changedTouches[0]?.screenX},{passive:true});hero.addEventListener('touchend',e=>{if(touch==null)return;const d=e.changedTouches[0]?.screenX-touch;touch=null;if(Math.abs(d)>45){index=(index+(d<0?1:-1)+carousel.length)%carousel.length;renderHero();schedule()}},{passive:true});
+ document.addEventListener('visibilitychange',schedule);motion.addEventListener?.('change',e=>{paused=e.matches;renderHero();schedule()});
+ const releasedSongs=songs.filter(s=>s.release!==false&&!s.comingSoon&&!s.coming&&(!s.date||s.date<=now));
+ const renderPopular=()=>{
+  const note=document.querySelector('.popular-view-note'),ready=metrics.getState()==='ready';
+  if(!ready){fill('popularSongs',empty(metrics.getState()==='loading'?'Loading shared song rankings…':'Shared view counts are temporarily unavailable.'));if(note)note.textContent='';return}
+  const rows=metrics.rank(releasedSongs).slice(0,topExpanded?undefined:3);
+  fill('popularSongs',rows.map(({song})=>songCard(song,true)).join('')||empty('No released songs available.'));
+  if(note)note.textContent='Ranked by total views across the app and website.';
+ };
+ window.addEventListener('soh-metrics-change',renderPopular);
+ window.addEventListener('pageshow',renderPopular);
  const render=()=>{
  const query=$('musicSearch').value.trim().toLowerCase(),featured=tab==='featured'&&!query;
  all('[data-music-tab]').forEach(b=>{let active=b.dataset.musicTab===tab;b.classList.toggle('active',active);b.setAttribute('aria-pressed',active)});
  const search=s=>[s.title,s.album,s.lyrics,'Spring of Hope Choir BRICOSS'].some(v=>String(v||'').toLowerCase().includes(query));
  let list=tab==='albums'?albums.filter(a=>a.name.toLowerCase().includes(query)||songs.some(s=>s.album===a.name&&search(s))):(tab==='new'?releases:songs).filter(s=>search(s)&&(tab!=='videos'||!!youtubeId(s.youtube))&&(tab!=='favourites'||fav.includes(s.title))&&(tab!=='coming'||(s.date&&s.date>now))&&(tab==='coming'||!s.date||s.date<=now));
- show('newReleasesSection',featured&&releases.length>0);show('popularSection',featured&&(c.topPicks||[]).length>0);show('sohComingSoonSection',false);show('musicHero',carousel.length>0);show('musicResultsSection',!featured);
- if(!$('featurePrev'))renderHero();
+ show('newReleasesSection',featured&&releases.length>0);show('popularSection',featured&&releasedSongs.length>0);show('sohComingSoonSection',false);show('musicHero',carousel.length>0);show('musicResultsSection',!featured);
+ if(!$('featurePrev'))renderHero();schedule();
  fill('newReleaseSongs',releases.slice(0,expanded?releases.length:4).map(songCard).join(''));
  renderPopular();
- text('musicResultTitle',({featured:'Songs',songs:'All Songs',new:'New Releases',albums:'Albums',videos:'Music Videos',performances:'Live Performances','behind-scenes':'Behind the Scenes',coming:'Coming Soon',favourites:'Favourites'})[tab]);
- if(tab==='performances'||tab==='behind-scenes'){text('musicCount',0);fill('musicResults',empty(tab==='performances'?'No individual live performance videos are listed yet.':'No individual behind-the-scenes videos are listed yet.')+'<a class="connected-button" href="'+(tab==='performances'?'https://www.youtube.com/@SpringOfHopechoir_BRICOSS':'https://www.tiktok.com/@springofhopechoirbricoss')+'">Visit official channel</a>');return}
+ text('musicResultTitle',({featured:'Songs',songs:'All Songs',new:'New Releases',albums:'Albums',videos:'Music Videos',coming:'Coming Soon',favourites:'Favourites'})[tab]);
  text('musicCount',list.length);fill('musicResults',list.map(tab==='albums'?albumCard:songCard).join('')||empty(tab==='coming'?'No upcoming music releases are currently listed.':tab==='favourites'?'Save songs to favourites from their song pages.':'No matching results.'));
  };
  all('[data-music-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.musicTab;render();const u=new URL(location.href);u.searchParams.set('tab',tab);history.replaceState(null,'',u)});
  $('musicSearch').oninput=render;if(q.has('search'))$('musicSearch').focus();
- $('seeAllReleases').onclick=()=>{tab='new';render()};$('seeAllPopular').onclick=()=>{tab='songs';render()};
+ $('seeAllReleases').onclick=()=>{tab='new';render()};$('seeAllPopular').onclick=()=>{topExpanded=!topExpanded;const b=$('seeAllPopular');b.setAttribute('aria-expanded',String(topExpanded));b.textContent=topExpanded?'Show less ‹':'See All ›';renderPopular()};
  $('musicRefresh').onclick=()=>location.reload();$('requestMissingSong').onclick=()=>location.href='/music.html#music-support';render();
 }
 if($('eventsResults')){
@@ -109,4 +125,5 @@ if(detail){
 if($('joinBack'))$('joinBack').onclick=()=>location.href='/app-more.html';
 if($('joinShareBtn'))$('joinShareBtn').onclick=async()=>{if(navigator.share)try{await navigator.share({title:'Join Spring of Hope Choir',url:location.origin+'/join-choir.html'})}catch{}else location.href='/join-choir.html'};
 })();
+
 

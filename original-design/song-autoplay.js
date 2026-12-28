@@ -70,6 +70,8 @@
       if(!notice){notice=document.createElement("p");notice.className="soh-playback-notice";notice.setAttribute("role","status");section.append(notice);}
       notice.textContent=text;notice.hidden=!text;
     }
+    function updateNextViews(){ $("[data-next-album]").textContent=next?[next.album,typeof viewLabel==="function"?viewLabel(next.title):""].filter(Boolean).join(" · "):""; }
+    window.addEventListener("soh-metrics-change",updateNextViews,{signal});
     function render() {
       next=direction(1,document.hidden);
       previous=direction(-1,document.hidden);
@@ -77,7 +79,7 @@
       nextButton.disabled=!next;previousButton.disabled=!previous;
       cover.hidden=!next;if(next)cover.src=next.cover||"assets/logo.webp";
       $("[data-next-title]").textContent=next?.title||"End of available songs";
-      $("[data-next-album]").textContent=next?[next.album,typeof viewLabel==="function"?viewLabel(next.title):""].filter(Boolean).join(" · "):"";
+      updateNextViews();
       $("[data-next-mode]").textContent=next?modeLabel(targetModeFor(next,document.hidden)):"";
     }
     function feedbackBusy(includeClosedReport=true) {
@@ -219,3 +221,4 @@
   }
   window.SOHSongAutoplay={mount,queue,neighbour,supported,preferredMode};
 })();
+

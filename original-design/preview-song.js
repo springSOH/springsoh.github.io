@@ -2,6 +2,7 @@
 "use strict";
 if(window.SOH_CATALOG_READY)await window.SOH_CATALOG_READY;
 const C=window.SOH_CATALOG;if(!C)return;
+const M=await import("./song-metrics.mjs?v=1");
 const $=(s,r=document)=>r.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const byTitle=t=>C.songs.find(s=>s.title.toLowerCase()===String(t||"").toLowerCase());
 const isAppSong=document.body.classList.contains("soh-app-song");
@@ -14,25 +15,45 @@ function status(el,msg){if(el)el.textContent=msg}
 function youtubeId(raw){try{const u=new URL(raw);if(u.hostname==="youtu.be")return u.pathname.slice(1).split("/")[0];if(u.hostname==="www.youtube.com"||u.hostname==="youtube.com")return u.searchParams.get("v")||""}catch{}return ""}
 const ICONS={thumbUp:'<path d="M7 10v11H3V10h4zm0 10h11a2 2 0 0 0 2-1.6l1.5-7A2 2 0 0 0 19.5 9H14l1-4.5A2.8 2.8 0 0 0 12.3 1.5L7 10"/>',heart:'<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z"/>',star:'<path d="m12 3 2.8 5.7 6.3.9-4.6 4.4 1.1 6.3-5.6-3-5.6 3 1.1-6.3-4.6-4.4 6.3-.9Z"/>',share:'<path d="M14 5l7 7-7 7v-5C7 14 4 17 3 20c0-8 4-12 11-12Z"/>',download:'<path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/>',eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',comment:'<path d="M20.8 11.5a8.8 8.8 0 0 1-9 8.5 9.7 9.7 0 0 1-3.7-.7L3 21l1.5-4.6a8.2 8.2 0 0 1-1.7-4.9 8.8 8.8 0 0 1 9-8.5 8.8 8.8 0 0 1 9 8.5Z"/>',music:'<path d="M9 18V5l12-2v13M9 8l12-2"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="16" rx="3" ry="2.5"/>',video:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4m-4 6h4m10-6h4m-4 6h4"/>',lyrics:'<path d="M6 3h8l4 4v14H6Z M14 3v5h4M9 12h6m-6 4h6"/>',play:'<path d="m9 5 12 7-12 7Z" fill="currentColor" stroke="none"/>',pause:'<path d="M9 5v14m6-14v14" stroke-width="3"/>',volume:'<path d="M3 10h4l5-4v12l-5-4H3ZM16 8c2 2 2 6 0 8m3-11c4 4 4 10 0 14"/>',mute:'<path d="M3 10h4l5-4v12l-5-4H3ZM16 9l5 6m0-6-5 6"/>',external:'<path d="M13 4h7v7m0-7-9 9M10 5H5v14h14v-5"/>'};
 function icon(name){return `<svg class="song-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICONS[name]||""}</svg>`}
-const ACTIVITY_KEY="soh-preview-song-activity-v1";
-let activityMemory={};
-try{const data=JSON.parse(localStorage.getItem(ACTIVITY_KEY)||"{}");if(data&&typeof data==="object"&&!Array.isArray(data))activityMemory=data}catch{}
-function activity(title){const a=activityMemory[title]||{};return {views:Number.isSafeInteger(a.views)&&a.views>=0?a.views:0,shares:Number.isSafeInteger(a.shares)&&a.shares>=0?a.shares:0,audioDownloads:Number.isSafeInteger(a.audioDownloads)&&a.audioDownloads>=0?a.audioDownloads:0,videoDownloads:Number.isSafeInteger(a.videoDownloads)&&a.videoDownloads>=0?a.videoDownloads:0}}
-function songViewLabel(title){const views=activity(title).views;return new Intl.NumberFormat("en-UG").format(views)+(views===1?" view":" views");}
-function recordActivity(title,type){const a=activity(title);if(!Object.hasOwn(a,type))return;a[type]++;activityMemory[title]=a;try{localStorage.setItem(ACTIVITY_KEY,JSON.stringify(activityMemory))}catch{}}
-async function share(s,stat,onSuccess){const url=new URL(songUrl(s),location.href).href;try{if(navigator.share){await navigator.share({title:s.title+" | Spring of Hope Choir BRICOSS",url});status(stat,"Song shared.")}else{await navigator.clipboard.writeText(url);status(stat,"Song link copied.")}recordActivity(s.title,"shares");onSuccess?.()}catch(e){if(e?.name!=="AbortError")status(stat,"Share this song using its page address.")}}
-function bindReactions(root,s,signal){const liked=$("[data-reaction=like]",root),fav=$("[data-reaction=favourite]",root),stat=$("[data-song-status]",root),shareButton=$("[data-share-song]",root),download=$("#songDownload",root);
-function count(key,value){const el=$(`[data-count="${key}"]`,root);if(el)el.textContent=String(value)}
-function update(){const l=getLocal("soh-preview-likes").includes(s.title),f=getLocal("soh-preview-favourites").includes(s.title),a=activity(s.title);liked.setAttribute("aria-pressed",String(l));fav.setAttribute("aria-pressed",String(f));liked.setAttribute("aria-label",(l?"Unlike this song":"Like this song")+" ("+(l?"1 like":"0 likes")+")");fav.setAttribute("aria-label",(f?"Remove from favourites":"Add to favourites")+" ("+(f?"1 favourite":"0 favourites")+")");shareButton.setAttribute("aria-label","Share this song ("+a.shares+(a.shares===1?" share)":" shares)"));count("likes",l?1:0);count("favourites",f?1:0);count("shares",a.shares);liked.querySelector(".song-action-copy>span").textContent=l?"Like":"Likes";fav.querySelector(".song-action-copy>span").textContent=f?"Favourite":"Favourites";shareButton.querySelector(".song-action-copy>span").textContent=a.shares===1?"Share":"Shares";count("downloads",a.audioDownloads+a.videoDownloads);count("views",a.views);count("audioDownloads",a.audioDownloads);count("videoDownloads",a.videoDownloads);shareButton.classList.toggle("is-complete",a.shares>0);download.classList.toggle("is-complete",a.audioDownloads+a.videoDownloads>0)}
-for(const [el,key] of [[liked,"soh-preview-likes"],[fav,"soh-preview-favourites"]])el.addEventListener("click",()=>{const saved=toggle(key,s.title);if(saved===null){status(stat,"Your browser could not save this preference.");return}update();status(stat,saved?"Saved on this device.":"Removed on this device.")});
-const shareCurrent=()=>share(s,stat,update);shareButton.addEventListener("click",shareCurrent);$("#songShareTop").addEventListener("click",shareCurrent,{signal});
-root.querySelectorAll("[data-download-format]").forEach(link=>link.addEventListener("click",()=>{recordActivity(s.title,link.dataset.downloadFormat);update();status(stat,"Download link opened.")}));recordActivity(s.title,"views");update()}
+const activity=title=>M.getTotals(title);
+const songViewLabel=title=>M.viewLabel(title);
+async function share(s,stat){const url=new URL(songUrl(s),location.href).href;try{if(navigator.share){await navigator.share({title:s.title+" | Spring of Hope Choir BRICOSS",url});status(stat,"Song shared.");}else{await navigator.clipboard.writeText(url);status(stat,"Song link copied.");}M.record(s.title,"shares").catch(()=>status(stat,"Song shared, but the shared count could not be updated."));}catch(e){if(e?.name!=="AbortError")status(stat,"Share this song using its page address.");}}
+function bindReactions(root,s,signal){
+ const liked=$("[data-reaction=like]",root),fav=$("[data-reaction=favourite]",root),stat=$("[data-song-status]",root),shareButton=$("[data-share-song]",root),download=$("#songDownload",root);
+ const selections={likes:false,favourites:false};
+ function count(key,value){for(const el of root.querySelectorAll(`[data-count="${key}"]`))el.textContent=M.countText(value);}
+ function update(){
+  const l=selections.likes,f=selections.favourites,a=activity(s.title);
+  liked.setAttribute("aria-pressed",String(l));fav.setAttribute("aria-pressed",String(f));
+  liked.setAttribute("aria-label",l?"Unlike this song":"Like this song");fav.setAttribute("aria-label",f?"Remove from favourites":"Add to favourites");
+  shareButton.setAttribute("aria-label","Share this song");
+  for(const k of ["views","likes","favourites","shares","audioDownloads","videoDownloads"])count(k,a?.[k]);
+  count("downloads",a?a.audioDownloads+a.videoDownloads:null);
+  liked.querySelector(".song-action-copy>span").textContent=a?.likes===1?"Like":"Likes";
+  fav.querySelector(".song-action-copy>span").textContent=a?.favourites===1?"Favourite":"Favourites";
+  shareButton.querySelector(".song-action-copy>span").textContent=a?.shares===1?"Share":"Shares";
+  const note=$(".song-counter-note",root);if(note)note.textContent=M.getState()==="unavailable"?"Shared counts temporarily unavailable. Comments are public.":"Totals across the app and website. Downloads count links opened.";
+  for(const el of root.querySelectorAll("[data-global-view-title]")){const label=songViewLabel(el.dataset.globalViewTitle);el.textContent=el.dataset.globalViewPrefix?el.dataset.globalViewPrefix+" · "+label:label;}
+ }
+ for(const [el,kind,key] of [[liked,"likes","soh-preview-likes"],[fav,"favourites","soh-preview-favourites"]]){
+  el.disabled=true;M.reaction(s.title,kind).then(value=>{if(!signal.aborted){selections[kind]=value;update()}}).catch(()=>{}).finally(()=>{if(!signal.aborted)el.disabled=false});
+  el.addEventListener("click",async()=>{if(el.disabled)return;el.disabled=true;try{
+   const result=await M.record(s.title,kind);const local=new Set(getLocal(key));result.active?local.add(s.title):local.delete(s.title);
+   try{localStorage.setItem(key,JSON.stringify([...local]));}catch{}
+   if(!signal.aborted){selections[kind]=result.active;update();status(stat,result.active?"Saved.":"Removed.");}
+  }catch{if(!signal.aborted)status(stat,"Could not update the shared reaction. Try again.");}finally{if(!signal.aborted)el.disabled=false;}},{signal});
+ }
+ const shareCurrent=()=>share(s,stat);shareButton.addEventListener("click",shareCurrent,{signal});$("#songShareTop").addEventListener("click",shareCurrent,{signal});
+ root.querySelectorAll("[data-download-format]").forEach(link=>link.addEventListener("click",()=>{status(stat,"Download link opened.");M.record(s.title,link.dataset.downloadFormat).catch(()=>{if(!signal.aborted)status(stat,"Download link opened, but the shared count could not be updated.")});},{signal}));
+ window.addEventListener("soh-metrics-change",update,{signal});update();
+ M.record(s.title,"views").catch(()=>{if(!signal.aborted)status(stat,"Shared view count could not be updated. You can still use the song page.")});
+}
 function formatTime(seconds){if(!Number.isFinite(seconds)||seconds<0)return "--:--";const n=Math.floor(seconds);return `${Math.floor(n/60)}:${String(n%60).padStart(2,"0")}`}
 function bindAudio(root,signal){const audio=$(".song-audio-section audio",root),controls=$(".song-audio-controls",root);if(!audio||!controls)return;const play=$("[data-audio-play]",controls),seek=$("[data-audio-seek]",controls),mute=$("[data-audio-mute]",controls),elapsed=$("[data-audio-elapsed]",controls),duration=$("[data-audio-duration]",controls),stat=$("[data-song-status]",root);
 function update(){const ready=Number.isFinite(audio.duration)&&audio.duration>0;elapsed.textContent=formatTime(audio.currentTime);duration.textContent=formatTime(audio.duration);seek.disabled=!ready;seek.max=ready?String(audio.duration):"1";seek.value=ready?String(audio.currentTime):"0";seek.style.setProperty("--song-progress",ready?`${Math.min(100,audio.currentTime/audio.duration*100)}%`:"0%");play.innerHTML=icon(audio.paused?"play":"pause");play.setAttribute("aria-label",audio.paused?"Play song":"Pause song");mute.innerHTML=icon(audio.muted?"mute":"volume");mute.setAttribute("aria-label",audio.muted?"Unmute song":"Mute song");mute.setAttribute("aria-pressed",String(audio.muted))}
 play.addEventListener("click",async()=>{if(!audio.paused){audio.pause();return}try{await audio.play()}catch{status(stat,"Audio could not play. Use the official music platform link if available.")}update()});seek.addEventListener("input",()=>{if(Number.isFinite(audio.duration))audio.currentTime=Number(seek.value)});mute.addEventListener("click",()=>{audio.muted=!audio.muted;update()});["loadedmetadata","durationchange","timeupdate","play","pause","ended","volumechange","error"].forEach(name=>audio.addEventListener(name,update,{signal}));audio.controls=false;controls.hidden=false;update()}
-function actionCard({id="",reaction="",share=false,iconName,label,count}){return `<button type="button" ${id?`id="${id}"`:""} ${reaction?`data-reaction="${reaction}" aria-pressed="false"`:""} ${share?"data-share-song":""}><span class="song-action-icon">${icon(iconName)}</span><span class="song-action-copy"><b data-count="${count}">0</b><span>${label}</span></span></button>`}
-function statistic(iconName,label,count){return `<div class="song-stat"><span class="song-stat-icon">${icon(iconName)}</span><b ${count?`data-count="${count}"`:""}>${count?"0":"—"}</b><small>${label}</small></div>`}
+function actionCard({id="",reaction="",share=false,iconName,label,count}){return `<button type="button" ${id?`id="${id}"`:""} ${reaction?`data-reaction="${reaction}" aria-pressed="false"`:""} ${share?"data-share-song":""}><span class="song-action-icon">${icon(iconName)}</span><span class="song-action-copy"><b data-count="${count}">—</b><span>${label}</span></span></button>`}
+function statistic(iconName,label,count){return `<div class="song-stat"><span class="song-stat-icon">${icon(iconName)}</span><b ${count?`data-count="${count}"`:""}>—</b><small>${label}</small></div>`}
 
 
  const params=new URLSearchParams(location.search),s=byTitle(params.get("song"));
@@ -138,7 +159,7 @@ function layoutPublicSong(root,s,related,signal){
  const menu=node("details","soh-song-more");menu.innerHTML='<summary aria-label="More song options" title="More options">•••</summary><div class="soh-song-more-panel"><button type="button" data-copy-song>Copy song link</button>'+ (s.youtube?'<a target="_blank" rel="noopener noreferrer" href="'+esc(s.youtube)+'">Watch on YouTube ↗</a>':'')+(s.listen||s.howwe?'<a target="_blank" rel="noopener noreferrer" href="'+esc(s.listen||s.howwe)+'">Official music platform ↗</a>':'')+'<button type="button" data-more-report>⚑ Report a problem</button></div>';
  actions.append(menu);
  menu.querySelector("[data-more-report]").addEventListener("click",()=>{menu.open=false;q("[data-report-song]").click();});
- menu.querySelector("[data-copy-song]").addEventListener("click",async()=>{menu.open=false;try{await navigator.clipboard.writeText(new URL(songUrl(s),location.href).href);status(q("[data-song-status]"),"Song link copied.");}catch{status(q("[data-song-status]"),"Copy the song link from your browser address bar.");}});
+ menu.querySelector("[data-copy-song]").addEventListener("click",async()=>{menu.open=false;try{await navigator.clipboard.writeText(new URL(songUrl(s),location.href).href);status(q("[data-song-status]"),"Song link copied.");M.record(s.title,"shares").catch(()=>status(q("[data-song-status]"),"Copied, but the shared count could not be updated."));}catch{status(q("[data-song-status]"),"Copy the song link from your browser address bar.");}});
  document.addEventListener("click",e=>{if(menu.open&&!menu.contains(e.target))menu.open=false;},{signal});
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&menu.open){menu.open=false;menu.querySelector("summary").focus();}},{signal});
  const info=node("section","soh-song-description-panel");
@@ -170,13 +191,13 @@ function layoutPublicSong(root,s,related,signal){
  for(const [key,label,ico] of [["audioDownloads","Audio downloads","music"],["videoDownloads","Video downloads","video"]]){
   const line=node("div","soh-song-download-line"),labelNode=node('span','soh-song-download-label');line.innerHTML=icon(ico);labelNode.append(document.createTextNode(label+" ("),q('[data-count="'+key+'"]'),document.createTextNode(")"));line.append(labelNode);counts.append(line);
  }
- info.append(counts,note);note.textContent="Views, song reactions and downloads are counted on this device.";
+ info.append(counts,note);note.textContent="Totals across the app and website. Downloads count links opened.";
  const commentStat=q('[data-public-comment-count]');commentStat.hidden=true;q('#song-comment').append(commentStat);
  stats.remove();
  const candidates=[...related,...C.songs.filter(x=>x!==s&&x.title!==s.title&&x.album!==s.album)].filter(x=>x.published!==false&&!x.comingSoon&&!x.coming);
  const unique=[...new Map(candidates.map(x=>[x.title,x])).values()];
  const recommendations=node("section","soh-song-recommendations");
- recommendations.innerHTML='<div class="soh-song-side-heading"><h2>More from Spring of Hope Choir</h2><a href="music.html">See all ›</a></div><div class="soh-song-recommendation-list" tabindex="0" role="region" aria-label="Scrollable song recommendations">'+unique.map(x=>'<a class="soh-song-recommendation" href="'+esc(songUrl(x))+'"><span class="soh-song-thumb">'+image(x,'loading="lazy"')+'<span aria-hidden="true">▶</span></span><span><strong>'+esc(x.title)+'</strong><small>Spring of Hope Choir BRICOSS</small><small>'+esc(x.album)+' · '+esc(songViewLabel(x.title))+'</small></span></a>').join("")+'</div>';
+ recommendations.innerHTML='<div class="soh-song-side-heading"><h2>More from Spring of Hope Choir</h2><a href="music.html">See all ›</a></div><div class="soh-song-recommendation-list" tabindex="0" role="region" aria-label="Scrollable song recommendations">'+unique.map(x=>'<a class="soh-song-recommendation" href="'+esc(songUrl(x))+'"><span class="soh-song-thumb">'+image(x,'loading="lazy"')+'<span aria-hidden="true">▶</span></span><span><strong>'+esc(x.title)+'</strong><small>Spring of Hope Choir BRICOSS</small><small data-global-view-title="'+esc(x.title)+'" data-global-view-prefix="'+esc(x.album)+'">'+esc(x.album)+' · '+esc(songViewLabel(x.title))+'</small></span></a>').join("")+'</div>';
  const move=(col,sel)=>{const e=q(sel);if(e)col.append(e);};
  if(q("#video"))move(main,"#video");else if(banner)main.append(banner);
  main.append(title,info);
@@ -207,8 +228,8 @@ root.innerHTML=`<section class="song-art-banner" aria-label="Official song artwo
 ${hasVideo?`<section id="video" aria-label="Official video">${videoFrame(id,s.title+" official music video",false,isAppSong&&startMode==="video")}<div class="song-video-toolbar"><span>Official video</span><a href="${esc(s.youtube)}" target="_blank" rel="noopener noreferrer">▶ Watch on YouTube</a></div></section>`:""}
 ${(s.audio||s.listen||s.howwe)?`<section id="audio" class="song-audio-section" aria-label="Audio player"><div class="song-audio-heading"><span class="song-audio-tile">${icon("music")}</span><div><strong>Listen to the song</strong><small>Spring of Hope Choir BRICOSS</small></div></div>${s.audio?`<audio controls preload="metadata" src="${esc(s.audio)}" aria-label="Listen to ${esc(s.title)}"></audio><div class="song-audio-controls" hidden><button class="song-play-control" type="button" data-audio-play aria-label="Play song">${icon("play")}</button><span class="song-audio-time"><span data-audio-elapsed>0:00</span> / <span data-audio-duration>--:--</span></span><input type="range" data-audio-seek min="0" max="1" value="0" step="0.1" aria-label="Seek through song" disabled><button class="song-volume-control" type="button" data-audio-mute aria-label="Mute song" aria-pressed="false">${icon("volume")}</button></div>`:""}${s.listen||s.howwe?`<a class="song-listen-link" href="${esc(s.listen||s.howwe)}" target="_blank" rel="noopener noreferrer">Listen on the official music platform ${icon("external")}</a>`:""}</section>`:""}
 <div class="song-actions" aria-label="Song actions">${actionCard({reaction:"like",iconName:"thumbUp",label:"Likes",count:"likes"})}${actionCard({reaction:"favourite",iconName:"star",label:"Favourites",count:"favourites"})}${actionCard({share:true,iconName:"share",label:"Shares",count:"shares"})}${actionCard({id:"songDownload",iconName:"download",label:"Downloads",count:"downloads"})}</div>
-<div class="song-stats" aria-label="Song activity on this device">${statistic("eye","Views","views")}<div class="song-stat"><span class="song-stat-icon">${icon("comment")}</span><b data-public-comment-count>—</b><small>Comments</small></div>${statistic("music","Audio downloads","audioDownloads")}${statistic("video","Video downloads","videoDownloads")}</div>
-<p class="song-counter-note">Views and downloads count activity on this device. Comments are public.</p><p class="song-notice" data-song-status role="status"></p>
+<div class="song-stats" aria-label="Song activity across app and website">${statistic("eye","Views","views")}<div class="song-stat"><span class="song-stat-icon">${icon("comment")}</span><b data-public-comment-count>—</b><small>Comments</small></div>${statistic("music","Audio downloads","audioDownloads")}${statistic("video","Video downloads","videoDownloads")}</div>
+<p class="song-counter-note">Totals across the app and website. Downloads count links opened.</p><p class="song-notice" data-song-status role="status"></p>
 <section class="song-section-box song-disclosure" id="lyrics"><div class="song-section-heading"><span class="song-section-icon">${icon("lyrics")}</span><div class="song-section-copy"><h2>Lyrics</h2><p class="song-preview-help">Read the official lyrics supplied by the choir.</p></div><button type="button" id="lyricsToggle" aria-expanded="false" aria-controls="lyricsPanel">Show lyrics <span aria-hidden="true">⌄</span></button></div><div class="song-lyrics" id="lyricsPanel" style="text-align:${["left","center","right"].includes(s.lyricsAlign)?s.lyricsAlign:"left"}" hidden>${esc(s.lyrics||"Lyrics for this song have not been restored yet.")}</div></section>
 <section class="song-section-box song-disclosure soh-discussion-section" id="song-comment"><div class="song-section-heading"><span class="song-section-icon">${icon("comment")}</span><div class="song-section-copy"><h2>Comments <span id="publicCommentHeading" class="guest-comment-total"></span></h2><p class="song-preview-help" id="guestCommentPreview">Public discussion</p></div><button type="button" id="commentToggle" aria-controls="commentPanel" aria-expanded="true">Hide comments ⌃</button></div><div id="commentPanel"><div class="guest-comments" id="guestComments"><div class="guest-comment-list-toolbar"><div><label for="guestCommentSort">Sort by</label><select id="guestCommentSort" disabled><option value="newest">Newest first</option><option value="liked">Most liked</option></select></div><button type="button" id="guestCommentRefresh" disabled>Refresh</button></div><div id="guestCommentComposer"></div><p id="guestCommentStatus" class="guest-comment-status" role="status" aria-live="polite">Connecting to comments…</p><div id="guestCommentList" class="guest-comment-list"></div><button type="button" id="guestCommentMore" class="guest-comment-more" hidden>Load more comments</button></div></div></section>
 ${related.length?`<section class="song-keep-listening"><h2>More from ${esc(s.album)}</h2><div class="song-related-grid">${related.map(x=>`<a class="song-related" href="${esc(songUrl(x)+(isAppSong?"&selected=1":""))}">${image(x,'loading="lazy"')}<b>${esc(x.title)}</b><small>${esc(x.album)}</small></a>`).join("")}</div></section>`:""}
@@ -226,7 +247,7 @@ ${related.length?`<section class="song-keep-listening"><h2>More from ${esc(s.alb
  const appDetails=isAppSong?{song:s,catalog:C,startMode,signal,viewLabel:songViewLabel}:null;
  if(appDetails)root.dispatchEvent(new CustomEvent("soh-app-song-layout",{bubbles:true,detail:appDetails}));
  window.SOHSongAutoplay?.mount(root,s,{catalog:C,songUrl,youtubeId,startMode,transition:changeSong,signal,appMode:isAppSong,viewLabel:(isAppSong||document.body.classList.contains("soh-public-song-v2"))?songViewLabel:null});
- layoutPublicSong(root,s,related,signal);
+ layoutPublicSong(root,s,related,signal);window.dispatchEvent(new Event("soh-metrics-change"));
  const commentRoot=root;
  import(document.body.classList.contains("soh-public-song-v2")?"./guest-comments.mjs?v=6":"./guest-comments.mjs?v=5").then(m=>{if(!signal.aborted)return m.mountGuestComments(commentRoot,s.title,null,{signal});}).catch(()=>{if(signal.aborted)return;const el=$("#guestCommentStatus",commentRoot);if(el)el.textContent="Comments are temporarily unavailable. Please try again later.";});
 const toggleLyrics=()=>{const dialog=$("#lyricsDialog",root);if(dialog){if(!dialog.open)dialog.showModal();return;}const panel=$("#lyricsPanel"),button=$("#lyricsToggle");panel.hidden=!panel.hidden;button.textContent=panel.hidden?"Show lyrics ⌄":"Hide lyrics ⌃";button.setAttribute("aria-expanded",String(!panel.hidden));};
@@ -260,6 +281,7 @@ skip.addEventListener("click",close);document.addEventListener("keydown",escape)
 }
 openPromotion();
 })();
+
 
 
 

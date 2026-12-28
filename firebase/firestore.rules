@@ -135,8 +135,76 @@ service cloud.firestore {
       allow update: if validReportRate(uid) && request.time >= resource.data.at + duration.value(60,'s');
       allow read, delete: if false;
     }
+    // Public numeric aggregates; private per-anonymous-account action records.
+    // Every change must pair exactly one aggregate increment/decrement with that
+    // account's action record in the same atomic transaction.
+    function musicKind(k) { return k in ['views','likes','favourites','shares','audioDownloads','videoDownloads']; }
+    function musicReaction(k) { return k in ['likes','favourites']; }
+    function musicMetricPath(s) { return /databases/$(database)/documents/songMetrics/$(s); }
+    function musicActionPath(s,u,k) { return /databases/$(database)/documents/songMetrics/$(s)/visitors/$(u)/actions/$(k); }
+    function musicFields(d) {
+      let keys = ['views','likes','favourites','shares','audioDownloads','videoDownloads'];
+      return d.keys().hasAll(keys) && d.keys().hasOnly(keys)
+        && d.views is int && d.views >= 0
+        && d.likes is int && d.likes >= 0
+        && d.favourites is int && d.favourites >= 0
+        && d.shares is int && d.shares >= 0
+        && d.audioDownloads is int && d.audioDownloads >= 0
+        && d.videoDownloads is int && d.videoDownloads >= 0;
+    }
+    function musicDelta(s,k) {
+      let p = musicActionPath(s,request.auth.uid,k);
+      return getAfter(p).data.active == true ? 1 : -1;
+    }
+    function musicActionChanged(s,k) {
+      let p = musicActionPath(s,request.auth.uid,k);
+      return existsAfter(p) && getAfter(p).data.at == request.time
+        && (!exists(p) || get(p).data.at != request.time);
+    }
+    function musicMetricChange(s,k) {
+      let p = musicMetricPath(s);
+      let d = getAfter(p).data;
+      return musicActionChanged(s,k) && musicFields(d)
+        && (exists(p)
+          ? d.diff(get(p).data).affectedKeys().hasOnly([k]) && d[k] == get(p).data[k] + musicDelta(s,k)
+          : d[k] == 1 && d.views+d.likes+d.favourites+d.shares+d.audioDownloads+d.videoDownloads == 1);
+    }
+    function musicValidAction(s,u,k) {
+      let d = request.resource.data;
+      return guest() && u == request.auth.uid && validSong(s) && musicKind(k)
+        && d.keys().hasAll(['active','at']) && d.keys().hasOnly(['active','at'])
+        && d.active is bool && d.at == request.time
+        && (musicReaction(k)
+          ? (resource == null ? d.active == true : d.active != resource.data.active)
+          : d.active == true && (resource == null || request.time >= resource.data.at + duration.value(k == 'views' ? 30 : 3,'s')))
+        && musicMetricChange(s,k);
+    }
+    // Short circuit by affected numeric field so each request checks only one action.
+    function musicMetricWrite(s) {
+      let d = request.resource.data;
+      let old = resource == null ? {'views':0,'likes':0,'favourites':0,'shares':0,'audioDownloads':0,'videoDownloads':0} : resource.data;
+      let changed = d.diff(old).affectedKeys();
+      return guest() && validSong(s) && musicFields(d) && changed.size() == 1
+        && ((changed.hasOnly(['views']) && musicMetricChange(s,'views'))
+         || (changed.hasOnly(['likes']) && musicMetricChange(s,'likes'))
+         || (changed.hasOnly(['favourites']) && musicMetricChange(s,'favourites'))
+         || (changed.hasOnly(['shares']) && musicMetricChange(s,'shares'))
+         || (changed.hasOnly(['audioDownloads']) && musicMetricChange(s,'audioDownloads'))
+         || (changed.hasOnly(['videoDownloads']) && musicMetricChange(s,'videoDownloads')));
+    }
+    match /songMetrics/{songId} {
+      allow get, list: if true;
+      allow create, update: if musicMetricWrite(songId);
+      allow delete: if false;
+      match /visitors/{uid}/actions/{kind} {
+        allow get: if guest() && uid == request.auth.uid && validSong(songId) && musicKind(kind);
+        allow list, delete: if false;
+        allow create, update: if musicValidAction(songId,uid,kind);
+      }
+    }
     // This rule set belongs in a dedicated comments project. No additional data is exposed.
     match /{document=**} { allow read, write: if false; }
   }
 }
+
 

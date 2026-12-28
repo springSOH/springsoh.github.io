@@ -291,8 +291,8 @@ body.soh-app-song .app-bottom-nav a.active{background:#0c4935;color:var(--app-go
 <!-- EXISTING CATALOGUE AND WORKING FEATURES -->
 
 <script defer src="/original-design/music-catalog.js?v=8"></script>
-<script defer src="/original-design/song-autoplay.js?v=4"></script>
-<script defer src="/original-design/preview-song.js?v=26"></script>
+<script defer src="/original-design/song-autoplay.js?v=5"></script>
+<script defer src="/original-design/preview-song.js?v=30"></script>
 
 <script id="soh-app-song-layout-2027">
 (function(){
@@ -344,7 +344,7 @@ function arrange(event){
  if(artist)copy.append(artist);
  if(album){const a=q(album,'a');if(a){a.href=s.album?albumLink(s):'/app-music.html?tab=albums';a.textContent='View album ›';a.setAttribute('aria-label','View '+(s.album||'music')+' album');}copy.append(album);}
  if(meta)copy.append(meta);
- const views=make('p','app-song-view-summary',safeViewLabel(detail,s)+' on this device');copy.append(views);
+ const views=make('p','app-song-view-summary',safeViewLabel(detail,s));views.dataset.globalViewTitle=s.title;copy.append(views);
  if(video){const toolbar=q(video,'.song-video-toolbar');if(toolbar)copy.append(toolbar);}
  title.replaceChildren(cover,copy);
  // Preserve any original writer and description without repeating generic text.
@@ -362,6 +362,8 @@ function arrange(event){
  const buttons=new Map();
  if(audio){audio.prepend(image(s.cover,s.title+' artwork','/assets/logo.webp','eager'));audio.firstChild.className='app-audio-cover';const heading=q(audio,'.song-audio-heading strong');if(heading)heading.textContent=s.title;}
  for(const [key,label,section] of entries){const btn=panelButton(label,key,section);buttons.set(key,btn);tools.append(btn);if(section){section.hidden=true;panels.append(section);}}
+ const commentCount=q(root,'[data-public-comment-count]'),commentLabel=q(buttons.get('comments'),'span');
+ if(commentCount&&commentLabel){const sync=()=>{const count=commentCount.textContent.trim();commentLabel.textContent=count==='—'?'Comments':'Comments ('+count+')';};const observer=new MutationObserver(sync);observer.observe(commentCount,{childList:true,characterData:true,subtree:true});detail.signal?.addEventListener('abort',()=>observer.disconnect(),{once:true});sync();}
  let openKey='';
  function showPanel(key,force=false){const selected=entries.find(x=>x[0]===key);if(!selected?.[2])return;const target=force||openKey!==key?key:'';openKey=target;
   for(const [k,,section] of entries){if(section)section.hidden=k!==target;buttons.get(k).setAttribute('aria-expanded',String(k===target));}
@@ -381,11 +383,11 @@ function arrange(event){
  }
  const recommendations=make('section','app-more-videos');recommendations.id='appMoreVideos';
  const recHeader=make('div','app-section-header app-rec-heading');recHeader.append(make('h2','','More videos to enjoy'));
- const list=make('div','app-rec-list');const recNote=make('p','app-rec-note','Views shown are from this device.');
+ const list=make('div','app-rec-list');const recNote=make('p','app-rec-note','Total views across app and website.');
  const mixed=mixedVideos(c,s);
  for(const x of mixed){const link=make('a','app-rec-card');link.href=appSong(x,true);link.setAttribute('aria-label','Watch '+x.title);const thumb=make('span','app-rec-thumb');
   thumb.append(image('https://i.ytimg.com/vi/'+validVideo(x.youtube)+'/hqdefault.jpg',x.title+' official video thumbnail',x.cover),make('span','app-rec-play','▶'));
-  const info=make('span','app-rec-info');info.append(make('strong','',x.title),make('small','','Spring of Hope Choir BRICOSS · '+(x.album||'Single')),make('small','app-rec-views',safeViewLabel(detail,x)));
+  const info=make('span','app-rec-info');const view=make('small','app-rec-views',safeViewLabel(detail,x));view.dataset.globalViewTitle=x.title;info.append(make('strong','',x.title),make('small','','Spring of Hope Choir BRICOSS · '+(x.album||'Single')),view);
   link.append(thumb,info);list.append(link);}
  if(!mixed.length)list.append(make('p','app-rec-note','No other official videos are available yet.'));
  recommendations.append(recHeader,recNote,list);
@@ -416,4 +418,5 @@ document.addEventListener('soh-app-song-ready',ready);
 
 </body>
 </html>
+
 
