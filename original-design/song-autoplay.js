@@ -53,10 +53,11 @@
     if (!actions) return;
     let enabled=readPreference(appMode), mode=isMode(startMode)&&supported(current,startMode,youtubeId)?startMode:preferredMode(current,youtubeId);
     let next=null, previous=null, player=null, playerReady=false, apiFailed=false, playingMode="", timer=null, deadline=0, unloading=false;
-    let pendingVideo=startMode==="video", videoStartTimer=null;
+    let pendingVideo=startMode==="video", videoStartTimer=null, videoTick=null;
+    const native=appMode&&window.SOHBackgroundAudio?.available?window.SOHBackgroundAudio:null, nativeSong=native?.supports(current);
     const listen=(el,event,fn,options={})=>el.addEventListener(event,fn,{...options,signal});
-    const direction=(step,background=false)=>neighbour(songs,current,appMode?"video":background?"audio":mode,step,youtubeId);
-    const targetModeFor=(target,background=false)=>appMode?(supported(target,"video",youtubeId)?"video":""):background?"audio":supported(target,mode,youtubeId)?mode:preferredMode(target,youtubeId);
+    const direction=(step,background=false)=>neighbour(nativeSong&&mode==="audio"?songs.filter(s=>native.supports(s)):songs,current,appMode?(nativeSong&&mode==="audio"?"audio":"video"):background?"audio":mode,step,youtubeId);
+    const targetModeFor=(target,background=false)=>appMode?(nativeSong&&mode==="audio"?(native.supports(target)?"audio":""):(supported(target,"video",youtubeId)?"video":"")):background?"audio":supported(target,mode,youtubeId)?mode:preferredMode(target,youtubeId);
     const panel=document.createElement("section");panel.className="soh-up-next";panel.id="up-next";panel.setAttribute("aria-labelledby","soh-up-next-heading");
     panel.innerHTML='<div class="soh-up-next-heading"><h2 id="soh-up-next-heading">Up next</h2><button type="button" class="soh-autoplay-toggle" role="switch" aria-checked="true"><span class="soh-autoplay-switch" aria-hidden="true"></span><span>Autoplay</span><strong data-autoplay-state>On</strong></button></div><div class="soh-up-next-body"><img class="soh-up-next-cover" alt=""><div class="soh-up-next-info"><strong data-next-title></strong><span data-next-album></span><span data-next-mode></span></div><div class="soh-up-next-actions"><button type="button" data-previous aria-label="Previous song" title="Previous song">‹ Previous</button><button type="button" data-cancel-next hidden>Cancel</button><button type="button" data-play-next>Play next ›</button></div></div><div class="soh-up-next-countdown" hidden><div class="soh-up-next-track" aria-hidden="true"><span></span></div><span data-countdown-text></span></div><p class="soh-up-next-note" role="status" aria-live="polite"></p>';
     actions.before(panel);
@@ -102,6 +103,7 @@
       const targetMode=targetModeFor(target,document.hidden);
       if(!targetMode)return;
       const url=new URL(songUrl(target),location.href);
+      if(appMode&&!auto&&targetMode==="audio"){url.searchParams.set("playnext","audio");url.hash="audio";unloading=true;stop();location.assign(url.href);return;}
       if(appMode&&!auto){url.searchParams.set("selected","1");url.searchParams.delete("from_promo");url.searchParams.delete("playnext");url.hash="";unloading=true;stop();location.assign(url.href);return;}
       url.searchParams.set("from_promo","1");url.searchParams.set("playnext",targetMode);url.hash=targetMode==="video"?"video":"audio";
       unloading=true;stop();
@@ -134,9 +136,16 @@
       if(!document.hidden&&!document.fullscreenElement)panel.scrollIntoView({block:"nearest",behavior:"smooth"});
       timer=setInterval(tick,100);tick();
     }
+    function videoPosition(){try{return Number(player?.getCurrentTime())||0}catch{return 0}}
+    function pauseVideo(){if(playerReady){try{if([1,3].includes(player.getPlayerState()))player.pauseVideo()}catch{}}}
+    function clearNativeStage(){if(videoTick!==null){clearInterval(videoTick);videoTick=null;}if(native&&!document.hidden)native.clearVideo();}
+    function stageNativeVideo(){if(!native)return;native.pauseForVideo();if(!nativeSong){native.clearVideo();return;}native.stage(current,catalog,enabled,videoPosition());if(videoTick===null)videoTick=setInterval(()=>{if(!document.hidden)native.videoPosition(videoPosition())},500);}
+    function backgroundVideo(){pauseVideo();}
+    if(native){window.SOHAudioBackground=backgroundVideo;listen(root,"soh-native-audio-intent",()=>{clearNativeStage();pauseVideo()});listen(window,"soh-native-audio-update",e=>{if(e.detail.active&&e.detail.id===current.title&&playingMode!=="audio"){clearNativeStage();started("audio")}});native.requestState();}
     function started(newMode){
       if(unloading||signal?.aborted)return;
       pendingVideo=false;clearTimeout(videoStartTimer);
+      if(newMode==="video"&&native){if(document.hidden){pauseVideo();return;}stageNativeVideo();}
       if(playingMode!==newMode){
         playingMode=newMode;
         if(newMode==="video"&&audio&&!audio.paused)audio.pause();
@@ -145,8 +154,8 @@
       mode=newMode;playerNotice(newMode,"");stop();render();
     }
     toggle.addEventListener("click",()=>{
-      enabled=!enabled;try{localStorage.setItem(appMode?APP_PREF:PREF,enabled?"on":"off")}catch{}
-      if(!enabled)stop("Autoplay is off.");else message(appMode?"Autoplay is on. Videos will continue after playback ends.":"Autoplay is on. Songs will continue after playback ends.");
+      enabled=!enabled;native?.setAutoplay(enabled);try{localStorage.setItem(appMode?APP_PREF:PREF,enabled?"on":"off")}catch{}
+      if(!enabled)stop("Autoplay is off.");else message(appMode&&mode==="video"?"Autoplay is on. Videos will continue after playback ends.":"Autoplay is on. Songs will continue after playback ends.");
       render();
     });
     nextButton.addEventListener("click",()=>navigate(next));
@@ -156,6 +165,7 @@
     listen(root,"input",()=>{if(timer!==null&&feedbackBusy())stop("Autoplay paused while you use comments or reports.")});
     listen(root,"click",e=>{if(timer!==null&&e.target.closest("[data-report-song], #songDownload, #song-comment"))stop("Autoplay paused while you use comments or reports.")},{capture:true});
     listen(document,"visibilitychange",()=>{
+      if(native&&document.hidden)backgroundVideo();
       if(pendingVideo&&document.hidden)fallbackAudio("Continuing with audio while this tab is in the background.");
       if(timer!==null)tick();else render();
     });
@@ -172,6 +182,7 @@
     function startAudio(){
       if(!audio||unloading||signal?.aborted)return;
       pendingVideo=false;clearTimeout(videoStartTimer);mode="audio";render();if(!appMode)reveal(audio.closest(".song-audio-section"));if(playerReady){try{player.pauseVideo()}catch{}}
+      if(nativeSong){clearNativeStage();native.play(current,catalog,enabled);return;}
       audio.play().catch(()=>{if(!signal?.aborted&&!unloading)playerNotice("audio","Could not start audio automatically. Tap Play to retry.");});
     }
     function fallbackAudio(reason){
@@ -197,7 +208,7 @@
           onReady:e=>{
             if(unloading||signal?.aborted)return;
             player=e.target;playerReady=true;
-            try{if(mode==="audio"&&audio&&!audio.paused)player.pauseVideo();else if(player.getPlayerState()===1)started("video")}catch{}
+            try{if(mode==="audio"&&(audio&&!audio.paused||native?.state().active))player.pauseVideo();else if(player.getPlayerState()===1)started("video")}catch{}
             if(pendingVideo&&playingMode!=="audio"){
               reveal(root.querySelector("#video"));
               const r=frame.getBoundingClientRect(),h=Math.max(0,Math.min(r.bottom,innerHeight)-Math.max(r.top,0)),w=Math.max(0,Math.min(r.right,innerWidth)-Math.max(r.left,0));
@@ -208,15 +219,16 @@
           },
           onStateChange:e=>{
             if(unloading||signal?.aborted)return;
-            if(e.data===1)started("video");
-            else if(e.data===0)ended("video");
+            if(e.data===1){if(native&&document.hidden){pauseVideo();return;}started("video");}
+            else if(e.data===0){clearNativeStage();ended("video");}
+            else if(e.data===2||e.data===-1){clearNativeStage();}
           },
           onAutoplayBlocked:()=>fallbackAudio("Video autoplay was blocked. Continuing with audio."),
           onError:()=>{if(unloading||signal?.aborted||playingMode==="audio")return;if(pendingVideo){fallbackAudio("Video is unavailable. Continuing with audio.");return}if(playingMode==="video")playingMode="";playerNotice("video","Video is unavailable. Choose the next song or use the official link.")}
         }});
       }).catch(()=>{if(unloading||signal?.aborted)return;apiFailed=true;if(pendingVideo)fallbackAudio("Video player is unavailable. Continuing with audio.");else if(mode==="video")message("Automatic video playback is unavailable. You can still choose the next song.")});
     }else if(pendingVideo)fallbackAudio("Video is unavailable. Continuing with audio.");
-    function destroy(){unloading=true;stop();clearTimeout(videoStartTimer);if(player){try{player.destroy()}catch{}}}
+    function destroy(){unloading=true;stop();clearTimeout(videoStartTimer);clearNativeStage();if(window.SOHAudioBackground===backgroundVideo)delete window.SOHAudioBackground;if(player){try{player.destroy()}catch{}}}
     signal?.addEventListener("abort",destroy,{once:true});
     return {panel,ended,started,destroy,getState:()=>({enabled,mode,next,previous,counting:timer!==null,apiFailed})};
   }
