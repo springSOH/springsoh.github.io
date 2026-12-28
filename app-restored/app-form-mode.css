@@ -45,3 +45,9 @@ html.soh-in-app-form body #soh-donation-feedback{background:#132b21!important;co
 html.soh-in-app-form body #soh-donation-feedback :is(h2,h3,strong){color:#f4d176!important}
 html.soh-in-app-form body :is(button,input,select,textarea,a):focus-visible{outline:2px solid #f4d176!important;outline-offset:2px}
 @media(max-width:600px){html.soh-in-app-form body :is(.soh87-grid,#soh-support-page .form-grid){grid-template-columns:minmax(0,1fr)!important}html.soh-in-app-form .soh-in-app-form-bar strong{font-size:23px}}
+html.soh-in-app-form body :is(#sohWhatsappSupport,.soh-chat-button){display:none!important}
+html.soh-in-app-form body .soh-in-app-form-help{width:min(calc(100% - 28px),820px);margin:18px auto 0;text-align:center;color:#c6d8cb;font:13px/1.5 Arial,sans-serif}
+html.soh-in-app-form body .soh-in-app-form-help a{color:#f4d176;text-decoration:underline}
+html.soh-in-app-form body #soh-support-page .field{border-color:#375744!important;background:#132b21!important}
+html.soh-in-app-form body #joinStepper span.active b{background:#f4d176!important;color:#10271e!important;border-color:#f4d176!important}
+html.soh-in-app-form body #joinStepper span.active small{background:#f4d176!important;color:#10271e!important}

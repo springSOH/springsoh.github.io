@@ -16,8 +16,10 @@ function init(){
  bar.innerHTML='<a class="soh-in-app-back" aria-label="Back to app" href="'+(support?appBack:joinBack)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a><div><strong>'+title+'</strong><small>SPRING OF HOPE CHOIR BRICOSS</small></div><img src="/assets/logo.webp" alt="Spring of Hope Choir logo">';
  document.body.prepend(bar);
  if(support){
-  const form=document.querySelector('#donate .form-panel');if(form){const p=document.createElement('p');p.className='soh-in-app-intro';p.textContent='Choose a cause and amount to support our music, transport and ministry. Payments are handled by RukaPay.';form.insertBefore(p,form.querySelector('form'))}
+  const intro=document.querySelector('#donate .form-panel .intro');if(intro)intro.textContent='Choose a cause and amount to support our music, transport and ministry. Payments are handled by RukaPay.';
  }
+ if(tracking){const back=document.querySelector('main a[href="tracking.html"]');if(back){back.href=joinBack;back.textContent='← Back to Join the Choir'}}
+ const main=document.querySelector('main');if(main){const help=document.createElement('p');help.className='soh-in-app-form-help';help.innerHTML='Need help? <a href="https://wa.me/256755875051" target="_blank" rel="noopener noreferrer">Contact the choir office on WhatsApp</a>.';main.after(help)}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 // Keep the original application and receipt links in the app presentation.

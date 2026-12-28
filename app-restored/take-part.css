@@ -37,3 +37,23 @@ body.soh-take-open{overflow:hidden!important}
 .soh-share-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 html body.sohapp-body .home-about-copy .soh-share-app-link{background:transparent!important;border:0!important;padding:4px 0!important;color:#f5d579!important;cursor:pointer;font-size:inherit;font-weight:800;text-align:left}
 html body.sohapp-body button.sohapp-action-card[data-soh-share-app]{width:100%;text-align:left;cursor:pointer;font-family:inherit}
+
+/* Join the Choir introduction uses the same palette as app Home. */
+html:has(body.sohapp-join-body),html body.sohapp-join-body{background:#0b1e17!important;color:#f7f4e8!important}
+html body.sohapp-join-body .join-app-bar{width:min(100%,680px)!important;box-sizing:border-box;margin:0 auto!important;background:linear-gradient(120deg,#0a3828,#104a37)!important;border-bottom:1px solid #365343;box-shadow:none!important}
+html body.sohapp-join-body .join-app-content{width:min(100%,680px)!important;box-sizing:border-box;padding:16px 14px 95px!important;margin:0 auto!important;background:#0e2119!important}
+html body.sohapp-join-body .join-app-bar :is(.join-back,.join-search){display:grid!important;place-items:center;flex:none;width:42px!important;height:42px!important;border:1px solid #496a55!important;border-radius:11px!important;background:#15392b!important;color:#f8f5e9!important;text-decoration:none!important;font-size:24px!important}
+html body.sohapp-join-body .join-app-bar-title strong{color:#f8f5e9!important;font:700 22px/1.16 Georgia,serif!important}
+html body.sohapp-join-body .join-app-bar-title small{color:#f5d579!important}
+html body.sohapp-join-body .join-app-content :is(h1,h2,h3){color:#f3d37c!important}
+html body.sohapp-join-body .join-app-content :is(p,li,small){color:#c3d4c8!important}
+html body.sohapp-join-body .join-app-content .join-eyebrow{color:#f3d37c!important}
+html body.sohapp-join-body .join-app-content :is(.join-benefit,.join-info-panel,.join-prep,.join-faq,.join-bottom-action,.join-quote){background:#162b22!important;border:1px solid #375343!important;border-radius:15px!important;box-shadow:none!important;color:#f8f5e9!important}
+html body.sohapp-join-body .join-app-content :is(.join-info-panel,.join-prep,.join-faq,.join-bottom-action){padding:18px!important}
+html body.sohapp-join-body .join-app-content .join-benefit-icon{background:#244433!important;color:#f3d37c!important}
+html body.sohapp-join-body .join-app-content .join-btn-primary{background:linear-gradient(115deg,#f9db7c,#e7b83b)!important;color:#10291b!important;border:1px solid #e7b83b!important;box-shadow:none!important}
+html body.sohapp-join-body .join-app-content :is(.join-btn-outline,.join-share-btn){background:#15392b!important;color:#f3d37c!important;border:1px solid #496a55!important;box-shadow:none!important}
+html body.sohapp-join-body .join-app-content :is(details,.join-privacy-note){background:#10271e!important;border-color:#375343!important;color:#d1e0d6!important}
+html body.sohapp-join-body .join-app-content summary{color:#f7f4e8!important}
+html body.sohapp-join-body .join-app-content .join-steps li>span{background:#f3d37c!important;color:#10291b!important}
+html body.sohapp-join-body .sohapp-bottom-nav{width:min(100%,680px)!important;max-width:680px!important;background:#0a382b!important}
