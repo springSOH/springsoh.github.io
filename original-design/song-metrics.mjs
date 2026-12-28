@@ -1,6 +1,6 @@
 // The same public song totals are used by the website and the app.
 // Only aggregate numbers are public. Each anonymous account's action state is private.
-import config from './guest-comment-config.mjs?v=2';
+const config={apiKey:"AIzaSyC-7B3C9pLWCSuhU8EFfwQrIF-OgUV3dTU",authDomain:"spring-of-hope-choir.firebaseapp.com",projectId:"spring-of-hope-choir",storageBucket:"spring-of-hope-choir.firebasestorage.app",messagingSenderId:"399970590055",appId:"1:399970590055:web:c202f2958a98ec51eae3c2"};
 const sdk='https://www.gstatic.com/firebasejs/13.4.0/';
 const kinds=['views','likes','favourites','shares','audioDownloads','videoDownloads'];
 const reactions=new Set(['likes','favourites']);
@@ -13,7 +13,7 @@ const notify=()=>window.dispatchEvent(new Event('soh-metrics-change'));
 function clean(data){const out=zero();for(const k of kinds){const n=data?.[k];out[k]=Number.isSafeInteger(n)&&n>=0?n:0;}return out;}
 async function context(){
  if(!contextPromise)contextPromise=Promise.all([import(sdk+'firebase-app.js'),import(sdk+'firebase-auth.js'),import(sdk+'firebase-firestore.js')]).then(async ([A,U,F])=>{
-  const app=A.getApps().find(a=>a.name==='soh-guest-comments')||A.initializeApp(config,'soh-guest-comments');
+  const app=A.getApps().find(a=>a.name==='soh-public-metrics')||A.initializeApp(config,'soh-public-metrics');
   const auth=U.getAuth(app),db=F.getFirestore(app);await auth.authStateReady();return {U,F,auth,db};
  });return contextPromise;
 }
