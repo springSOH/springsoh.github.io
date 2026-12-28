@@ -185,7 +185,7 @@ html body.sohapp-body.soh-home[data-app-page="home"] .sohapp-shell > .sohapp-top
 }
 </style>
 <link rel="stylesheet" href="/app-restored/subscribe-popup.css?v=1">
-</head>
+<link rel="stylesheet" href="/app-restored/take-part.css?v=1"></head>
 <body class="sohapp-body soh-home" data-app-page="home">
 <!-- SOH_FROSTED_STARTUP_V1: same official logo as website header -->
 
@@ -252,15 +252,15 @@ html body.sohapp-body.soh-home[data-app-page="home"] .sohapp-shell > .sohapp-top
             <span class="home-card-icon home-card-icon-mint" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/></svg></span>
             <span class="home-card-copy"><strong>Book the Choir</strong><small>Invite us to minister.</small></span><span class="home-card-arrow" aria-hidden="true">›</span>
           </a>
-          <a href="/app-join.html" data-soh-track="join" class="home-quick-card">
+          <a href="/app-join.html?from=home" data-soh-track="join" class="home-quick-card">
             <span class="home-card-icon home-card-icon-gold" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2zM18 8v8M14 12h8"/></svg></span>
             <span class="home-card-copy"><strong>Join the Choir</strong><small>Be part of our choir.</small></span><span class="home-card-arrow" aria-hidden="true">›</span>
           </a>
-          <a href="/community.html?form=prayer#community-forms" data-soh-track="prayer" class="home-quick-card">
+          <a href="/community.html?form=prayer#community-forms" data-soh-prayer aria-haspopup="dialog" data-soh-track="prayer" class="home-quick-card">
             <span class="home-card-icon home-card-icon-rose" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3v7l-5 9 5 2 3-8 3 8 5-2-5-9V3M9 9h6"/></svg></span>
             <span class="home-card-copy"><strong>Prayer Request</strong><small>Let us pray with you.</small></span><span class="home-card-arrow" aria-hidden="true">›</span>
           </a>
-          <a href="/support.html#donate" data-soh-track="support" class="home-quick-card">
+          <a href="/support.html?appform=1&amp;from=home" data-soh-track="support" class="home-quick-card">
             <span class="home-card-icon home-card-icon-blue" aria-hidden="true"><svg viewBox="0 0 24 24" class="home-heart"><path d="M20.8 5.6c-2.4-2.5-6.5-2-8.8.7-2.3-2.7-6.4-3.2-8.8-.7-2.7 2.8-2.4 7.2.5 10.1L12 23l8.3-7.3c2.9-2.9 3.3-7.3.5-10.1z"/></svg></span>
             <span class="home-card-copy"><strong>Support Ministry</strong><small>Help our ministry grow.</small></span><span class="home-card-arrow" aria-hidden="true">›</span>
           </a>
@@ -289,7 +289,7 @@ html body.sohapp-body.soh-home[data-app-page="home"] .sohapp-shell > .sohapp-top
         </div>
       </section>
       <section class="home-about-app" data-soh-edit-key="home.aboutApp" id="sohAboutAppCard">
-        <div class="home-about-icon" aria-hidden="true">♫</div><div class="home-about-copy"><span>ABOUT OUR APP</span><h2>Stay Connected with Spring of Hope Choir</h2><p>Listen to our music, watch videos, explore events and connect with our ministry. Registered members can access their personal choir portal.</p><a href="/get-our-app.html">Get Our App <span aria-hidden="true">→</span></a></div>
+        <div class="home-about-icon" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.5 6.6-4m-6.6 7 6.6 4"/></svg></div><div class="home-about-copy"><span>SHARE OUR APP</span><h2>Share Hope with Your Friends</h2><p>Invite your friends to enjoy our gospel music, videos, events and ministry updates on the Spring of Hope Choir app.</p><button type="button" class="soh-share-app-link" data-soh-share-app aria-haspopup="dialog">Share Our App to Friends <span aria-hidden="true">→</span></button></div>
       </section>
     </main>
   </div>
@@ -339,7 +339,8 @@ const valid=raw=>{if(typeof raw!=='string'||!raw)return '';if(/^data:image\/(?:w
 const ready=()=>{const ok=!!expected&&art.src===expected&&art.complete&&art.naturalWidth>1;link.classList.toggle('soh-thumb-ready',ok);if(ok)link.removeAttribute('data-cover-message')};
 const update=()=>{const song=window.SOH_CATALOG?.songs?.find(s=>s.title===title.textContent.trim());if(!song)return;const source=valid(song.cover);if(!source){link.dataset.coverMessage='Artwork unavailable';return}if(expected!==source||art.src!==source){expected=source;link.classList.remove('soh-thumb-ready');link.dataset.coverMessage='Loading artwork…';art.alt=song.title+' artwork';art.src=source}ready()};
 art.addEventListener('load',ready);art.addEventListener('error',()=>{link.classList.remove('soh-thumb-ready');link.dataset.coverMessage='Artwork unavailable'});new MutationObserver(update).observe(title,{childList:true,subtree:true,characterData:true});Promise.resolve(window.SOH_CATALOG_READY).then(update,()=>{});update();
-})();</script><script defer src="/app-restored/booking-popup.js?v=1"></script><script defer src="/app-restored/subscribe-popup.js?v=1"></script></body>
+})();</script><script defer src="/app-restored/booking-popup.js?v=1"></script><script defer src="/app-restored/subscribe-popup.js?v=1"></script><script defer src="/app-restored/take-part.js?v=1"></script></body>
 </html>
+
 
 

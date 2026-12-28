@@ -1,0 +1,39 @@
+/* App-only actions, matching the dark green and gold app theme. */
+body.soh-take-open{overflow:hidden!important}
+.soh-take-dialog{box-sizing:border-box;position:fixed;inset:0;margin:auto;padding:0;width:min(470px,calc(100% - 26px));max-width:calc(100% - 26px);max-height:calc(100dvh - 26px);overflow:auto;background:#10271e!important;color:#fbfaf2!important;border:1px solid #476653!important;border-radius:18px!important;box-shadow:0 24px 70px #0009;color-scheme:dark;font:14px/1.5 Arial,system-ui,sans-serif;z-index:100000}
+.soh-take-dialog:not([open]),.soh-take-dialog [hidden]{display:none!important}
+.soh-take-dialog::backdrop{background:#00130dcc;backdrop-filter:blur(3px)}
+.soh-take-dialog *{box-sizing:border-box}
+.soh-take-header{display:grid;grid-template-columns:43px minmax(0,1fr) 36px;align-items:start;gap:11px;padding:17px;background:linear-gradient(135deg,#153e2d,#103425);border-bottom:1px solid #365343;position:sticky;top:0;z-index:1}
+.soh-take-icon{width:43px;height:43px;border-radius:11px;background:#f6d46e;color:#143a2b;display:grid;place-items:center;font-size:25px}
+.soh-take-icon svg{width:25px;height:25px}
+.soh-take-header h2{font:700 25px/1.15 Georgia,serif;color:#f6d46e!important;margin:0 0 5px}
+.soh-take-header p{font-size:12px;line-height:1.45;color:#d1e0d6!important;margin:0}
+.soh-take-close{width:36px;height:36px;border-radius:9px;background:#0d2c20!important;color:#fbfaf2!important;border:1px solid #476653;font-size:24px;line-height:1;cursor:pointer}
+.soh-take-body,.soh-take-body form{display:grid;gap:12px}
+.soh-take-body{padding:17px 18px 20px}
+.soh-take-body p{margin:0;color:#d1e0d6;font-size:13px}
+.soh-take-note{border:1px solid #455d43;border-radius:10px;background:#1d3829;padding:11px 12px}
+.soh-take-note strong{color:#f6d46e}
+.soh-take-body label{display:grid;gap:6px;color:#f8f6ed;font-size:13px;font-weight:700}
+.soh-take-body :is(input:not([type=checkbox]):not([hidden]),textarea){width:100%;min-height:44px;border:1px solid #476653;background:#0b2018!important;color:#fbfaf2!important;border-radius:9px;padding:10px 12px;font:16px/1.4 Arial,sans-serif}
+.soh-take-body textarea{resize:vertical;min-height:104px}
+.soh-take-body input::placeholder,.soh-take-body textarea::placeholder{color:#a3b8a8}
+.soh-take-body .soh-take-check{display:flex;align-items:flex-start;gap:8px;font-weight:500;color:#dae6de;line-height:1.45}
+.soh-take-check input{accent-color:#edc76a;flex:none;width:18px;height:18px;margin:2px 0 0}
+.soh-take-primary,.soh-take-secondary{display:flex;align-items:center;justify-content:center;min-height:44px;padding:10px;border-radius:10px;font-size:14px;font-weight:800;cursor:pointer;text-align:center;text-decoration:none!important}
+.soh-take-primary{background:linear-gradient(115deg,#f9db7c,#e7b83b)!important;color:#132f20!important;border:0}
+.soh-take-secondary{background:#15392b!important;color:#f6d46e!important;border:1px solid #476653}
+.soh-take-dialog :is(input,button,textarea,a):focus-visible{outline:2px solid #f6d46e;outline-offset:2px}
+.soh-take-dialog button:disabled{opacity:.65;cursor:wait}
+.soh-take-status:empty{display:none}
+.soh-take-status[data-kind=success]{color:#b7e9b8}
+.soh-take-status[data-kind=error]{color:#ffbcb3}
+.soh-share-preview{display:flex;gap:12px;align-items:center;border:1px solid #365343;border-radius:12px;background:#163429;padding:12px}
+.soh-share-preview img{width:53px;height:53px;object-fit:contain;border-radius:50%}
+.soh-share-preview strong,.soh-share-preview small{display:block}
+.soh-share-preview strong{font:700 19px/1.2 Georgia,serif;color:#f8f6ed}
+.soh-share-preview small{font-size:12px;color:#bacfc0}
+.soh-share-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+html body.sohapp-body .home-about-copy .soh-share-app-link{background:transparent!important;border:0!important;padding:4px 0!important;color:#f5d579!important;cursor:pointer;font-size:inherit;font-weight:800;text-align:left}
+html body.sohapp-body button.sohapp-action-card[data-soh-share-app]{width:100%;text-align:left;cursor:pointer;font-family:inherit}
