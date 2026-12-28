@@ -98,7 +98,7 @@ export async function mountMusicEditor(container,opts){
    table.append(thead,tbody);host.replaceChildren(table)
   }
   search.oninput=draw;select.onchange=draw;draw();content.append(songsCard);
-  content.append(append(el('section',undefined,'card music-publish-note'),el('h2','Publishing'),el('p','Save edits into the draft, then use Publish changes to update the website and app together. Existing song titles and album names are locked to protect their public links and engagement history. New titles can be edited before first publication. The featured song continues to follow the latest released song automatically. The app may also include dated releases and popular songs in its automatic lists.'),el('p','Audio and video are linked to your existing authorized hosting platforms; this editor uploads artwork only.')));
+  content.append(append(el('section',undefined,'card music-publish-note'),el('h2','Publishing'),el('p','Save edits into the draft, then use Publish changes to update the website and app together. Existing song titles and album names are locked to protect their public links and engagement history. New titles can be edited before first publication. Choose a released song to feature on the app homepage. If none is selected, the latest dated release is used automatically. The app may also include dated releases and popular songs in its automatic lists.'),el('p','Audio and video are linked to your existing authorized hosting platforms; this editor uploads artwork only.')));
  }
  async function load(){
   if(s.connection==='publishing')return;
@@ -130,7 +130,7 @@ export async function mountMusicEditor(container,opts){
   const prior=s.draft.songs.find(x=>x.title===oldTitle)||{title:'',album:albumFilter||s.draft.albums[0]?.name||'Single',cover:'assets/logo.webp',lyrics:'',description:'',release:false,youtube:'',audio:'',howwe:'',listen:''},exists=!!oldTitle,published=s.base.songs.some(x=>x.title===oldTitle);
   const d=dialog(wrapper,lyricsOnly?'Edit lyrics':exists?'Edit song':'Add song'),form=el('form',undefined,'music-edit-form'),grid=el('div',undefined,'music-edit-grid'),feedback=el('p','','music-edit-feedback');feedback.setAttribute('role','status');
   const title=field(grid,'Song title','title',prior.title,'text',{required:true,max:150,readonly:published||lyricsOnly,full:lyricsOnly,hint:published?'Published title is the permanent song link and activity key.':undefined});
-  let album,cover,date,release,youtube,audio,howwe,listen,description,writer,producer,genre,newRelease,topPick;
+  let album,cover,date,release,youtube,audio,howwe,listen,description,writer,producer,genre,newRelease,topPick,feature;
   if(!lyricsOnly){
    album=field(grid,'Album','album',prior.album,'select',{options:[...new Set([...s.draft.albums.map(x=>x.name),'Single'])]});
    cover=artworkField(grid,prior.cover);date=field(grid,'Release date','date',prior.date||'','date',{hint:'Used by the automatic latest-release cards.'});
@@ -139,6 +139,7 @@ export async function mountMusicEditor(container,opts){
    audio=field(grid,'Audio / download URL','audio',prior.audio,'url',{max:2048,full:true,placeholder:'https://…'});
    howwe=field(grid,'Howwe music page','howwe',prior.howwe,'url',{max:2048});listen=field(grid,'Official streaming link','listen',prior.listen,'url',{max:2048});
    writer=field(grid,'Written by','writer',prior.writer||prior.songwriter||prior.composer||'','text',{max:200});producer=field(grid,'Producer','producer',prior.producer,'text',{max:200});genre=field(grid,'Genre','genre',prior.genre,'text',{max:200});
+   feature=field(grid,'Feature on app home (Our Latest Release)','feature',s.draft.featured===prior.title,'checkbox',{hint:'Only one released song can be featured at a time.'});
    newRelease=field(grid,'Include in curated New Releases','newRelease',s.draft.newReleases.includes(prior.title),'checkbox');topPick=field(grid,'Include in curated Top Picks','topPick',s.draft.topPicks.includes(prior.title),'checkbox');
    description=field(grid,'Song description','description',prior.description,'textarea',{max:4000,full:true,rows:3});
   }
@@ -150,6 +151,7 @@ export async function mountMusicEditor(container,opts){
    let value={...prior,lyrics:lyrics.value,lyricsAlign:alignment.value};
    if(!lyricsOnly){value={...value,title:title.value.trim(),album:album.value,cover:cover.value,youtube:youtube.value,audio:audio.value,howwe:howwe.value,listen:listen.value,release:release.checked,date:date.value,description:description.value,writer:writer.value,producer:producer.value,genre:genre.value};
     if(oldTitle&&oldTitle!==value.title){next.newReleases=next.newReleases.filter(t=>t!==oldTitle);next.topPicks=next.topPicks.filter(t=>t!==oldTitle);if(next.featured===oldTitle)next.featured=value.title}
+    if(feature.checked){if(!value.release||!value.date){feedback.textContent="Mark this song as a release and enter its release date before featuring it.";return}next.featured=value.title}else if(next.featured===value.title||next.featured===oldTitle)next.featured="";
     next.newReleases=replaceSelection(next.newReleases,value.title,newRelease.checked);next.topPicks=replaceSelection(next.topPicks,value.title,topPick.checked)
    }
    if(index>=0)next.songs[index]=value;else next.songs.push(value);commitDraft(next,d,feedback)

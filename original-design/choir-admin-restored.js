@@ -238,7 +238,7 @@ async function modulePage(container,section){
  case 'music':
  case 'lyrics':{
   if(window.SOH_CATALOG_READY)await window.SOH_CATALOG_READY;
-  const {mountMusicEditor}=await import('./music-admin-editor.mjs?v=2');
+  const {mountMusicEditor}=await import('./music-admin-editor.mjs?v=3');
   return mountMusicEditor(container,{user,db,auth,getDocFromServer,doc,runTransaction,serverTimestamp,permitted,lock,lyricsOnly:section==='lyrics'});
  }
  case 'elections':

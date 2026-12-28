@@ -171,8 +171,8 @@
     function reveal(section){if(appMode){if(!document.hidden)window.scrollTo({top:0,behavior:"instant"});return}if(section&&!document.hidden)section.scrollIntoView({block:"start",behavior:"instant"})}
     function startAudio(){
       if(!audio||unloading||signal?.aborted)return;
-      mode="audio";render();reveal(audio.closest(".song-audio-section"));
-      audio.play().catch(()=>{if(!signal?.aborted&&!unloading)playerNotice("audio","Press Play to continue listening. Your browser blocked automatic playback.");});
+      pendingVideo=false;clearTimeout(videoStartTimer);mode="audio";render();if(!appMode)reveal(audio.closest(".song-audio-section"));if(playerReady){try{player.pauseVideo()}catch{}}
+      audio.play().catch(()=>{if(!signal?.aborted&&!unloading)playerNotice("audio","Could not start audio automatically. Tap Play to retry.");});
     }
     function fallbackAudio(reason){
       if(!pendingVideo||unloading||signal?.aborted)return;
@@ -186,6 +186,7 @@
       listen(audio,"play",()=>started("audio"));
       listen(audio,"ended",()=>ended("audio"));
       listen(audio,"error",()=>{if(playingMode==="audio"){playingMode="";stop("Audio could not continue. Choose the next song or try again.")}});
+      if(appMode)listen(root,"soh-start-audio",startAudio);
       if(startMode==="audio"&&!appMode)startAudio();
     }
     if(frame){
@@ -196,7 +197,7 @@
           onReady:e=>{
             if(unloading||signal?.aborted)return;
             player=e.target;playerReady=true;
-            try{if(player.getPlayerState()===1)started("video")}catch{}
+            try{if(mode==="audio"&&audio&&!audio.paused)player.pauseVideo();else if(player.getPlayerState()===1)started("video")}catch{}
             if(pendingVideo&&playingMode!=="audio"){
               reveal(root.querySelector("#video"));
               const r=frame.getBoundingClientRect(),h=Math.max(0,Math.min(r.bottom,innerHeight)-Math.max(r.top,0)),w=Math.max(0,Math.min(r.right,innerWidth)-Math.max(r.left,0));

@@ -19,9 +19,10 @@ const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Kampala',year:'num
 const now=today.year+'-'+today.month+'-'+today.day;
 const latest=[...songs].filter(s=>s.release&&s.date&&s.date<=now).sort((a,b)=>b.date.localeCompare(a.date));
 const latestVideo=latest.find(s=>youtubeId(s.youtube));
+const featured=latest.find(s=>s.title===c.featured&&s.published!==false&&!s.comingSoon&&!s.coming)||latest.find(s=>s.published!==false&&!s.comingSoon&&!s.coming);
 const byTitle=t=>songs.find(s=>s.title===t);
 const releases=[...new Set([latestVideo?.title,...(c.newReleases||[]),...latest.map(s=>s.title)].filter(Boolean))].map(byTitle).filter(s=>s&&(!s.date||s.date<=now));
-const upcoming=events.filter(e=>e.date>=now&&!['cancelled','canceled'].includes(e.status)).sort((a,b)=>a.date.localeCompare(b.date));
+const upcoming=events.filter(e=>/^\d{4}-\d{2}-\d{2}$/.test(e.date||'')&&e.date>=now&&!['cancelled','canceled','draft'].includes(String(e.status||'').toLowerCase())).sort((a,b)=>a.date.localeCompare(b.date)||String(a.start||'99:99').localeCompare(String(b.start||'99:99')));
 const past=events.filter(e=>e.date<now).sort((a,b)=>b.date.localeCompare(a.date));
 let fav=[];try{const read=k=>{const x=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(x)?x:[]};const saved=read('soh-preview-favourites'),old=read('soh-app-favourites');fav=[...new Set([...saved,...old])];if(old.length){localStorage.setItem('soh-preview-favourites',JSON.stringify(fav));localStorage.removeItem('soh-app-favourites')}}catch{}
 const metrics=$('musicSearch')?await import('/original-design/song-metrics.mjs?v=1'):null;
@@ -34,14 +35,16 @@ all('.soh-search-toggle').forEach(b=>b.addEventListener('click',()=>location.hre
 all('.home-notification-dot').forEach(e=>e.remove());
 const sub=$('homeSubscribeToggle');if(sub)sub.onclick=()=>{location.href='/community.html?form=subscribe#community-forms'};
 if($('sohappFeaturedTitle')){
- const s=latestVideo;if(s){
+ const s=featured;if(s){
  text('sohappFeaturedTitle',s.title);text('sohappFeaturedDescription',s.description||'Explore the song, lyrics and official video.');text('sohappFeaturedAlbum',s.album||'');show('sohappFeaturedAlbum',!!s.album);text('sohappFeaturedDate',date(s.date));show('sohappFeaturedDateWrap',true);
- $('sohappFeaturedArt').src=imageUrl(thumb(s));$('sohappFeaturedArt').alt=s.title+' official video thumbnail';
+ $('sohappFeaturedArt').src=imageUrl(s.cover);$('sohappFeaturedArt').alt=s.title+' artwork';
  for(const id of ['sohappFeaturedCardLink','sohappFeaturedArtLink','sohappFeaturedTitleLink','sohappFeaturedOpen','sohappFeaturedListen']){const el=$(id);el.href=songLink(s);el.removeAttribute('aria-disabled')}
- $('sohappFeaturedListen').href=safeExternal(s.listen||s.audio)?(s.listen||s.audio):songLink(s);show('sohappFeaturedPlaySymbol',!!s.youtube);
+ $('sohappFeaturedListen').href=path('/app-song.html','song',s.title)+'&playnext=audio';show('sohappFeaturedPlaySymbol',!!youtubeId(s.youtube));show('sohappFeaturedOpen',!!youtubeId(s.youtube));
  }else{show('sohappFeatured',false)}
  fill('sohappFeaturedSongs',(releases.length?releases:songs).slice(0,6).map(songCard).join('')||empty('Music catalogue unavailable.'));
- fill('sohappUpcomingEvents',upcoming.slice(0,3).map(eventCard).join('')||empty('Upcoming event dates will be announced. Visit Events for the latest information.'));
+ const refreshUpcoming=()=>{const dateNow=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Kampala',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const p=Object.fromEntries(dateNow.map(x=>[x.type,x.value]));const todayKey=p.year+'-'+p.month+'-'+p.day;const next=upcoming.find(e=>e.date>=todayKey);const season=window.SOH_AUDITION_SEASON?.get();
+ const auditionCard=season?.visible?'<a class="connected-card connected-event" href="/app-auditions.html"><img loading="lazy" src="/assets/about.webp" alt=""><span><small>February '+esc(season.year)+' · exact date TBA</small><strong>Grand Music Auditions</strong><small>BRICOSS · Singing and choir performance</small></span><b aria-hidden="true">›</b></a>':'';
+ fill('sohappUpcomingEvents',next?eventCard(next):auditionCard||empty('Upcoming event dates will be announced. Visit Events for the latest information.'));};refreshUpcoming();window.addEventListener('pageshow',refreshUpcoming);setInterval(refreshUpcoming,60000);
 }
 if($('appHeroVideo')){
  const video=$('appHeroVideo'), toggle=$('appHeroMotion'),poster=document.querySelector('.home-hero-photo'),motion=matchMedia('(prefers-reduced-motion: reduce)');let source='',wanted=false,loaded=false;

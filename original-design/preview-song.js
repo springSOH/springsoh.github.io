@@ -58,7 +58,8 @@ function statistic(iconName,label,count){return `<div class="song-stat"><span cl
 
  const params=new URLSearchParams(location.search),s=byTitle(params.get("song"));
  const appSelected=isAppSong&&(params.get("selected")==="1"||params.get("playnext")==="video");
- const appStartMode=appSelected&&s&&/^[\w-]{11}$/.test(youtubeId(s.youtube))?"video":"";
+ const appAudio=isAppSong&&(params.get("playnext")==="audio"||location.hash==="#audio");
+ const appStartMode=appAudio?"audio":appSelected&&s&&/^[\w-]{11}$/.test(youtubeId(s.youtube))?"video":"";
  if(isAppSong){const clean=new URL(location.href);clean.searchParams.delete("selected");clean.searchParams.delete("playnext");if(clean.href!==location.href)history.replaceState(history.state,"",clean.href);history.scrollRestoration="manual";window.scrollTo(0,0);}
  const startingMode=isAppSong?appStartMode:(params.get("playnext")||"");
  let root=$("#songDetail"),pageController=null, media=null, activeSong=null;
@@ -213,7 +214,7 @@ function layoutPublicSong(root,s,related,signal){
 
 function showSong(song=s,startMode=startingMode){
  const s=song;
- if(isAppSong&&startMode!=="video")startMode="";
+ if(isAppSong&&!["video","audio"].includes(startMode))startMode="";
  if(pageController)pageController.abort();
  pageController=new AbortController();const signal=pageController.signal;
  if(media)media.pause();
@@ -226,7 +227,7 @@ const realBanner=s.title.toLowerCase()==="yahweh"&&s.cover==="assets/yahweh.jpeg
 root.innerHTML=`<section class="song-art-banner" aria-label="Official song artwork">${realBanner?`<img class="banner-image" src="assets/yahweh-song-banner.jpg" alt="Yahweh official banner">`:`<img class="banner-bg" src="${esc(s.cover)}" alt="" aria-hidden="true"><div class="banner-copy"><span>SPRING OF HOPE CHOIR BRICOSS</span><h2>${esc(s.title)}</h2><p>Music · People · Purpose</p></div><img class="banner-cover" src="${esc(s.cover)}" alt="${esc(s.title)} artwork">`}${hasVideo?`<a href="#video" class="song-poster-play" aria-label="Go to official music video">▶</a>`:""}</section>
 <section class="song-title-area"><p class="song-album-name"><a href="${esc(album)}">${esc(s.album)}</a></p><h2 id="songTitle">${esc(s.title)}</h2><p class="song-artist">Spring of Hope Choir BRICOSS</p>${s.date?`<p class="song-meta">Released ${esc(s.date)}</p>`:""}${s.writer?`<p class="song-writer">Written by ${esc(s.writer)}</p>`:""}<p class="song-description">${esc(s.description||"Listen to "+s.title+" by Spring of Hope Choir BRICOSS.")}</p></section>
 ${hasVideo?`<section id="video" aria-label="Official video">${videoFrame(id,s.title+" official music video",false,isAppSong&&startMode==="video")}<div class="song-video-toolbar"><span>Official video</span><a href="${esc(s.youtube)}" target="_blank" rel="noopener noreferrer">▶ Watch on YouTube</a></div></section>`:""}
-${(s.audio||s.listen||s.howwe)?`<section id="audio" class="song-audio-section" aria-label="Audio player"><div class="song-audio-heading"><span class="song-audio-tile">${icon("music")}</span><div><strong>Listen to the song</strong><small>Spring of Hope Choir BRICOSS</small></div></div>${s.audio?`<audio controls preload="metadata" src="${esc(s.audio)}" aria-label="Listen to ${esc(s.title)}"></audio><div class="song-audio-controls" hidden><button class="song-play-control" type="button" data-audio-play aria-label="Play song">${icon("play")}</button><span class="song-audio-time"><span data-audio-elapsed>0:00</span> / <span data-audio-duration>--:--</span></span><input type="range" data-audio-seek min="0" max="1" value="0" step="0.1" aria-label="Seek through song" disabled><button class="song-volume-control" type="button" data-audio-mute aria-label="Mute song" aria-pressed="false">${icon("volume")}</button></div>`:""}${s.listen||s.howwe?`<a class="song-listen-link" href="${esc(s.listen||s.howwe)}" target="_blank" rel="noopener noreferrer">Listen on the official music platform ${icon("external")}</a>`:""}</section>`:""}
+${(isAppSong||s.audio||s.listen||s.howwe)?`<section id="audio" class="song-audio-section" aria-label="Audio player"><div class="song-audio-heading"><span class="song-audio-tile">${icon("music")}</span><div><strong>Listen to the song</strong><small>Spring of Hope Choir BRICOSS</small></div></div>${s.audio?`<audio controls preload="metadata" src="${esc(s.audio)}" aria-label="Listen to ${esc(s.title)}"></audio><div class="song-audio-controls" hidden><button class="song-play-control" type="button" data-audio-play aria-label="Play song">${icon("play")}</button><span class="song-audio-time"><span data-audio-elapsed>0:00</span> / <span data-audio-duration>--:--</span></span><input type="range" data-audio-seek min="0" max="1" value="0" step="0.1" aria-label="Seek through song" disabled><button class="song-volume-control" type="button" data-audio-mute aria-label="Mute song" aria-pressed="false">${icon("volume")}</button></div>`:""}${!s.audio?`<p class="soh-playback-notice">Audio is not available in the in-app player yet.${s.listen||s.howwe?" Use the official music platform below.":""}</p>`:""}${s.listen||s.howwe?`<a class="song-listen-link" href="${esc(s.listen||s.howwe)}" target="_blank" rel="noopener noreferrer">Listen on the official music platform ${icon("external")}</a>`:""}</section>`:""}
 <div class="song-actions" aria-label="Song actions">${actionCard({reaction:"like",iconName:"thumbUp",label:"Likes",count:"likes"})}${actionCard({reaction:"favourite",iconName:"star",label:"Favourites",count:"favourites"})}${actionCard({share:true,iconName:"share",label:"Shares",count:"shares"})}${actionCard({id:"songDownload",iconName:"download",label:"Downloads",count:"downloads"})}</div>
 <div class="song-stats" aria-label="Song activity across app and website">${statistic("eye","Views","views")}<div class="song-stat"><span class="song-stat-icon">${icon("comment")}</span><b data-public-comment-count>—</b><small>Comments</small></div>${statistic("music","Audio downloads","audioDownloads")}${statistic("video","Video downloads","videoDownloads")}</div>
 <p class="song-counter-note">Totals across the app and website. Downloads count links opened.</p><p class="song-notice" data-song-status role="status"></p>
@@ -265,7 +266,7 @@ if(location.hash==="#lyrics"){toggleLyrics();if(!$("#lyricsDialog",root))request
    if(activeSong&&song&&song!==activeSong)showSong(song,"");
  });
  function openPromotion(){
-if(params.get("from_promo")==="1"){showSong(s,startingMode);return}
+if(params.get("from_promo")==="1"||appAudio){showSong(s,startingMode);return}
 const candidates=(isAppSong&&window.SOHSongAutoplay?.queue?window.SOHSongAutoplay.queue(C):C.songs).filter(x=>x.title!==s.title&&x.published!==false&&!x.comingSoon&&!x.coming&&/^[\w-]{11}$/.test(youtubeId(x.youtube)));
 if(!candidates.length){showSong();return}
 const now=new Date(),key=s.title+"-"+now.getUTCFullYear()+"-"+now.getUTCMonth()+"-"+now.getUTCDate();let hash=0;for(const char of key)hash=((hash*31)+char.charCodeAt(0))>>>0;const picked=candidates[hash%candidates.length];

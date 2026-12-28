@@ -291,8 +291,8 @@ body.soh-app-song .app-bottom-nav a.active{background:#0c4935;color:var(--app-go
 <!-- EXISTING CATALOGUE AND WORKING FEATURES -->
 
 <script defer src="/original-design/music-catalog.js?v=8"></script>
-<script defer src="/original-design/song-autoplay.js?v=5"></script>
-<script defer src="/original-design/preview-song.js?v=30"></script>
+<script defer src="/original-design/song-autoplay.js?v=6"></script>
+<script defer src="/original-design/preview-song.js?v=31"></script>
 
 <script id="soh-app-song-layout-2027">
 (function(){
@@ -367,6 +367,7 @@ function arrange(event){
  let openKey='';
  function showPanel(key,force=false){const selected=entries.find(x=>x[0]===key);if(!selected?.[2])return;const target=force||openKey!==key?key:'';openKey=target;
   for(const [k,,section] of entries){if(section)section.hidden=k!==target;buttons.get(k).setAttribute('aria-expanded',String(k===target));}
+  if(target==='audio')root.dispatchEvent(new Event('soh-start-audio'));
   if(target==='lyrics'&&q(lyrics,'#lyricsPanel')?.hidden)q(lyrics,'#lyricsToggle')?.click();
   if(target==='comments'&&q(comments,'#commentPanel')?.hidden)q(comments,'#commentToggle')?.click();
  }
@@ -407,7 +408,7 @@ function ready(event){
  const hash=location.hash;
  if(hash==='#lyrics')state.showPanel('lyrics',true);
  else if(hash==='#song-comment')state.showPanel('comments',true);
- else if(hash==='#audio'||detail.startMode==='audio')state.showPanel('audio',true);
+ else if(hash==='#audio'||detail.startMode==='audio'){state.showPanel('audio',true);requestAnimationFrame(()=>q(root,'#audio')?.scrollIntoView({block:'center',behavior:'instant'}));}
  // In-app navigation and autoplay keep the app URL and start the new song at the top.
  if(detail.startMode==='video'||hash==='#video')requestAnimationFrame(()=>window.scrollTo({top:0,behavior:'instant'}));
 }
