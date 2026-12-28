@@ -1,0 +1,23 @@
+/* App home only — native dialog inherits the live dark green and gold design. */
+body.soh-home.soh-app-subscribe-open{overflow:hidden!important}
+body.soh-home .soh-app-subscription-dialog{box-sizing:border-box;position:fixed;inset:0;margin:auto;padding:0;width:min(450px,calc(100% - 26px));max-width:calc(100% - 26px);max-height:calc(100dvh - 26px);overflow:auto;background:#10271e!important;color:#fbfaf2!important;border:1px solid #476653!important;border-radius:18px!important;box-shadow:0 24px 70px #0009;color-scheme:dark;font-family:Arial,system-ui,sans-serif}
+body.soh-home .soh-app-subscription-dialog:not([open]){display:none!important}
+.soh-app-subscription-dialog::backdrop{background:#00130dcc;backdrop-filter:blur(3px)}
+.soh-app-subscribe-header{display:grid;grid-template-columns:43px minmax(0,1fr) 34px;align-items:start;gap:11px;padding:18px;background:linear-gradient(135deg,#153e2d,#103425);border-bottom:1px solid #365343;position:sticky;top:0;z-index:1}
+.soh-app-mail-icon{width:43px;height:43px;border-radius:11px;background:#f6d46e;color:#143a2b;display:grid;place-items:center;font-size:25px}
+.soh-app-subscribe-header h2{font:700 24px/1.15 Georgia,serif;color:#f6d46e!important;margin:0 0 5px}
+.soh-app-subscribe-header p{font-size:12px;line-height:1.45;color:#d1e0d6!important;margin:0}
+.soh-app-subscribe-header button{width:34px;height:34px;border-radius:9px;background:#0d2c20;color:#fbfaf2;border:1px solid #476653;font-size:24px;line-height:1;cursor:pointer}
+.soh-app-subscription-dialog form{padding:17px 18px 20px;display:grid;gap:12px}
+.soh-app-subscription-dialog form>label{display:grid;gap:6px;font-size:13px;font-weight:750;color:#fbfaf2}
+.soh-app-subscription-dialog :is(input[name=name],input[name=email]){box-sizing:border-box;display:block;width:100%;min-height:44px;border:1px solid #476653;background:#0b2018;color:#fbfaf2;border-radius:9px;padding:10px 12px;font-size:16px}
+.soh-app-subscription-dialog input::placeholder{color:#a3b8a8}
+.soh-app-subscription-dialog fieldset{border:1px solid #365343;border-radius:10px;padding:10px 12px;display:grid;gap:7px;margin:0;min-width:0}
+.soh-app-subscription-dialog legend{color:#f6d46e;font-size:13px;font-weight:750;padding:0 5px}
+.soh-app-subscription-dialog label.soh-app-subscribe-check{display:flex;align-items:flex-start;gap:8px;font-size:13px;line-height:1.45;font-weight:500;color:#dae6de}
+.soh-app-subscribe-check input{accent-color:#e9c66c;flex:none;width:16px;height:16px;margin:2px 0 0}
+.soh-app-subscription-dialog .soh-app-subscribe-note{font-size:12px;color:#c2d3c7;margin:0;line-height:1.45}
+.soh-app-subscription-dialog .soh-app-subscribe-submit{min-height:45px;background:linear-gradient(115deg,#f9db7c,#e7b83b);color:#132f20;border:0;border-radius:10px;font-size:14px;font-weight:800;cursor:pointer}
+.soh-app-subscription-dialog .soh-app-subscribe-submit:disabled{opacity:.65;cursor:wait}
+.soh-app-subscription-dialog #sohAppSubscribeStatus{font-size:13px;color:#d9e2d9;line-height:1.5;margin:0;overflow-wrap:anywhere}.soh-app-subscription-dialog #sohAppSubscribeStatus:empty{display:none}.soh-app-subscription-dialog #sohAppSubscribeStatus[data-kind=success]{color:#b7e9b8}.soh-app-subscription-dialog #sohAppSubscribeStatus[data-kind=error]{color:#ffbcb3}
+.soh-app-subscription-dialog :is(input,button):focus-visible{outline:2px solid #f6d46e;outline-offset:2px}

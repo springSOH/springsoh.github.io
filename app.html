@@ -184,6 +184,7 @@ html body.sohapp-body.soh-home[data-app-page="home"] .sohapp-shell > .sohapp-top
   width:100%!important;box-sizing:border-box!important;
 }
 </style>
+<link rel="stylesheet" href="/app-restored/subscribe-popup.css?v=1">
 </head>
 <body class="sohapp-body soh-home" data-app-page="home">
 <!-- SOH_FROSTED_STARTUP_V1: same official logo as website header -->
@@ -284,10 +285,7 @@ html body.sohapp-body.soh-home[data-app-page="home"] .sohapp-shell > .sohapp-top
         <div class="home-updates-banner">
           <span class="home-updates-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="15" rx="2"/><path d="m3 7 9 7 9-7"/><path d="M12 2v1M5 1 4 3M19 1l1 2"/></svg></span>
           <div class="home-updates-copy"><h2>Get Updates</h2><p>Be the first to know about our events, new music and ministry opportunities.</p></div>
-          <button type="button" class="home-subscribe-toggle" aria-expanded="false" aria-controls="homeSubscribePanel" id="homeSubscribeToggle">Subscribe <span aria-hidden="true">→</span></button>
-        </div>
-        <div id="homeSubscribePanel" class="home-subscribe-panel" hidden>
-          <p>Receive approved public choir updates by email. Unsubscribe anytime.</p><a class="sohapp-submit" href="/community.html?form=subscribe#community-forms">Subscribe for updates</a>
+          <button type="button" class="home-subscribe-toggle" aria-expanded="false" aria-haspopup="dialog" aria-controls="sohAppSubscribeDialog" id="sohAppSubscribeToggle">Subscribe <span aria-hidden="true">→</span></button>
         </div>
       </section>
       <section class="home-about-app" data-soh-edit-key="home.aboutApp" id="sohAboutAppCard">
@@ -295,6 +293,20 @@ html body.sohapp-body.soh-home[data-app-page="home"] .sohapp-shell > .sohapp-top
       </section>
     </main>
   </div>
+
+  <dialog class="soh-app-subscription-dialog" id="sohAppSubscribeDialog" aria-labelledby="sohAppSubscribeTitle">
+    <div class="soh-app-subscribe-header"><span class="soh-app-mail-icon" aria-hidden="true">✉</span><div><h2 id="sohAppSubscribeTitle">Choir Updates</h2><p>Stay connected to new music, upcoming events and ministry news.</p></div><button type="button" id="sohAppSubscribeClose" aria-label="Close subscription form">×</button></div>
+    <form id="sohAppSubscribeForm">
+      <label>Your name (optional)<input name="name" autocomplete="name" maxlength="100" placeholder="Your name"></label>
+      <fieldset><legend>Delivery method</legend><label class="soh-app-subscribe-check"><input type="radio" name="channel" value="email" checked> Email</label><label class="soh-app-subscribe-check"><input type="radio" name="channel" value="whatsapp" disabled> WhatsApp (not yet connected)</label><label class="soh-app-subscribe-check"><input type="radio" name="channel" value="both" disabled> Both (not yet connected)</label></fieldset>
+      <label>Email address <span aria-hidden="true">*</span><input name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required></label>
+      <p class="soh-app-subscribe-note">Only public choir updates are included. Private member information and prayer requests are never included.</p>
+      <label class="soh-app-subscribe-check soh-app-subscribe-consent"><input type="checkbox" name="consent" required> <span>I agree to receive public choir emails. I can unsubscribe at any time.</span></label>
+      <div hidden aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <button class="soh-app-subscribe-submit" type="submit">Subscribe for Updates</button>
+      <p id="sohAppSubscribeStatus" role="status" aria-live="polite"></p>
+    </form>
+  </dialog>
 
   <div class="sohapp-sheet" id="songSheet" hidden><button type="button" class="sohapp-sheet-backdrop" data-close-sheet aria-label="Close song actions"></button><section class="sohapp-sheet-card" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"><div class="sohapp-sheet-handle"></div><div class="sohapp-sheet-song"><img id="sheetCover" src="/assets/logo.webp" alt=""><div><strong id="sheetTitle">Song</strong><small id="sheetAlbum">Spring of Hope Choir BRICOSS</small></div><button type="button" data-close-sheet aria-label="Close">×</button></div><div class="sohapp-sheet-actions"><a href="/app-music.html" id="sheetOpen">▶ <span>Open Song</span></a><a href="/app-music.html" id="sheetWatch">▻ <span>Watch Video</span></a><button type="button" id="sheetAudio">↓ <span>Download Audio</span></button><button type="button" id="sheetFav">☆ <span>Favourite</span></button><button type="button" id="sheetShare">↗ <span>Share</span></button></div></section></div>
 
@@ -327,6 +339,7 @@ const valid=raw=>{if(typeof raw!=='string'||!raw)return '';if(/^data:image\/(?:w
 const ready=()=>{const ok=!!expected&&art.src===expected&&art.complete&&art.naturalWidth>1;link.classList.toggle('soh-thumb-ready',ok);if(ok)link.removeAttribute('data-cover-message')};
 const update=()=>{const song=window.SOH_CATALOG?.songs?.find(s=>s.title===title.textContent.trim());if(!song)return;const source=valid(song.cover);if(!source){link.dataset.coverMessage='Artwork unavailable';return}if(expected!==source||art.src!==source){expected=source;link.classList.remove('soh-thumb-ready');link.dataset.coverMessage='Loading artwork…';art.alt=song.title+' artwork';art.src=source}ready()};
 art.addEventListener('load',ready);art.addEventListener('error',()=>{link.classList.remove('soh-thumb-ready');link.dataset.coverMessage='Artwork unavailable'});new MutationObserver(update).observe(title,{childList:true,subtree:true,characterData:true});Promise.resolve(window.SOH_CATALOG_READY).then(update,()=>{});update();
-})();</script><script defer src="/app-restored/booking-popup.js?v=1"></script></body>
+})();</script><script defer src="/app-restored/booking-popup.js?v=1"></script><script defer src="/app-restored/subscribe-popup.js?v=1"></script></body>
 </html>
+
 

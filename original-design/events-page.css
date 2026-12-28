@@ -80,3 +80,55 @@
 @media(min-width:1051px){.soh-event-width{width:min(1360px,90%)}}
 @media(max-width:1050px){.soh-event-cover strong{font-size:clamp(24px,3vw,34px)}}
 @media(max-width:600px){.soh-event-hero-inner{min-height:140px;padding-block:24px}.soh-event-cover strong{font-size:clamp(26px,5.7vw,34px)}.soh-event-detail .soh-event-cover strong{font-size:23px}}
+
+
+/* Website adaptation of the approved dark green and gold app Events design.
+   Shared header, footer, catalog and details remain intact. */
+html body.soh-events-page{background:#0b1c16!important;color:#fbfaf2}
+body.soh-events-page #events-main{--event-bg:#0b1c16;--event-panel:#142c23;--event-edge:#365343;--event-gold:#f6d46e;--event-text:#fbfaf2;--event-muted:#c2d3c7;background:var(--event-bg)!important;color:var(--event-text);padding:24px 0 16px;min-height:55vh}
+body.soh-events-page .soh-event-width{width:min(1240px,calc(100% - 64px));max-width:1240px}
+body.soh-events-page .soh-event-hero{position:relative;min-height:245px;aspect-ratio:4.6/1;isolation:isolate;background:#123d2e!important;border:1px solid var(--event-edge);border-radius:18px;overflow:hidden;color:var(--event-text)}
+.soh-events-page .soh-event-hero>img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:center 36%;z-index:-2}
+.soh-events-page .soh-event-hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#05271ff5,#05271f80 42%,transparent 85%),linear-gradient(0deg,#05271fc7,transparent 72%)}
+.soh-events-page .soh-event-hero-inner{width:100%;min-height:0;height:100%;display:flex;align-items:flex-end;padding:25px 30px}
+.soh-events-page .soh-event-hero h1{font:700 clamp(30px,4vw,52px)/1.08 Georgia,serif;margin:9px 0 7px;color:#fbfaf2!important}
+.soh-events-page .soh-event-hero p{font-size:15px;color:#e6eade!important}
+.soh-event-breadcrumb{display:flex;gap:9px;font-size:12px;color:#eee4cc;align-items:center}.soh-event-breadcrumb a{color:#f6d46e}
+.soh-events-page .soh-event-section{padding-block:20px 24px}
+.soh-events-page .soh-event-toolbar{gap:18px;margin-bottom:20px}
+.soh-events-page .soh-event-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px!important;border:1px solid #365343;background:#122c22;border-radius:13px;padding:4px;width:min(620px,100%)}
+.soh-events-page .soh-event-tabs button{min-height:44px;background:transparent!important;color:#fbfaf2!important;border-radius:9px!important;border:0;white-space:nowrap;padding:9px 8px}
+.soh-events-page .soh-event-tabs button[aria-pressed=true]{background:linear-gradient(115deg,#f9db7c,#e7b83b)!important;color:#172e20!important}
+.soh-event-tabs button>span{font-size:11px;display:inline-block;background:#ffffff15;color:inherit;border-radius:8px;padding:2px 5px;margin-left:4px}
+.soh-events-page .soh-event-search{background:#102b21!important;color:#fbfaf2;border:1px solid #365343!important;border-radius:11px;min-height:49px}
+.soh-events-page .soh-event-search span{color:#f6d46e}.soh-events-page .soh-event-search input{color:#fbfaf2!important}.soh-events-page .soh-event-search input::placeholder{color:#a3bdad}
+.soh-event-auditions{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:24px;padding:24px 30px;border:1px solid #77704a;border-radius:16px;background:radial-gradient(ellipse at 85% 5%,#aa873b48,transparent 54%),linear-gradient(135deg,#153e2d,#132a20);margin-bottom:23px}
+.soh-event-auditions h2{font:700 clamp(30px,3.4vw,43px)/1.1 Georgia,serif;color:#fbfaf2!important;margin:0 0 7px}.soh-event-auditions h2 em{color:#f6d46e}.soh-event-auditions p{font-size:15px;color:#f4efe0;margin:0 0 8px;font-weight:700}.soh-audition-details{display:flex;flex-wrap:wrap;gap:6px 23px;color:#e4e8d9;font-size:13px}.soh-event-audition-actions{display:flex;flex-wrap:wrap;gap:10px}
+.soh-events-page #events-main .soh-event-button{background:linear-gradient(115deg,#f9db7c,#e7b83b)!important;border:1px solid transparent!important;color:#132f20!important;border-radius:9px;padding:11px 15px;min-height:43px;font-size:13px;box-shadow:none!important}.soh-events-page #events-main .soh-event-button.secondary{background:#112d23!important;color:#fbfaf2!important;border-color:#7d9989!important}
+.soh-event-list-heading{font:700 28px/1.15 Georgia,serif;color:#f6d46e!important;margin:0 0 14px}
+.soh-events-page .soh-event-archive-note{color:#c2d3c7}
+.soh-events-page #events-main .soh-events-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.soh-events-page #events-main .soh-event-card{padding:0!important;border:1px solid #365343!important;background:#142c23!important;border-radius:14px!important;box-shadow:none!important;min-width:0;overflow:hidden;display:flex;flex-direction:column}
+.soh-events-page #events-main .soh-event-card .soh-event-poster{aspect-ratio:2/1;border-radius:0!important;width:100%;height:auto;background:#103325;min-height:0;max-height:none}
+.soh-events-page #events-main .soh-event-card .soh-event-poster>img{object-fit:contain!important;background:#102b21}
+.soh-events-page #events-main .soh-event-cover{padding:8px 14px!important;background:radial-gradient(ellipse at 80% 20%,#b58a3e42,transparent 45%),linear-gradient(135deg,#173d2e,#0c231a)}
+.soh-events-page #events-main .soh-event-cover.gold{background:radial-gradient(ellipse at 70% 10%,#ab813d75,transparent 85%),linear-gradient(135deg,#594121,#19271c)}
+.soh-events-page #events-main .soh-event-cover img{width:36px;height:36px;object-fit:contain;display:block;margin:0 auto 3px}.soh-events-page #events-main .soh-event-cover small{font-size:9px!important;color:#eacc80}.soh-events-page #events-main .soh-event-cover strong{font-size:clamp(18px,2vw,27px);line-height:1.12;margin:3px 0;overflow-wrap:break-word}.soh-events-page #events-main .soh-event-cover p{font-size:11px;margin:0;color:#ebeadc}
+.soh-events-page #events-main .soh-event-body{padding:14px!important;gap:9px;min-width:0}
+.soh-events-page #events-main .soh-event-titleline{align-items:center;min-height:0}
+.soh-events-page #events-main .soh-event-titleline h2{font:700 clamp(19px,2vw,24px)/1.15 Georgia,serif;color:#fbfaf2!important;overflow-wrap:anywhere}
+.soh-events-page #events-main .soh-event-date{background:#edcc76!important;color:#163326!important;border-radius:9px;box-shadow:none!important;border:0!important}
+.soh-events-page #events-main .soh-event-date :is(b,span,small){color:#163326!important}
+.soh-events-page #events-main .soh-event-meta{color:#c2d3c7!important;font-size:13px;gap:6px}
+.soh-events-page #events-main .soh-event-meta li>span:first-child{color:#f6d46e!important}
+.soh-events-page #events-main .soh-event-card .soh-event-button{background:#103325!important;color:#f6d46e!important;border:1px solid #42624c!important}
+.soh-events-page #events-main .soh-event-empty{min-height:125px;background:#142c23!important;border:1px solid #365343!important;padding:25px 16px;gap:8px;color:#fbfaf2}
+.soh-events-page #events-main .soh-event-empty h2{color:#fbfaf2!important;font-size:23px}.soh-events-page #events-main .soh-event-empty p{color:#c2d3c7!important}
+.soh-events-page #events-main .soh-event-cta{background:#103426;color:#fbfaf2;border:1px solid #365343;border-radius:14px}.soh-events-page #events-main .soh-event-cta h2,.soh-events-page #events-main .soh-event-cta-icon{color:#f6d46e}.soh-events-page #events-main .soh-event-cta p{color:#c2d3c7}
+.soh-event-calendar{border:1px solid #365343;border-radius:14px;background:#142c23;padding:18px;margin-bottom:23px}.soh-cal-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.soh-cal-head h2{font:700 28px Georgia,serif;color:#f6d46e!important;margin:0}.soh-cal-head>div{display:flex;gap:6px}.soh-cal-head button{background:#102b21;color:#f6d46e;border:1px solid #365343;border-radius:9px;font-weight:800;padding:8px 13px;min-height:42px;cursor:pointer}
+.soh-cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:1px solid #365343;border-radius:10px;overflow:hidden;background:#112e22}.soh-cal-weekday{text-align:center;font-size:12px;font-weight:800;color:#f6d46e;background:#1b3d2d;padding:10px 3px;border-bottom:1px solid #365343}.soh-cal-day,.soh-cal-blank{border:0;border-right:1px solid #36534391;border-bottom:1px solid #36534391;min-height:60px;padding:7px 4px;background:transparent;color:#fbfaf2;position:relative;text-align:center}.soh-cal-day{cursor:pointer;font-size:16px}.soh-cal-day:nth-child(7n),.soh-cal-blank:nth-child(7n){border-right:0}.soh-cal-day:hover{background:#31523f}.soh-cal-day.today{box-shadow:inset 0 0 0 1px #f6d46e;color:#f6d46e;font-weight:800}.soh-cal-day[aria-pressed=true]{background:#e9c66c;color:#122d21;font-weight:800}.soh-cal-dot{display:block;color:#f6d46e;font-size:10px;line-height:1;position:absolute;bottom:6px;left:calc(50% - 4px)}.soh-cal-day[aria-pressed=true] .soh-cal-dot{color:#173b2b}.soh-cal-hint{font-size:12px;color:#c2d3c7;margin:11px 0 0}.soh-cal-hint span{color:#f6d46e}
+body.soh-events-page .soh-event-dialog{background:#10271e;color:#fbfaf2;border:1px solid #365343}.soh-events-page .soh-event-dialog-head{background:#133b2b;border-color:#365343}.soh-events-page .soh-event-dialog-head h2,.soh-events-page .soh-event-detail h3{color:#f6d46e}.soh-events-page .soh-event-dialog-head button{background:#10291f;color:#fbfaf2}.soh-events-page .soh-event-detail :is(p,.soh-event-meta,.soh-event-status){color:#c2d3c7}.soh-events-page .soh-event-detail .soh-event-button{background:#e9c66c;color:#132f20}
+.soh-events-page #events-main :is(button,a,input):focus-visible{outline:2px solid #f6d46e;outline-offset:3px}
+.soh-events-page #events-main [hidden]{display:none!important}
+@media(max-width:900px){.soh-events-page #events-main .soh-events-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.soh-event-auditions{grid-template-columns:1fr;gap:15px}.soh-events-page .soh-event-toolbar{flex-wrap:wrap}.soh-events-page .soh-event-search{width:100%}.soh-events-page .soh-event-tabs{width:100%}}
+@media(max-width:600px){body.soh-events-page #events-main{padding-top:12px}body.soh-events-page .soh-event-width{width:calc(100% - 24px)}body.soh-events-page .soh-event-hero{min-height:166px;aspect-ratio:2.25/1}.soh-events-page .soh-event-hero-inner{padding:14px 15px}.soh-events-page .soh-event-hero h1{font-size:29px}.soh-events-page .soh-event-hero p{font-size:12px}.soh-events-page .soh-event-section{padding-top:14px}.soh-event-auditions{padding:17px 15px;gap:12px}.soh-event-audition-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}.soh-events-page #events-main .soh-event-button{padding-inline:8px;font-size:12px}.soh-events-page #events-main .soh-events-grid{grid-template-columns:1fr;gap:11px}.soh-events-page #events-main .soh-event-card .soh-event-poster{aspect-ratio:2.25/1}.soh-event-calendar{padding:10px}.soh-cal-head h2{font-size:20px}.soh-cal-head button{padding:7px 9px;min-height:36px}.soh-cal-day,.soh-cal-blank{min-height:45px}.soh-event-list-heading{font-size:24px}}
