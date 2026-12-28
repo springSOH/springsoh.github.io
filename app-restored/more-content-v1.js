@@ -1,0 +1,26 @@
+(()=>{'use strict';
+const q=new URLSearchParams(location.search),native=/SOHNative\//.test(navigator.userAgent);
+if(q.get('full')==='1'||(!native&&q.get('app')!=='1'))return;
+document.documentElement.classList.add('soh-app-content');
+const pages={"/about.html":"Our Story","/media.html":"Media & Gallery","/community.html":"Community Stories","/charity.html":"Charity & Outreach","/faq.html":"FAQ & Q&A","/contact.html":"Contact & Location","/privacy.html":"Privacy","/booking.html":"Book the Choir"};
+const route={'/':'/app.html','/index.html':'/app.html','/music.html':'/app-music.html','/events.html':'/app-events.html','/members.html':'/app-members.html','/member-login.html':'/app-members.html?screen=signin','/tracking.html':'/app-members.html?screen=track','/application-track.html':'/app-members.html?screen=track','/booking-track.html':'/app-members.html?screen=track&type=booking','/auditions.html':'/app-auditions.html','/join.html':'/app-join.html?from=more','/join-choir.html':'/app-join.html?from=more','/support.html':'/app-view.html?mode=support&from=more','/soh-web-song.html':'/app-song.html'};
+function routeLink(a){if(!a||a.hasAttribute('download')||!a.getAttribute('href')||a.getAttribute('href').startsWith('#'))return;let u;try{u=new URL(a.href,location.href)}catch{return}if(u.origin!==location.origin)return;
+ if(pages[u.pathname])u.searchParams.set('app','1');
+ else if(route[u.pathname]){let next=new URL(route[u.pathname],location.origin);for(const [key,val] of u.searchParams)if(!next.searchParams.has(key)&&key!=='app'&&key!=='full')next.searchParams.append(key,val);next.hash=u.hash;u=next;}
+ else return;
+ a.href=u.pathname+u.search+u.hash;a.removeAttribute('target');
+}
+function setup(){
+ const style=document.createElement('link');style.rel='stylesheet';style.href='/app-restored/more-v4.css?v=1';document.head.append(style);
+ document.body.classList.add('more-content-app');
+ const head=document.createElement('header');head.className='more-content-header';
+ head.innerHTML="<a href=\"/app-more.html\" class=\"more-back\" aria-label=\"Back to More\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m15 18-6-6 6-6\"/></svg></a><div><strong></strong><small>Spring of Hope Choir BRICOSS</small></div><img src=\"/assets/logo.webp\" alt=\"Choir logo\">";
+ head.querySelector('strong').textContent=pages[location.pathname]||'Spring of Hope Choir';document.body.prepend(head);
+ const template=document.createElement('template');template.innerHTML="<nav class=\"more-bottom-nav\" data-soh-unified-nav=\"1\" aria-label=\"Public navigation\">\n  <a href=\"/app.html\" data-nav=\"home\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m3 10 9-7 9 7v11H3z\"/><path d=\"M9 21v-8h6v8\"/></svg><b>Home</b></a>\n  <a href=\"/app-music.html\" data-nav=\"music\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 18V5l12-2v13M9 8l12-2\"/><circle cx=\"6\" cy=\"19\" r=\"3\"/><circle cx=\"18\" cy=\"17\" r=\"3\"/></svg><b>Music</b></a>\n  <a href=\"/app-events.html\" data-nav=\"events\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M7 3v4M17 3v4M3 10h18M8 15h8M8 18h5\"/></svg><b>Events</b></a>\n  <a href=\"/app-members.html\" data-nav=\"members\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21v-2a8 8 0 0 1 16 0v2\"/></svg><b>Members</b></a>\n  <a href=\"/app-more.html\" data-nav=\"more\" class=\"active\" aria-current=\"page\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"5\" cy=\"12\" r=\"1.5\"/><circle cx=\"12\" cy=\"12\" r=\"1.5\"/><circle cx=\"19\" cy=\"12\" r=\"1.5\"/></svg><b>More</b></a>\n</nav>";document.body.append(template.content);
+ document.querySelectorAll('a[href]').forEach(routeLink);
+ document.addEventListener('click',e=>{const a=e.target.closest?.('a[href]');if(a)routeLink(a)},true);
+ // Keep the same page anchor and the existing forms, media tabs and service scripts.
+ if(location.hash)setTimeout(()=>{try{document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView({block:'start'})}catch{}},180);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup,{once:true});else setup();
+})();

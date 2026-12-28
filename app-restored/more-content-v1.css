@@ -1,0 +1,35 @@
+/* Scoped app-only treatment; the public website is unchanged without app mode. */
+html.soh-app-content{background:#0a1d17;color-scheme:dark;scroll-padding-top:86px}
+html.soh-app-content body{background:#0d211a!important;color:#f8f5e9!important;width:min(100%,520px)!important;max-width:520px!important;margin:0 auto!important;padding:0 0 calc(89px + env(safe-area-inset-bottom))!important;min-height:100vh;overflow-x:hidden;--ink:#f8f5e9;--muted:#b6c9bf;--text:#f8f5e9;--green:#f2cf72;--gold:#f2cf72;--paper:#132e24;--cream:#0d211a;--line:#355447}
+html.soh-app-content body > :is(.soh81-topbar,.soh81-header,.soh81-mobile-panel,.soh-shared-header,.char-header,.char-footer,.soh-updates-strip,.soh-site-footer,.soh-mobile-panel,.soh-ux-float,.soh-ux-floating,#sohWhatsappSupport,.soh-ux-backtop){display:none!important}
+html.soh-app-content body > footer{display:none!important}
+html.soh-app-content .more-content-header{position:sticky;top:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 12px;background:#0b3c30!important;border-bottom:1px solid #315b49;color:#f8f5e9!important;box-shadow:none}
+html.soh-app-content .more-content-header>div{min-width:0;flex:1}
+html.soh-app-content .more-content-header strong{display:block;color:#fff!important;font:700 22px/1.1 Georgia,serif}
+html.soh-app-content .more-content-header small{display:block;color:#b6c9bf!important;font:11px Arial,sans-serif;margin-top:5px}
+html.soh-app-content .more-content-header img{width:39px;height:39px;border-radius:50%;object-fit:contain}
+html.soh-app-content .more-back{display:grid;place-items:center;width:38px;height:38px;flex:none;background:#132e24;color:#f8f5e9;border:1px solid #355447;border-radius:10px}
+html.soh-app-content .more-back svg{width:22px;height:22px}
+html.soh-app-content body main{width:100%!important;max-width:100%!important;padding:14px!important;margin:0!important;background:transparent!important}
+html.soh-app-content body :is(main,#media-stage) :is(h1,h2,h3,h4){color:#f2cf72!important;font-family:Georgia,'Times New Roman',serif!important;line-height:1.18!important}
+html.soh-app-content body :is(main,#media-stage) h1{font-size:clamp(26px,7vw,34px)!important}
+html.soh-app-content body :is(main,#media-stage) h2{font-size:clamp(22px,5.7vw,28px)!important}
+html.soh-app-content body :is(main,#media-stage) :is(p,li,label,summary,small,legend,dt,dd){color:#d6e3dc!important}
+html.soh-app-content body main :is(section,article,aside,details,form,.about13-photo,.about-editorial-intro,.about13-glance-grid>*,.about13-splitcards>*,.contact13-card,.cm-card,.cm-form-card,.cm-story,.cm-empty,.faq-section,.faq-cats,.svc-help,.svc-card,.cause,.account-item,.participate,.media-featured-video,.soh-media-video-grid>*,.media-gallery-grid>*,.media-playlist-grid>*,.media-event-grid>*,.media-all-song-list>*,.v67-platform-grid>*,.media-playlist-list>*,.soh-donation-card,.soh-donation-impact-inner){background:#132e24!important;color:#f8f5e9!important;border-color:#355447!important;box-shadow:none!important;max-width:100%!important}
+html.soh-app-content body main :is(section,article,aside,details){border-radius:12px}
+html.soh-app-content body main :is(section,.container,.wrap,.char-shell,.cm-wrap,.v67-shell,.about13-narrow){max-width:100%!important;width:100%!important;min-width:0!important;margin-inline:auto!important}
+html.soh-app-content body main :is(section.hero,.cm-hero,.about-editorial-hero,.svc-hero,.subhero,.about13-section,.about13-timeline,.about13-purpose,.about13-inspiration,.about13-contact,.about13-glance,.section){margin:0 0 16px!important;padding:16px!important;min-height:0!important}
+html.soh-app-content .about-editorial-story{display:block!important}
+html.soh-app-content body main :is(.about13-two,.about13-glance-grid,.about13-music-grid,.about13-splitcards,.contact13-grid,.cm-hero-grid,.cm-cards,.faq-layout,.svc-split,.svc-grid,.causes,.account-grid,.participate,.soh-donation-split,.soh82-form-grid,.hero,.media-featured-video,.media-event-grid,.media-gallery-grid,.media-playlist-grid){grid-template-columns:1fr!important;gap:12px!important}
+html.soh-app-content body main :is(.v67-media-tabs,.faq-cats){position:static!important;overflow-x:auto!important;max-width:100%!important}
+html.soh-app-content body main :is(img,video,iframe){max-width:100%!important}
+html.soh-app-content body main a:not(.btn):not(.button):not(.cm-btn):not(.svc-btn):not(.v67-btn){color:#f2cf72!important}
+html.soh-app-content body main :is(input:not([type=checkbox]):not([type=radio]),textarea,select){background:#0e241a!important;border:1px solid #4b695d!important;color:#f8f5e9!important;border-radius:9px!important;padding:12px!important;max-width:100%!important}
+html.soh-app-content body main :is(input,textarea)::placeholder{color:#aabeb2!important}
+html.soh-app-content body main :is(.btn,.button,.svc-btn,.cm-btn,.v67-btn,button[type=submit]){background:#f2cf72!important;color:#153528!important;border:1px solid #dcb64f!important;border-radius:9px!important;text-decoration:none!important}
+html.soh-app-content body main :is(.outline,.cm-outline,.about-outline){background:#14392b!important;color:#f2cf72!important;border:1px solid #547561!important}
+html.soh-app-content body #media-stage{position:relative!important;min-height:0!important;height:auto!important;padding:20px 14px!important;margin:0!important;background:#132e24!important}
+html.soh-app-content .more-bottom-nav{z-index:1001!important}
+html.soh-app-content body main [hidden]{display:none!important}
+html.soh-app-content body main :is(button,summary,a):focus-visible{outline:2px solid #f2cf72;outline-offset:2px}
+html.soh-app-content body main dialog{background:#132e24!important;color:#fff!important;border-color:#355447!important;max-width:calc(100vw - 24px)!important}
