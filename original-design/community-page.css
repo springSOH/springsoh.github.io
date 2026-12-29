@@ -55,3 +55,20 @@ body.community-page{background:#f8f5eb;color:#143b2e}
 #soh-community .cm-result-mark{font-size:33px;color:#07533e;margin:6px auto;background:#e8f1e5;width:54px;height:54px;border-radius:50%;display:grid;place-items:center}
 #soh-community .cm-dialog-done{width:100%;margin-top:12px}
 @media(max-width:760px){#soh-community .cm-wrap{padding-left:18px;padding-right:18px}#soh-community .cm-hero-grid,#soh-community .cm-detail{grid-template-columns:1fr;gap:17px}#soh-community .cm-cards{grid-template-columns:1fr;gap:10px}#soh-community .cm-content{padding-top:26px;padding-bottom:32px}#soh-community .cm-hero img{grid-row:1}#soh-community .cm-cards article{padding:19px 17px}#soh-community .cm-form-card input:not([type=checkbox]):not([type=radio]),#soh-community textarea{font-size:16px}}
+
+/* Modal form treatment; use native dialog for focus, Escape and backdrop. */
+#soh-community .cm-detail{display:block}
+#soh-community .cm-form-card:not([open]){display:none!important}
+#soh-community .cm-form-card[open]{display:block;position:fixed;inset:0;margin:auto;width:min(92vw,460px);max-height:calc(100dvh - 30px);overflow:auto;box-sizing:border-box;padding:26px;background:#0e3529;color:#fff8e7;border:1px solid #648779}
+#soh-community .cm-form-card::backdrop{background:#031b16b8}
+#soh-community .cm-form-card .cm-close{color:#fff8e7;cursor:pointer;min-width:34px;min-height:34px}
+#soh-community .cm-form-card h2{color:#f3ce73;text-align:center;font-size:28px;margin:0}
+#soh-community .cm-form-card form>p{text-align:center;color:#edf4e9}
+#soh-community .cm-modal-icon{display:grid;place-items:center;background:#f9e9bc;color:#0b4534;width:52px;height:52px;border-radius:50%;margin:0 auto;font-size:28px}
+#soh-community .cm-form-card :is(label,p,small){color:#edf4e9}
+#soh-community .cm-form-card :is(input:not([type=checkbox]):not([type=hidden]),textarea){background:#163d31;color:#fff8e7;border:1px solid #7d9d8f}
+#soh-community .cm-form-card .cm-note{background:#204c3e;color:#edf4e9}
+#soh-community .cm-form-card button[type=submit]{background:#f3cc6c;color:#0b3024}
+#soh-community .cm-review-note{text-align:center}
+#soh-community .cm-story{min-height:0}.cm-story .cm-empty{min-height:70px!important}
+#soh-community .cm-form-card .cm-status{color:#f5cd77!important}

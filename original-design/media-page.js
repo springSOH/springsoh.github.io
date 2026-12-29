@@ -50,7 +50,7 @@ const platforms=[...archive.platforms,{title:'WhatsApp',description:'Join the ch
 for(const p of platforms){const a=el('a','v67-platform');a.href=p.link;a.target='_blank';a.rel='noopener noreferrer';const [symbol,color]=icons[p.title]||['↗','#444'];const icon=el('span','media-platform-icon',symbol);icon.style.setProperty('--platform-color',color);icon.setAttribute('aria-hidden','true');const label=el('span');label.append(el('b','',p.title),el('small','',p.description));a.append(icon,label);$('#v68PlatformGrid').append(a)}
 const videos=songs.filter(s=>/^https:\/\/(?:www\.)?(?:youtube\.com|youtu\.be)\//i.test(s.youtube||'')).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
 function videoThumbnail(s){const clip=s.youtube.match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);const img=image(clip?'https://i.ytimg.com/vi/'+clip[1]+'/hqdefault.jpg':s.cover,s.title);if(clip)img.onerror=()=>{img.onerror=null;img.src=s.cover||'assets/logo.webp'};return img}
-const featured=videos[0],feature=$('#mediaFeaturedVideo');
+const appMode=document.documentElement.classList.contains('soh-app-content');const featured=(appMode&&videos.find(s=>/^jehovah$/i.test(s.title)))||videos[0],feature=$('#mediaFeaturedVideo');
 if(feature&&featured){
  const visual=el('a','media-feature-visual');visual.href=songPage(featured)+'#video';visual.setAttribute('aria-label','Watch '+featured.title);visual.append(videoThumbnail(featured),el('span','media-feature-play','▶'));
  const copy=el('div','media-feature-copy');copy.append(el('small','','Featured Music Video'),el('h2','',featured.title),el('p','media-feature-kind','Official music video'));
@@ -59,7 +59,7 @@ if(feature&&featured){
 }
 const grid=$('#sohMusicVideoGrid'),search=$('#mediaVideoSearch');
 function renderVideos(){
- const q=(search?.value||'').trim().toLowerCase();const matches=videos.filter(s=>(s.title+' '+(s.album||'')).toLowerCase().includes(q));grid.replaceChildren();
+ const q=(search?.value||'').trim().toLowerCase();const matches=videos.filter(s=>(s.title+' '+(s.album||'')).toLowerCase().includes(q));if(appMode&&!q){const order=['pearl of africa uganda','yahweh','era kale','abadde yesu'];const rank=s=>{const i=order.indexOf(s.title.toLowerCase());return i<0?99:i};matches.sort((a,b)=>rank(a)-rank(b));}grid.replaceChildren();
  for(const s of matches){const card=el('article','soh-media-video-card'),visual=el('a','visual');visual.href=songPage(s);visual.setAttribute('aria-label','Watch '+s.title);const play=el('span','play-icon','▶');play.setAttribute('aria-hidden','true');visual.append(videoThumbnail(s),play);const body=el('div','body'),action=el('a','action','Open song page ↗');action.href=songPage(s);body.append(el('h3','',s.title),el('p','','Official music video · '+(s.album||'Single')),action);card.append(visual,body);grid.append(card)}
  if(!matches.length)grid.append(el('div','soh-media-empty',q?'No videos match your search.':'No music videos have been published yet.'));
 }
