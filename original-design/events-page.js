@@ -100,7 +100,8 @@
   $('sohCloseEvent').addEventListener('click',()=>dialog.close());
   dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
   dialog.addEventListener('close',()=>lastButton?.focus());
-  render();
+  const selectedEvent = all.find(e => String(e.id) === params.get('event'));
+  if (selectedEvent) { tab = group(selectedEvent); render(); details(selectedEvent); } else render();
   window.addEventListener('focus',()=>{if(!dialog.open)render();});
 })();
 
