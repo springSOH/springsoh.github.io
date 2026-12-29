@@ -104,3 +104,7 @@ html.soh-app-content body#soh-page-top #main.contact-location .cl-location {disp
 html.soh-app-content body#soh-page-top #main.contact-location :is(.cl-location,.cl-book) h2 {margin:0!important}
 html.soh-app-content body#soh-page-top #main.contact-location :is(.cl-location,.cl-book) p {color:#e2ece5!important;line-height:1.55!important;max-width:100%;margin:0 0 4px!important}
 html.soh-app-content body#soh-page-top #main.contact-location a.cl-gold {display:flex!important;width:100%!important;min-height:44px!important;align-items:center;justify-content:center;text-align:center;background:#f2cf72!important;color:#103729!important;border:1px solid #f2cf72!important}
+
+/* Separate card titles, captions and actions on compact screens. */
+html.soh-app-content body#soh-page-top #media-main .media-card-body {display:grid!important;gap:4px!important;}
+html.soh-app-content body#soh-page-top #media-main .media-card-body>:is(strong,small,span) {display:block!important;}
