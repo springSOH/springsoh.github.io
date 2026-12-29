@@ -1,3 +1,4 @@
+import {mountContactSummary,refreshContactIndicator,renderContactIndicator,resetContactIndicator} from './contact-admin-inbox.mjs?v=1';
 import {aliasAvailable,aliasRequest} from './member-alias-client-v1.mjs?v=1';
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js';
 import {getAuth,onAuthStateChanged,getIdTokenResult,signOut} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js';
@@ -15,7 +16,7 @@ function card(title){return append(el('section',undefined,'card'),el('h2',title)
 function field(form,name,label,type='text',value='',max=200,required=true){const id='field-'+name;const l=el('label',label);l.htmlFor=id;const input=el(type==='textarea'?'textarea':'input');input.id=id;input.name=name;if(type!=='textarea')input.type=type;input.value=value;input.maxLength=max;input.required=required;form.append(l,input);return input}
 function submit(form,label,fn){const b=el('button',label);b.type='submit';form.append(append(el('div',undefined,'actions'),b));form.onsubmit=e=>{e.preventDefault();run(fn);};}
 async function permitted(){const u=auth.currentUser;if(!u)return false;const t=await getIdTokenResult(u);if(t.claims.email_verified!==true)return false;const isAdmin=t.claims.email===adminEmail&&['google.com','password'].includes(t.signInProvider);if(admin!==isAdmin){if(isAdmin)location.replace('admin-dashboard.html'+(new URLSearchParams(location.search).get('embedded')==='1'?'?from=app&embedded=1':new URLSearchParams(location.search).get('from')==='app'?'?from=app':''));else if(admin)location.replace('member-dashboard.html'+(new URLSearchParams(location.search).get('embedded')==='1'?'?from=app&embedded=1':new URLSearchParams(location.search).get('from')==='app'?'?from=app':''));return false;}if(admin)return true;const m=await getDocFromServer(doc(db,'choirMembers',u.uid));if(!m.exists())return false;const d=m.data();const i=await getDocFromServer(doc(db,'memberInvites',d.inviteKey));if(!i.exists()||i.data().active!==true||i.data().claimedBy!==u.uid||d.email!==t.claims.email)return false;member=d;return true}
-function lock(msg){epoch++;view.replaceChildren();$('portal').hidden=true;$('gate').hidden=false;$('gate-message').textContent=msg;}
+function lock(msg){if(admin)resetContactIndicator();epoch++;view.replaceChildren();$('portal').hidden=true;$('gate').hidden=false;$('gate-message').textContent=msg;}
 async function run(fn){if(busy)return;busy=true;status();try{if(!await permitted()){lock('Your membership is not active. Return to sign in.');return}await fn();}catch(e){if(e.code==='permission-denied'){lock('Access could not be verified. Return to sign in.');}else status('Unable to complete the action. Please try again.');}finally{busy=false}}
 async function items(ref){const snap=await getDocsFromServer(admin?ref:query(ref,where('archived','==',false)));return snap.docs.filter(x=>!x.data().archived).sort((a,b)=>(b.data().updatedAt?.seconds||0)-(a.data().updatedAt?.seconds||0))}
 const content=s=>collection(db,'portalContent',s,'items'),personal=(uid,s)=>collection(db,'portalPersonal',uid,s);
@@ -209,6 +210,7 @@ async function previousDashboard(container){
 }
 async function dashboard(container){
  if(!admin)return previousDashboard(container);
+ mountContactSummary(container);
  const {renderOriginalDashboard}=await import('./admin-dashboard-original.mjs?v=1');
  return renderOriginalDashboard(container,{el,append,go,link,items,content,personal,db,collection,getDocsFromServer});
 }
@@ -225,7 +227,7 @@ function dashboardHeader(section){
   choices.append(summary,menu);
   const notify=go('notifications','♧');notify.className='zip-notify';notify.setAttribute('aria-label','Open notifications');
   const logo=el('img');logo.src='assets/logo.webp';logo.alt='Choir logo';
-  tools.append(choices,notify,logo);
+  tools.append(choices,notify,logo);renderContactIndicator();
  }
 }
 const publicPages=[['Home','index.html'],['Music','music.html'],['Album – Abadde Yesu','album-abadde-yesu.html'],['Album – Jehovah','album-jehovah.html'],['Album – Breaking Limits','album-breaking-limits.html'],['Album – Seasons','album-seasons.html'],['Schedule & Events','events.html'],['Media','media.html'],['About','about.html'],['Join Choir','join-choir.html'],['Charity','charity.html'],['Bookings','booking.html'],['Support','support.html'],['FAQ','faq.html'],['Contact','contact.html'],['Get our App','get-our-app.html']];
@@ -308,7 +310,7 @@ async function navigate(section){
   else if(section==='profile')await profiles(pane,refresh);
   else if(admin&&section==='auditions'){const {mountAuditionsAdmin}=await import('./auditions-admin.mjs?v=1');await mountAuditionsAdmin(pane,{db,run,refresh,status,permitted});}
   else if(admin&&['members','elections','applications','admissions','attendance','rehearsals','events','media','bookings','uniforms','donations','announcements','resources','leadership','website','notifications'].includes(section)){
-   const {mountOriginalModule}=await import('./admin-original-modules.mjs?v=2');
+   const {mountOriginalModule}=await import('./admin-original-modules.mjs?v=3');
    await mountOriginalModule(pane,section,{db,user,content,personal,items,getDocsFromServer,collection,doc,addDoc,updateDoc,writeBatch,serverTimestamp,run,status,refresh,register,manage});
   }
   else if(section==='members'||section==='roles'){
@@ -319,7 +321,7 @@ async function navigate(section){
   else if(shared.includes(section)){await manage(content(section),labels[section]+' · private portal',pane,refresh);if(section==='events'){await assignments(pane,'tasks',refresh);publicEvents(pane)}}
   else if(section==='attendance')await assignments(pane,'attendance',refresh);
   else await modulePage(pane,section);
-  if(ticket===epoch){view.replaceChildren(pane);window.scrollTo(0,0)}
+  if(ticket===epoch){view.replaceChildren(pane);window.scrollTo(0,0);if(admin){renderContactIndicator();refreshContactIndicator(user);}}
  }catch(e){if(ticket!==epoch)return;if(e.code==='permission-denied')lock('Access could not be verified. Return to sign in.');else view.replaceChildren(intro(section),el('p','Unable to load this section. Check your connection and try again.'),button('Retry',()=>navigate(section)));}
 }
 nav.forEach(b=>b.onclick=()=>{location.hash=b.dataset.section;if(current===b.dataset.section)navigate(current)});
@@ -334,3 +336,6 @@ setInterval(async()=>{if(user&&!$('portal').hidden)try{if(!await permitted())loc
 
 
 
+
+// Refresh only the verified administrator's unread badge while the dashboard is active.
+if(admin)setInterval(()=>{if(user&&!$('portal').hidden&&!document.hidden)refreshContactIndicator(user);},60000);

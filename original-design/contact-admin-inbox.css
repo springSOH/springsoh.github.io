@@ -1,0 +1,21 @@
+/* Existing admin panel: contact notifications only. */
+.admin-restored .soh-contact-badge{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 5px;border-radius:20px;background:#efbe49;color:#073e30;font:800 12px/1 system-ui,sans-serif;margin-left:auto}
+.admin-restored .zip-notify .soh-contact-badge{margin-left:5px;vertical-align:middle}
+.admin-restored .soh-contact-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#fff9e9;border:1px solid #edcf8a;border-radius:12px;padding:13px 16px;margin-bottom:14px;color:#104735}
+.admin-restored .soh-contact-summary strong{font-weight:800}.admin-restored .soh-contact-summary p{margin:3px 0 0;font-size:13px}
+.admin-restored .soh-contact-inbox{min-width:0;margin-bottom:16px}
+.admin-restored .soh-contact-inbox h2{margin:0 0 6px}
+.admin-restored .soh-inquiry-toolbar,.admin-restored .soh-inquiry-head,.admin-restored .soh-inquiry-actions,.admin-restored .soh-inquiry-pager{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.admin-restored .soh-inquiry-toolbar{border-bottom:1px solid #dbe6dd;padding-bottom:10px}
+.admin-restored .soh-inquiry-stats{margin:0;font-weight:700;color:#13523b}
+.admin-restored .soh-inquiry-status{font-size:13px;min-height:1.4em;margin:6px 0;overflow-wrap:anywhere}
+.admin-restored .soh-inquiry-rows{display:grid;gap:12px}
+.admin-restored .soh-inquiry-record{border:1px solid #dbe6dd;border-radius:12px;background:#fff;padding:14px;min-width:0;overflow-wrap:anywhere}
+.admin-restored .soh-inquiry-head h3{margin:0;font-size:17px;color:#064b35}.admin-restored .soh-inquiry-head small{font-size:12px;color:#54746b}
+.admin-restored .soh-inquiry-review{font-size:12px;font-weight:800;background:#e2efe6;color:#0c553b;border-radius:30px;padding:5px 10px}
+.admin-restored .soh-inquiry-review[data-review="New"]{background:#ffe5a0;color:#6a4b00}
+.admin-restored .soh-inquiry-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.admin-restored .soh-inquiry-details div{min-width:0}.admin-restored .soh-inquiry-details dt{font-size:12px;font-weight:700;color:#486b5e}.admin-restored .soh-inquiry-details dd{margin:0;color:#123c30;overflow-wrap:anywhere}
+.admin-restored .soh-inquiry-message{padding:12px;border-radius:9px;background:#f1f7f3;color:#123c30}.admin-restored .soh-inquiry-message p{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.admin-restored .soh-inquiry-actions{justify-content:flex-end;margin-top:12px}.admin-restored .soh-inquiry-pager{margin-top:12px}
+@media(max-width:480px){.admin-restored .soh-inquiry-details{grid-template-columns:1fr}.admin-restored .soh-inquiry-record{padding:10px}.admin-restored .soh-contact-summary{margin-bottom:12px}}
