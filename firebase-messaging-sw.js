@@ -9,10 +9,10 @@ self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('push',e=>{e.waitUntil((async()=>{
  let p;try{const raw=e.data.json();p=raw.data||raw.message?.data||raw}catch{return}
  const route=dest(p.route);if(!route||!p.id||!p.title||!p.body)return;
- const n={id:String(p.id).slice(0,160),title:String(p.title).slice(0,180),body:String(p.body).slice(0,250),route,kind:String(p.kind||''),image:image(p.imageUrl),at:Date.now(),read:false};
+ const n={id:String(p.id).slice(0,160),title:String(p.title).slice(0,180),body:String(p.body).slice(0,250),route,kind:String(p.kind||''),image:image(p.imageUrl)||'/assets/choir.jpg',at:Date.now(),read:false};
  let fresh=true;try{fresh=await storeNotice(n)}catch{}if(!fresh)return;
- const action=n.kind==='video'?'Watch video':n.kind==='lyrics'?'Read lyrics':n.kind==='album'?'Explore album':n.kind==='song'?'Listen now':'View update';
- const opts={body:n.body,icon:'/assets/logo.webp',badge:'/assets/logo.webp',tag:'soh-'+n.id,data:{route,id:n.id},actions:[{action:'open',title:action}]};if(n.image)opts.image=n.image;
+ const action=n.kind==='video'?'Watch video':n.kind==='lyrics'?'Read lyrics':n.kind==='album'?'Explore album':['song','music'].includes(n.kind)?'Listen now':['events','event'].includes(n.kind)?'View event':n.kind==='media'?'View content':n.kind==='announcement'?'Read more':'View update';
+ const opts={body:n.body,icon:'/assets/logo.webp',badge:'/assets/logo.webp',tag:'soh-'+n.id,timestamp:n.at,data:{route,id:n.id},actions:[{action:'open',title:action}]};if(n.image)opts.image=n.image;
  await self.registration.showNotification(n.title,opts);
  const clients=await self.clients.matchAll({type:'window',includeUncontrolled:true});clients.forEach(c=>c.postMessage({type:'SOH_PUSH_RECEIVED'}));
 })())});

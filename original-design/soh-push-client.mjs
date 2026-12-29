@@ -51,12 +51,16 @@ async function disable(){
   try{const {sdk,instance}=await firebaseMessaging();await sdk.deleteToken(instance)}catch{}show('Choir notifications are off.');
  }catch(e){show('Could not confirm deactivation. Please reconnect and retry. You can also block notifications in browser settings.')}finally{setBusy(false)}
 }
+function actionLabel(kind){return ({video:'Watch video',lyrics:'Read lyrics',album:'Explore album',song:'Listen now',music:'Listen now',event:'View event',events:'View event',media:'View content',announcement:'Read more'})[kind]||'View update'}
+function artworkUrl(raw){try{const u=new URL(raw,location.origin);if(u.origin===location.origin&&u.pathname.startsWith('/assets/'))return u.href}catch{}return '/assets/logo.webp'}
 async function inbox(){const host=$('#pushInbox');try{
  const d=await new Promise((resolve,reject)=>{const r=indexedDB.open('soh-push-inbox-v1',1);r.onupgradeneeded=()=>r.result.createObjectStore('notices',{keyPath:'id'});r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});
  const items=await new Promise((resolve,reject)=>{const r=d.transaction('notices').objectStore('notices').getAll();r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});d.close();host.replaceChildren();
  if(!items.length){host.textContent='You have no received notifications on this device yet.';return}
  for(const n of items.sort((a,b)=>b.at-a.at)){const a=document.createElement('a');try{const u=new URL(n.route,location.origin);if(u.origin!==location.origin)continue;a.href=u.pathname+u.search+u.hash}catch{continue}
- a.className='notice';const title=document.createElement('strong'),body=document.createElement('span'),time=document.createElement('small');title.textContent=n.title;body.textContent=n.body;time.textContent=new Date(n.at).toLocaleString('en-UG',{timeZone:'Africa/Kampala'});a.append(title,body,time);host.append(a)}
+ a.className='notice';const copy=document.createElement('div'),title=document.createElement('strong'),body=document.createElement('span'),time=document.createElement('small'),action=document.createElement('span'),art=document.createElement('img');
+ copy.className='notice-copy';title.textContent=n.title;body.className='notice-body';body.textContent=n.body;time.textContent=new Date(n.at).toLocaleString('en-UG',{timeZone:'Africa/Kampala'});action.className='notice-action';action.textContent=actionLabel(n.kind);art.src=artworkUrl(n.image);art.alt='';art.loading='lazy';art.referrerPolicy='no-referrer';art.addEventListener('error',()=>{if(!art.src.endsWith('/assets/logo.webp'))art.src='/assets/logo.webp'},{once:true});
+ copy.append(time,title,body,action);a.append(copy,art);host.append(a)}
  }catch{host.textContent='Notification history is not available in this browser.'}}
 if(native){$('#webSettings').hidden=true;$('#nativeSettings').hidden=false;$('#history').hidden=true;}else{
  $('input[name=tier][value="'+preferences.tier+'"]').checked=true;
