@@ -107,8 +107,7 @@ html.soh-app-content .soh-media-stream .media-feature-copy>p:not(.media-feature-
 html.soh-app-content .soh-media-stream .media-feature-copy .media-feature-kind{margin:0!important;font-size:13px!important}
 html.soh-app-content .soh-media-stream .media-feature-actions{margin-top:5px!important}
 html.soh-app-content .soh-media-stream .media-feature-actions a{min-height:34px;padding:6px 10px!important;font-size:11px!important}
-html.soh-app-content .soh-media-stream .media-video-heading h2{order:-1;margin:0!important;font-size:0!important}
-html.soh-app-content .soh-media-stream .media-video-heading h2::after{content:"Browse music videos";font-size:24px;color:#f2cf72}
+html.soh-app-content .soh-media-stream .media-video-heading h2{order:-1;margin:0!important;}
 html.soh-app-content .soh-media-stream .soh-media-video-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;padding:0!important}
 html.soh-app-content .soh-media-stream .soh-media-video-card{min-width:0;overflow:hidden;border:1px solid #355447!important;background:#103b2d!important;box-shadow:none!important}
 html.soh-app-content .soh-media-stream .soh-media-video-card .body{padding:8px!important}
@@ -140,3 +139,21 @@ html.soh-app-content .service-centre-page #faq-quick details{padding:12px;margin
 html.soh-app-content .service-centre-page #faq-quick details[open] summary{color:#f3cd70!important}
 html.soh-app-content .service-centre-page #faq-quick summary{font-size:15px;line-height:1.4}
 html.soh-app-content .service-centre-page #faq-all{display:block;background:transparent;color:#f3cd70;border:1px solid #628274;border-radius:8px;width:100%;margin-top:10px}
+
+/* App presentation corrections; no public-site or other app screens affected. */
+.media-browse-heading{display:none}
+html.soh-app-content body#soh-page-top.soh-media-stream{background:#0d211a!important;color:#f8f5e9!important}
+html.soh-app-content body#soh-page-top.soh-media-stream #media-main{width:100%!important;max-width:100%!important;padding:14px!important;background:#0d211a!important;color:#f8f5e9!important}
+html.soh-app-content body#soh-page-top.soh-media-stream .v67-media-tabs a{color:#e8f0e5!important;font:600 14px/1.2 Arial,sans-serif!important}
+html.soh-app-content body#soh-page-top.soh-media-stream .v67-media-tabs a[aria-selected=true]{color:#f4cd6d!important}
+html.soh-app-content body#soh-page-top.soh-media-stream .media-feature-primary{color:#103b2d!important;background:#f2c967!important}
+html.soh-app-content .soh-media-stream .media-web-heading{display:none}
+html.soh-app-content .soh-media-stream .media-browse-heading{display:inline}
+html.soh-app-content body#soh-page-top.soh-media-stream .media-video-heading h2{font-size:24px!important}
+html.soh-app-content #charity-main .hero-image{height:clamp(170px,52vw,240px)!important;min-height:170px!important;position:relative!important}
+html.soh-app-content #charity-main .hero-image img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-height:none!important;object-fit:cover!important}
+html.soh-app-content #charity-main .hero .hero-copy h1 br{display:none!important}
+html.soh-app-content #charity-main .mission{grid-template-columns:1fr!important;gap:5px!important;text-align:left!important}
+html.soh-app-content #charity-main .hero .rule{display:none!important}
+html.soh-app-content #charity-main .hero-copy p{margin:7px 0 10px!important}
+html.soh-app-content #charity-main .hero-actions a.outline{background:transparent!important;color:#f2cf72!important;border:2px solid #f2cf72!important}

@@ -50,12 +50,12 @@ const platforms=[...archive.platforms,{title:'WhatsApp',description:'Join the ch
 for(const p of platforms){const a=el('a','v67-platform');a.href=p.link;a.target='_blank';a.rel='noopener noreferrer';const [symbol,color]=icons[p.title]||['↗','#444'];const icon=el('span','media-platform-icon',symbol);icon.style.setProperty('--platform-color',color);icon.setAttribute('aria-hidden','true');const label=el('span');label.append(el('b','',p.title),el('small','',p.description));a.append(icon,label);$('#v68PlatformGrid').append(a)}
 const videos=songs.filter(s=>/^https:\/\/(?:www\.)?(?:youtube\.com|youtu\.be)\//i.test(s.youtube||'')).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
 function videoThumbnail(s){const clip=s.youtube.match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);const img=image(clip?'https://i.ytimg.com/vi/'+clip[1]+'/hqdefault.jpg':s.cover,s.title);if(clip)img.onerror=()=>{img.onerror=null;img.src=s.cover||'assets/logo.webp'};return img}
-const appMode=document.documentElement.classList.contains('soh-app-content');const featured=(appMode&&videos.find(s=>/^jehovah$/i.test(s.title)))||videos[0],feature=$('#mediaFeaturedVideo');
+const appMode=document.documentElement.classList.contains('soh-app-content');const originalFeatured=(appMode&&videos.find(s=>/^jehovah$/i.test(s.title)))||videos[0],featured=appMode&&originalFeatured&&/^jehovah$/i.test(originalFeatured.title)?{...originalFeatured,youtube:'https://www.youtube.com/watch?v=Kkg7YMjm7YY'}:originalFeatured,feature=$('#mediaFeaturedVideo');
 if(feature&&featured){
- const visual=el('a','media-feature-visual');visual.href=songPage(featured)+'#video';visual.setAttribute('aria-label','Watch '+featured.title);visual.append(videoThumbnail(featured),el('span','media-feature-play','▶'));
+ const visual=el('a','media-feature-visual');visual.href=appMode&&/^jehovah$/i.test(featured.title)?featured.youtube:songPage(featured)+'#video';visual.setAttribute('aria-label','Watch '+featured.title);visual.append(videoThumbnail(featured),el('span','media-feature-play','▶'));
  const copy=el('div','media-feature-copy');copy.append(el('small','','Featured Music Video'),el('h2','',featured.title),el('p','media-feature-kind','Official music video'));
  if(featured.description)copy.append(el('p','',featured.description));
- const actions=el('div','media-feature-actions'),watch=el('a','media-feature-primary','▶ Watch Video'),detail=el('a','media-feature-secondary','♫ Song Page');watch.href=songPage(featured)+'#video';detail.href=songPage(featured);actions.append(watch,detail);copy.append(actions);feature.append(visual,copy);feature.hidden=false;
+ const actions=el('div','media-feature-actions'),watch=el('a','media-feature-primary','▶ Watch Video'),detail=el('a','media-feature-secondary','♫ Song Page');watch.href=visual.href;detail.href=songPage(featured);actions.append(watch,detail);copy.append(actions);feature.append(visual,copy);feature.hidden=false;
 }
 const grid=$('#sohMusicVideoGrid'),search=$('#mediaVideoSearch');
 function renderVideos(){
