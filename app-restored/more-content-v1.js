@@ -2,7 +2,7 @@
 const q=new URLSearchParams(location.search),native=/SOHNative\//.test(navigator.userAgent);
 if(q.get('full')==='1'||(!native&&q.get('app')!=='1'))return;
 document.documentElement.classList.add('soh-app-content');
-const pages={"/about.html":"Our Story","/media.html":"Media & Gallery","/community.html":"Community Stories","/charity.html":"Charity & Outreach","/faq.html":"FAQ & Q&A","/contact.html":"Contact & Location","/privacy.html":"Privacy","/booking.html":"Book the Choir"};
+const pages={"/about.html":"About Us","/media.html":"Media & Gallery","/community.html":"Community Stories","/charity.html":"Charity & Outreach","/faq.html":"FAQ & Q&A","/contact.html":"Contact & Location","/privacy.html":"Privacy","/booking.html":"Book the Choir"};
 const route={'/':'/app.html','/index.html':'/app.html','/music.html':'/app-music.html','/events.html':'/app-events.html','/members.html':'/app-members.html','/member-login.html':'/app-members.html?screen=signin','/tracking.html':'/app-members.html?screen=track','/application-track.html':'/app-members.html?screen=track','/booking-track.html':'/app-members.html?screen=track&type=booking','/auditions.html':'/app-auditions.html','/join.html':'/app-join.html?from=more','/join-choir.html':'/app-join.html?from=more','/support.html':'/app-view.html?mode=support&from=more','/soh-web-song.html':'/app-song.html'};
 function routeLink(a){if(!a||a.hasAttribute('download')||!a.getAttribute('href')||a.getAttribute('href').startsWith('#'))return;let u;try{u=new URL(a.href,location.href)}catch{return}if(u.origin!==location.origin)return;
  if(pages[u.pathname])u.searchParams.set('app','1');

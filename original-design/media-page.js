@@ -1,4 +1,4 @@
-(()=>{'use strict';
+(async()=>{'use strict';
 const $=s=>document.querySelector(s);
 
 /* In-page category navigation; links remain shareable and browser history works. */
@@ -41,25 +41,32 @@ window.addEventListener('popstate',restoreFromHash);
 activatePanel(hashPanel()||'videos');
 
 const archive=window.SOH_MEDIA_ARCHIVE;
-const songs=(window.SOH_CATALOG?.songs||[]).filter(s=>s.title&&s.published!==false&&s.isPublished!==false&&s.hidden!==true&&!['draft','private','unpublished','hidden','coming-soon'].includes(String(s.status||'').toLowerCase())&&(!s.date||s.date<=new Date().toISOString().slice(0,10)));
-const songPage=s=>'soh-web-song.html?song='+encodeURIComponent(s.title)+'&report=2';
+const appMode=document.documentElement.classList.contains('soh-app-content');
+if(appMode&&window.SOH_CATALOG_READY)await window.SOH_CATALOG_READY;
+const catalogueToday=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Kampala',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).filter(x=>x.type!=='literal').reduce((a,x)=>(a[x.type]=x.value,a),{});
+const catalogueNow=catalogueToday.year+'-'+catalogueToday.month+'-'+catalogueToday.day;
+const songs=(window.SOH_CATALOG?.songs||[]).filter(s=>s.title&&s.published!==false&&s.isPublished!==false&&s.hidden!==true&&!s.comingSoon&&!s.coming&&!['draft','private','unpublished','hidden','coming-soon'].includes(String(s.status||'').toLowerCase())&&(!s.date||s.date<=catalogueNow));
+const songPage=s=>(appMode?'app-song.html':'soh-web-song.html')+'?song='+encodeURIComponent(s.title)+'&report=2';
 const el=(tag,cls,txt)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(txt!==undefined)node.textContent=txt;return node};
 function image(src,alt){const img=el('img');img.src=src||'assets/logo.webp';img.alt=alt||'';img.loading='lazy';img.onerror=()=>{img.onerror=null;img.src='assets/logo.webp'};return img}
 const icons={'YouTube':['▶','#e5001d'],'TikTok':['♪','#101014'],'Facebook':['f','#1877f2'],'Instagram':['◎','#c13584'],'Spotify':['≋','#158d46'],'Mdundo':['♫','#d27b00'],'Howwe':['H','#e95628'],'Apple Music':['♫','#e93654'],'Amazon Music':['a','#1275a8'],'LinkedIn':['in','#0a66c2'],'Music In Africa':['M','#477b40'],'Ettendo':['e','#075e4b'],'WhatsApp':['◉','#168643'],'X':['𝕏','#111'],'Telegram':['➤','#2082b6']};
 const platforms=[...archive.platforms,{title:'WhatsApp',description:'Join the choir group',link:'https://chat.whatsapp.com/L7pwKLh89t63piaUSo8TVe?s=cl&p=a&mlu=4&ilr=4&iam=2'},{title:'X',description:'Choir news & updates',link:'https://x.com/springofhope01'},{title:'Telegram',description:'Join our community',link:'https://t.me/springofhopechoir'}];
 for(const p of platforms){const a=el('a','v67-platform');a.href=p.link;a.target='_blank';a.rel='noopener noreferrer';const [symbol,color]=icons[p.title]||['↗','#444'];const icon=el('span','media-platform-icon',symbol);icon.style.setProperty('--platform-color',color);icon.setAttribute('aria-hidden','true');const label=el('span');label.append(el('b','',p.title),el('small','',p.description));a.append(icon,label);$('#v68PlatformGrid').append(a)}
 const videos=songs.filter(s=>/^https:\/\/(?:www\.)?(?:youtube\.com|youtu\.be)\//i.test(s.youtube||'')).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
-function videoThumbnail(s){const clip=s.youtube.match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);const img=image(clip?'https://i.ytimg.com/vi/'+clip[1]+'/hqdefault.jpg':s.cover,s.title);if(clip)img.onerror=()=>{img.onerror=null;img.src=s.cover||'assets/logo.webp'};return img}
-const appMode=document.documentElement.classList.contains('soh-app-content');const originalFeatured=(appMode&&videos.find(s=>/^jehovah$/i.test(s.title)))||videos[0],featured=appMode&&originalFeatured&&/^jehovah$/i.test(originalFeatured.title)?{...originalFeatured,youtube:'https://www.youtube.com/watch?v=Kkg7YMjm7YY'}:originalFeatured,feature=$('#mediaFeaturedVideo');
+function videoThumbnail(s){const clip=String(s.youtube||'').match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);const img=image(clip?'https://i.ytimg.com/vi/'+clip[1]+'/hqdefault.jpg':s.cover,s.title);if(clip)img.onerror=()=>{img.onerror=null;img.src=s.cover||'assets/logo.webp'};return img}
+const latest=songs.filter(s=>s.release&&s.date).sort((a,b)=>b.date.localeCompare(a.date));
+const latestVideo=latest.find(s=>videos.some(v=>v.title===s.title));
+const featured=appMode?(latestVideo||videos[0]):videos[0],feature=$('#mediaFeaturedVideo');
 if(feature&&featured){
- const visual=el('a','media-feature-visual');visual.href=appMode&&/^jehovah$/i.test(featured.title)?featured.youtube:songPage(featured)+'#video';visual.setAttribute('aria-label','Watch '+featured.title);visual.append(videoThumbnail(featured),el('span','media-feature-play','▶'));
- const copy=el('div','media-feature-copy');copy.append(el('small','','Featured Music Video'),el('h2','',featured.title),el('p','media-feature-kind','Official music video'));
+ const hasVideo=videos.some(s=>s.title===featured.title);
+ const visual=el('a','media-feature-visual');visual.href=appMode?songPage(featured):songPage(featured)+'#video';visual.setAttribute('aria-label','Open '+featured.title+' song page');visual.append(videoThumbnail(featured),el('span','media-feature-play',hasVideo?'▶':'♫'));
+ const copy=el('div','media-feature-copy');copy.append(el('small','',appMode?'Latest Release':'Featured Music Video'),el('h2','',featured.title),el('p','media-feature-kind',hasVideo?'Official music video':'Music release'));
  if(featured.description)copy.append(el('p','',featured.description));
- const actions=el('div','media-feature-actions'),watch=el('a','media-feature-primary','▶ Watch Video'),detail=el('a','media-feature-secondary','♫ Song Page');watch.href=visual.href;detail.href=songPage(featured);actions.append(watch,detail);copy.append(actions);feature.append(visual,copy);feature.hidden=false;
+ const actions=el('div','media-feature-actions'),watch=el('a','media-feature-primary',hasVideo?'▶ Watch Video':'♫ Listen'),detail=el('a','media-feature-secondary','♫ Song Page');watch.href=visual.href;detail.href=songPage(featured);actions.append(watch,detail);copy.append(actions);feature.replaceChildren(visual,copy);feature.hidden=false;
 }
 const grid=$('#sohMusicVideoGrid'),search=$('#mediaVideoSearch');
 function renderVideos(){
- const q=(search?.value||'').trim().toLowerCase();const matches=videos.filter(s=>(s.title+' '+(s.album||'')).toLowerCase().includes(q));if(appMode&&!q){const order=['pearl of africa uganda','yahweh','era kale','abadde yesu'];const rank=s=>{const i=order.indexOf(s.title.toLowerCase());return i<0?99:i};matches.sort((a,b)=>rank(a)-rank(b));}grid.replaceChildren();
+ const q=(search?.value||'').trim().toLowerCase();const matches=videos.filter(s=>(s.title+' '+(s.album||'')).toLowerCase().includes(q));if(appMode&&!q&&matches.length>1&&featured){const i=matches.findIndex(s=>s.title===featured.title);if(i>=0)matches.splice(i,1);}grid.replaceChildren();
  for(const s of matches){const card=el('article','soh-media-video-card'),visual=el('a','visual');visual.href=songPage(s);visual.setAttribute('aria-label','Watch '+s.title);const play=el('span','play-icon','▶');play.setAttribute('aria-hidden','true');visual.append(videoThumbnail(s),play);const body=el('div','body'),action=el('a','action','Open song page ↗');action.href=songPage(s);body.append(el('h3','',s.title),el('p','','Official music video · '+(s.album||'Single')),action);card.append(visual,body);grid.append(card)}
  if(!matches.length)grid.append(el('div','soh-media-empty',q?'No videos match your search.':'No music videos have been published yet.'));
 }
