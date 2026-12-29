@@ -1,0 +1,14 @@
+{
+  "android": {
+    "versionCode": 8,
+    "versionName": "3.4.1",
+    "minimumSupportedVersionCode": 0,
+    "notes": "Rich song notifications with artwork and direct song links.",
+    "downloadUrl": "https://springofhopechoir.site/downloads/Spring-Of-Hope.apk?v=3.4.1&build=85263eb&release=73070986",
+    "legacyDownloadUrl": "https://raw.githubusercontent.com/springSOH/springsoh.github.io/85263ebeae82c135357d9fa7ce710b092d72e7ca/downloads/Spring-Of-Hope.apk"
+  },
+  "web": {
+    "revision": "2026-12-29.1",
+    "notes": "In-app update checks and improved web app installation."
+  }
+}
