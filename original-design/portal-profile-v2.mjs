@@ -1,8 +1,8 @@
 // Private account profile UI; no Firebase credentials or account permissions are changed here.
-const cl=['Senior One (S.1)','Senior Two (S.2)','Senior Three (S.3)','Senior Four (S.4)','Senior Five (S.5)','Senior Six (S.6)'];
-const voices=['Soprano','Mezzo-Soprano','Alto','Contralto','Countertenor','Tenor','Baritone','Bass'];
+export const cl=['Senior One (S.1)','Senior Two (S.2)','Senior Three (S.3)','Senior Four (S.4)','Senior Five (S.5)','Senior Six (S.6)'];
+export const voices=['Soprano','Mezzo-Soprano','Alto','Contralto','Countertenor','Tenor','Baritone','Bass'];
 export const positions=['Member','President','Vice President','Secretary','Assistant Secretary','Uniform Manager','Assistant Uniform Manager Boys','Assistant Uniform Manager Girls','Welfare','Mobilizer Girls','Mobilizer Boys'];
-const sexes=['Female','Male'];
+export const sexes=['Female','Male'];
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
 const append=(p,...ns)=>{p.append(...ns);return p};
 const btn=(label,action,secondary=false)=>{const n=el('button',label,secondary?'secondary':'');n.type='button';n.addEventListener('click',action);return n};
@@ -14,8 +14,8 @@ const str=(v)=>typeof v==='string'?v.trim():'';
 const dateValid=s=>/^\d{4}-\d{2}-\d{2}$/.test(s)&&!Number.isNaN(Date.parse(s))&&new Date(s+'T00:00:00Z').toISOString().slice(0,10)===s&&s<=today();
 const phoneValid=s=>/^\+?[0-9() .-]{7,25}$/.test(s)&&s.replace(/\D/g,'').length>=7;
 const nameValid=s=>s.length>=2&&s.length<=100;
-export function validMemberProfile(p){
- return !!p&&nameValid(str(p.fullName))&&str(p.username).length>=2&&str(p.username).length<=80&&sexes.includes(p.sex)&&dateValid(p.dob)&&cl.includes(p.className)&&voices.includes(p.voice)&&positions.includes(p.choirPosition)&&phoneValid(str(p.phone))&&nameValid(str(p.guardianName))&&phoneValid(str(p.guardianPhone))&&dateValid(p.dateJoined)&&p.dateJoined>=p.dob&&validPhoto(p.photo);
+export function validMemberProfile(p,allowNoPhoto=false){
+ return !!p&&nameValid(str(p.fullName))&&str(p.username).length>=2&&str(p.username).length<=80&&sexes.includes(p.sex)&&dateValid(p.dob)&&cl.includes(p.className)&&voices.includes(p.voice)&&positions.includes(p.choirPosition)&&phoneValid(str(p.phone))&&nameValid(str(p.guardianName))&&phoneValid(str(p.guardianPhone))&&dateValid(p.dateJoined)&&p.dateJoined>=p.dob&&(validPhoto(p.photo)||(allowNoPhoto&&p.photo===''));
 }
 function ageOf(dob){if(!dateValid(dob))return 'Not provided';const t=today();return String(+t.slice(0,4)-+dob.slice(0,4)-(t.slice(5)<dob.slice(5)?1:0));}
 const formatDate=s=>dateValid(s)?s.split('-').reverse().join('/'):s||'Not provided';
@@ -106,9 +106,9 @@ function setupSave(form,onSave,saveText='Save profile',onCancel){
  form.addEventListener('submit',async e=>{e.preventDefault();if(submit.disabled)return;submit.disabled=true;state.textContent='Saving…';try{await onSave();state.textContent='Profile saved.'}catch(error){state.textContent=error?.safeMessage||(error?.code==='permission-denied'?'Access could not be verified. Your profile was not saved.':'Could not save your profile. Check your connection and try again.')}finally{submit.disabled=false}});
  return state;
 }
-function memberEditor(container,{data,account,member,onSave,required=false}){
+function memberEditor(container,{data,account,member,onSave,required=false,adminMode=false,create=false,allowNoPhoto=false}){
  const form=el('form',undefined,'v2-profile-form'),fields={},initial=data||{};let photo=initial.photo||'';
- form.append(el('p','Your details are visible only to you and the authorized choir administration. The verified email and Member ID cannot be changed here.','v2-profile-note'),pictureControl(photo,initial.fullName||account.displayName,account.photoURL,p=>photo=p,{required:true}),el('h3','Personal information'));
+ form.append(el('p',adminMode?'Private student record. The account email and Member ID are securely assigned; no shared password is created.':'Your private details are visible only to you and the authorized choir administration. Your name, class, voice and confirmed position are visible to active choir members.','v2-profile-note'),pictureControl(photo,initial.fullName||account.displayName,account.photoURL,p=>photo=p,{required:!allowNoPhoto}),el('h3','Personal information'));
  const personal=el('div',undefined,'v2-profile-grid');
  fields.fullName=field(personal,'Full name','fullName',initial.fullName||account.displayName,'text',{full:true});
  fields.sex=field(personal,'Sex','sex',initial.sex,'text',{choices:sexes});
@@ -123,19 +123,20 @@ function memberEditor(container,{data,account,member,onSave,required=false}){
  form.append(choir,el('p','Leadership positions are subject to patron verification. Selecting one does not change your account access.','v2-profile-note'),el('h3','Contact and guardian'));
  const contact=el('div',undefined,'v2-profile-grid');
  fields.phone=field(contact,'Phone number','phone',initial.phone,'tel',{max:25});
- field(contact,'Verified email','email',account.email,'email',{required:false,readOnly:true,max:254});
+ const emailField=field(contact,create?'Registration email':'Account email','email',account.email,'email',{required:create,readOnly:!create,max:254});
  fields.guardianName=field(contact,'Parent / guardian name','guardianName',initial.guardianName,'text',{full:true});
  fields.guardianPhone=field(contact,'Parent / guardian phone','guardianPhone',initial.guardianPhone,'tel',{max:25,full:true});
  form.append(contact,el('p','Your contact number is stored for choir use. Changing it here does not change your registered sign-in phone number.','v2-profile-note'));
  form.append(makeSection('Account access',[['Member ID',mask(member.memberId)],['System access','Member'],['Verified email',account.email]],'v2-security'));
  let dialog;
- setupSave(form,async()=>{const p=Object.fromEntries(Object.entries(fields).map(([k,v])=>[k,v.value.trim()]));p.photo=photo;if(!validMemberProfile(p))throw{safeMessage:'Complete all required details, use a valid phone number and dates, and crop your profile photo before saving.'};await onSave(p);if(dialog?.open)dialog.close();},required?'Complete registration':'Save profile',required?null:()=>dialog?.close());
+ setupSave(form,async()=>{const p=Object.fromEntries(Object.entries(fields).map(([k,v])=>[k,v.value.trim()]));p.photo=photo;if(!validMemberProfile(p,allowNoPhoto))throw{safeMessage:'Complete all required details and use valid phone numbers and dates.'};await onSave(p,emailField.value.trim().toLowerCase());if(dialog?.open)dialog.close();},required?'Complete registration':create?'Add member':'Save profile',required?null:()=>dialog?.close());
  if(required){container.append(append(el('section',undefined,'v2-profile-section v2-onboarding'),el('h1','Complete your member profile'),el('p','Your email and Member ID have been verified. Fill in the full registration form to finish setting up your member account.'),form));}
- else dialog=formDialog('Edit member profile',form);
+ else dialog=formDialog(create?'Add member':'Edit member profile',form);
 }
+export function openAdminMemberEditor(ctx){memberEditor(null,{...ctx,adminMode:true,required:false});}
 export function mountMemberProfile(container,ctx){
  const {data,approval,account,member,onSave}=ctx;
- if(!validMemberProfile(data)){memberEditor(container,{...ctx,required:true});return;}
+ if(ctx.forceRequired||!validMemberProfile(data)){memberEditor(container,{...ctx,required:true});return;}
  const root=el('div',undefined,'v2-profile root-member-profile');
  const verified=data.choirPosition==='Member'||approval?.position===data.choirPosition;
  const edit=btn('Edit profile & photo',()=>memberEditor(container,ctx));root.append(hero(data.fullName,data.photo,account.photoURL,verified?data.choirPosition:'Member · position pending','Member',edit));
@@ -164,3 +165,4 @@ export async function mountPositionReview(container,{readProfiles,readApproval,a
  section.append(details);}
  }catch{section.append(el('p','Completed member profiles are unavailable. Check the private database connection.'));}
 }
+

@@ -1,4 +1,5 @@
-import {mountMemberProfile,validMemberProfile,profileAvatar} from './portal-profile-v2.mjs?v=1';
+import {mountMemberDirectory,directoryData} from './member-management-v3.mjs?v=1';
+import {mountMemberProfile,validMemberProfile,profileAvatar} from './portal-profile-v2.mjs?v=2';
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js';
 import {getAuth,onAuthStateChanged,getIdTokenResult,signOut} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js';
 import {getFirestore,doc,collection,getDocFromServer,getDocsFromServer,query,where,writeBatch,setDoc,addDoc,updateDoc,serverTimestamp} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js';
@@ -7,7 +8,7 @@ const db=getFirestore(app),auth=getAuth(app),adminEmail='springofhopechoirbricos
 const $=id=>document.getElementById(id),view=$('view'),nav=[...document.querySelectorAll('[data-section]')],labels=Object.fromEntries(nav.map(b=>[b.dataset.section,b.textContent]));
 const nativeVersion=(navigator.userAgent.match(/SOHNative\/(\d+)\.(\d+)\.(\d+)/)||[]).slice(1).map(Number);
 const legacyNative=nativeVersion.length===3&&(nativeVersion[0]*10000+nativeVersion[1]*100+nativeVersion[2]<30405);
-let user,member,memberDetails=null,memberApproval=null,epoch=0,current='dashboard',busy=false;
+let user,member,memberDetails=null,memberDraft=null,memberApproval=null,epoch=0,current='dashboard',busy=false;
 const shared=['announcements','rehearsals','events','resources','uniforms'];
 function el(tag,value,cls){const n=document.createElement(tag);if(value!==undefined)n.textContent=value;if(cls)n.className=cls;return n}
 function append(p,...ns){p.append(...ns);return p}
@@ -28,12 +29,13 @@ async function manage(ref,title,container,refresh){const rows=await items(ref),c
 async function register(container,refresh){const c=card('Member ID administration'),f=el('form');c.append(el('p','Issue each member a private Member ID bound to their email address.'));const mail=field(f,'member-email','Member email address','email','',254);submit(f,'Generate Member ID',async()=>{const email=mail.value.trim().toLowerCase();if(email===adminEmail){status('The official choir account already has administrator access.');return;}const id='SOH-'+Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,'0')).join('').toUpperCase();const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(id+'|'+email));const key=Array.from(new Uint8Array(h),v=>v.toString(16).padStart(2,'0')).join('');const b=writeBatch(db);b.set(doc(db,'registrationChecks',key),{active:true});b.set(doc(db,'memberInvites',key),{email,memberId:id,active:true,claimedBy:'',createdAt:serverTimestamp()});await b.commit();await refresh();status('Member ID issued. Copy it from the register and share it privately.');});c.append(f);container.append(c);const rows=await getDocsFromServer(collection(db,'memberInvites'));const list=card('Issued Member IDs');if(rows.empty)list.append(el('p','No Member IDs issued yet.'));for(const snap of rows.docs){const d=snap.data(),r=el('div',undefined,'record');append(r,el('h3',d.email),el('p',d.memberId+' · '+(!d.active?'Revoked':d.claimedBy?'Registered':'Available')));const actions=el('div',undefined,'actions');if(d.active){actions.append(button('Copy Member ID',async()=>{await navigator.clipboard.writeText(d.memberId);status('Member ID copied.');},true),button('Revoke',async()=>{if(!confirm('Revoke this Member ID and remove portal access?'))return;const b=writeBatch(db);b.update(snap.ref,{active:false});b.update(doc(db,'registrationChecks',snap.id),{active:false});await b.commit();await refresh();status('Member ID revoked.');},true));}r.append(actions);list.append(r)}container.append(list)}
 async function profiles(container,refresh){
  const account=user,ref=doc(db,'memberProfilesV2',account.uid);
- mountMemberProfile(container,{data:memberDetails,approval:memberApproval,account,member,onSave:async p=>{
+ mountMemberProfile(container,{data:validMemberProfile(memberDetails)?memberDetails:memberDraft||memberDetails,forceRequired:!validMemberProfile(memberDetails),approval:memberApproval,account,member,onSave:async p=>{
   if(!await permitted()||auth.currentUser?.uid!==account.uid)throw {safeMessage:'Your membership is not active. Sign in again.'};
   const wasComplete=validMemberProfile(memberDetails);
   const batch=writeBatch(db);
   batch.set(ref,{...p,updatedAt:serverTimestamp()});
   batch.set(doc(db,'portalProfiles',account.uid),{displayName:p.fullName,updatedAt:serverTimestamp()});
+  batch.set(doc(db,'memberDirectoryV3',account.uid),directoryData(p,memberApproval));
   await batch.commit();memberDetails=p;
   if(!validMemberProfile(memberDetails))throw {safeMessage:'Complete the profile to proceed.'};
   const destination=wasComplete?'profile':'dashboard';history.replaceState(null,'','#'+destination);await navigate(destination);status('Your member profile has been saved.');
@@ -96,9 +98,10 @@ async function navigate(section){if(!labels[section])section='dashboard';const t
   const [profile,approval]=await Promise.all([getDocFromServer(doc(db,'memberProfilesV2',user.uid)),getDocFromServer(doc(db,'memberPositionApprovalsV2',user.uid))]);
   if(ticket!==epoch)return;
   memberDetails=profile.data()||null;memberApproval=approval.data()||null;
+  memberDraft=!validMemberProfile(memberDetails)?(await getDocFromServer(doc(db,'memberRegistrationDraftsV3',member.inviteKey))).data()||null:null;
   if(!legacyNative&&!validMemberProfile(memberDetails)&&section!=='profile'){history.replaceState(null,'','#profile');return navigate('profile');}
  }
- const pane=el('div'),refresh=()=>navigate(section);if(section==='dashboard')await dashboard(pane);else if(section==='profile')await profiles(pane,refresh);else if(admin&&(section==='members'||section==='roles'))await register(pane,refresh);else if(shared.includes(section)){await manage(content(section),labels[section],pane,refresh);if(section==='events')await assignments(pane,'tasks',refresh);}else if(section==='attendance')await assignments(pane,'attendance',refresh);else{const c=card(labels[section]);c.append(el('p',section==='directory'?'The private member directory is not enabled. You can view and edit your own profile.':'This original dashboard module is retained in the menu. Its old server connection is not restored, so live editing and records are not available here yet.'));pane.append(c);}if(ticket===epoch)view.replaceChildren(pane);}catch(e){if(ticket!==epoch)return;if(e.code==='permission-denied')lock('Access could not be verified. Return to sign in.');else view.replaceChildren(el('p','Unable to load this section. Check your connection and try again.'),button('Retry',()=>navigate(section)));}}
+ const pane=el('div'),refresh=()=>navigate(section);if(section==='dashboard')await dashboard(pane);else if(section==='profile')await profiles(pane,refresh);else if(section==='directory'&&!admin)await mountMemberDirectory(pane,{db});else if(admin&&(section==='members'||section==='roles'))await register(pane,refresh);else if(shared.includes(section)){await manage(content(section),labels[section],pane,refresh);if(section==='events')await assignments(pane,'tasks',refresh);}else if(section==='attendance')await assignments(pane,'attendance',refresh);else{const c=card(labels[section]);c.append(el('p',section==='directory'?'The private member directory is not enabled. You can view and edit your own profile.':'This original dashboard module is retained in the menu. Its old server connection is not restored, so live editing and records are not available here yet.'));pane.append(c);}if(ticket===epoch)view.replaceChildren(pane);}catch(e){if(ticket!==epoch)return;if(e.code==='permission-denied')lock('Access could not be verified. Return to sign in.');else view.replaceChildren(el('p','Unable to load this section. Check your connection and try again.'),button('Retry',()=>navigate(section)));}}
 nav.forEach(b=>b.onclick=()=>{location.hash=b.dataset.section;if(current===b.dataset.section)navigate(current)});
 window.addEventListener('hashchange',()=>{if(user&&!$('portal').hidden)navigate(location.hash.slice(1))});
 $('menutoggle').onclick=()=>document.querySelector('.sidebar').classList.toggle('open');
@@ -106,3 +109,4 @@ $('logout').onclick=async()=>{lock('Signing out…');await signOut(auth);(new UR
 onAuthStateChanged(auth,async u=>{user=u;lock('Checking your account securely…');if(!u){(new URLSearchParams(location.search).get('embedded')==='1'?window.top:window).location.replace(new URLSearchParams(location.search).get('from')==='app'?'/app-members.html?screen=signin':'member-login.html');return;}try{if(!await permitted()){lock('Your account requires an active Member ID or official administrator access.');return;} $('identity').textContent=u.email;$('gate').hidden=true;$('portal').hidden=false;await navigate(location.hash.slice(1)||'dashboard');}catch(e){lock('Unable to verify access. Return to sign in and try again.');}});
 window.addEventListener('pageshow',()=>{if(user&&!$('portal').hidden)navigate(current)});
 setInterval(async()=>{if(user&&!$('portal').hidden)try{if(!await permitted())lock('Your membership is no longer active.');}catch(e){lock('Unable to verify access. Return to sign in.');}},60000);
+

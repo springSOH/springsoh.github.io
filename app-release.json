@@ -8,7 +8,7 @@
     "legacyDownloadUrl": "https://raw.githubusercontent.com/springSOH/springsoh.github.io/241aba30b338220c22db35fddd83be420e51768b/downloads/Spring-Of-Hope.apk"
   },
   "web": {
-    "revision": "2026-12-30.3",
-    "notes": "Shared admin and member profile editors, required private student registration details, square photo cropping and circular profile pictures."
+    "revision": "2026-12-30.4",
+    "notes": "Unified member management, choir position assignments, Excel and PDF tools, private member directory."
   }
 }
