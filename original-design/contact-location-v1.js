@@ -27,7 +27,15 @@ function request(payload){
 form.addEventListener('submit',async e=>{
  e.preventDefault();if(busy||!form.reportValidity())return;
  const values=Object.fromEntries(new FormData(form)),source=document.documentElement.classList.contains('soh-app-content')?'app':'website';
- const data={name:values.name.trim(),contact:values.contact.trim(),type:values.type,message:(form.dataset.accountDeletion==='true'?'ACCOUNT DELETION REQUEST — Please verify my identity and process permanent deletion of my choir account and associated personal data.\n':'')+values.message.trim(),website:values.website,source};
+ let prefix='';
+ if(form.dataset.accountDeletion==='true'){
+  if(values.deletionScope==='account')prefix='ACCOUNT DELETION REQUEST — Please verify my identity and permanently delete my choir account and associated personal data.\n';
+  else if(values.deletionScope==='selected-data'){
+   if(!values.message.trim()){status.textContent='Please describe the selected data you want removed. Your account will stay active.';form.elements.message.focus();return;}
+   prefix='SELECTED PERSONAL DATA DELETION REQUEST — Keep my account active. Please verify my identity and remove only the data described below.\n';
+  }else{status.textContent='Please select which deletion request you want to make.';return;}
+ }
+ const data={name:values.name.trim(),contact:values.contact.trim(),type:values.type,message:prefix+values.message.trim(),website:values.website,source};
  const phone=/^\+?[0-9() .-]+$/.test(data.contact)&&data.contact.replace(/\D/g,'').length>=7&&data.contact.replace(/\D/g,'').length<=15;
  if(!data.name||!data.message||!(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.contact)||phone)){status.textContent='Please enter your name, a valid email address or phone number, and your message.';return;}
  const signature=JSON.stringify(data);if(signature!==lastPayload){lastPayload=signature;requestId=crypto.randomUUID();}
