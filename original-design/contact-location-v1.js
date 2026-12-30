@@ -27,7 +27,7 @@ function request(payload){
 form.addEventListener('submit',async e=>{
  e.preventDefault();if(busy||!form.reportValidity())return;
  const values=Object.fromEntries(new FormData(form)),source=document.documentElement.classList.contains('soh-app-content')?'app':'website';
- const data={name:values.name.trim(),contact:values.contact.trim(),type:values.type,message:values.message.trim(),website:values.website,source};
+ const data={name:values.name.trim(),contact:values.contact.trim(),type:values.type,message:(form.dataset.accountDeletion==='true'?'ACCOUNT DELETION REQUEST — Please verify my identity and process permanent deletion of my choir account and associated personal data.\n':'')+values.message.trim(),website:values.website,source};
  const phone=/^\+?[0-9() .-]+$/.test(data.contact)&&data.contact.replace(/\D/g,'').length>=7&&data.contact.replace(/\D/g,'').length<=15;
  if(!data.name||!data.message||!(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.contact)||phone)){status.textContent='Please enter your name, a valid email address or phone number, and your message.';return;}
  const signature=JSON.stringify(data);if(signature!==lastPayload){lastPayload=signature;requestId=crypto.randomUUID();}
@@ -37,7 +37,7 @@ form.addEventListener('submit',async e=>{
   const result=await request({...data,action:'contactSubmit',requestId});
   form.reset();lastPayload='';requestId='';status.textContent=result.message||'Thank you. Your inquiry has been sent directly to the choir office.';
  }catch(err){status.textContent=err.message;}
- finally{controls.forEach(el=>el.disabled=false);busy=false;button.disabled=false;button.textContent='Send inquiry';}
+ finally{controls.forEach(el=>el.disabled=false);busy=false;button.disabled=false;button.textContent=form.dataset.accountDeletion==='true'?'Submit deletion request':'Send inquiry';}
 });
 button.disabled=false;
 })();

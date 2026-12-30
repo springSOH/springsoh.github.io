@@ -360,6 +360,6 @@ dialog.querySelector('.music-inquiry-close').addEventListener('click',close);can
 dialog.addEventListener('close',()=>trigger.focus({preventScroll:true}));
 const sync=()=>{cancel.textContent=status.dataset.state==='success'&&!status.hidden?'Done':'Cancel';if(!submit.disabled)fallback.hidden=true;};
 new MutationObserver(sync).observe(status,{attributes:true,attributeFilter:['data-state','hidden']});new MutationObserver(sync).observe(submit,{attributes:true,attributeFilter:['disabled']});sync();
-})();</script></body>
+})();</script><script defer src="/app-restored/app-notification-invite-v1.js?v=1"></script></body>
 </html>
 
