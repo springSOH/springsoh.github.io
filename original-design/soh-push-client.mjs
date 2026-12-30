@@ -2,8 +2,8 @@ const cfg={apiKey:'AIzaSyDAb2ZMbIxD6Q8SoyqFMEY7s_6BxXVLOgc',authDomain:'spring-o
 const vapid='BGwjFFdYE6fiHYuN3gK7AECMAvyBsg36AhMB5iFeRYrIwB927ix8fVIMzvIDK6jqIoZHbVYMf_f0vwg23pUpXZs';
 const endpoint='https://script.google.com/macros/s/AKfycby2NFotHSRTmzpRmFuXdr3qgnzaH53KybFmA9LuG6X5-iYREOBHMefTuayviHP2mno1/exec',key='sohPushPrefV2',idkey='sohPushInstallV2';
 const $=s=>document.querySelector(s),native=/SOHNative\//i.test(navigator.userAgent);
-const defaults={enabled:false,tier:'standard',categories:{music:true,events:false,updates:false}};
-function read(){try{return {...defaults,...JSON.parse(localStorage.getItem(key)||'{}')}}catch{return defaults}}
+const defaults={enabled:false,tier:'fixed',categories:{music:true,events:false,updates:false}};
+function read(){try{return {...defaults,...JSON.parse(localStorage.getItem(key)||'{}'),tier:'fixed'}}catch{return defaults}}
 function save(p){localStorage.setItem(key,JSON.stringify(p))}
 function id(){let value=localStorage.getItem(idkey);if(!value){value=crypto.randomUUID();localStorage.setItem(idkey,value)}return value}
 let preferences=read(),busy=false,messaging;
@@ -30,7 +30,7 @@ async function token(){
  await navigator.serviceWorker.ready;
  return sdk.getToken(instance,{vapidKey:vapid,serviceWorkerRegistration:reg});
 }
-function selection(){const tier=$('input[name=tier]:checked')?.value||'standard';const categories={music:$('#pushMusic').checked,events:false,updates:false};return {tier,categories}}
+function selection(){const tier='fixed';const categories={music:$('#pushMusic').checked,events:false,updates:false};return {tier,categories}}
 function show(message){$('#pushStatus').textContent=message;$('#pushEnable').textContent=preferences.enabled?'Save preferences':'Turn on notifications';$('#pushDisable').hidden=!preferences.enabled}
 function setBusy(v){busy=v;$('#pushEnable').disabled=v;$('#pushDisable').disabled=v}
 async function enable(){
@@ -42,7 +42,7 @@ async function enable(){
   show('Connecting to Firebase…');const t=await token();if(!t)throw Error('Firebase did not return a device token.');
   const chosen=selection();
   await request({action:'register',installId:id(),token:t,platform:'web',consent:true,...chosen});
-  preferences={...chosen,enabled:true};save(preferences);show('Notifications are on. Your preferences are saved.');
+  preferences={...chosen,enabled:true,syncedAt:Date.now()};save(preferences);show('Notifications are on. A reminder is scheduled every two hours.');
  }catch(e){show(e.message||'Unable to enable notifications.')}finally{setBusy(false)}
 }
 async function disable(){
@@ -63,9 +63,11 @@ async function inbox(){const host=$('#pushInbox');try{
  copy.append(time,title,body,action);a.append(copy,art);host.append(a)}
  }catch{host.textContent='Notification history is not available in this browser.'}}
 if(native){$('#webSettings').hidden=true;$('#nativeSettings').hidden=false;$('#history').hidden=true;}else{
- $('input[name=tier][value="'+preferences.tier+'"]').checked=true;
  $('#pushMusic').checked=preferences.categories.music!==false;
  $('#pushEnable').addEventListener('click',enable);$('#pushDisable').addEventListener('click',disable);
- show(preferences.enabled?'Your saved notification preferences.':'Notifications are off. Choose a frequency, then turn them on.');
+ show(preferences.enabled?'Notifications are on. A reminder is scheduled every two hours.':'Notifications are off. Turn them on to receive reminders every two hours.');
+ // Renew an already-consented registration without requesting permission again.
+ if(preferences.enabled&&'Notification'in window&&Notification.permission==='granted'&&Date.now()-(preferences.syncedAt||0)>86400000){
+  (async()=>{if(busy)return;setBusy(true);try{const t=await token();if(!t)throw Error('No notification token.');await request({action:'register',installId:id(),token:t,platform:'web',consent:true,tier:'fixed',categories:preferences.categories});preferences={...preferences,tier:'fixed',syncedAt:Date.now()};save(preferences);show('Notifications are on. A reminder is scheduled every two hours.');}catch(e){show('Could not refresh the notification connection. Tap Save preferences to retry.');}finally{setBusy(false)}})();}
  inbox();navigator.serviceWorker?.addEventListener('message',e=>{if(e.data?.type==='SOH_PUSH_RECEIVED')inbox()});
 }
