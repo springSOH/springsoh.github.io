@@ -1,11 +1,11 @@
 {
   "android": {
-    "versionCode": 12,
-    "versionName": "3.4.5",
+    "versionCode": 13,
+    "versionName": "3.4.6",
     "minimumSupportedVersionCode": 0,
-    "notes": "Professional patron and student member profiles now use the same editor. Android supports choosing and cropping profile photos. Install over your existing website-installed app.",
-    "downloadUrl": "https://springofhopechoir.site/downloads/Spring-Of-Hope.apk?v=3.4.5&build=241aba3&release=245aeef1",
-    "legacyDownloadUrl": "https://raw.githubusercontent.com/springSOH/springsoh.github.io/241aba30b338220c22db35fddd83be420e51768b/downloads/Spring-Of-Hope.apk"
+    "notes": "Member management, choir roles, Excel template and import, Excel and PDF exports. Install over the existing website-installed app.",
+    "downloadUrl": "https://springofhopechoir.site/downloads/Spring-Of-Hope.apk?v=3.4.6&build=4a26e86&release=61201a5",
+    "legacyDownloadUrl": "https://raw.githubusercontent.com/springSOH/springsoh.github.io/4a26e8603f5232486454440980a5cad42cb0495e/downloads/Spring-Of-Hope.apk"
   },
   "web": {
     "revision": "2026-12-30.4",
