@@ -64,7 +64,7 @@ const descriptions={
  resources:'Share resources with registered choir members.',leadership:'Coordinate leadership communication.',
  website:'Review the published website and its pages.',notifications:'Manage member notifications, account recovery and incoming choir messages.',reviews:'Read app and website feedback, monitor ratings and approve permitted comments.',
  content:'Manage public app content, promotions and community submissions.',reports:'Review available operational records and analytics.',
- social:'Review social media account performance.',roles:'Review administrator access and member registrations.',
+ social:'Review social media account performance.',roles:'Assign and review choir positions without changing administrator access.',
  faqknowledge:'Manage FAQ and support knowledge.',settings:'Review website and operational settings.',audit:'Review administrative activity and audit history.'
 };
 const liveSections=new Set(['reviews','dashboard','profile','members','auditions','attendance','rehearsals','events','uniforms','announcements','resources','roles']);
@@ -210,7 +210,7 @@ async function navigate(section){
   else if(admin&&section==='reviews')await mountReviewAdmin(pane,user);
   else if(section==='profile')await profiles(pane,refresh);
   else if(admin&&section==='auditions'){const {mountAuditionsAdmin}=await import('./auditions-admin.mjs?v=1');await mountAuditionsAdmin(pane,{db,run,refresh,status,permitted});}
-  else if(admin&&['members','roles'].includes(section)){const {mountAdminMembers}=await import('./member-management-v3.mjs?v=1');await mountAdminMembers(pane,{db,permitted,status,initialTab:section==='roles'?'roles':'register'});}
+  else if(admin&&['members','roles'].includes(section)){const {mountAdminMembers}=await import('./member-management-v3.mjs?v=2');await mountAdminMembers(pane,{db,user,permitted,status,initialTab:section==='roles'?'roles':'register'});}
   else if(admin&&['elections','applications','admissions','attendance','rehearsals','events','media','bookings','uniforms','donations','announcements','resources','leadership','website','notifications'].includes(section)){
    const {mountOriginalModule}=await import('./admin-original-modules.mjs?v=3');
    await mountOriginalModule(pane,section,{db,user,content,personal,items,getDocsFromServer,collection,doc,addDoc,updateDoc,writeBatch,serverTimestamp,run,status,refresh,register,manage});if(section==='notifications')mountReviewSummary(pane);
