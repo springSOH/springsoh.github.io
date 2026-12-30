@@ -1,0 +1,56 @@
+    // Private member and professional patron profiles. Existing authorization helpers are reused.
+    function profileV2Owner(uid) {
+      return verified() && request.auth.uid == uid && exists(member(uid))
+        && get(member(uid)).data.email == request.auth.token.email
+        && get(invite(get(member(uid)).data.inviteKey)).data.active == true
+        && get(invite(get(member(uid)).data.inviteKey)).data.claimedBy == uid;
+    }
+    function profileV2Text(s,lo,hi) { return s is string && s.size() >= lo && s.size() <= hi; }
+    function profileV2Date(s) { return s is string && s.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$'); }
+    function profileV2Position(s) {
+      return s in ['Member','President','Vice President','Secretary','Assistant Secretary','Uniform Manager','Assistant Uniform Manager Boys','Assistant Uniform Manager Girls','Welfare','Mobilizer Girls','Mobilizer Boys'];
+    }
+    function profileV2Photo(s) { return s is string && s.size() >= 24 && s.size() <= 100000 && s.matches('^data:image/jpeg;base64,.*$'); }
+    function validMemberProfileV2() {
+      let d = request.resource.data;
+      let fields = ['fullName','username','sex','dob','className','voice','choirPosition','phone','guardianName','guardianPhone','dateJoined','photo','updatedAt'];
+      return d.keys().hasAll(fields) && d.keys().hasOnly(fields)
+        && profileV2Text(d.fullName,2,100) && profileV2Text(d.username,2,80)
+        && d.sex in ['Female','Male'] && profileV2Date(d.dob)
+        && d.className in ['Senior One (S.1)','Senior Two (S.2)','Senior Three (S.3)','Senior Four (S.4)','Senior Five (S.5)','Senior Six (S.6)']
+        && d.voice in ['Soprano','Mezzo-Soprano','Alto','Contralto','Countertenor','Tenor','Baritone','Bass']
+        && profileV2Position(d.choirPosition) && profileV2Text(d.phone,7,25)
+        && profileV2Text(d.guardianName,2,100) && profileV2Text(d.guardianPhone,7,25)
+        && profileV2Date(d.dateJoined) && profileV2Photo(d.photo) && d.updatedAt == request.time;
+    }
+    match /memberProfilesV2/{uid} {
+      allow get: if admin() || profileV2Owner(uid);
+      allow list: if admin();
+      allow create, update: if profileV2Owner(uid) && validMemberProfileV2();
+      allow delete: if admin();
+    }
+    match /memberPositionApprovalsV2/{uid} {
+      allow get: if admin() || profileV2Owner(uid);
+      allow list: if admin();
+      allow create, update: if admin() && request.resource.data.keys().hasOnly(['position','reviewedAt'])
+        && profileV2Position(request.resource.data.position)
+        && exists(/databases/$(database)/documents/memberProfilesV2/$(uid))
+        && get(/databases/$(database)/documents/memberProfilesV2/$(uid)).data.choirPosition == request.resource.data.position
+        && request.resource.data.reviewedAt == request.time;
+      allow delete: if admin();
+    }
+    match /patronProfessionalProfilesV2/{uid} {
+      function ownProfessionalPatron() { return admin() && request.auth.uid == uid; }
+      function validProfessionalPatron() {
+        let d = request.resource.data;
+        let fields = ['username','phone','occupation','institution','photo','updatedAt'];
+        return d.keys().hasAll(fields) && d.keys().hasOnly(fields)
+          && profileV2Text(d.username,0,80) && profileV2Text(d.phone,0,25)
+          && profileV2Text(d.occupation,1,80) && profileV2Text(d.institution,1,150)
+          && (d.photo == '' || profileV2Photo(d.photo)) && d.updatedAt == request.time;
+      }
+      allow get: if ownProfessionalPatron();
+      allow list: if false;
+      allow create, update: if ownProfessionalPatron() && validProfessionalPatron();
+      allow delete: if ownProfessionalPatron();
+    }

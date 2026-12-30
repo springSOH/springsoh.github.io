@@ -1,0 +1,85 @@
+/* Shared private account profile and crop interface, scoped to admin/member portals. */
+body[data-role] .v2-profile,body[data-role] .v2-onboarding{color:var(--portal-ink);font:14px/1.5 system-ui,sans-serif}
+body[data-role] .v2-profile{display:grid;gap:16px}
+body[data-role] .v2-profile-hero{display:flex;align-items:center;gap:19px;padding:24px;border-radius:17px;background:var(--portal-paper)!important;color:var(--portal-ink)!important;border:1px solid var(--portal-border);border-left:5px solid var(--portal-gold);box-shadow:var(--portal-shadow)}
+body[data-role] .v2-profile-avatar{display:grid;place-items:center;position:relative;width:90px;height:90px;flex:0 0 auto;aspect-ratio:1;border-radius:50%;overflow:hidden;color:#125645;background:#e3f3ec;border:3px solid var(--portal-gold);font:700 28px Georgia,serif}
+body[data-role] .v2-profile-avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+body[data-role] .v2-profile-identity{flex:1;min-width:0}
+body[data-role] .v2-profile-identity h1{font:700 clamp(23px,3vw,31px)/1.2 Georgia,serif;color:var(--portal-ink)!important;margin:0 0 8px;overflow-wrap:anywhere}
+body[data-role] .v2-profile-hero button{background:#09674f;color:white;white-space:normal}
+body[data-role] .v2-profile-badges{display:flex;flex-wrap:wrap;gap:6px}
+body[data-role] .v2-profile-badge{display:inline-flex;align-items:center;padding:5px 10px;border-radius:99px;font-size:11px;line-height:1.2;font-weight:750;background:#dceafb;color:#174c83;text-align:center}
+body[data-role] .v2-profile-badge.role{background:#d5edf3;color:#14576c}
+body[data-role] .v2-profile-badge.access{background:#ece0fa;color:#61318c}
+body[data-role] .v2-profile-badge.active{background:#d4f1df;color:#145e40}
+body[data-role] .v2-verified{font-size:12px;color:var(--portal-accent)!important;margin:10px 0 0}
+body[data-role] .v2-profile-layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;align-items:start}
+body[data-role] .v2-profile-section{background:var(--portal-paper)!important;color:var(--portal-ink)!important;border:1px solid var(--portal-border);border-top:3px solid var(--portal-blue);border-radius:15px;box-shadow:var(--portal-shadow);padding:18px;min-width:0}
+body[data-role] .v2-profile-section.v2-security{border-top-color:var(--portal-purple)}
+body[data-role] .v2-profile-section.v2-membership{border-top-color:var(--portal-accent)}
+body[data-role] .v2-profile-section.v2-guardian{border-top-color:var(--portal-orange)}
+body[data-role] .v2-profile-section h2,body[data-role] .v2-profile-dialog h2,body[data-role] .v2-crop-dialog h2{font:700 22px/1.25 Georgia,serif;margin:0 0 12px;color:var(--portal-ink)!important}
+body[data-role] .v2-profile-section dl{margin:0}
+body[data-role] .v2-profile-row{display:grid;grid-template-columns:minmax(115px,1fr) minmax(0,1.5fr);gap:10px;align-items:start;padding:11px 0;border-top:1px solid var(--portal-border)}
+body[data-role] .v2-profile-row dt{font-size:13px;color:var(--portal-muted)!important}
+body[data-role] .v2-profile-row dd{margin:0;color:var(--portal-ink)!important;font-weight:650;font-size:14px;overflow-wrap:anywhere}
+body[data-role] .v2-delete-link{color:var(--portal-rose);font-weight:650}
+body[data-role] .v2-profile-dialog,body[data-role] .v2-crop-dialog{width:min(650px,calc(100% - 20px));max-height:calc(100dvh - 20px);overflow:auto;border-radius:18px;background:var(--portal-paper)!important;color:var(--portal-ink)!important;border:1px solid var(--portal-border);padding:0;box-shadow:0 20px 70px #0005;color-scheme:light}
+:root[data-portal-theme=dark] body[data-role] :is(.v2-profile-dialog,.v2-crop-dialog,.v2-onboarding){color-scheme:dark}
+body[data-role] .v2-profile-dialog::backdrop,body[data-role] .v2-crop-dialog::backdrop{background:#0c1e2bb8;backdrop-filter:blur(2px)}
+body[data-role] .v2-profile-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 20px;border-bottom:1px solid var(--portal-border);background:var(--portal-paper);position:sticky;top:0;z-index:2}
+body[data-role] .v2-profile-dialog-head h2{margin:0}
+body[data-role] .v2-profile-form{display:grid;gap:14px;padding:20px;color:var(--portal-ink)!important}
+body[data-role] .v2-onboarding .v2-profile-form{padding:0}
+body[data-role] .v2-profile-form h3{margin:5px 0 -3px;font:700 20px Georgia,serif;color:var(--portal-ink)!important}
+body[data-role] .v2-profile-note{margin:0;padding:12px;background:var(--portal-soft)!important;border:1px solid var(--portal-border);border-radius:10px;color:var(--portal-muted)!important;font-size:13px}
+body[data-role] .v2-profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+body[data-role] .v2-profile-field{display:grid;gap:4px;min-width:0}
+body[data-role] .v2-profile-field.full{grid-column:1/-1}
+body[data-role] .v2-profile-field label{font-size:13px;font-weight:700;color:var(--portal-ink)!important;margin:0}
+body[data-role] .v2-profile-field :is(input,select){font:14px system-ui;width:100%;min-width:0;min-height:44px;background:var(--portal-soft)!important;border:1px solid var(--portal-border)!important;border-radius:9px;color:var(--portal-ink)!important;padding:10px}
+body[data-role] .v2-profile-field input:read-only{opacity:.8}
+body[data-role] .v2-picture-control{display:flex;align-items:center;gap:15px;padding:14px;background:var(--portal-soft);border:1px solid var(--portal-border);border-radius:12px}
+body[data-role] .v2-picture-control small{display:block;font-size:12px;margin-top:6px;color:var(--portal-muted)!important}
+body[data-role] .v2-photo-status,body[data-role] .v2-profile-form-status{color:var(--portal-orange)!important;font-size:13px;margin:0}
+body[data-role] .v2-profile-actions{display:flex;gap:9px;justify-content:flex-end;flex-wrap:wrap;margin-top:6px}
+body[data-role] .v2-profile-actions button,body[data-role] .v2-picture-control button{background:#09674f;color:white;min-height:43px}
+body[data-role] .v2-profile-actions button.secondary,body[data-role] .v2-profile-dialog-head button.secondary{background:var(--portal-soft)!important;color:var(--portal-ink)!important;border:1px solid var(--portal-border)}
+body[data-role] .v2-crop-dialog{width:min(440px,calc(100% - 20px));padding:18px}
+body[data-role] .v2-crop-dialog p{color:var(--portal-muted)!important;margin:0 0 12px}
+body[data-role] .v2-crop-stage{aspect-ratio:1;max-width:320px;margin:0 auto;position:relative;overflow:hidden;background:#152b31;border:2px solid var(--portal-gold);border-radius:8px}
+body[data-role] .v2-crop-stage canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+body[data-role] .v2-crop-circle{position:absolute;inset:0;pointer-events:none;border-radius:50%;box-shadow:0 0 0 200px #0006;border:2px solid #fff}
+body[data-role] .v2-crop-sliders{display:grid;gap:5px;margin-top:12px}
+body[data-role] .v2-crop-sliders label{font-weight:650;color:var(--portal-ink)!important;margin:4px 0;display:grid;gap:4px}
+body[data-role] .v2-crop-sliders input{accent-color:#09674f;width:100%;padding:0}
+body[data-role] .v2-onboarding{max-width:800px;margin:auto}
+body[data-role] .v2-onboarding>h1{font:700 28px/1.25 Georgia,serif;color:var(--portal-ink)!important;margin:0}
+body[data-role] .v2-onboarding>p{color:var(--portal-muted)!important}
+body[data-role] .v2-review-record{border:1px solid #dbe4ee;border-radius:12px;margin:10px 0;padding:12px;color:#182738;background:#fff}
+body[data-role] .v2-review-record summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none}
+body[data-role] .v2-review-record summary>span:nth-child(2){flex:1;min-width:0}
+body[data-role] .v2-review-record summary strong,body[data-role] .v2-review-record summary small{display:block;overflow-wrap:anywhere}
+body[data-role] .v2-review-record .v2-profile-avatar{width:44px;height:44px;border-width:2px;font-size:16px}
+body[data-role] .v2-review-record .v2-profile-section{margin:12px 0}
+:root[data-portal-theme=dark] .admin-restored .main:has(.root-patron-profile){background:var(--portal-bg)!important;color:var(--portal-ink)!important;color-scheme:dark}
+:root[data-portal-theme=dark] .admin-restored .main:has(.root-patron-profile) .section-intro :is(h1,p){color:var(--portal-ink)!important}
+body.member .member-id-card .v2-profile-avatar{width:62px;height:62px}
+body.member .member-id-card .member-id-info{flex:1}
+@media(max-width:650px){
+ body[data-role] .v2-profile-layout{grid-template-columns:1fr;gap:12px}
+ body[data-role] .v2-profile-hero{padding:15px;gap:12px;flex-wrap:wrap}
+ body[data-role] .v2-profile-hero .v2-profile-avatar{width:68px;height:68px;font-size:22px}
+ body[data-role] .v2-profile-hero>button{width:100%}
+ body[data-role] .v2-profile-section{padding:14px}
+ body[data-role] .v2-profile-row{grid-template-columns:minmax(95px,.85fr) minmax(0,1.15fr);font-size:13px}
+ body[data-role] .v2-profile-row dd{font-size:13px}
+ body[data-role] .v2-profile-dialog-head{padding:14px}
+ body[data-role] .v2-profile-form{padding:14px}
+ body[data-role] .v2-profile-grid{gap:10px}
+ body[data-role] .v2-profile-field:has(input[type=email]){grid-column:1/-1}
+ body[data-role] .v2-picture-control{gap:11px;padding:10px}
+ body[data-role] .v2-picture-control .v2-profile-avatar{width:65px;height:65px;font-size:23px}
+ body.member .member-id-card{flex-wrap:wrap}
+}
+@media(max-width:360px){body[data-role] .v2-profile-grid{grid-template-columns:1fr}body[data-role] .v2-profile-row{grid-template-columns:1fr;gap:3px}}
