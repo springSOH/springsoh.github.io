@@ -17,7 +17,23 @@ const ICONS={thumbUp:'<path d="M7 10v11H3V10h4zm0 10h11a2 2 0 0 0 2-1.6l1.5-7A2 
 function icon(name){return `<svg class="song-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICONS[name]||""}</svg>`}
 const activity=title=>M.getTotals(title);
 const songViewLabel=title=>M.viewLabel(title);
-async function share(s,stat){const url=new URL(songUrl(s),location.href).href;try{if(navigator.share){await navigator.share({title:s.title+" | Spring of Hope Choir BRICOSS",url});status(stat,"Song shared.");}else{await navigator.clipboard.writeText(url);status(stat,"Song link copied.");}M.record(s.title,"shares").catch(()=>status(stat,"Song shared, but the shared count could not be updated."));}catch(e){if(e?.name!=="AbortError")status(stat,"Share this song using its page address.");}}
+const richSongSlugs={"Abadde Yesu":"abadde-yesu","Atalina Kibi":"atalina-kibi","Ensi Tekungulwa":"ensi-tekungulwa","Ninda Bulinzi":"ninda-bulinzi","Tonta":"tonta","Mungalozo":"mungalozo","Nsakanya":"nsakanya","Jehovah":"jehovah","Webale":"webale","Nina Gwe":"nina-gwe","Abaami":"abaami","Waali":"waali","Bright Comprehensive Maddu":"bright-comprehensive-maddu","Nga Yesu":"nga-yesu","Olwazi":"olwazi","Bogere":"bogere","Era Kale":"era-kale","Yahweh":"yahweh","Ndabirawa":"ndabirawa","Pearl of Africa Uganda":"pearl-of-africa-uganda"};
+const publicShareUrl=s=>Object.hasOwn(richSongSlugs,s.title)?'https://springofhopechoir.site/share/song/'+richSongSlugs[s.title]+'.html':'https://springofhopechoir.site/app-song.html?song='+encodeURIComponent(s.title);
+function share(s,stat){
+ const url=publicShareUrl(s),title=s.title+' | Spring of Hope Choir BRICOSS',message='Listen to '+s.title+' by Spring of Hope Choir BRICOSS.';
+ const d=document.createElement('dialog');d.className='soh-song-share-preview';d.setAttribute('aria-labelledby','soh-share-title');
+ const make=(tag,text,cls)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n};
+ const heading=make('h2','Share song');heading.id='soh-share-title';const close=make('button','×','soh-share-close');close.type='button';close.setAttribute('aria-label','Close share preview');close.onclick=()=>d.close();
+ const cover=make('img');cover.src=s.cover||'/assets/logo.webp';cover.alt=s.title+' artwork';cover.onerror=()=>{cover.onerror=null;cover.src='/assets/logo.webp'};
+ const copy=make('div',null,'soh-share-copy');copy.append(make('strong',s.title),make('span','Spring of Hope Choir BRICOSS'),make('small','springofhopechoir.site'));
+ const card=make('div',null,'soh-share-card');card.append(cover,copy);
+ const note=make('p','Share the song link with its artwork preview. The receiving app controls how the preview appears.');
+ const record=msg=>{status(stat,msg);M.record(s.title,'shares').catch(()=>status(stat,'Share opened, but the count could not be updated.'))};
+ const actions=make('div',null,'soh-share-actions'),primary=make('button',navigator.share?'Share song link':'Copy song link');primary.type='button';primary.onclick=async()=>{try{if(navigator.share){await navigator.share({title,text:message,url});record('Song shared.')}else{await navigator.clipboard.writeText(url);record('Song link copied.')}d.close()}catch(err){if(err?.name!=='AbortError')note.textContent='Could not share automatically. Use WhatsApp or Copy link.'}};
+ const copyBtn=make('button','Copy link');copyBtn.type='button';copyBtn.onclick=async()=>{try{await navigator.clipboard.writeText(url);record('Song link copied.');d.close()}catch{note.textContent='Copy this link: '+url}};
+ const wa=make('a','WhatsApp');wa.href='https://wa.me/?text='+encodeURIComponent(message+'\n'+url);wa.target='_blank';wa.rel='noopener noreferrer';wa.onclick=()=>{record('WhatsApp share opened.');d.close()};
+ actions.append(primary,wa);if(navigator.share)actions.append(copyBtn);d.append(close,heading,card,note,actions);document.body.append(d);d.onclose=()=>d.remove();d.showModal();
+}
 function bindReactions(root,s,signal){
  const liked=$("[data-reaction=like]",root),fav=$("[data-reaction=favourite]",root),stat=$("[data-song-status]",root),shareButton=$("[data-share-song]",root),download=$("#songDownload",root);
  const selections={likes:false,favourites:false};
@@ -161,7 +177,7 @@ function layoutPublicSong(root,s,related,signal){
  const menu=node("details","soh-song-more");menu.innerHTML='<summary aria-label="More song options" title="More options">•••</summary><div class="soh-song-more-panel"><button type="button" data-copy-song>Copy song link</button>'+ (s.youtube?'<a target="_blank" rel="noopener noreferrer" href="'+esc(s.youtube)+'">Watch on YouTube ↗</a>':'')+(s.listen||s.howwe?'<a target="_blank" rel="noopener noreferrer" href="'+esc(s.listen||s.howwe)+'">Official music platform ↗</a>':'')+'<button type="button" data-more-report>⚑ Report a problem</button></div>';
  actions.append(menu);
  menu.querySelector("[data-more-report]").addEventListener("click",()=>{menu.open=false;q("[data-report-song]").click();});
- menu.querySelector("[data-copy-song]").addEventListener("click",async()=>{menu.open=false;try{await navigator.clipboard.writeText(new URL(songUrl(s),location.href).href);status(q("[data-song-status]"),"Song link copied.");M.record(s.title,"shares").catch(()=>status(q("[data-song-status]"),"Copied, but the shared count could not be updated."));}catch{status(q("[data-song-status]"),"Copy the song link from your browser address bar.");}});
+ menu.querySelector("[data-copy-song]").addEventListener("click",async()=>{menu.open=false;try{await navigator.clipboard.writeText(publicShareUrl(s));status(q("[data-song-status]"),"Song link copied.");M.record(s.title,"shares").catch(()=>status(q("[data-song-status]"),"Copied, but the shared count could not be updated."));}catch{status(q("[data-song-status]"),"Copy the song link from your browser address bar.");}});
  document.addEventListener("click",e=>{if(menu.open&&!menu.contains(e.target))menu.open=false;},{signal});
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&menu.open){menu.open=false;menu.querySelector("summary").focus();}},{signal});
  const info=node("section","soh-song-description-panel");
