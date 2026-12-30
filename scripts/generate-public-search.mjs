@@ -2,6 +2,7 @@
 // Run from repository root: node scripts/generate-public-search.mjs
 // Optional official YouTube Data API key in environment only; never written to repository.
 import fs from 'node:fs/promises';
+import {restoreLayouts} from './restore-search-layout.mjs';
 import path from 'node:path';
 function generate(catalog,metrics={},videos={}){
  const base="https://springofhopechoir.site", artist="Spring of Hope Choir BRICOSS", aid=base+"/#choir", logo=base+"/assets/logo.webp";
@@ -65,5 +66,8 @@ if(process.env.YOUTUBE_DATA_API_KEY){
  await fs.writeFile('scripts/public-video-metadata.json',JSON.stringify(videos,null,2)+'\n');
 }
 const result=generate(catalog,metrics,videos);
+const templates={song:await fs.readFile('soh-web-song.html','utf8'),music:await fs.readFile('music.html','utf8'),album:await fs.readFile('soh-web-album.html','utf8')};
+const arts=(await fs.readdir('assets/share-v2')).filter(x=>x.endsWith('.jpg')).map(x=>x.slice(0,-4));
+restoreLayouts(result.files,catalog,videos,templates,arts);
 for(const [file,content] of Object.entries(result.files)){await fs.mkdir(path.dirname(file),{recursive:true});await fs.writeFile(file,content)}
 console.log('Generated '+result.pages.length+' indexable URLs and '+result.videoCount+' video entries.');

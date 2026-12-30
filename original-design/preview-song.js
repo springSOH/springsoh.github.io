@@ -6,7 +6,7 @@ const M=await import("./song-metrics.mjs?v=1");
 const $=(s,r=document)=>r.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const byTitle=t=>C.songs.find(s=>s.title.toLowerCase()===String(t||"").toLowerCase());
 const isAppSong=document.body.classList.contains("soh-app-song");
-const songUrl=s=>(isAppSong?"app-song.html?song=":"soh-web-song.html?song=")+encodeURIComponent(s.title)+"&report=2&layout=20261226";
+const songUrl=s=>(isAppSong?"/app-song.html?song=":"/soh-web-song.html?song=")+encodeURIComponent(s.title)+"&report=2&layout=20261226";
 const albumUrl=a=>isAppSong?"app-album.html?album="+encodeURIComponent(a):window.SOH_ALBUM_URL?window.SOH_ALBUM_URL(a):"music.html#albums";
 const image=(s,attrs="")=>`<img src="${esc(s.cover)}" alt="${esc(s.title||s.name)} artwork" ${attrs}>`;
 const getLocal=key=>{try{const data=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(data)?data:[]}catch{return[]}};
@@ -18,21 +18,43 @@ function icon(name){return `<svg class="song-icon" xmlns="http://www.w3.org/2000
 const activity=title=>M.getTotals(title);
 const songViewLabel=title=>M.viewLabel(title);
 const richSongSlugs={"Abadde Yesu":"abadde-yesu","Atalina Kibi":"atalina-kibi","Ensi Tekungulwa":"ensi-tekungulwa","Ninda Bulinzi":"ninda-bulinzi","Tonta":"tonta","Mungalozo":"mungalozo","Nsakanya":"nsakanya","Jehovah":"jehovah","Webale":"webale","Nina Gwe":"nina-gwe","Abaami":"abaami","Waali":"waali","Bright Comprehensive Maddu":"bright-comprehensive-maddu","Nga Yesu":"nga-yesu","Olwazi":"olwazi","Bogere":"bogere","Era Kale":"era-kale","Yahweh":"yahweh","Ndabirawa":"ndabirawa","Pearl of Africa Uganda":"pearl-of-africa-uganda"};
-const publicShareUrl=s=>Object.hasOwn(richSongSlugs,s.title)?'https://springofhopechoir.site/share/song/'+richSongSlugs[s.title]+'.html':'https://springofhopechoir.site/app-song.html?song='+encodeURIComponent(s.title);
+const publicShareUrl=s=>Object.hasOwn(richSongSlugs,s.title)?'https://springofhopechoir.site/songs/'+richSongSlugs[s.title]+'.html?share=20261231':'https://springofhopechoir.site/soh-web-song.html?song='+encodeURIComponent(s.title);
 function share(s,stat){
- const url=publicShareUrl(s),title=s.title+' | Spring of Hope Choir BRICOSS',message='Listen to '+s.title+' by Spring of Hope Choir BRICOSS.';
- const d=document.createElement('dialog');d.className='soh-song-share-preview';d.setAttribute('aria-labelledby','soh-share-title');
- const make=(tag,text,cls)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n};
- const heading=make('h2','Share song');heading.id='soh-share-title';const close=make('button','×','soh-share-close');close.type='button';close.setAttribute('aria-label','Close share preview');close.onclick=()=>d.close();
- const cover=make('img');cover.src=s.cover||'/assets/logo.webp';cover.alt=s.title+' artwork';cover.onerror=()=>{cover.onerror=null;cover.src='/assets/logo.webp'};
- const copy=make('div',null,'soh-share-copy');copy.append(make('strong',s.title),make('span','Spring of Hope Choir BRICOSS'),make('small','springofhopechoir.site'));
- const card=make('div',null,'soh-share-card');card.append(cover,copy);
- const note=make('p','Share the song link with its artwork preview. The receiving app controls how the preview appears.');
- const record=msg=>{status(stat,msg);M.record(s.title,'shares').catch(()=>status(stat,'Share opened, but the count could not be updated.'))};
- const actions=make('div',null,'soh-share-actions'),primary=make('button',navigator.share?'Share song link':'Copy song link');primary.type='button';primary.onclick=async()=>{try{if(navigator.share){await navigator.share({title,text:message,url});record('Song shared.')}else{await navigator.clipboard.writeText(url);record('Song link copied.')}d.close()}catch(err){if(err?.name!=='AbortError')note.textContent='Could not share automatically. Use WhatsApp or Copy link.'}};
- const copyBtn=make('button','Copy link');copyBtn.type='button';copyBtn.onclick=async()=>{try{await navigator.clipboard.writeText(url);record('Song link copied.');d.close()}catch{note.textContent='Copy this link: '+url}};
- const wa=make('a','WhatsApp');wa.href='https://wa.me/?text='+encodeURIComponent(message+'\n'+url);wa.target='_blank';wa.rel='noopener noreferrer';wa.onclick=()=>{record('WhatsApp share opened.');d.close()};
- actions.append(primary,wa);if(navigator.share)actions.append(copyBtn);d.append(close,heading,card,note,actions);document.body.append(d);d.onclose=()=>d.remove();d.showModal();
+ const url=publicShareUrl(s),title=s.title+' | Spring of Hope Choir BRICOSS',art=Object.hasOwn(richSongSlugs,s.title)?'/assets/share-v2/'+richSongSlugs[s.title]+'.jpg':s.cover,trigger=document.activeElement;
+  const svg=(paths)=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+paths+'</svg>';
+ const targets=[
+  ['whatsapp','WhatsApp','#21bd63',svg('<path d="M4 20l1.4-4A8 8 0 1 1 9 20z"/><path d="M9 8l1 2-1 1a7 7 0 0 0 4 3l1-1 2 1c.5 2-2 3-5 1s-5-5-4-7z"/>')],
+  ['telegram','Telegram','#269fd5',svg('<path d="m3 10 18-7-5 18-5-6-4 3 1-6 10-6-11 7z"/>')],
+  ['sms','Messages','#287beb',svg('<path d="M21 11a8 8 0 0 1-8 8H5l-3 2 1-7a8 8 0 0 1 8-11h2a8 8 0 0 1 8 8z"/><path d="M7 9h10M7 13h7"/>')],
+  ['email','Email','#c44f47',svg('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/>')],
+  ['facebook','Facebook','#1877f2','<span aria-hidden="true" class="soh-share-letter">f</span>'],
+  ['x','X','#1b2425','<span aria-hidden="true" class="soh-share-letter">𝕏</span>'],
+  ['linkedin','LinkedIn','#0a66c2','<span aria-hidden="true" class="soh-share-letter soh-share-in">in</span>']
+ ];
+
+ const d=document.createElement('dialog');d.className='soh-take-dialog soh-song-share-v2';d.id='soh-song-share-v2';d.setAttribute('aria-labelledby','soh-song-share-title');
+ d.innerHTML=`<header class="soh-take-header"><span class="soh-take-icon">${svg('<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.5 6.6-4m-6.6 7 6.6 4"/>')}</span><div><h2 id="soh-song-share-title">Share Song</h2><p>Share music from Spring of Hope Choir.</p></div><button type="button" class="soh-take-close" aria-label="Close share song">×</button></header><div class="soh-take-body"><div class="soh-share-preview"><img class="soh-song-share-art" src="${esc(art||'/assets/logo.webp')}" alt="${esc(s.title)} artwork"><div><strong>${esc(s.title)}</strong><small>Spring of Hope Choir BRICOSS</small></div></div><label>Your message (editable)<textarea rows="3" maxlength="1000" id="soh-song-share-message"></textarea></label><label>Official song link<input id="soh-song-share-link" type="url" readonly value="${esc(url)}"></label><button type="button" class="soh-take-primary" data-device-share>Share with apps</button><section class="soh-share-destinations"><h3>Share via</h3><div class="soh-share-grid">${targets.map(([id,label,color,ico])=>`<a data-share-target="${id}" class="soh-share-option" target="_blank" rel="noopener noreferrer"><span class="soh-share-brand" style="--share-color:${color}">${ico}</span><span>${label}</span></a>`).join('')}<button type="button" class="soh-share-option" data-copy-link><span class="soh-share-brand" style="--share-color:#375744">${svg('<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>')}</span><span>Copy link</span></button></div></section><button class="soh-take-secondary" data-copy-message type="button">Copy message and link</button><button class="soh-take-secondary" type="button" data-image-share hidden>Share artwork + link</button><a class="soh-take-secondary" data-download-art href="${esc(art||'/assets/logo.webp')}" download>Download song artwork</a><p class="soh-take-status" role="status" aria-live="polite"></p></div>`;
+ const q=x=>d.querySelector(x),msg=q('#soh-song-share-message'),link=q('#soh-song-share-link'),note=q('[role=status]'),encode=encodeURIComponent;
+ msg.value='Listen to '+s.title+' by Spring of Hope Choir BRICOSS! Enjoy the song, watch the video and read the lyrics.';
+ const full=()=>[msg.value.trim(),url].filter(Boolean).join('\n\n'),target=k=>q('[data-share-target="'+k+'"]');
+ function update(){
+ target('whatsapp').href='https://wa.me/?text='+encode(full());target('telegram').href='https://t.me/share/url?url='+encode(url)+'&text='+encode(msg.value.trim());
+ target('sms').href='sms:?body='+encode(full());target('sms').removeAttribute('target');
+ target('email').href='mailto:?subject='+encode(title)+'&body='+encode(full());target('email').removeAttribute('target');
+ target('facebook').href='https://www.facebook.com/sharer/sharer.php?u='+encode(url);target('x').href='https://twitter.com/intent/tweet?text='+encode(msg.value.trim())+'&url='+encode(url);target('linkedin').href='https://www.linkedin.com/sharing/share-offsite/?url='+encode(url);
+ }
+ function record(text){status(stat,text);M.record(s.title,'shares').catch(()=>{});}
+ async function copy(text,fallback){try{await navigator.clipboard.writeText(text);return true}catch{const t=document.createElement('textarea');t.value=text;t.style.cssText='position:fixed;left:-9999px';d.append(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch{}t.remove();if(!ok){fallback.focus();fallback.select()}return ok}}
+ q('[data-copy-link]').onclick=async()=>{if(await copy(url,link)){note.textContent='Song link copied.';record('Song link copied.')}else note.textContent='Select and copy the link above.'};
+ q('[data-copy-message]').onclick=async()=>{if(await copy(full(),msg)){note.textContent='Message and song link copied.';record('Song message copied.')}else note.textContent='Copy your message and the song link separately.'};
+ q('[data-device-share]').onclick=async()=>{if(!navigator.share){note.textContent='Choose a sharing app below, or copy the link.';return}try{await navigator.share({title,text:msg.value.trim(),url});record('Song shared.')}catch(e){if(e.name!=='AbortError')note.textContent='Choose a sharing app below, or copy the link.'}};
+ for(const [key] of targets)target(key).addEventListener('click',()=>record('Share destination opened.'));
+ msg.addEventListener('input',update);update();
+ q('.soh-take-close').onclick=()=>d.close();d.addEventListener('close',()=>{d.remove();document.body.classList.remove('soh-take-open');trigger?.focus?.({preventScroll:true})});
+ d.addEventListener('click',e=>{if(e.target!==d)return;const b=d.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)d.close()});
+ document.body.append(d);document.body.classList.add('soh-take-open');d.showModal();
+ // Preload an actual JPEG attachment before the gesture, rather than promising a link preview.
+ if(art&&navigator.share&&navigator.canShare){fetch(art).then(r=>{if(!r.ok)throw Error();return r.blob()}).then(b=>{const file=new File([b],(richSongSlugs[s.title]||'song')+'.jpg',{type:b.type||'image/jpeg'});if(!navigator.canShare({files:[file]})||!d.isConnected)return;const btn=q('[data-image-share]');btn.hidden=false;btn.onclick=async()=>{try{await navigator.share({files:[file],title,text:full()});record('Artwork shared.')}catch(e){if(e.name!=='AbortError')note.textContent='Download the artwork and attach it with the copied message.'}}}).catch(()=>{})}
 }
 function bindReactions(root,s,signal){
  const liked=$("[data-reaction=like]",root),fav=$("[data-reaction=favourite]",root),stat=$("[data-song-status]",root),shareButton=$("[data-share-song]",root),download=$("#songDownload",root);
@@ -72,7 +94,7 @@ function actionCard({id="",reaction="",share=false,iconName,label,count}){return
 function statistic(iconName,label,count){return `<div class="song-stat"><span class="song-stat-icon">${icon(iconName)}</span><b ${count?`data-count="${count}"`:""}>—</b><small>${label}</small></div>`}
 
 
- const params=new URLSearchParams(location.search),s=byTitle(params.get("song"));
+ const params=new URLSearchParams(location.search),s=byTitle(params.get("song")||document.body.dataset.seoSong);
  const appSelected=isAppSong&&(params.get("selected")==="1"||params.get("playnext")==="video");
  const resumeAudio=isAppSong&&params.get("resumeAudio")==="1";
  const appAudio=isAppSong&&(resumeAudio||params.get("playnext")==="audio"||location.hash==="#audio");
@@ -265,7 +287,8 @@ ${related.length?`<section class="song-keep-listening"><h2>More from ${esc(s.alb
  const appDetails=isAppSong?{song:s,catalog:C,startMode,resumeAudio:resumeAudio&&s===song&&s.title===params.get("song"),signal,viewLabel:songViewLabel}:null;
  if(appDetails)root.dispatchEvent(new CustomEvent("soh-app-song-layout",{bubbles:true,detail:appDetails}));
  window.SOHSongAutoplay?.mount(root,s,{catalog:C,songUrl,youtubeId,startMode,transition:changeSong,signal,appMode:isAppSong,viewLabel:(isAppSong||document.body.classList.contains("soh-public-song-v2"))?songViewLabel:null});
- layoutPublicSong(root,s,related,signal);window.dispatchEvent(new Event("soh-metrics-change"));
+ layoutPublicSong(root,s,related,signal);
+ if(hasVideo){fetch("/scripts/public-video-metadata.json").then(r=>r.ok?r.json():null).then(map=>{const m=map?.[id],v=Number(m?.statistics?.viewCount);const bar=root.querySelector(".song-video-toolbar");if(!signal.aborted&&bar&&m?.status?.privacyStatus==="public"&&Number.isSafeInteger(v)&&v>=0){const count=document.createElement("span");count.className="soh-youtube-views";count.textContent=v.toLocaleString("en-US")+" YouTube views"+(m.checkedOn?" · checked "+m.checkedOn:"");bar.append(count)}}).catch(()=>{})}window.dispatchEvent(new Event("soh-metrics-change"));
  const commentRoot=root;
  import(document.body.classList.contains("soh-public-song-v2")?"./guest-comments.mjs?v=6":"./guest-comments.mjs?v=5").then(m=>{if(!signal.aborted)return m.mountGuestComments(commentRoot,s.title,null,{signal});}).catch(()=>{if(signal.aborted)return;const el=$("#guestCommentStatus",commentRoot);if(el)el.textContent="Comments are temporarily unavailable. Please try again later.";});
 const toggleLyrics=()=>{const dialog=$("#lyricsDialog",root);if(dialog){if(!dialog.open)dialog.showModal();return;}const panel=$("#lyricsPanel"),button=$("#lyricsToggle");panel.hidden=!panel.hidden;button.textContent=panel.hidden?"Show lyrics ⌄":"Hide lyrics ⌃";button.setAttribute("aria-expanded",String(!panel.hidden));};
@@ -279,11 +302,11 @@ if(location.hash==="#lyrics"){toggleLyrics();if(!$("#lyricsDialog",root))request
    showSong(song,mode);
  }
  window.addEventListener("popstate",()=>{
-   const song=byTitle(new URLSearchParams(location.search).get("song"));
+   const song=byTitle(new URLSearchParams(location.search).get("song")||document.body.dataset.seoSong);
    if(activeSong&&song&&song!==activeSong)showSong(song,"");
  });
  function openPromotion(){
-if(params.get("from_promo")==="1"||appAudio){showSong(s,startingMode);return}
+if(document.body.dataset.seoSong||params.get("from_promo")==="1"||appAudio){showSong(s,startingMode);return}
 const candidates=(isAppSong&&window.SOHSongAutoplay?.queue?window.SOHSongAutoplay.queue(C):C.songs).filter(x=>x.title!==s.title&&x.published!==false&&!x.comingSoon&&!x.coming&&/^[\w-]{11}$/.test(youtubeId(x.youtube)));
 if(!candidates.length){showSong();return}
 const now=new Date(),key=s.title+"-"+now.getUTCFullYear()+"-"+now.getUTCMonth()+"-"+now.getUTCDate();let hash=0;for(const char of key)hash=((hash*31)+char.charCodeAt(0))>>>0;const picked=candidates[hash%candidates.length];

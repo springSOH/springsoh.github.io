@@ -5,7 +5,7 @@ const C=window.SOH_CATALOG;if(!C)return;
 const M=await import("./song-metrics.mjs?v=1");
 const $=(s,r=document)=>r.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const byTitle=t=>C.songs.find(s=>s.title.toLowerCase()===String(t||"").toLowerCase());
-const songUrl=s=>"soh-web-song.html?song="+encodeURIComponent(s.title)+"&report=2&layout=20261226";
+const songUrl=s=>document.body.dataset.seoDirectory?"/songs/"+String(s.title).trim().toLowerCase().normalize("NFKC").replace(/\s+/g,"-").replace(/[^a-z0-9-]/g,"-").replace(/-+/g,"-")+".html":"soh-web-song.html?song="+encodeURIComponent(s.title)+"&report=2&layout=20261226";
 const albumUrl=a=>window.SOH_ALBUM_URL?window.SOH_ALBUM_URL(a):"music.html#albums";
 const image=(s,attrs="")=>`<img src="${esc(s.cover)}" alt="${esc(s.title||s.name)} artwork" ${attrs}>`;
 const getLocal=(key)=>{try{const data=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(data)?data:[]}catch{return[]}};
@@ -99,7 +99,7 @@ search.addEventListener("input",render);reset.addEventListener("click",()=>{sear
 const videos=$("#musicVideoGrid");videos.innerHTML=C.songs.filter(s=>/^[\w-]{11}$/.test(youtubeId(s.youtube))).map(s=>`<a class="music-video-card" href="${esc(songUrl(s))}#video"><div class="music-video-thumb"><img loading="lazy" src="https://i.ytimg.com/vi/${youtubeId(s.youtube)}/hqdefault.jpg" alt="${esc(s.title)} video thumbnail"><span aria-hidden="true">▶</span></div><h3>${esc(s.title)}</h3><small>${esc(s.album)}</small></a>`).join("")||'<p class="music-empty">No music videos are available yet.</p>';
 const links=[...document.querySelectorAll("[data-music-tab]")],panes=[...document.querySelectorAll("[data-music-pane]")];
 const keys=new Set(links.map(a=>a.dataset.musicTab)),hashKeys={"#all-songs":"all","#sohNewReleasesSection":"new","#featured-release":"featured","#albums":"albums","#music-videos":"videos"};
-function fromUrl(){const p=new URLSearchParams(location.search).get("tab");if(p==="videos"&&location.hash==="#all-songs")return "videos";return hashKeys[location.hash]||(keys.has(p)?p:"featured")}
+function fromUrl(){const p=new URLSearchParams(location.search).get("tab");if(p==="videos"&&location.hash==="#all-songs")return "videos";return hashKeys[location.hash]||(keys.has(p)?p:document.body.dataset.seoDirectory?"all":"featured")}
 function show(k){if(!keys.has(k))k="featured";links.forEach(a=>{const active=a.dataset.musicTab===k;a.classList.toggle("active",active);if(active)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});panes.forEach(s=>{s.hidden=s.dataset.musicPane!==k;if(s.hidden)s.querySelectorAll("audio,video").forEach(m=>m.pause());if(s.id==="music-showcase")s.dispatchEvent(new Event("music-pane-change"))})}
 links.forEach(a=>a.addEventListener("click",e=>{if(e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();history.pushState(null,"",a.getAttribute("href"));show(a.dataset.musicTab)}));
 window.addEventListener("popstate",()=>show(fromUrl()));window.addEventListener("hashchange",()=>{if(hashKeys[location.hash])show(hashKeys[location.hash])});show(fromUrl());bindSupport();

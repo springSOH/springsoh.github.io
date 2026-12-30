@@ -6,7 +6,7 @@ if(!album){root.replaceChildren();const h=document.createElement("h1"),a=documen
 document.title=album.name+" | Spring of Hope Choir BRICOSS";root.querySelector(".album-view-head h1").textContent=album.name;
 const about=root.querySelector(".v64-album-about p");if(album.description&&about)about.textContent=album.description;
 const requested=params.get("play")||params.get("song");
-const songUrl=t=>"soh-web-song.html?song="+encodeURIComponent(t)+"&report=2";
+const songUrl=t=>document.body.dataset.seoAlbum?"/songs/"+String(t).trim().toLowerCase().normalize("NFKC").replace(/\s+/g,"-").replace(/[^a-z0-9-]/g,"-").replace(/-+/g,"-")+".html":"soh-web-song.html?song="+encodeURIComponent(t)+"&report=2";
 if(requested&&tracks.some(s=>s.title.toLowerCase()===requested.toLowerCase())){location.replace(songUrl(tracks.find(s=>s.title.toLowerCase()===requested.toLowerCase()).title));return;}
 const count=tracks.length+" "+(tracks.length===1?"song":"songs");
 root.querySelector(".album-view-head p").textContent=count;root.querySelector(".v64-album-meta span").textContent=count;
