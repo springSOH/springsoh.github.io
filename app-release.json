@@ -8,7 +8,7 @@
     "legacyDownloadUrl": "https://raw.githubusercontent.com/springSOH/springsoh.github.io/4a26e8603f5232486454440980a5cad42cb0495e/downloads/Spring-Of-Hope.apk"
   },
   "web": {
-    "revision": "2026-12-30.5",
+    "revision": "2026-12-30.6",
     "notes": "What’s new:\n• Improved member management and profile editing.\n• Assign and change choir positions.\n• Download and upload Excel member lists.\n• Download a printable PDF member register.\n• Private choir member directory with voices and positions.",
     "announce": true
   }
