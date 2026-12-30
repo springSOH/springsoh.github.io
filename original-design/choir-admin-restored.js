@@ -212,7 +212,7 @@ async function previousDashboard(container){
 async function dashboard(container){
  if(!admin)return previousDashboard(container);
  mountContactSummary(container);mountReviewSummary(container);
- const {renderOriginalDashboard}=await import('./admin-dashboard-original.mjs?v=1');
+ const {renderOriginalDashboard}=await import('./admin-dashboard-original.mjs?v=2');
  return renderOriginalDashboard(container,{el,append,go,link,items,content,personal,db,collection,getDocsFromServer});
 }
 function dashboardHeader(section){

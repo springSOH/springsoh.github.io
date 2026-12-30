@@ -44,7 +44,7 @@ export async function renderOriginalDashboard(container,{el,append,go,items,cont
  start.setAttribute('aria-label','Start date');end.setAttribute('aria-label','End date');
  toolbar.append(rangeNote,append(el('label'),el('span','Date Range:'),start,el('span','–'),end));root.append(toolbar);
  const voting=el('button','Open Voting Page');voting.type='button';voting.disabled=true;voting.title='Voting service reconnection required';
- const election=append(el('section',undefined,'zip-election'),el('div','✓','zip-election-icon'),append(el('div',undefined,'zip-election-copy'),el('small','CHOIR ELECTIONS'),el('strong','Election Control & Voting'),el('span','Create/edit posts and candidates, manage temporary S.4 voters, open/close voting, or cast your own vote. Voting service reconnection is required.')),append(el('div',undefined,'zip-election-actions'),go('elections','Manage Elections'),voting));root.append(election);
+ const election=append(el('section',undefined,'zip-election'),el('div','✓','zip-election-icon'),append(el('div',undefined,'zip-election-copy'),el('small','CHOIR ELECTIONS'),el('strong','Election Control & Voting'),el('span','Create/edit posts and candidates, manage temporary S.4 voters, open/close voting, or cast your own vote. Voting service reconnection is required.')),append(el('div',undefined,'zip-election-actions'),go('elections','Manage Elections'),voting));
  const kpis=el('div',undefined,'zip-kpi-grid');
  function kpi(section,icon,title,value,note,color){
   const b=go(section,'');b.className='zip-kpi '+color;
@@ -71,7 +71,18 @@ export async function renderOriginalDashboard(container,{el,append,go,items,cont
  const shortcuts=append(el('article',undefined,'zip-card zip-shortcuts'),el('h3','Quick Shortcuts'));
  const shortcutDefs=[['members','♙','Add New Member'],['attendance','✓','Mark Attendance'],['announcements','▣','Create Announcement'],['events','▣','Add New Event'],['music','♫','Upload New Song'],['reports','▤','Generate Report']];
  for(const [s,i,l] of shortcutDefs){const b=go(s,'');b.append(el('span',i),el('span',l),el('span','›'));shortcuts.append(b)}
- grid.append(activity,att,upcoming,shortcuts);root.append(grid);
+ activity.classList.add('portal-activity');att.classList.add('portal-attendance');upcoming.classList.add('portal-upcoming');
+ shortcuts.classList.add('portal-quick-actions');
+ root.append(shortcuts);
+ const comms=append(el('article',undefined,'zip-card portal-communications'),el('h3','Community & communications'));
+ const inboxRows=el('div',undefined,'portal-inbox-rows');
+ for(const [section,title,desc] of [['notifications','Contact inquiries & notifications','Review incoming messages and available notification tools'],['reviews','App reviews','Read feedback and ratings'],['applications','Join applications','Review application tools'],['bookings','Bookings','Access booking management']]){
+  const b=go(section,'');b.className='portal-inbox-row';b.append(append(el('span'),el('strong',title),el('small',desc)),el('span','›'));inboxRows.append(b);
+ }
+ comms.append(inboxRows);
+ const notification=append(el('article',undefined,'zip-card portal-notifications'),el('h3','Notification centre'),el('p','Scheduled song, lyric and video reminders; new releases and urgent notices are separate.','zip-empty'),append(el('div',undefined,'portal-notification-plan'),el('strong','12 reminders / day'),el('small','Every 2 hours · planned schedule')),el('p','Delivery status is not verified here.','zip-empty'),go('notifications','Open notification tools'));
+ const commGrid=el('div',undefined,'portal-comms-grid');commGrid.append(comms,notification);root.append(commGrid);
+ grid.append(att,upcoming,activity);root.append(grid);
  const social=el('article',undefined,'zip-card zip-social'),report=go('social','Full Social Media Report →');
  social.append(append(el('div',undefined,'zip-card-head'),append(el('div'),el('h3','Social Media Performance'),el('p','Direct YouTube & TikTok analytics')),report));
  const socialGrid=el('div',undefined,'zip-social-grid');
@@ -79,10 +90,10 @@ export async function renderOriginalDashboard(container,{el,append,go,items,cont
   const p=append(el('div',undefined,'zip-social-platform'),append(el('div',undefined,'zip-platform-name'),el('b',icon),el('strong',name),el('small','Not connected')));
   const stats=el('div',undefined,'zip-social-stats');for(const m of metrics)stats.append(append(el('div'),el('small',m),el('strong','—')));p.append(stats);socialGrid.append(p)
  }
- social.append(socialGrid);root.append(social,el('h3','Manage & Control','zip-manage-heading'));
+ social.append(socialGrid);root.append(social,election,el('h3','Manage & Control','zip-manage-heading'));
  const manage=el('div',undefined,'zip-manage-grid');
  for(const [s,i,l,d] of [
- ['members','♣','Members','Add, edit and manage choir members'],['applications','✦','Join Applications','Review public choir applications'],['attendance','✓','Attendance','Manage attendance and reports'],['events','▣','Schedule & Events','Create and manage events'],['music','♫','Music & Albums','Manage songs, albums and tracks'],['lyrics','▤','Lyrics','Add and manage song lyrics'],['media','▧','Media Gallery','Manage photos and videos'],['bookings','♩','Bookings','Manage choir booking requests'],['donations','♡','Donations','Track donations and supporters'],['announcements','▣','Announcements','Create and manage announcements'],['notifications','♧','Notifications','Send notifications to members'],['content','▯','App Content','Manage public app content'],['roles','♙','Users & Roles','Manage admins and permissions'],['faqknowledge','?','FAQ & AI Knowledge','Edit FAQs and teach the support assistant']
+ ['members','♣','Members','Add, edit and manage choir members'],['applications','✦','Join Applications','Review public choir applications'],['attendance','✓','Attendance','Manage attendance and reports'],['events','▣','Schedule & Events','Create and manage events'],['music','♫','Music & Albums','Manage songs, albums and tracks'],['lyrics','▤','Lyrics','Add and manage song lyrics'],['media','▧','Media Gallery','Manage photos and videos'],['bookings','♩','Bookings','Manage choir booking requests'],['donations','♡','Donations','Track donations and supporters'],['announcements','▣','Announcements','Create and manage announcements'],['notifications','♧','Notifications','Open notification and inquiry tools'],['content','▯','App Content','Manage public app content'],['roles','♙','Users & Roles','Manage admins and permissions'],['faqknowledge','?','FAQ & AI Knowledge','Support knowledge'],['auditions','♫','Audition Applications','Review audition applications'],['admissions','▤','BRICOSS Admissions','School applications'],['rehearsals','♫','Rehearsals','Rehearsal schedules'],['uniforms','◇','Uniforms','Member uniform records'],['resources','▤','Resources','Member resources'],['elections','✓','Choir Elections','Election control'],['reviews','★','App Reviews','Feedback & ratings'],['leadership','◌','Leadership Chat','Leadership tools'],['website','▧','Website Editor','Published pages'],['reports','▥','Reports & Analytics','Available reports'],['social','↗','Social Media Analytics','Social reports'],['settings','⚙','Settings','Portal settings'],['audit','≡','Audit Logs','Activity records']
  ]){const b=go(s,'');b.append(el('b',i),append(el('span'),el('strong',l),el('small',d)),el('span','›'));manage.append(b)}
  root.append(manage);
  function draw(){
