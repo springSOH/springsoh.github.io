@@ -122,14 +122,18 @@ body.preview-dialog-open{overflow:hidden}
 <section aria-labelledby="downloads-heading" class="download-stats">
 <div class="stats-title-row">
 <div><p class="overline">APP DOWNLOAD ACTIVITY</p><h3 id="downloads-heading">Our app in numbers</h3></div>
-<span aria-live="polite" class="stats-status" id="downloadStatsStatus" role="status">Preparing counters…</span>
+<span aria-live="polite" class="stats-status" id="downloadStatsStatus" role="status">Loading shared totals…</span>
 </div>
 <div class="stats-grid">
-<div class="stat-card"><strong id="playClickCount">—</strong><span>Previous Google Play visits</span></div>
+<div class="stat-card"><strong id="playClickCount">—</strong><span>Google Play visits</span></div>
 <div class="stat-card"><strong id="apkClickCount">—</strong><span>Official APK download clicks</span></div>
 <div class="stat-card"><strong id="totalClickCount">—</strong><span>Total download clicks</span></div>
 </div>
-<p class="stats-disclaimer">Each tap on Download APK or Retry adds one click, even if the download is cancelled. Totals are stored in this browser; site-wide statistics are not connected. These are not confirmed installs.</p>
+<div class="stats-grid" style="grid-template-columns:repeat(auto-fit,minmax(145px,1fr));margin-top:12px">
+<div class="stat-card"><strong id="androidOpenCount">—</strong><span>Android app first opens</span></div>
+<div class="stat-card"><strong id="pwaInstallCount">—</strong><span>PWA installs detected</span></div>
+</div>
+<p class="stats-disclaimer">Shared activity across all devices since 30 December 2026. APK and Google Play clicks are not confirmed downloads or installs. Rapid repeat clicks are filtered. Android first opens and detected PWA installations are estimates; anonymous activity is counted once per app or browser identity.</p>
 </section>
 </section>
 <section aria-labelledby="installTitle" class="shell help-box">
@@ -223,98 +227,6 @@ body.preview-dialog-open{overflow:hidden}
 <script>
 (() => {
   'use strict';
-  // All clicks are counted as attempts, even when the download is cancelled.
-  // Standalone previews (VS Code Live Server) keep their counters in localStorage.
-  // A working Node/Railway endpoint supplies site-wide totals for all visitors.
-  const url = '/api/app-download-stats';
-  const key = 'spring-of-hope-app-link-clicks-v2';
-  const fields = ['google_play_clicks', 'official_apk_clicks', 'total_clicks'];
-  const displayIds = ['playClickCount','apkClickCount','totalClickCount'];
-  const status = document.getElementById('downloadStatsStatus');
-  const empty = () => ({google_play_clicks:0,official_apk_clicks:0,total_clicks:0});
-  const normalize = input => {
-    const result=empty();
-    for (const k of fields) result[k]=Math.max(0,Math.floor(Number(input?.[k])||0));
-    return result;
-  };
-  const readLocal = () => {
-    try { return normalize(JSON.parse(localStorage.getItem(key)||'{}')); }
-    catch (_) { return empty(); }
-  };
-  let browserTotals = readLocal();
-  let values = {...browserTotals};
-  let serverAvailable = false;
-  let pending = 0;
-  let clicksSinceOpen = 0;
-  function draw() {
-    fields.forEach((f,i) => document.getElementById(displayIds[i]).textContent = values[f].toLocaleString('en-UG'));
-  }
-  function markLocal(note='This browser only') { status.textContent=note; }
-  function saveLocal() {
-    try {localStorage.setItem(key,JSON.stringify(browserTotals));} catch (_) { /* private browsing or storage blocked */ }
-  }
-  draw();
-  markLocal();
-  async function fetchServerTotals() {
-    const response=await fetch(url,{headers:{Accept:'application/json'},cache:'no-store'});
-    if (!response.ok || !(response.headers.get('content-type')||'').includes('application/json')) throw Error('No shared counter API');
-    const data=await response.json();
-    if (!fields.every(f=>Number.isFinite(Number(data?.[f])))) throw Error('Invalid counter totals');
-    return normalize(data);
-  }
-  async function refreshShared(onlyIfNoPending=false) {
-    const atRequest=clicksSinceOpen;
-    try {
-      const counts=await fetchServerTotals();
-      if ((onlyIfNoPending && clicksSinceOpen!==atRequest) || pending!==0) return;
-      serverAvailable=true;
-      values=counts;
-      draw();
-      status.textContent='Shared totals · all visitors';
-    } catch (_) {
-      if (!serverAvailable) markLocal();
-      else status.textContent='Last shown totals · server temporarily unavailable';
-    }
-  }
-  function eventId() {
-    try {return crypto.randomUUID();} catch (_) {return String(Date.now())+'_'+Math.random().toString(36).slice(2)+'_'+Math.random().toString(36).slice(2);}
-  }
-  function recordClick(source) {
-    const field=source==='google_play'?'google_play_clicks':'official_apk_clicks';
-    // Synchronously increase the visible total for every click (including Retry).
-    clicksSinceOpen++;
-    browserTotals[field]++;
-    browserTotals.total_clicks++;
-    saveLocal();
-    values[field]++;
-    values.total_clicks++;
-    draw();
-    status.textContent=serverAvailable?'Click counted · syncing…':'This browser only';
-    return;
-    pending++;
-    const payload={source,event_id:eventId()};
-    fetch(url, {
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      credentials:'same-origin',
-      keepalive:true,
-      body:JSON.stringify(payload)
-    }).then(async response => {
-      if(!response.ok)throw Error('Server did not record click');
-      serverAvailable=true;
-    }).catch(() => {
-      if(!serverAvailable)markLocal();
-      else status.textContent='Click shown; server confirmation unavailable';
-    }).finally(()=>{
-      pending--;
-      if(pending===0 && serverAvailable)refreshShared();
-    });
-  }
-  document.getElementById('playStoreDownload')?.addEventListener('click', () => recordClick('google_play'));
-  document.getElementById('officialDownload')?.addEventListener('click', () => recordClick('official_apk'));
-  document.getElementById('retryDownload')?.addEventListener('click', () => recordClick('official_apk'));
-  // Shared counter service not connected.
-
   // Full-resolution image viewer: five original screenshots embedded in this page.
   const previews = [...document.querySelectorAll('.phone .preview-open')];
   const box = document.getElementById('previewLightbox');
@@ -370,6 +282,7 @@ body.preview-dialog-open{overflow:hidden}
   });
 })();
 </script>
+<script type="module">import {mountDownloadStats} from '/original-design/app-activity-v1.mjs?v=1';mountDownloadStats();</script>
 </body></html>
 
 

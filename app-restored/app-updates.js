@@ -93,6 +93,7 @@ async function inspect(manual=false){
  finally{checking=false;if(manualButton)manualButton.disabled=false;}
 }
 function init(){
+ if(location.pathname!=='/get-our-app.html')import('/original-design/app-activity-v1.mjs?v=1').then(m=>m.installTracking()).catch(()=>{});
  if(more){
    const box=elem('section','soh-release-card soh-release-settings'),heading=elem('h2','','App updates'),p=elem('p','',native?'Check for a signed Android update. Your data stays on your device.':'Web app updates are delivered online. No APK or Play Store installation is needed.');
    manualButton=elem('button','soh-release-primary','Check for updates');manualButton.type='button';manualButton.addEventListener('click',()=>inspect(true));

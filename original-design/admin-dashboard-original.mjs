@@ -55,8 +55,9 @@ export async function renderOriginalDashboard(container,{el,append,go,items,cont
  kpi('events','▣','Upcoming Events',eventAvailable?events.length:'—',events.length?'Next: '+prettyDate(events[0].date):eventAvailable?'No event yet':'Not connected','gold');
  kpi('bookings','♩','Bookings','—','Requests · not connected','purple');
  kpi('donations','♡','Donations (This Month)','UGX —','Support received · not connected','mint');
- kpi('content','▯','Installed App Devices','—','Tracking not connected','sky');
+ const appKpi=kpi('reports','▯','Detected app installs','—','First opens / PWA estimates','sky');
  root.append(kpis);
+ import('./app-activity-v1.mjs?v=1').then(m=>m.mountAdminAppActivity(root,n=>{appKpi.v.textContent=String(n.androidFirstOpens+n.pwaFirstOpens)})).catch(()=>{});
  const grid=el('div',undefined,'zip-dashboard-grid');
  const activity=append(el('article',undefined,'zip-card'),el('h3','Recent Activity')),list=el('div',undefined,'zip-activity-list'),activityLink=go('audit','View all activity ›');activityLink.className='zip-text-link';activity.append(list,activityLink);
  const att=append(el('article',undefined,'zip-card'),el('h3','Attendance Overview (This Month)')),attTitle=att.children[0],donut=el('div',undefined,'zip-donut'),num=el('b','—'),legend=el('div',undefined,'zip-legend'),legendNumbers=[];

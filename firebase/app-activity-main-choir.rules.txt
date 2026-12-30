@@ -1,0 +1,33 @@
+    // Shared app activity: four numeric aggregates, anonymous per-account action records.
+    function appActivityGuest() { return request.auth != null && request.auth.token.firebase.sign_in_provider == 'anonymous'; }
+    function appActivityKind(k) { return k in ['officialApkClicks','googlePlayClicks','androidFirstOpens','pwaFirstOpens']; }
+    function appActivityAggregate(k) { return /databases/$(database)/documents/appActivityV1/$(k); }
+    function appActivityAction(k,u) { return /databases/$(database)/documents/appActivityV1/$(k)/visitors/$(u); }
+    function appActivityStep(k) {
+      let p = appActivityAggregate(k);
+      let a = getAfter(p).data;
+      return a.keys().hasOnly(['count']) && a.count is int && a.count >= 1
+        && (exists(p) ? a.count == get(p).data.count + 1 : a.count == 1);
+    }
+    function appActivityPaired(k) {
+      let p = appActivityAction(k,request.auth.uid);
+      return existsAfter(p) && getAfter(p).data.at == request.time
+        && (!exists(p) || get(p).data.at != request.time);
+    }
+    function appActivityValidAction(k,u) {
+      let d = request.resource.data;
+      return appActivityGuest() && request.auth.uid == u && appActivityKind(k)
+        && d.keys().hasOnly(['at']) && d.at == request.time && appActivityStep(k);
+    }
+    match /appActivityV1/{kind} {
+      allow get: if appActivityKind(kind);
+      allow list, delete: if false;
+      allow create, update: if appActivityGuest() && appActivityKind(kind) && appActivityStep(kind) && appActivityPaired(kind);
+      match /visitors/{uid} {
+        allow get: if appActivityGuest() && request.auth.uid == uid && appActivityKind(kind);
+        allow list, delete: if false;
+        allow create: if appActivityValidAction(kind,uid);
+        allow update: if appActivityValidAction(kind,uid) && kind in ['officialApkClicks','googlePlayClicks']
+          && request.time >= resource.data.at + duration.value(10,'s');
+      }
+    }
