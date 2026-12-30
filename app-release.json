@@ -3,12 +3,13 @@
     "versionCode": 13,
     "versionName": "3.4.6",
     "minimumSupportedVersionCode": 0,
-    "notes": "Member management, choir roles, Excel template and import, Excel and PDF exports. Install over the existing website-installed app.",
+    "notes": "New in 3.4.6:\n• Manage members, profiles and choir positions.\n• Import and export Excel member lists.\n• Download the member register as a PDF.\n• Find choir members by class, voice and position.\n\nYour existing account and records are preserved.",
     "downloadUrl": "https://springofhopechoir.site/downloads/Spring-Of-Hope.apk?v=3.4.6&build=4a26e86&release=61201a5",
     "legacyDownloadUrl": "https://raw.githubusercontent.com/springSOH/springsoh.github.io/4a26e8603f5232486454440980a5cad42cb0495e/downloads/Spring-Of-Hope.apk"
   },
   "web": {
-    "revision": "2026-12-30.4",
-    "notes": "Unified member management, choir position assignments, Excel and PDF tools, private member directory."
+    "revision": "2026-12-30.5",
+    "notes": "What’s new:\n• Improved member management and profile editing.\n• Assign and change choir positions.\n• Download and upload Excel member lists.\n• Download a printable PDF member register.\n• Private choir member directory with voices and positions.",
+    "announce": true
   }
 }

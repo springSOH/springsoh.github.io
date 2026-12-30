@@ -229,7 +229,7 @@ html body.sohapp-body.soh-music-mockup[data-app-page="music"] #popularSongs .con
 html body.sohapp-body.soh-music-mockup[data-app-page="music"] #popularSongs .connected-card .popular-views{color:var(--music-gold,#f5d16a)!important;display:block!important;font-weight:600!important}
 html body.sohapp-body.soh-music-mockup[data-app-page="music"] .popular-view-note{font-size:11px!important;color:var(--music-muted,#c2d3c7)!important;margin:6px 0 0!important}
 </style>
-<link rel="stylesheet" href="/app-restored/app-review-v1.css?v=1"><script type="module" src="/app-restored/app-review-v1.mjs?v=1"></script></head>
+<link rel="stylesheet" href="/app-restored/app-review-v1.css?v=1"><script type="module" src="/app-restored/app-review-v1.mjs?v=1"></script><link rel="stylesheet" href="/app-restored/app-updates.css?v=2"><script defer src="/app-restored/app-updates.js?v=2"></script></head>
 <body class="sohapp-body soh-music-mockup" data-app-page="music">
 <!-- SOH_FROSTED_STARTUP_V1: same official logo as website header -->
 
@@ -360,6 +360,6 @@ dialog.querySelector('.music-inquiry-close').addEventListener('click',close);can
 dialog.addEventListener('close',()=>trigger.focus({preventScroll:true}));
 const sync=()=>{cancel.textContent=status.dataset.state==='success'&&!status.hidden?'Done':'Cancel';if(!submit.disabled)fallback.hidden=true;};
 new MutationObserver(sync).observe(status,{attributes:true,attributeFilter:['data-state','hidden']});new MutationObserver(sync).observe(submit,{attributes:true,attributeFilter:['disabled']});sync();
-})();</script><script defer src="/app-restored/app-notification-invite-v1.js?v=1"></script></body>
+})();</script><script defer src="/app-restored/app-notification-invite-v1.js?v=2"></script></body>
 </html>
 
