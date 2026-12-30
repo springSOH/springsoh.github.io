@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://springofhopechoir.site/sitemap.xml
+Sitemap: https://springofhopechoir.site/video-sitemap.xml
