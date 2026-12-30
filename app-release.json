@@ -1,14 +1,14 @@
 {
   "android": {
-    "versionCode": 11,
-    "versionName": "3.4.4",
+    "versionCode": 12,
+    "versionName": "3.4.5",
     "minimumSupportedVersionCode": 0,
-    "notes": "Repeat the notification invitation each time SOH is opened until enabled. Publication alerts are separate from 12 two-hour reminders; delete account request page is available. Install over your existing app.",
-    "downloadUrl": "https://springofhopechoir.site/downloads/Spring-Of-Hope.apk?v=3.4.4&build=4fbd5f7&release=da41e864",
-    "legacyDownloadUrl": "https://raw.githubusercontent.com/springSOH/springsoh.github.io/4fbd5f7c67fc6225ea12389dff9d301bf5c8bb0b/downloads/Spring-Of-Hope.apk"
+    "notes": "Professional patron and student member profiles now use the same editor. Android supports choosing and cropping profile photos. Install over your existing website-installed app.",
+    "downloadUrl": "https://springofhopechoir.site/downloads/Spring-Of-Hope.apk?v=3.4.5&build=241aba3&release=245aeef1",
+    "legacyDownloadUrl": "https://raw.githubusercontent.com/springSOH/springsoh.github.io/241aba30b338220c22db35fddd83be420e51768b/downloads/Spring-Of-Hope.apk"
   },
   "web": {
-    "revision": "2026-12-30.2",
-    "notes": "Repeat notification invitation, separate publication alerts and public account-deletion request."
+    "revision": "2026-12-30.3",
+    "notes": "Shared admin and member profile editors, required private student registration details, square photo cropping and circular profile pictures."
   }
 }
