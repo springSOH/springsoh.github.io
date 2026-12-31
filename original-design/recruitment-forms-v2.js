@@ -74,11 +74,11 @@ const AUD_KEY='soh-audition-2027-journey';
 let receipt=null;try{receipt=JSON.parse(sessionStorage.getItem(AUD_KEY)||'null')}catch{}
 const auditionMode=new URLSearchParams(location.search).get('audition')==='2027'||(!!receipt&&location.hash.includes('sohReturn'));
 const AUD_APP_KEY='soh-audition-app-return-v1';
-let auditionApp=false;if(auditionMode){const q=new URLSearchParams(location.search);try{if(q.get('from')==='app'){auditionApp=true;sessionStorage.setItem(AUD_APP_KEY,String(Date.now()+7200000))}else if(location.hash.includes('sohReturn')){auditionApp=Number(sessionStorage.getItem(AUD_APP_KEY))>Date.now()}else{sessionStorage.removeItem(AUD_APP_KEY)}}catch{auditionApp=q.get('from')==='app';}}
+let auditionApp=false;if(auditionMode){const q=new URLSearchParams(location.search),inApp=location.pathname==='/app-join.html'||q.get('from')==='app';try{if(inApp){auditionApp=true;sessionStorage.setItem(AUD_APP_KEY,String(Date.now()+7200000))}else if(location.hash.includes('sohReturn')){auditionApp=Number(sessionStorage.getItem(AUD_APP_KEY))>Date.now()}else{sessionStorage.removeItem(AUD_APP_KEY)}}catch{auditionApp=inApp;}}
 const auditionReturn=auditionApp?'app-auditions.html':'auditions.html';
 const JOURNEY_KEY=auditionMode?'soh-audition-application-journey-v3':'soh-application-journey-v3';
 const auditionData=()=>import(new URL('original-design/auditions-data.mjs?v=1',location.href));
-const auditionUI=()=>import(new URL('original-design/auditions-ui.mjs?v=5',location.href));
+const auditionUI=()=>import(new URL('original-design/auditions-ui.mjs?v=7',location.href));
 async function auditionLink(kind,ref,status){if(!auditionMode||!receipt||!ref)return true;try{const m=await auditionData();await m.linkAudition(receipt,kind,ref,status);return true}catch{return false}}
 async function registerNew(form){if(receipt)return receipt;const m=await auditionData();receipt=await m.registerAudition({...state,sex:state.gender,guardianRelationship:'',consent:form.querySelector('[name=auditionConsent]').checked},'New');try{sessionStorage.setItem(AUD_KEY,JSON.stringify(receipt))}catch{}return receipt}
 
@@ -102,7 +102,7 @@ async function schoolLookup(ref,phone,msg){
 async function resumeSchool(){
  const token=new URLSearchParams(location.hash.slice(1)).get('sohReturn');if(!token)return;
  const msg=document.createElement('div');msg.className='soh87-note';msg.textContent='Restoring your choir application…';host.prepend(msg);if(!state.fullName||!state.phone){showMsg(msg,'Your previous choir draft is no longer available. Re-enter your details and verify your existing BRICOSS application at Step 2.',true);history.replaceState(null,'',location.pathname+location.search);return;}
- try{await sohHealth();const r=await sohPost({action:'handoffReturn',token,journeyId});state.schoolApplicationReference=r.reference;state.schoolApplicantPhone=r.phone;state.schoolStatus=r.status;state.schoolVerified=r.status==='Admission offered';state.step=3;await auditionLink('school',r.reference,r.status);history.replaceState(null,'',location.pathname+(auditionMode?'?audition=2027'+(auditionApp?'&from=app':''):location.search));render();}
+ try{await sohHealth();const r=await sohPost({action:'handoffReturn',token,journeyId});state.schoolApplicationReference=r.reference;state.schoolApplicantPhone=r.phone;state.schoolStatus=r.status;state.schoolVerified=r.status==='Admission offered';state.step=3;await auditionLink('school',r.reference,r.status);const clean=new URL(location.href);clean.hash='';if(auditionMode){clean.searchParams.set('audition','2027');if(auditionApp){clean.searchParams.set('from','app');if(clean.pathname==='/app-join.html')clean.searchParams.set('screen','apply');}}history.replaceState(null,'',clean.pathname+clean.search);render();}
  catch(e){showMsg(msg,e.message+' You can resume at School Eligibility with your school reference and phone number.',!e.unconfirmed);}
 }
 
