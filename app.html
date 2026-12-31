@@ -301,7 +301,7 @@ html body.sohapp-body.soh-home[data-app-page="home"] #sohappFeatured:not([hidden
     <div class="soh-app-subscribe-header"><span class="soh-app-mail-icon" aria-hidden="true">✉</span><div><h2 id="sohAppSubscribeTitle">Choir Updates</h2><p>Stay connected to new music, upcoming events and ministry news.</p></div><button type="button" id="sohAppSubscribeClose" aria-label="Close subscription form">×</button></div>
     <form id="sohAppSubscribeForm">
       <label>Your name (optional)<input name="name" autocomplete="name" maxlength="100" placeholder="Your name"></label>
-      <fieldset><legend>Delivery method</legend><label class="soh-app-subscribe-check"><input type="radio" name="channel" value="email" checked> Email</label><label class="soh-app-subscribe-check"><input type="radio" name="channel" value="whatsapp" disabled> WhatsApp (not yet connected)</label><label class="soh-app-subscribe-check"><input type="radio" name="channel" value="both" disabled> Both (not yet connected)</label></fieldset>
+      <fieldset><legend>Delivery method</legend><label class="soh-app-subscribe-check"><input type="radio" name="channel" value="email" checked> Email</label><label class="soh-app-subscribe-check"><input type="radio" name="channel" value="whatsapp"> WhatsApp</label><label class="soh-app-subscribe-check"><input type="radio" name="channel" value="both"> Both</label></fieldset>
       <label>Email address<input name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required></label>
       <p class="soh-app-subscribe-note">Only public choir updates are included. Private member information and prayer requests are never included.</p>
       <label class="soh-app-subscribe-check soh-app-subscribe-consent"><input type="checkbox" name="consent" required> <span>I agree to receive public choir emails. I can unsubscribe at any time.</span></label>
@@ -342,7 +342,7 @@ const valid=raw=>{if(typeof raw!=='string'||!raw)return '';if(/^data:image\/(?:w
 const ready=()=>{const ok=!!expected&&art.src===expected&&art.complete&&art.naturalWidth>1;link.classList.toggle('soh-thumb-ready',ok);if(ok)link.removeAttribute('data-cover-message')};
 const update=()=>{const song=window.SOH_CATALOG?.songs?.find(s=>s.title===title.textContent.trim());if(!song)return;const source=valid(song.cover);if(!source){link.dataset.coverMessage='Artwork unavailable';return}if(expected!==source||art.src!==source){expected=source;link.classList.remove('soh-thumb-ready');link.dataset.coverMessage='Loading artwork…';art.alt=song.title+' artwork';art.src=source}ready()};
 art.addEventListener('load',ready);art.addEventListener('error',()=>{link.classList.remove('soh-thumb-ready');link.dataset.coverMessage='Artwork unavailable'});new MutationObserver(update).observe(title,{childList:true,subtree:true,characterData:true});Promise.resolve(window.SOH_CATALOG_READY).then(update,()=>{});update();
-})();</script><script defer src="/app-restored/booking-popup.js?v=1"></script><script defer src="/app-restored/subscribe-popup.js?v=1"></script><script defer src="/app-restored/take-part.js?v=3"></script><script defer src="/app-restored/app-notification-invite-v1.js?v=2"></script></body>
+})();</script><script defer src="/app-restored/booking-popup.js?v=2"></script><script defer src="/app-restored/subscribe-popup.js?v=1"></script><script defer src="/app-restored/take-part.js?v=3"></script><script defer src="/app-restored/app-notification-invite-v1.js?v=2"></script><script src="/app-restored/choir-help.js?v=1"></script></body>
 </html>
 
 
