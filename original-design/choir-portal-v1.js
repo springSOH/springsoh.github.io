@@ -60,6 +60,7 @@ async function dashboard(container){
  const idText=id?(id.length>8?'•••• '+id.slice(-6):'••••'):'Not available';
  const profile=append(el('section',undefined,'member-id-card'),profileAvatar(name,memberDetails?.photo,user.photoURL),append(el('div',undefined,'member-id-info'),el('small','CHOIR MEMBER CARD'),el('h2',name),el('span','Member ID  '+idText,'member-id-number'),el('span','Active membership','member-active')),open('profile','My profile →'));
  root.append(profile);
+ const auditionCard=card("My Auditions");auditionCard.append(el("p","Apply for the 2027 auditions or check your application status."),open("auditions","My Auditions"));root.append(auditionCard);
  const g=el('div',undefined,'grid member-metrics');
  for(const [section,label,value,icon] of [['attendance','Attendance records',at.length,'✓'],['rehearsals','Rehearsal notices',reh.length,'♪'],['events','Event notices',events.length,'▣'],['events','Assigned tasks',tasks.length,'☑']]){
   const n=open(section,'');n.className='metric member-metric';n.append(el('span',icon,'member-metric-icon'),append(el('span',undefined,'member-metric-copy'),el('span',label),el('strong',String(value))));g.append(n);
@@ -93,6 +94,21 @@ async function dashboard(container){
  account.append(el('p','Manage your profile and account preferences.'),append(el('div',undefined,'actions'),open('profile','Edit profile'),deleteLink));
  panels.append(announcements,schedule,attendance,assignment,learning,account);root.append(panels);container.append(root);
 }
+async function myAuditions(container){
+ const {trackAudition,statuses}=await import('./auditions-data.mjs?v=1');
+ const appMode=new URLSearchParams(location.search).get('from')==='app'||new URLSearchParams(location.search).get('embedded')==='1';
+ const landing=appMode?'app-auditions.html':'auditions.html',intro=card('2027 Grand Music Auditions');
+ const apply=el('a','Apply for auditions','admin-link');apply.href=landing;apply.target=appMode?'_top':'_self';
+ const details=el('a','View audition details and announcement video','admin-link');details.href=landing;details.target=apply.target;
+ intro.append(el('p','Continuing choir members · BRICOSS, Maddu'),el('p','Use the official registration form to submit your application.'),append(el('div',undefined,'actions'),apply,details));
+ const tracking=card('My application'),form=el('form'),result=el('div');result.setAttribute('role','status');
+ tracking.append(el('p','Enter your audition tracking ID and the phone number used when applying. Your application is not automatically linked to your account.'),form,result);
+ const ref=field(form,'audition-reference','Audition tracking ID','text','',80),phone=field(form,'audition-phone','Registration phone number','tel','',24);
+ ref.autocomplete='off';phone.autocomplete='off';
+ const b=el('button','Check / refresh status');b.type='submit';form.append(b);
+ form.onsubmit=async ev=>{ev.preventDefault();if(!form.reportValidity())return;b.disabled=true;result.replaceChildren(el('p','Checking securely…'));try{if(!await permitted())throw Error('Please sign in again.');const d=await trackAudition(ref.value,phone.value);const steps=el('ol',undefined,'audition-status-steps');statuses.forEach(k=>{const li=el('li',k);if(k===d.status){li.className='current';li.setAttribute('aria-current','step')}steps.append(li)});result.replaceChildren(el('h3',d.status),steps,el('p','Your status is shown only after verifying the tracking ID and phone number.'));}catch(err){result.replaceChildren(el('p',err.code?'Unable to verify this application. Check your details and try again.':err.message));}finally{b.disabled=false}};
+ container.append(intro,tracking);
+}
 async function navigate(section){if(!labels[section])section='dashboard';const ticket=++epoch;current=section;view.replaceChildren(el('p','Loading…'));status();nav.forEach(b=>{b.classList.toggle('active',b.dataset.section===section);b.setAttribute('aria-current',b.dataset.section===section?'page':'false')});$('page-title').textContent=labels[section];document.querySelector('.sidebar').classList.remove('open');try{if(!await permitted()){lock('Your account is not authorized. Return to sign in.');return;}
  if(!admin){
   const [profile,approval]=await Promise.all([getDocFromServer(doc(db,'memberProfilesV2',user.uid)),getDocFromServer(doc(db,'memberPositionApprovalsV2',user.uid))]);
@@ -101,7 +117,7 @@ async function navigate(section){if(!labels[section])section='dashboard';const t
   memberDraft=!validMemberProfile(memberDetails)?(await getDocFromServer(doc(db,'memberRegistrationDraftsV3',member.inviteKey))).data()||null:null;
   if(!legacyNative&&!validMemberProfile(memberDetails)&&section!=='profile'){history.replaceState(null,'','#profile');return navigate('profile');}
  }
- const pane=el('div'),refresh=()=>navigate(section);if(section==='dashboard')await dashboard(pane);else if(section==='profile')await profiles(pane,refresh);else if(section==='directory'&&!admin)await mountMemberDirectory(pane,{db});else if(admin&&(section==='members'||section==='roles'))await register(pane,refresh);else if(shared.includes(section)){await manage(content(section),labels[section],pane,refresh);if(section==='events')await assignments(pane,'tasks',refresh);}else if(section==='attendance')await assignments(pane,'attendance',refresh);else{const c=card(labels[section]);c.append(el('p',section==='directory'?'The private member directory is not enabled. You can view and edit your own profile.':'This original dashboard module is retained in the menu. Its old server connection is not restored, so live editing and records are not available here yet.'));pane.append(c);}if(ticket===epoch)view.replaceChildren(pane);}catch(e){if(ticket!==epoch)return;if(e.code==='permission-denied')lock('Access could not be verified. Return to sign in.');else view.replaceChildren(el('p','Unable to load this section. Check your connection and try again.'),button('Retry',()=>navigate(section)));}}
+ const pane=el('div'),refresh=()=>navigate(section);if(section==='dashboard')await dashboard(pane);else if(section==='profile')await profiles(pane,refresh);else if(section==='auditions'&&!admin)await myAuditions(pane);else if(section==='directory'&&!admin)await mountMemberDirectory(pane,{db});else if(admin&&(section==='members'||section==='roles'))await register(pane,refresh);else if(shared.includes(section)){await manage(content(section),labels[section],pane,refresh);if(section==='events')await assignments(pane,'tasks',refresh);}else if(section==='attendance')await assignments(pane,'attendance',refresh);else{const c=card(labels[section]);c.append(el('p',section==='directory'?'The private member directory is not enabled. You can view and edit your own profile.':'This original dashboard module is retained in the menu. Its old server connection is not restored, so live editing and records are not available here yet.'));pane.append(c);}if(ticket===epoch)view.replaceChildren(pane);}catch(e){if(ticket!==epoch)return;if(e.code==='permission-denied')lock('Access could not be verified. Return to sign in.');else view.replaceChildren(el('p','Unable to load this section. Check your connection and try again.'),button('Retry',()=>navigate(section)));}}
 nav.forEach(b=>b.onclick=()=>{location.hash=b.dataset.section;if(current===b.dataset.section)navigate(current)});
 window.addEventListener('hashchange',()=>{if(user&&!$('portal').hidden)navigate(location.hash.slice(1))});
 $('menutoggle').onclick=()=>document.querySelector('.sidebar').classList.toggle('open');
