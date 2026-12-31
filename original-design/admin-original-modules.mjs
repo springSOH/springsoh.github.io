@@ -124,7 +124,7 @@ function searchBar(placeholder,options,exportLabel='Export Full CSV'){const bar=
 function unavailableTable(headers){return append(e('div',undefined,'v46-table-wrap'),table(headers,[]),e('p','Records unavailable until the original service reconnects.','legacy-empty'))}
 function blockedForm(title,labels,action){const f=e('form',undefined,'v46-form'),grid=e('div',undefined,'v46-form-grid');for(const label of labels){const input=e('input');input.disabled=true;grid.append(append(e('label',label),input))}const b=btn(action,()=>{},'primary-btn');b.disabled=true;return append(f,e('h3',title),grid,b)}
 function disconnected(root,section){
- heading(root,section==='notifications'?'Contact inquiries are connected. Member notification composition and password recovery remain unavailable.':unavailable);
+ heading(root,section==='notifications'?'Contact inquiries are connected. WhatsApp drafts and group schedules are managed separately; app push composition and password recovery remain unavailable.':unavailable);
  const h=id=>q(root,'#'+id);
  if(section==='elections'){show(h('adminWorkspace'));activateTabs(root,'[data-ea-tab]','[data-ea-panel]','eaTab','eaPanel');for(const n of qa(root,'.ea-badge,.ea-count,.ea-stat strong'))if(/^0$/.test(n.textContent.trim()))n.textContent='—';for(const n of qa(root,'[id$="List"],[id$="Rows"],#resultsBody'))if(!n.children.length&&n.tagName!=='TBODY')empty(n,'Records unavailable.');}
  if(section==='applications'){const host=h('joinApplicationsManager');host.append(metrics(['Total applications','Pending review','Approved','Declined']),searchBar('Search applicant, reference, contact or class',['All statuses','Pending','Under review','Approved','Rejected']),unavailableTable(['Reference','Applicant','Contact','Date','Status','Actions']),link('Open public join form','join.html'),link('Track application','application-track.html'))}
@@ -154,6 +154,6 @@ export async function mountOriginalModule(container,section,ctx){
  if(section==='members')return members(root,ctx);
  if(section==='website')return website(root);
  disconnected(root,section);
- if(section==='notifications'){const {mountContactInbox}=await import('./contact-admin-inbox.mjs?v=1');mountContactInbox(q(root,'#v74NotificationsFeed'),ctx.user);const description=q(root,'.section-head p');if(description)description.textContent='Review incoming contact inquiries from the choir website and app.';}
+ if(section==='notifications'){const {mountContactInbox}=await import('./contact-admin-inbox.mjs?v=1');mountContactInbox(q(root,'#v74NotificationsFeed'),ctx.user);const description=q(root,'.section-head p');if(description)description.textContent='Manage private WhatsApp schedules and drafts, and review incoming contact inquiries.';const {mountWhatsAppAdmin}=await import('./whatsapp-admin-v1.mjs?v=1');await mountWhatsAppAdmin(q(root,'#adminNotificationCentre'),ctx);}
  if(section==='uniforms')await ctx.manage(ctx.content('uniforms'),'Private uniform instructions',root,ctx.refresh);
 }
