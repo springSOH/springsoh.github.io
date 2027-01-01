@@ -1,4 +1,20 @@
 import {doc,collection,getDocFromServer,getDocsFromServer,setDoc,addDoc,updateDoc,query,orderBy,limit,serverTimestamp} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js';
+const ENDPOINT='https://script.google.com/macros/s/AKfycbwdQphPsy7h1YX7buRAciiE0HKWAXLhmCY1c2jkXugO-hW5-ffUwcVy3NFPKY1nnwmD/exec';
+async function reminderRequest(user,action,extra={}){
+ if(!user||user.email!=='springofhopechoirbricoss@gmail.com'||!user.emailVerified)throw Error('Only the verified choir administrator can manage reminders.');
+ const token=await user.getIdToken(),nonce=crypto.randomUUID();
+ return new Promise((resolve,reject)=>{
+  const frame=document.createElement('iframe'),form=document.createElement('form'),input=document.createElement('input');
+  frame.name='soh-wa-reminders-'+nonce;frame.hidden=true;frame.setAttribute('aria-hidden','true');
+  form.hidden=true;form.method='POST';form.action=ENDPOINT;form.target=frame.name;
+  input.type='hidden';input.name='payload';input.value=JSON.stringify({...extra,action,nonce,idToken:token});form.append(input);document.body.append(frame,form);
+  let timer;
+  function finish(fn,value){clearTimeout(timer);window.removeEventListener('message',receive);form.remove();frame.remove();fn(value);}
+  function receive(e){const d=e.data;if(!/^https:\/\/(?:[a-z0-9-]+\.)?(?:googleusercontent\.com|script\.google\.com)$/.test(e.origin)||!d||d.type!=='SOH_CONTACT_ADMIN_RESPONSE'||d.nonce!==nonce||d.action!==action||typeof d.ok!=='boolean')return;finish(d.ok?resolve:reject,d.ok?d:Error(d.message||'Unable to verify administrator access.'));}
+  window.addEventListener('message',receive);timer=setTimeout(()=>finish(reject,Error('Cloud reminder service did not respond. Please retry.')),35000);
+  form.submit();
+ });
+}
 const GROUPS={fans:'Spring Of Hope Choir Fans Family',members:'Spring Of Hope Choir Members'};
 const PUBLIC={devotional:'Morning devotional',song:'Song recommendation / lyrics / videos',inspiration:'Evening inspiration',app:'Download our app',auditions:'Grand auditions',release:'New music release',publicEvent:'Public event / announcement'};
 const INTERNAL={rehearsal:'Rehearsal',performance:'Performance arrangements',uniform:'Uniform requirements',attendance:'Attendance',admin:'Internal administrative notice'};
@@ -58,6 +74,47 @@ export async function mountWhatsAppAdmin(host,ctx){
  root.append(notice);host.append(root);
  let saved=DEFAULT,ready=false,refreshDaily=()=>{};
  const feedback=e('p','','muted');feedback.setAttribute('role','status');root.append(feedback);
+
+ const cloud=card('Offline reminders by email'),cloudStatus=e('p','Checking cloud reminder service…','muted');
+ cloudStatus.setAttribute('role','status');
+ cloud.append(e('p','The cloud checks saved schedules approximately every five minutes and sends private reminder emails to the choir administrator. Enable Gmail notifications on your phone. WhatsApp messages still require manual sharing; no private message text is emailed.'),cloudStatus);
+ const cloudButtons=e('div');cloudButtons.style.cssText='display:flex;gap:8px;flex-wrap:wrap';
+ let cloudKnown=false,cloudEnabled=false,cloudBusy=false,cloudQueue=Promise.resolve();
+ const enableCloud=button('Enable offline reminders',()=>runCloud(()=>syncReminderPlan(true)));
+ const syncCloud=button('Sync saved reminders',()=>runCloud(()=>syncReminderPlan(false)));
+ const disableCloud=button('Disable reminders',()=>runCloud(async()=>applyCloud(await reminderRequest(user,'waReminderDisable'))));
+ const checkCloud=button('Refresh reminder status',()=>runCloud(async()=>applyCloud(await reminderRequest(user,'waReminderStatus'))));
+ cloudButtons.append(enableCloud,syncCloud,disableCloud,checkCloud);cloud.append(cloudButtons);root.append(cloud);
+ function cloudControls(){enableCloud.disabled=cloudBusy||!ready||!cloudKnown||cloudEnabled;syncCloud.disabled=cloudBusy||!ready||!cloudKnown;disableCloud.disabled=cloudBusy||!cloudKnown||!cloudEnabled;checkCloud.disabled=cloudBusy;}
+ function persistConfirmations(){try{localStorage.setItem(storageKey,JSON.stringify(confirmations))}catch{}}
+ function applyCloud(data){
+  cloudKnown=true;cloudEnabled=data.enabled===true;
+  if(Array.isArray(data.confirmedIds)){for(const id of data.confirmedIds)if(typeof id==='string'&&!confirmed(id))confirmations[id]=new Date().toISOString();persistConfirmations();refreshDaily();void refreshDrafts()}
+  const stamp=v=>{const d=new Date(v);return v&&Number.isFinite(d.getTime())?d.toLocaleString('en-UG',{timeZone:'Africa/Kampala'}):'not yet recorded'};
+  cloudStatus.textContent=(cloudEnabled?'Enabled':'Disabled')+' · Last cloud check: '+stamp(data.lastCheck)+' · Last reminder email: '+stamp(data.lastEmail);
+  cloudControls();
+ }
+ function runCloud(action){
+  const work=cloudQueue.then(async()=>{cloudBusy=true;cloudControls();cloudStatus.textContent='Updating cloud reminder service…';try{await action()}catch(err){cloudStatus.textContent='Cloud reminders not verified or synced. '+(err?.message||'Please retry.')+' Reopen and sync before going offline.'}finally{cloudBusy=false;cloudControls()}});
+  cloudQueue=work.catch(()=>{});return work;
+ }
+ async function syncReminderPlan(enable){
+  if(!ready)throw Error('Private settings unavailable.');
+  const settings=await getDocFromServer(settingsRef);
+  const stored=settings.exists()?settings.data().groups||{}:{};
+  const plan=Object.fromEntries(Object.keys(DEFAULT).map(k=>[k,{...DEFAULT[k],...stored[k]}]));
+  const slots=[];
+  for(const [key,g] of Object.entries(plan))if(g.enabled)for(const [slot,category] of Object.entries(SLOTS))if(validTime(g[slot])&&g.categories?.includes(category))slots.push({id:key+'_'+slot,time:g[slot]});
+  const now=Date.now(),items=[],snap=await getDocsFromServer(draftsRef);
+  for(const s of snap.docs){const d=s.data();if(d.delivery!=='scheduled'||!d.scheduledAt)continue;const at=Date.parse(d.scheduledAt+'+03:00');if(!Number.isFinite(at)||at<now-86400000)continue;if(at>now+366*86400000)throw Error('A scheduled draft is more than one year away.');for(const k of draftTargets(d,plan))items.push({id:'draft_'+s.id+'_'+k,at});}
+  if(items.length>60)throw Error('More than 60 scheduled group reminders. Cancel older drafts before syncing.');
+  const validIds=new Set([...dailyQueue(plan,new Date()).map(x=>x.id),...items.map(x=>x.id)]);
+  const recent=Object.keys(confirmations).filter(id=>validIds.has(id)).slice(0,120);
+  applyCloud(await reminderRequest(user,'waReminderSync',{slots,items,confirmed:recent,enable:enable===true}));
+ }
+ function syncAfterEdit(){return runCloud(()=>syncReminderPlan(false))}
+ cloudControls();
+
  try{const snap=await getDocFromServer(settingsRef);if(snap.exists()){const stored=snap.data().groups||{};saved=Object.fromEntries(Object.keys(DEFAULT).map(k=>[k,{...DEFAULT[k],...stored[k]}]))}ready=true}catch{feedback.textContent='Private WhatsApp storage is not available. No changes can be saved.'}
  const schedule=card('Daily group schedules · East Africa Time'),grid=e('div',undefined,'v46-form-grid'),controls={};
  for(const [key,name] of Object.entries(GROUPS)){
@@ -69,7 +126,7 @@ export async function mountWhatsAppAdmin(host,ctx){
  }
  schedule.append(grid);
  const save=button('Save group schedules',async()=>{if(!ready)return;const groups={};for(const [k,c] of Object.entries(controls)){groups[k]={enabled:c.enabled.checked,...Object.fromEntries(Object.entries(c.times).map(([s,t])=>[s,t.value])),categories:Object.keys(c.categoryChecks).filter(cat=>c.categoryChecks[cat].checked)};if(!Object.values(c.times).every(t=>validTime(t.value))){feedback.textContent='Choose valid times for every daily slot.';return}}
- save.disabled=true;try{await setDoc(settingsRef,{schema:1,groups,updatedAt:serverTimestamp()});saved=groups;refreshDaily();await refreshDrafts();feedback.textContent='Schedules saved. Daily preparation uses the updated times.'}catch{feedback.textContent='Schedules could not be saved.'}finally{save.disabled=false}});
+ save.disabled=true;try{await setDoc(settingsRef,{schema:1,groups,updatedAt:serverTimestamp()});saved=groups;refreshDaily();await refreshDrafts();feedback.textContent='Schedules saved. Daily preparation uses the updated times.';await syncAfterEdit()}catch{feedback.textContent='Schedules could not be saved.'}finally{save.disabled=false}});
  save.disabled=!ready;schedule.append(save);root.append(schedule);
  const compose=card('Prepare WhatsApp announcement'),form=e('div',undefined,'v46-form-grid'),type=select(ALL),audience=select({fans:GROUPS.fans,members:GROUPS.members,both:'Both groups'}),delivery=select({now:'Ready for manual sharing',scheduled:'Schedule for a specific date and time'}),when=input('datetime-local'),whenLabel=label('Delivery date and time (EAT)',when),message=e('textarea');
  message.rows=5;message.maxLength=4000;message.placeholder='Write the notification…';audience.value='both';whenLabel.hidden=true;
@@ -80,7 +137,7 @@ export async function mountWhatsAppAdmin(host,ctx){
  const scheduledAt=delivery.value==='scheduled'?when.value:'';
  if(delivery.value==='scheduled'&&(!scheduledAt||!Number.isFinite(Date.parse(scheduledAt+'+03:00'))||Date.parse(scheduledAt+'+03:00')<=Date.now())){feedback.textContent='Select a future date and time in EAT.';return}
  if(Object.hasOwn(INTERNAL,type.value)&&audience.value!=='members'){feedback.textContent='Internal notices must go to Choir Members only.';return}
- saveDraft.disabled=true;try{await addDoc(draftsRef,{category:type.value,audience:audience.value,body,delivery:delivery.value,scheduledAt,status:'draft',createdBy:user.uid,createdAt:serverTimestamp(),updatedAt:serverTimestamp()});message.value='';feedback.textContent='Announcement saved. Nothing has been sent.';await refreshDrafts()}catch{feedback.textContent='Draft could not be saved.'}finally{saveDraft.disabled=false}});
+ saveDraft.disabled=true;try{await addDoc(draftsRef,{category:type.value,audience:audience.value,body,delivery:delivery.value,scheduledAt,status:'draft',createdBy:user.uid,createdAt:serverTimestamp(),updatedAt:serverTimestamp()});message.value='';feedback.textContent='Announcement saved. Nothing has been sent.';await refreshDrafts();await syncAfterEdit()}catch{feedback.textContent='Draft could not be saved.'}finally{saveDraft.disabled=false}});
  saveDraft.disabled=!ready;compose.append(saveDraft);root.append(compose);
  // Store only confirmation identifiers and timestamps locally; never store private message bodies here.
  const storageKey='soh-wa-manual-confirm-v2:'+user.uid;
@@ -90,6 +147,7 @@ export async function mountWhatsAppAdmin(host,ctx){
   confirmations[id]=new Date().toISOString();
   try{localStorage.setItem(storageKey,JSON.stringify(confirmations));feedback.textContent='Marked as sent by you. This is not a WhatsApp delivery receipt.'}
   catch{feedback.textContent='Confirmed for this session only; local storage is unavailable.'}
+  void runCloud(async()=>applyCloud(await reminderRequest(user,'waReminderConfirm',{id})));
  }
  function actions(item,rerender){
   const box=e('div');box.style.cssText='display:flex;flex-wrap:wrap;gap:8px;align-items:center';
@@ -103,14 +161,14 @@ export async function mountWhatsAppAdmin(host,ctx){
   const confirm=button('Confirm sent',()=>{if(window.confirm('Have you actually sent this message to '+name+'?')){record(item.id);rerender()}});
   box.append(copy);if(typeof navigator.share==='function')box.append(share);box.append(open,confirm);return box;
  }
- const daily=card('Today’s WhatsApp queue'),dailyInfo=e('p','Times use East Africa Time. This queue prepares messages when the dashboard is open. Confirmations are stored on this device only.','muted'),dailyRows=e('div');
+ const daily=card('Today’s WhatsApp queue'),dailyInfo=e('p','Times use East Africa Time. This queue prepares messages when the dashboard is open. Confirmations are stored locally and synced to the cloud when available.','muted'),dailyRows=e('div');
  daily.append(dailyInfo,dailyRows);root.insertBefore(daily,compose);
  let lastDueKey='';
  refreshDaily=()=>{
   const items=dailyQueue(saved,new Date(),window.SOH_CATALOG?.songs||[]);
   const {date}=eastAfricaClock();
   const due=items.filter(x=>x.due&&!confirmed(x.id));
-  dailyInfo.textContent=date+' · '+due.length+' due and unconfirmed · Confirmations are stored on this device only.';
+  dailyInfo.textContent=date+' · '+due.length+' due and unconfirmed · Confirmations are stored locally and synced to the cloud when available.';
   dailyRows.replaceChildren();
   if(!ready){dailyRows.append(e('p','Private settings unavailable. Sharing disabled.'));return}
   if(!items.length)dailyRows.append(e('p','No daily messages enabled.'));
@@ -128,6 +186,7 @@ export async function mountWhatsAppAdmin(host,ctx){
  if(due){for(const k of targets){const group=e('div');group.append(e('p',GROUPS[k]),actions({id:'draft_'+s.id+'_'+k,audience:k,body:d.body},refreshDrafts));row.append(group)}}
  else row.append(e('p','Scheduled, not ready yet.','muted'));
  if(!targets.length)row.append(e('p','No eligible group under the current schedule and category settings.','muted'));
- const cancel=button('Cancel draft',async()=>{cancel.disabled=true;try{await updateDoc(s.ref,{status:'cancelled',updatedAt:serverTimestamp()});await refreshDrafts();feedback.textContent='Draft cancelled.'}catch{feedback.textContent='Unable to cancel draft.';cancel.disabled=false}});row.append(cancel)}records.append(row)}}catch{records.append(e('p','Unable to load recent drafts.'))}}
+ const cancel=button('Cancel draft',async()=>{cancel.disabled=true;try{await updateDoc(s.ref,{status:'cancelled',updatedAt:serverTimestamp()});await refreshDrafts();feedback.textContent='Draft cancelled.';await syncAfterEdit()}catch{feedback.textContent='Unable to cancel draft.';cancel.disabled=false}});row.append(cancel)}records.append(row)}}catch{records.append(e('p','Unable to load recent drafts.'))}}
  await refreshDrafts();
+ cloudControls();await runCloud(async()=>applyCloud(await reminderRequest(user,'waReminderStatus')));
 }

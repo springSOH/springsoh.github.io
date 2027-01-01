@@ -154,6 +154,6 @@ export async function mountOriginalModule(container,section,ctx){
  if(section==='members')return members(root,ctx);
  if(section==='website')return website(root);
  disconnected(root,section);
- if(section==='notifications'){const {mountContactInbox}=await import('./contact-admin-inbox.mjs?v=1');mountContactInbox(q(root,'#v74NotificationsFeed'),ctx.user);const description=q(root,'.section-head p');if(description)description.textContent='Prepare scheduled WhatsApp messages, confirm manual sharing and review incoming contact inquiries.';const {mountWhatsAppAdmin}=await import('./whatsapp-admin-v1.mjs?v=2');await mountWhatsAppAdmin(q(root,'#adminNotificationCentre'),ctx);}
+ if(section==='notifications'){const {mountContactInbox}=await import('./contact-admin-inbox.mjs?v=1');mountContactInbox(q(root,'#v74NotificationsFeed'),ctx.user);const description=q(root,'.section-head p');if(description)description.textContent='Prepare scheduled WhatsApp messages, confirm manual sharing and review incoming contact inquiries.';const {mountWhatsAppAdmin}=await import('./whatsapp-admin-v1.mjs?v=3');await mountWhatsAppAdmin(q(root,'#adminNotificationCentre'),ctx);}
  if(section==='uniforms')await ctx.manage(ctx.content('uniforms'),'Private uniform instructions',root,ctx.refresh);
 }
