@@ -56,3 +56,20 @@ html body.members-native #membersAuth .soh-auth-formbox{max-width:405px}
 html body.members-native #membersAuth .soh-auth-foot{margin-top:24px!important}
 @media(max-width:780px){html body.soh-auth-redesign-web main.svc{padding:0!important;display:block}html body.soh-auth-redesign-web .svc-login{display:block;border-radius:0;border:0;box-shadow:none;min-height:100dvh}html body.soh-auth-redesign-web .svc-login-brand{padding:22px 20px 12px!important;background:#102c23!important}html body.soh-auth-redesign-web .svc-login-brand h1,html body.soh-auth-redesign-web .svc-login-brand p,.soh-auth-choir-photo,html body.soh-auth-redesign-web .svc-login-brand ul,.soh-auth-brandfooter{display:none!important}html body.soh-auth-redesign-web .svc-login .soh-auth-panel{padding:50px 23px 30px!important;min-height:calc(100dvh - 89px);justify-content:flex-start}.soh-auth-back{right:23px;top:16px}.soh-auth-formbox{margin:0 auto}.soh-auth-brandmark strong{font-size:19px}.soh-auth-brandmark img{height:44px!important;width:44px!important}}
 @media(max-width:380px){html body .soh-auth-panel .auth-switch button{font-size:11px!important;padding:9px 3px}}
+
+/* The shared public header uses important display declarations; scope the standalone account layout above them. */
+html body#soh-page-top.soh-auth-redesign-web>.soh81-topbar.soh-shared-topbar,
+html body#soh-page-top.soh-auth-redesign-web>.soh81-header.soh-shared-header,
+html body#soh-page-top.soh-auth-redesign-web>.soh-updates-strip,
+html body#soh-page-top.soh-auth-redesign-web>.soh-site-footer{display:none!important}
+html body.soh-auth-redesign-web .soh-auth-panel:has(#auth-register-tab[aria-pressed=true]){justify-content:flex-start}
+html body .soh-auth-panel:has(#auth-register-tab[aria-pressed=true]) #auth-form label{margin:10px 0 6px!important}
+html body .soh-auth-panel:has(#auth-register-tab[aria-pressed=true]) #auth-form input{min-height:42px!important;padding:10px 13px}
+html body .soh-auth-panel:has(#auth-register-tab[aria-pressed=true]) .auth-divider{margin:13px 0!important}
+html body .soh-auth-panel:has(#auth-register-tab[aria-pressed=true]) .auth-note{margin:9px 0!important}
+@media(min-width:781px){
+html body.soh-auth-redesign-web main.svc{padding:24px 36px!important}
+html body.soh-auth-redesign-web .svc-login-brand{padding:40px!important}
+html body.soh-auth-redesign-web .svc-login-brand h1{margin-top:38px!important}
+html body.soh-auth-redesign-web .svc-login .soh-auth-panel:has(#auth-register-tab[aria-pressed=true]){padding-top:54px!important;padding-bottom:32px!important}
+}
