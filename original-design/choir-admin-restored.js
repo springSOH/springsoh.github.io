@@ -228,7 +228,7 @@ async function navigate(section){
   else if(admin&&section==='auditions'){const {mountAuditionsAdmin}=await import('./auditions-admin.mjs?v=1');await mountAuditionsAdmin(pane,{db,run,refresh,status,permitted});}
   else if(admin&&['members','roles'].includes(section)){const {mountAdminMembers}=await import('./member-management-v3.mjs?v=3');await mountAdminMembers(pane,{db,user,permitted,status,initialTab:section==='roles'?'roles':'register'});}
   else if(admin&&['elections','applications','admissions','attendance','rehearsals','events','media','bookings','uniforms','donations','announcements','resources','leadership','website','notifications'].includes(section)){
-   const {mountOriginalModule}=await import('./admin-original-modules.mjs?v=5');
+   const {mountOriginalModule}=await import('./admin-original-modules.mjs?v=6');
    await mountOriginalModule(pane,section,{db,user,content,personal,items,getDocsFromServer,collection,doc,addDoc,updateDoc,writeBatch,serverTimestamp,run,status,refresh,register,manage});if(section==='notifications')mountReviewSummary(pane);
    if(section==='members')await mountPositionReview(pane,{permitted,readProfiles:async()=>{const q=await getDocsFromServer(collection(db,'memberProfilesV2'));return q.docs.map(s=>({uid:s.id,data:s.data()}))},readApproval:async uid=>(await getDocFromServer(doc(db,'memberPositionApprovalsV2',uid))).data(),approve:async (uid,position)=>{if(!await permitted())throw new Error('Not authorized');await setDoc(doc(db,'memberPositionApprovalsV2',uid),{position,reviewedAt:serverTimestamp()})}});
 
