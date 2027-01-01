@@ -57,8 +57,6 @@ function init(){
  #sohHelpDock :focus-visible,.soh-help-panel :focus-visible{outline:2px solid #dfb44d;outline-offset:3px}
  .soh-help-panel{border:1px solid #507568;padding:0;border-radius:18px;background:#f6faf6;color:#18372e;box-sizing:border-box;font:14px/1.5 system-ui;box-shadow:0 16px 48px #0005}
  .soh-help-panel[open]{display:flex;flex-direction:column}
- #sohHelpBox{width:min(94vw,560px);max-width:94vw;max-height:84dvh;margin:auto}
- #sohHelpBox::backdrop{background:#071e19ad}
  .soh-help-panel .hope-head{display:flex;align-items:center;gap:10px;padding:13px 14px;background:#073e30;color:white;position:static;flex-shrink:0}
  .soh-help-panel h2{font:700 18px/1.3 system-ui;margin:0;color:#fff}
  .soh-help-panel .hope-head button{margin-left:auto;background:transparent;color:white;border:0;font-size:24px;line-height:1;min-width:32px;min-height:32px;cursor:pointer}
@@ -91,6 +89,33 @@ function init(){
  #sohChatBox form button{display:grid;place-items:center;width:44px;height:44px;padding:0;flex:0 0 44px;border-radius:9px}
  #sohChatBox form button svg{width:21px;height:21px}
  @media(max-width:640px){#sohHelpDock{bottom:calc(78px + env(safe-area-inset-bottom,0px));right:12px}#sohHelpDock a,#sohHelpDock button{width:48px;height:48px}#sohHelpDock svg{width:24px;height:24px}#sohChatBox{right:12px;bottom:calc(136px + env(safe-area-inset-bottom,0px));width:min(370px,calc(100vw - 24px));max-height:calc(100dvh - 152px - env(safe-area-inset-bottom,0px))}#sohChatBox.app{bottom:calc(136px + env(safe-area-inset-bottom,0px))}}
+ 
+ /* Global search lives in page flow; the floating dock contains support only. */
+ .soh-inline-headsearch{display:flex!important;align-items:center;gap:8px;box-sizing:border-box;width:clamp(145px,11.5vw,205px);height:42px;padding:0 10px;margin:0;border:1px solid #9eb8ae90;border-radius:11px;background:#0e382e;color:#f6f8f3;flex-shrink:0}
+ .soh-inline-headsearch svg,.soh-inline-searchform svg{width:19px;height:19px;flex:0 0 19px;color:inherit}
+ .soh-inline-headsearch input,.soh-inline-searchform input{width:100%;min-width:0;border:0!important;outline:none!important;box-shadow:none!important;background:transparent!important;color:inherit!important;padding:4px 0!important;margin:0!important;font:14px/1.35 system-ui!important;appearance:none}
+ .soh-inline-headsearch input::placeholder,.soh-inline-searchform input::placeholder{color:inherit;opacity:.78}
+ .soh-inline-headsearch:focus-within,.soh-inline-searchform:focus-within{outline:2px solid #eec761;outline-offset:2px}
+ #sohInlineSearch[hidden],#sohInlineSearch .soh-inline-searchform[hidden],#sohInlineSearchResults[hidden]{display:none!important}
+ #sohInlineSearch{box-sizing:border-box;width:calc(100% - 36px);max-width:1100px;margin:14px auto;padding:13px 16px;border:1px solid #bdd2c6;border-radius:14px;background:#f6faf6;color:#183d30;font:14px/1.5 system-ui;position:relative;z-index:1}
+ #sohInlineSearch.app{width:100%;max-width:none;margin:0 0 13px;padding:10px;background:#102c24;color:#f5f7ef;border-color:#46685a}
+ .soh-inline-searchform{display:flex;align-items:center;gap:10px;background:#0f3329;color:#f4f8f2;border:1px solid #547364;border-radius:11px;padding:9px 11px;margin:0}
+ .soh-inline-searchform input{font-size:16px!important}
+ .soh-inline-clear{border:0;background:transparent;color:inherit;cursor:pointer;font:22px/1 system-ui;padding:4px;flex-shrink:0}
+ .soh-inline-resultshead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 0 9px}
+ .soh-inline-resultshead strong{font:700 16px/1.4 system-ui;color:inherit}
+ .soh-inline-resultshead button{border:0;background:none;color:inherit;padding:4px;cursor:pointer;font:600 12px system-ui;text-decoration:underline}
+ #sohInlineSearchResults{margin:0}
+ #sohInlineSearchResults .soh-inline-resultslist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #sohInlineSearch.app .soh-inline-resultslist{grid-template-columns:1fr}
+ #sohInlineSearchResults a{display:block;border:1px solid #c7dbd0;border-radius:9px;padding:10px 12px;color:#124b37;font-weight:700;text-decoration:none;overflow-wrap:anywhere;background:#fff}
+ #sohInlineSearch.app #sohInlineSearchResults a{background:#183b30;border-color:#456858;color:#eed181}
+ #sohInlineSearchResults a:hover,#sohInlineSearchResults a:focus-visible{border-color:#cdac55;outline:1px solid #cdac55}
+ #sohInlineSearchResults small{display:block;color:#47675a;font-size:12px;font-weight:400;line-height:1.45;margin-top:4px}
+ #sohInlineSearch.app #sohInlineSearchResults small{color:#c0d0c5}
+ #sohInlineSearchResults p{margin:4px 0 8px;color:inherit}
+ #sohInlineSearch .soh-inline-searchform:not([hidden]) + #sohInlineSearchResults:not([hidden]){margin-top:12px}
+ @media(max-width:760px){#sohInlineSearchResults .soh-inline-resultslist{grid-template-columns:1fr}#sohInlineSearch{width:calc(100% - 24px)}}
  @media(prefers-reduced-motion:reduce){#sohHelpDock a,#sohHelpDock button{transition:none}}
  `);document.head.append(style);
  const icon={whatsapp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M20.7 11.6a8.7 8.7 0 0 1-12.9 7.7l-4.5 1.2 1.2-4.3a8.7 8.7 0 1 1 16.2-4.6Z"/><path fill="currentColor" stroke="none" d="M8.1 7.2c-.5 0-1.5.4-1.5 2 0 1.8 1.3 3.2 1.5 3.4.3.3 2.1 2.7 5 3.5 1.9.6 2.8.1 3.3-.7.2-.3.4-1.1.2-1.3-.2-.2-1.8-.9-2.1-1-.4-.1-.6 0-.8.3l-.7.8c-.2.2-.5.1-1-.1-1.3-.6-2.4-1.6-3-2.7-.2-.3-.2-.6 0-.8.3-.3.6-.7.7-.9.1-.3 0-.5-.1-.7L8.9 7.5c-.1-.3-.3-.3-.8-.3Z"/></svg>',chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.3c0 4.3-3.6 7.4-8 7.4h-1.1L6 21v-4.1a7.1 7.1 0 0 1-2-5.6C4 7.1 7.6 4 12 4s8 3.1 8 7.3Z"/><path d="M8 11.3h.1m3.9 0h.1m3.9 0h.1" stroke-width="2.6"/></svg>',search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.7"/><path d="m16 16 4.5 4.5"/></svg>',send:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m3 4 18 8-18 8 4-8-4-8Z"/><path d="M7 12h14"/></svg>'};
@@ -111,20 +136,19 @@ function init(){
   const form=el('form'),input=el('input'),send=el('button',chat?undefined:'Search');input.type='search';input.maxLength=220;input.placeholder=chat?'Ask a question…':'Search songs, events, pages…';input.setAttribute('aria-label',input.placeholder);send.type='submit';if(chat)setIcon(send,'send','Send');form.append(input,send);box.append(head,out);
   if(chat)box.append(el('div','Answers are based on published choir information.','hope-note'));box.append(form);document.body.append(box);return {box,out,form,input,close};
  }
- const searchUI=makePanel(false),chatUI=makePanel(true);
+ const chatUI=makePanel(true);
  const {box:chatBox,out:chatOut,input:chatInput}=chatUI;
- const {box:searchBox,out:searchOut,input:searchInput}=searchUI;
- let last='',searchSeq=0,priorFocus=null,searchTimer,idleTimer,answerPending=false;
+
+ let last='',idleTimer,answerPending=false;
  const clearIdle=()=>{clearTimeout(idleTimer);idleTimer=undefined};
  function armIdle(){clearIdle();if(chatBox.open&&!answerPending)idleTimer=setTimeout(()=>closeChat(),5000)}
  function closeChat(){clearIdle();if(!chatBox.open)return;const focusInside=chatBox.contains(document.activeElement);chatBox.close();ai.setAttribute('aria-expanded','false');if(focusInside)ai.focus({preventScroll:true})}
- function openChat(){if(chatBox.open){closeChat();return}if(searchBox.open)searchBox.close();chatBox.show();ai.setAttribute('aria-expanded','true');ai.focus({preventScroll:true});armIdle();enrich()}
+ function openChat(){if(chatBox.open){closeChat();return}chatBox.show();ai.setAttribute('aria-expanded','true');ai.focus({preventScroll:true});armIdle();enrich()}
  for(const event of ['pointerdown','pointermove','keydown','input','wheel','focusin','scroll'])chatBox.addEventListener(event,armIdle,{passive:true,capture:true});
  chatBox.addEventListener('close',()=>{clearIdle();ai.setAttribute('aria-expanded','false')});chatUI.close.onclick=closeChat;ai.onclick=openChat;
  const msg=(s,user=false)=>{chatOut.append(el('div',s,'hope-msg'+(user?' hope-user':'')));chatOut.scrollTop=chatOut.scrollHeight};
  function link(out,r,detail=true){const a=el('a',r.title);a.href=r.url;if(detail&&r.body)a.append(el('small',r.body.slice(0,200)+(r.body.length>200?'…':'')));out.append(a);}
  function prompts(out,submit){for(const q of ['How do I join?','When are auditions?','Latest release','Book the choir','Where is the choir located?','Download the app']){const b=el('button',q,'hope-prompt');b.type='button';b.onclick=()=>submit(q);out.append(b)}}
- async function search(){const token=++searchSeq,q=searchInput.value.trim();searchOut.replaceChildren();if(!q){prompts(searchOut,q=>{searchInput.value=q;search()});return}searchOut.append(el('p','Searching public choir information…'));await enrich();if(token!==searchSeq||!searchBox.open)return;searchOut.replaceChildren();const seen=new Set();for(const {r} of ranking(q)){const key=r.url+'|'+(r.type==='answer'?r.title:'');if(seen.has(key))continue;seen.add(key);link(searchOut,r);if(seen.size>=30)break}if(!seen.size)searchOut.append(el('p','No matches found. Try a different word, or contact the choir.'));link(searchOut,{title:'Ask on WhatsApp',url:WA},false);}
  async function answer(q){
   if(answerPending)return;msg(q,true);chatInput.value='';answerPending=true;clearIdle();
   try{
@@ -138,15 +162,40 @@ function init(){
   }catch{msg('I couldn’t load that information. Please try again or contact the choir.')}
   finally{answerPending=false;armIdle()}
  }
- function openSearch(){if(chatBox.open)closeChat();if(searchBox.open)return;priorFocus=document.activeElement;searchInput.value='';searchOut.replaceChildren();prompts(searchOut,q=>{searchInput.value=q;search()});searchBox.showModal();searchInput.focus();enrich()}
  msg('Hello! I’m the Spring of Hope Choir knowledge assistant. How can I help you today?');prompts(chatOut,q=>answer(q));
  chatUI.form.onsubmit=e=>{e.preventDefault();const q=chatInput.value.trim();if(q)answer(q)};
- searchUI.close.onclick=()=>searchBox.close();searchBox.addEventListener('close',()=>{searchSeq++;clearTimeout(searchTimer);priorFocus?.focus()});
- searchUI.form.onsubmit=e=>{e.preventDefault();clearTimeout(searchTimer);search()};
- searchInput.oninput=()=>{clearTimeout(searchTimer);searchTimer=setTimeout(search,200)};
- if(!document.querySelector('.soh81-search,.soh-search-toggle')){const sb=setIcon(el('button'),'search','Search');sb.type='button';sb.onclick=openSearch;dock.prepend(sb)}
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&chatBox.open&&!searchBox.open){e.preventDefault();closeChat()}});
- window.addEventListener('click',e=>{if(e.target.closest('.soh-search-toggle,.soh81-search,[data-global-search]')){e.preventDefault();e.stopImmediatePropagation();openSearch()}},true);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&chatBox.open){e.preventDefault();closeChat()}});
+ const globalTriggers=[...document.querySelectorAll('.soh81-search,.soh-search-toggle,[data-global-search]')].filter(n=>n.tagName==='BUTTON'||n.tagName==='A');
+ const pageMain=document.querySelector('main');
+ if(globalTriggers.length&&pageMain){
+  const section=el('section',undefined,APP?'app':'');section.id='sohInlineSearch';section.hidden=true;section.setAttribute('aria-label','Search the choir');
+  const inlineForm=el('form',undefined,'soh-inline-searchform');inlineForm.setAttribute('role','search');inlineForm.hidden=true;
+  const inlineInput=el('input');inlineInput.type='search';inlineInput.autocomplete='off';inlineInput.maxLength=220;inlineInput.placeholder='Search the choir…';inlineInput.setAttribute('aria-label','Search all choir content');
+  const clear=el('button','×','soh-inline-clear');clear.type='button';clear.setAttribute('aria-label','Close search');
+  const searchGlyph=el('span');searchGlyph.innerHTML=icon.search;searchGlyph.style.display='flex';
+  inlineForm.append(searchGlyph,inlineInput,clear);
+  const resultBox=el('section');resultBox.id='sohInlineSearchResults';resultBox.hidden=true;
+  const resultsHead=el('div',undefined,'soh-inline-resultshead'),resultTitle=el('strong','Search results'),closeResults=el('button','Clear results');
+  closeResults.type='button';resultsHead.append(resultTitle,closeResults);const searchOut=el('div',undefined,'soh-inline-resultslist');searchOut.setAttribute('aria-live','polite');resultBox.append(resultsHead,searchOut);section.append(inlineForm,resultBox);
+  if(APP)pageMain.prepend(section);else pageMain.before(section);
+  const desktopButton=globalTriggers.find(n=>n.classList.contains('soh81-search')&&n.closest('.soh81-actions'));let desktopInput=null,desktopForm=null,searchSeq=0,searchTimer,activeTrigger=null;
+  function sync(q){inlineInput.value=q;if(desktopInput)desktopInput.value=q}
+  function clearSearch(hideInline=true){clearTimeout(searchTimer);searchSeq++;sync('');searchOut.replaceChildren();resultBox.hidden=true;if(hideInline)inlineForm.hidden=true;section.hidden=inlineForm.hidden;for(const b of globalTriggers)b.setAttribute('aria-expanded','false')}
+  function showInline(trigger){if(chatBox.open)closeChat();activeTrigger=trigger;const menuBtn=document.getElementById('soh81MenuBtn');if(trigger?.closest('#soh81MobilePanel')&&menuBtn?.getAttribute('aria-expanded')==='true')menuBtn.click();section.hidden=false;inlineForm.hidden=false;trigger?.setAttribute('aria-expanded','true');inlineInput.focus();if(inlineInput.value.trim())search(inlineInput.value);else enrich()}
+  async function search(value){const token=++searchSeq,q=value.trim();sync(value);searchOut.replaceChildren();if(!q){resultBox.hidden=true;section.hidden=inlineForm.hidden;return}section.hidden=false;resultBox.hidden=false;resultTitle.textContent='Search results';searchOut.append(el('p','Searching public choir information…'));await enrich();if(token!==searchSeq)return;searchOut.replaceChildren();const seen=new Set();for(const {r} of ranking(q)){const key=r.url+'|'+(r.type==='answer'?r.title:'');if(seen.has(key))continue;seen.add(key);link(searchOut,r);if(seen.size>=24)break}resultTitle.textContent=seen.size?'Search results · '+seen.size:'Search results';if(!seen.size){searchOut.append(el('p','No matches found. Try another word.'));link(searchOut,{title:'Ask on WhatsApp',url:WA},false)}}
+  function queue(value){sync(value);clearTimeout(searchTimer);searchSeq++;if(!value.trim()){resultBox.hidden=true;section.hidden=inlineForm.hidden;return}searchTimer=setTimeout(()=>search(value),180)}
+  inlineInput.addEventListener('input',()=>queue(inlineInput.value));inlineForm.onsubmit=e=>{e.preventDefault();clearTimeout(searchTimer);search(inlineInput.value)};
+  clear.onclick=()=>{clearSearch();activeTrigger?.focus()};closeResults.onclick=()=>{clearSearch(inlineForm.hidden);(inlineForm.hidden?desktopInput:inlineInput)?.focus()};
+  if(desktopButton){desktopForm=el('form',undefined,'soh-inline-headsearch');desktopForm.setAttribute('role','search');const glyph=el('span');glyph.innerHTML=icon.search;glyph.style.display='flex';desktopInput=el('input');desktopInput.type='search';desktopInput.maxLength=220;desktopInput.autocomplete='off';desktopInput.placeholder='Search the choir…';desktopInput.setAttribute('aria-label','Search all choir content');desktopForm.append(glyph,desktopInput);desktopButton.replaceWith(desktopForm);
+   desktopInput.addEventListener('focus',()=>{if(chatBox.open)closeChat();enrich()});
+   desktopInput.addEventListener('input',()=>queue(desktopInput.value));
+   desktopForm.onsubmit=e=>{e.preventDefault();clearTimeout(searchTimer);search(desktopInput.value)};
+   desktopInput.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();clearSearch()}});
+  }
+  for(const trigger of globalTriggers){if(trigger===desktopButton)continue;trigger.setAttribute('aria-label','Search all choir content');trigger.setAttribute('aria-controls',section.id);trigger.setAttribute('aria-expanded','false')}
+  inlineInput.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();clearSearch();activeTrigger?.focus()}});
+  window.addEventListener('click',e=>{const trigger=e.target.closest('.soh-search-toggle,.soh81-search,[data-global-search]');if(trigger&&globalTriggers.includes(trigger)){e.preventDefault();e.stopImmediatePropagation();showInline(trigger)}},true);
+ }
  if(document.getElementById('playStoreDownload'))readSettings().then(downloadSettings);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
