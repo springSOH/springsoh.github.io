@@ -1,11 +1,11 @@
 {
   "android": {
-    "versionCode": 13,
-    "versionName": "3.4.6",
+    "versionCode": 15,
+    "versionName": "3.4.8",
     "minimumSupportedVersionCode": 0,
-    "notes": "New in 3.4.6:\n• Manage members, profiles and choir positions.\n• Import and export Excel member lists.\n• Download the member register as a PDF.\n• Find choir members by class, voice and position.\n\nYour existing account and records are preserved.",
-    "downloadUrl": "https://springofhopechoir.site/downloads/Spring-Of-Hope.apk?v=3.4.6&build=4a26e86&release=61201a5",
-    "legacyDownloadUrl": "https://raw.githubusercontent.com/springSOH/springsoh.github.io/4a26e8603f5232486454440980a5cad42cb0495e/downloads/Spring-Of-Hope.apk"
+    "notes": "New in 3.4.8:\n• Fullscreen music video playback with an exit control.\n• Improved WhatsApp and choir assistant messaging panels.\n• Open WhatsApp with your prepared message.\n• Offline recovery and swipe-to-refresh improvements.\n\nYour existing account and records are preserved.",
+    "downloadUrl": "https://springofhopechoir.site/downloads/Spring-Of-Hope.apk?v=3.4.8&build=8f2a203",
+    "legacyDownloadUrl": "https://raw.githubusercontent.com/springSOH/springsoh.github.io/8f2a2032f1044a4b285f6bbe47609fae8dc525fb/downloads/Spring-Of-Hope.apk"
   },
   "web": {
     "revision": "2026-12-30.6",
