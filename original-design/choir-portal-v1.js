@@ -1,5 +1,5 @@
 import {mountMemberDirectory,directoryData} from './member-management-v3.mjs?v=1';
-import {mountMemberProfile,validMemberProfile,profileAvatar} from './portal-profile-v2.mjs?v=2';
+import {mountMemberProfile,validMemberProfile,profileAvatar} from './portal-profile-v2.mjs?v=3';
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js';
 import {getAuth,onAuthStateChanged,getIdTokenResult,signOut} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js';
 import {getFirestore,doc,collection,getDocFromServer,getDocsFromServer,query,where,writeBatch,setDoc,addDoc,updateDoc,serverTimestamp} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js';
@@ -46,49 +46,66 @@ function metric(label,value){return append(el('div',undefined,'metric'),el('span
 async function originalDashboard(container){const hero=el('section',undefined,'hero');append(hero,el('div',admin?'CHOIR ADMINISTRATION':'MEMBERS PORTAL','eyebrow'),el('h1',admin?'Welcome, Administrator':'Welcome back'+(user.displayName?', '+user.displayName:'')),el('p',admin?'Manage the choir’s members, rehearsals and ministry activities.':'Your rehearsals, announcements and member resources in one place.'));container.append(hero);const [ann,reh,events]=await Promise.all(shared.slice(0,3).map(s=>items(content(s))));const g=el('div',undefined,'grid');if(admin){const invited=await getDocsFromServer(collection(db,'memberInvites'));g.append(metric('Registered members',invited.docs.filter(s=>s.data().active&&s.data().claimedBy).length),metric('Available Member IDs',invited.docs.filter(s=>s.data().active&&!s.data().claimedBy).length),metric('Rehearsal notices',reh.length),metric('Event notices',events.length));}else{const [at,tasks]=await Promise.all([items(personal(user.uid,'attendance')),items(personal(user.uid,'tasks'))]);g.append(metric('Attendance records',at.length),metric('Rehearsal notices',reh.length),metric('Event notices',events.length),metric('Assigned tasks',tasks.length));}container.append(g);const quick=card('Quick access');quick.append(append(el('div',undefined,'actions'),...([admin?'members':'profile','attendance','rehearsals','events','announcements','resources'].map(s=>button(labels[s],()=>navigate(s),true)))));container.append(quick);const a=card('Recent announcements');fillList(a,ann.slice(0,4),'No announcements published yet.');container.append(a);const next=card('Rehearsals and events');fillList(next,[...reh.slice(0,3),...events.slice(0,3)],'No rehearsal or event notices yet.');container.append(next)}
 async function dashboard(container){
  if(admin)return originalDashboard(container);
- const root=el('section',undefined,'member-overview');
- const name=memberDetails?.fullName||user.displayName||'Choir member';
- const now=new Date(),fmt=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Kampala',weekday:'long',day:'numeric',month:'long',year:'numeric'});
- const greeting=append(el('section',undefined,'member-welcome'),append(el('div'),el('div',fmt.format(now),'member-date'),el('h1','Welcome back, '+name),el('p','Your choir schedule, ministry updates and personal records.')),el('img'));
- greeting.lastChild.src='assets/logo.webp';greeting.lastChild.alt='Spring of Hope Choir logo';root.append(greeting);
+ const root=el('section',undefined,'member-overview member-personal-dashboard');
+ const data=memberDetails||memberDraft||{},name=data.fullName||user.displayName||'Choir member';
+ const now=new Date(),dateParts=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Kampala',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now).map(p=>[p.type,p.value]));
+ const today=dateParts.year+'-'+dateParts.month+'-'+dateParts.day;
+ const nextWeek=new Date(today+'T00:00:00Z');nextWeek.setUTCDate(nextWeek.getUTCDate()+7);
+ const weekEnd=nextWeek.toISOString().slice(0,10);
+ const open=(section,label)=>button(label===undefined?labels[section]:label,()=>navigate(section),true);
+ const id=String(member?.memberId||''),idText=id?'•••• '+id.slice(-6):'Not assigned';
+ const requested=data.choirPosition||'',confirmed=requested==='Member'||memberApproval?.position===requested;
+ const position=confirmed&&requested!=='Member'&&requested?requested:'Choir Member';
+ const classLabel=String(data.className||'').match(/\((S\.\d)\)/)?.[1]||data.className||'Not set';
+ const info=append(el('div',undefined,'member-id-info'),el('h1','Welcome, '+name),el('span','Member ID: '+idText,'member-id-number'),open('profile','View profile'));
+ const hero=append(el('section',undefined,'member-id-card member-personal-hero'),profileAvatar(name,data.photo,user.photoURL),info);
+ root.append(hero);
+ const identity=el('div',undefined,'member-identity-grid');
+ for(const [label,value,icon] of [['Class',classLabel,'🎓'],['Voice',data.voice||'Not set','♪'],['Position',position,'♟']]){
+  const tile=el('div',undefined,'member-identity-tile');tile.append(append(el('div',undefined,'member-identity-label'),el('span',icon,'member-identity-icon'),el('span',label)),el('strong',value));identity.append(tile);
+ }root.append(identity);
+ // The member's profile must remain readable even if an optional dashboard collection is unavailable.
+ const safeItems=async ref=>{try{return await items(ref)}catch{return null}};
  const [ann,reh,events,at,tasks,resources]=await Promise.all([
-  items(content('announcements')),items(content('rehearsals')),items(content('events')),
-  items(personal(user.uid,'attendance')),items(personal(user.uid,'tasks')),items(content('resources'))
+  safeItems(content('announcements')),safeItems(content('rehearsals')),safeItems(content('events')),
+  safeItems(personal(user.uid,'attendance')),safeItems(personal(user.uid,'tasks')),safeItems(content('resources'))
  ]);
- const open=(s,l)=>button(l||labels[s],()=>navigate(s),true);
- const id=String(member?.memberId||'');
- const idText=id?(id.length>8?'•••• '+id.slice(-6):'••••'):'Not available';
- const profile=append(el('section',undefined,'member-id-card'),profileAvatar(name,memberDetails?.photo,user.photoURL),append(el('div',undefined,'member-id-info'),el('small','CHOIR MEMBER CARD'),el('h2',name),el('span','Member ID  '+idText,'member-id-number'),el('span','Active membership','member-active')),open('profile','My profile →'));
- root.append(profile);
- const auditionCard=card("My Auditions");auditionCard.append(el("p","Apply for the 2027 auditions or check your application status."),open("auditions","My Auditions"));root.append(auditionCard);
- const g=el('div',undefined,'grid member-metrics');
- for(const [section,label,value,icon] of [['attendance','Attendance records',at.length,'✓'],['rehearsals','Rehearsal notices',reh.length,'♪'],['events','Event notices',events.length,'▣'],['events','Assigned tasks',tasks.length,'☑']]){
-  const n=open(section,'');n.className='metric member-metric';n.append(el('span',icon,'member-metric-icon'),append(el('span',undefined,'member-metric-copy'),el('span',label),el('strong',String(value))));g.append(n);
+ const normalized=s=>String(s||'').trim().toLowerCase();
+ const upcoming=(rows,end)=>rows===null?null:rows.filter(s=>{const d=s.data(),st=normalized(d.status);return /^\d{4}-\d{2}-\d{2}$/.test(d.date||'')&&d.date>=today&&(!end||d.date<end)&&!['cancelled','canceled','completed','past','archived'].includes(st)});
+ const upcomingRehearsals=upcoming(reh,weekEnd),upcomingEvents=upcoming(events);
+ const pending=tasks===null?null:tasks.filter(s=>!['completed','done','finished','cancelled','canceled','closed','resolved'].includes(normalized(s.data().status)));
+ const counts=at===null?null:['present','late','excused','absent'].map(st=>at.filter(s=>normalized(s.data().status)===st).length);
+ const denominator=counts?counts[0]+counts[1]+counts[3]:0;
+ const percent=denominator?Math.round(100*(counts[0]+counts[1])/denominator)+'%':'—';
+ const g=el('div',undefined,'grid member-metrics member-personal-metrics');
+ for(const [section,label,value,sub,icon] of [
+  ['attendance','My attendance',percent,at===null?'Unavailable':denominator?'Recorded sessions':'No scored sessions','✓'],
+  ['rehearsals','Upcoming rehearsals',upcomingRehearsals?.length??'—',reh===null?'Unavailable':'Next 7 days','♪'],
+  ['events','Assigned tasks',pending?.length??'—',tasks===null?'Unavailable':'Not marked complete','☑'],
+  ['events','My events',upcomingEvents?.length??'—',events===null?'Unavailable':'Upcoming choir events','▣']
+ ]){
+  const n=open(section,'');n.className='metric member-metric';n.append(el('span',icon,'member-metric-icon'),append(el('span',undefined,'member-metric-copy'),el('span',label),el('strong',String(value)),el('small',sub,'member-metric-sub')));g.append(n);
  }root.append(g);
- const quick=card('Quick access');quick.classList.add('member-quick');
+ const quick=card('Quick Shortcuts');quick.classList.add('member-quick');
  const shortcuts=el('div',undefined,'member-quick-grid');
- for(const [section,icon] of [['profile','◎'],['attendance','✓'],['rehearsals','♫'],['events','▣'],['announcements','◉'],['resources','▤'],['uniforms','◇'],['directory','♟']]){
-  const b=open(section,'');b.append(el('span',icon),el('strong',labels[section]));shortcuts.append(b);
+ for(const [section,label,icon] of [['profile','Edit Profile','◎'],['attendance','My Attendance','✓'],['rehearsals','Rehearsals','▣'],['announcements','Announcements','◉'],['directory','Choir Members','♟'],['events','My Tasks','☑'],['auditions','My Auditions','♫'],['resources','Resources','▤'],['uniforms','Uniforms','◇']]){
+  if(!labels[section])continue;const b=section==='profile'?button('',async()=>{await navigate('profile');view.querySelector('[data-member-edit]')?.click()},true):open(section,'');b.append(el('span',icon),el('strong',label));shortcuts.append(b);
  }quick.append(shortcuts);root.append(quick);
  const panels=el('div',undefined,'member-panel-grid');
  function updatedCard(title,rows,empty,section,cls){
-  const c=card(title);c.classList.add(cls);fillList(c,rows,empty);c.append(append(el('div',undefined,'actions'),open(section,'View '+(section==='events'?'events & tasks':section)+' →')));return c;
+  const c=card(title);c.classList.add(cls);if(rows===null)c.append(el('p','Unable to load these records. Open the section to retry.','muted'));else fillList(c,rows,empty);c.append(append(el('div',undefined,'actions'),open(section,'View '+(section==='events'?'events & tasks':section)+' →')));return c;
  }
- const dates=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Kampala',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now).map(p=>[p.type,p.value]));
- const today=dates.year+'-'+dates.month+'-'+dates.day;
- const scheduled=[...reh,...events].filter(s=>/^\d{4}-\d{2}-\d{2}$/.test(s.data().date||'')&&s.data().date>=today).sort((a,b)=>a.data().date.localeCompare(b.data().date));
- const announcements=updatedCard('Choir announcements',ann.slice(0,3),'No announcements published yet.','announcements','member-announcements');
- const schedule=updatedCard('Upcoming rehearsals & events',scheduled.slice(0,4),'No upcoming dated notices.','events','member-schedule');schedule.append(open('rehearsals','All rehearsal notices →'));
+ const allRehearsals=upcoming(reh),scheduled=allRehearsals===null||upcomingEvents===null?null:[...allRehearsals,...upcomingEvents].sort((a,b)=>a.data().date.localeCompare(b.data().date));
+ const announcements=updatedCard('Choir announcements',ann?.slice(0,3)??null,'No announcements published yet.','announcements','member-announcements');
+ const schedule=updatedCard('Upcoming rehearsals & events',scheduled?.slice(0,4)??null,'No upcoming dated notices.','events','member-schedule');schedule.append(open('rehearsals','All rehearsal notices →'));
  const attendance=card('My attendance');attendance.classList.add('member-attendance');
- const counts=['present','late','excused','absent'].map(status=>at.filter(s=>String(s.data().status||'').trim().toLowerCase()===status).length);
  const attendanceGrid=el('div',undefined,'member-attendance-grid');
- for(let i=0;i<4;i++)attendanceGrid.append(append(el('div',undefined,'member-attendance-status'),el('strong',String(counts[i])),el('small',['Present','Late','Excused','Absent'][i])));
- attendance.append(attendanceGrid);
- if(!at.length)attendance.append(el('p','No attendance records yet.','muted'));
- else if(counts.reduce((a,b)=>a+b,0)<at.length)attendance.append(el('p','Some records have no recognized attendance status.','muted'));
+ if(counts){for(let i=0;i<4;i++)attendanceGrid.append(append(el('div',undefined,'member-attendance-status'),el('strong',String(counts[i])),el('small',['Present','Late','Excused','Absent'][i])));attendance.append(attendanceGrid);
+ if(!at.length)attendance.append(el('p','No attendance records yet.','muted'));else attendance.append(el('p','Attendance percentage counts present and late sessions, excluding excused or unclassified records.','muted'));}
+ else attendance.append(el('p','Attendance records are unavailable.','muted'));
  attendance.append(open('attendance','View my attendance →'));
- const assignment=updatedCard('My assigned tasks',tasks.slice(0,3),'No tasks assigned yet.','events','member-tasks');
- const learning=updatedCard('Member resources',resources.slice(0,3),'No resources published yet.','resources','member-resources');
+ const assignment=updatedCard('My assigned tasks',tasks?.slice(0,3)??null,'No tasks assigned yet.','events','member-tasks');
+ const learning=updatedCard('Member resources',resources?.slice(0,3)??null,'No resources published yet.','resources','member-resources');
  const account=card('Account & privacy');account.classList.add('member-account');
  const deleteLink=el('a','Account or data deletion');deleteLink.href='/delete-account/';deleteLink.className='member-delete-link';if(new URLSearchParams(location.search).get('embedded')==='1')deleteLink.target='_top';
  account.append(el('p','Manage your profile and account preferences.'),append(el('div',undefined,'actions'),open('profile','Edit profile'),deleteLink));
@@ -109,7 +126,7 @@ async function myAuditions(container){
  form.onsubmit=async ev=>{ev.preventDefault();if(!form.reportValidity())return;b.disabled=true;result.replaceChildren(el('p','Checking securely…'));try{if(!await permitted())throw Error('Please sign in again.');const d=await trackAudition(ref.value,phone.value);const steps=el('ol',undefined,'audition-status-steps');statuses.forEach(k=>{const li=el('li',k);if(k===d.status){li.className='current';li.setAttribute('aria-current','step')}steps.append(li)});result.replaceChildren(el('h3',d.status),steps,el('p','Your status is shown only after verifying the tracking ID and phone number.'));}catch(err){result.replaceChildren(el('p',err.code?'Unable to verify this application. Check your details and try again.':err.message));}finally{b.disabled=false}};
  container.append(intro,tracking);
 }
-async function navigate(section){if(!labels[section])section='dashboard';const ticket=++epoch;current=section;view.replaceChildren(el('p','Loading…'));status();nav.forEach(b=>{b.classList.toggle('active',b.dataset.section===section);b.setAttribute('aria-current',b.dataset.section===section?'page':'false')});$('page-title').textContent=labels[section];document.querySelector('.sidebar').classList.remove('open');try{if(!await permitted()){lock('Your account is not authorized. Return to sign in.');return;}
+async function navigate(section){if(!labels[section])section='dashboard';const ticket=++epoch;current=section;view.replaceChildren(el('p','Loading…'));status();nav.forEach(b=>{b.classList.toggle('active',b.dataset.section===section);b.setAttribute('aria-current',b.dataset.section===section?'page':'false')});$('page-title').textContent=section==='dashboard'&&!admin?'Member Dashboard':labels[section];document.querySelector('.sidebar').classList.remove('open');try{if(!await permitted()){lock('Your account is not authorized. Return to sign in.');return;}
  if(!admin){
   const [profile,approval]=await Promise.all([getDocFromServer(doc(db,'memberProfilesV2',user.uid)),getDocFromServer(doc(db,'memberPositionApprovalsV2',user.uid))]);
   if(ticket!==epoch)return;

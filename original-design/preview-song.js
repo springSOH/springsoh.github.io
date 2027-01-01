@@ -1,5 +1,15 @@
 (async function songPage(){
 "use strict";
+// Static share URLs retain Open Graph metadata; their human visits open the official player.
+const shareParams=new URLSearchParams(location.search),seoTitle=document.body?.dataset.seoSong;
+if(seoTitle&&shareParams.has("share")){
+ const native=/SOHNative\//i.test(navigator.userAgent)||navigator.standalone===true||window.matchMedia("(display-mode: standalone)").matches;
+ const destination=new URL(native?"/app-song.html":"/soh-web-song.html",location.origin);
+ destination.searchParams.set("song",seoTitle);destination.searchParams.set("from_share","1");
+ if(shareParams.get("full")==="1")destination.searchParams.set("full","1");
+ if(location.hash)destination.hash=location.hash;
+ location.replace(destination.href);return;
+}
 if(window.SOH_CATALOG_READY)await window.SOH_CATALOG_READY;
 const C=window.SOH_CATALOG;if(!C)return;
 const M=await import("./song-metrics.mjs?v=1");
@@ -18,7 +28,7 @@ function icon(name){return `<svg class="song-icon" xmlns="http://www.w3.org/2000
 const activity=title=>M.getTotals(title);
 const songViewLabel=title=>M.viewLabel(title);
 const richSongSlugs={"Abadde Yesu":"abadde-yesu","Atalina Kibi":"atalina-kibi","Ensi Tekungulwa":"ensi-tekungulwa","Ninda Bulinzi":"ninda-bulinzi","Tonta":"tonta","Mungalozo":"mungalozo","Nsakanya":"nsakanya","Jehovah":"jehovah","Webale":"webale","Nina Gwe":"nina-gwe","Abaami":"abaami","Waali":"waali","Bright Comprehensive Maddu":"bright-comprehensive-maddu","Nga Yesu":"nga-yesu","Olwazi":"olwazi","Bogere":"bogere","Era Kale":"era-kale","Yahweh":"yahweh","Ndabirawa":"ndabirawa","Pearl of Africa Uganda":"pearl-of-africa-uganda"};
-const publicShareUrl=s=>Object.hasOwn(richSongSlugs,s.title)?'https://springofhopechoir.site/songs/'+richSongSlugs[s.title]+'.html?share=20261231':'https://springofhopechoir.site/soh-web-song.html?song='+encodeURIComponent(s.title);
+const publicShareUrl=s=>Object.hasOwn(richSongSlugs,s.title)?'https://springofhopechoir.site/songs/'+richSongSlugs[s.title]+'.html?share=20261231':'https://springofhopechoir.site/soh-web-song.html?song='+encodeURIComponent(s.title)+'&from_share=1';
 function share(s,stat){
  const url=publicShareUrl(s),title=s.title+' | Spring of Hope Choir BRICOSS',art=Object.hasOwn(richSongSlugs,s.title)?'/assets/share-v2/'+richSongSlugs[s.title]+'.jpg':s.cover,trigger=document.activeElement;
   const svg=(paths)=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+paths+'</svg>';
@@ -306,7 +316,7 @@ if(location.hash==="#lyrics"){toggleLyrics();if(!$("#lyricsDialog",root))request
    if(activeSong&&song&&song!==activeSong)showSong(song,"");
  });
  function openPromotion(){
-if(document.body.dataset.seoSong||params.get("from_promo")==="1"||appAudio){showSong(s,startingMode);return}
+if(document.body.dataset.seoSong||params.get("from_promo")==="1"||params.get("from_share")==="1"||appAudio){showSong(s,startingMode);return}
 const candidates=(isAppSong&&window.SOHSongAutoplay?.queue?window.SOHSongAutoplay.queue(C):C.songs).filter(x=>x.title!==s.title&&x.published!==false&&!x.comingSoon&&!x.coming&&/^[\w-]{11}$/.test(youtubeId(x.youtube)));
 if(!candidates.length){showSong();return}
 const now=new Date(),key=s.title+"-"+now.getUTCFullYear()+"-"+now.getUTCMonth()+"-"+now.getUTCDate();let hash=0;for(const char of key)hash=((hash*31)+char.charCodeAt(0))>>>0;const picked=candidates[hash%candidates.length];

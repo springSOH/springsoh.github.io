@@ -135,14 +135,31 @@ function memberEditor(container,{data,account,member,onSave,required=false,admin
 }
 export function openAdminMemberEditor(ctx){memberEditor(null,{...ctx,adminMode:true,required:false});}
 export function mountMemberProfile(container,ctx){
- const {data,approval,account,member,onSave}=ctx;
+ const {data,approval,account,member}=ctx;
  if(ctx.forceRequired||!validMemberProfile(data)){memberEditor(container,{...ctx,required:true});return;}
- const root=el('div',undefined,'v2-profile root-member-profile');
+ const root=el('div',undefined,'v2-profile root-member-profile personal-profile-v5');
  const verified=data.choirPosition==='Member'||approval?.position===data.choirPosition;
- const edit=btn('Edit profile & photo',()=>memberEditor(container,ctx));root.append(hero(data.fullName,data.photo,account.photoURL,verified?data.choirPosition:'Member · position pending','Member',edit));
+ const position=verified&&data.choirPosition!=='Member'?data.choirPosition:'Choir Member';
+ const edit=btn('Edit profile & photo',()=>memberEditor(container,ctx));edit.dataset.memberEdit='1';
+ const identity=append(el('div',undefined,'v2-profile-identity'),el('h1',data.fullName),el('p','Member ID: '+mask(member.memberId),'member-id-number'),el('p','Active membership','v2-verified'));
+ const head=append(el('section',undefined,'v2-profile-hero personal-profile-hero'),profileAvatar(data.fullName,data.photo,account.photoURL),identity);
+ root.append(head);
+ const tiles=el('section',undefined,'member-identity-grid');
+ const classLabel=String(data.className||'').match(/\((S\.\d)\)/)?.[1]||data.className;
+ for(const [label,value,icon] of [['Class',classLabel,'🎓'],['Voice',data.voice,'♪'],['Position',position,'♟']]){
+  tiles.append(append(el('div',undefined,'member-identity-tile'),append(el('div',undefined,'member-identity-label'),el('span',icon,'member-identity-icon'),el('span',label)),el('strong',value||'Not set')));
+ }root.append(tiles);
  const grid=el('div',undefined,'v2-profile-layout');
- grid.append(makeSection('Personal details',[['Full name',data.fullName],['Username (display only)',data.username],['Sex',data.sex],['Date of birth',formatDate(data.dob)],['Age',ageOf(data.dob)],['Phone',data.phone]],'v2-personal'),makeSection('Choir membership',[['Class',data.className],['Voice',data.voice],['Requested position',data.choirPosition],['Position status',verified?'Confirmed / member':'Awaiting patron verification'],['Date joined',formatDate(data.dateJoined)],['Member ID',mask(member.memberId)]],'v2-membership'),makeSection('Guardian details',[['Parent / guardian',data.guardianName],['Guardian phone',data.guardianPhone]],'v2-guardian'),makeSection('Account & security',[['Verified email',account.email],['System access','Member'],['Account status','Active']], 'v2-security'));
- root.append(grid);const del=el('a','Request account or data deletion','v2-delete-link');del.href='/delete-account/';if(new URLSearchParams(location.search).get('embedded')==='1')del.target='_top';root.append(del);container.append(root);
+ grid.append(makeSection('Personal details',[['Full name',data.fullName],['Username (display only)',data.username],['Sex',data.sex],['Date of birth',formatDate(data.dob)],['Age',ageOf(data.dob)],['Phone',data.phone],['Date joined',formatDate(data.dateJoined)]],'v2-personal'),
+ makeSection('Choir membership',[['Class',data.className],['Voice',data.voice],['Requested position',data.choirPosition],['Position status',verified?'Confirmed / member':'Awaiting patron verification']],'v2-membership'));
+ root.append(grid);
+ const guardian=el('details',undefined,'v2-profile-section v2-guardian personal-guardian');
+ guardian.append(append(el('summary'),el('strong','🔒 Guardian information'),el('small','Visible only to you and authorized choir administration.')),makeSection('Guardian details',[['Parent / guardian',data.guardianName],['Guardian phone',data.guardianPhone]],'v2-guardian-inner'));
+ root.append(guardian,edit);
+ const accountDetails=el('details',undefined,'v2-profile-section personal-account');
+ accountDetails.append(el('summary','Account & security'),makeSection('Account details',[['Verified email',account.email],['System access','Member'],['Account status','Active']],'v2-security'));
+ root.append(accountDetails);
+ const del=el('a','Request account or data deletion','v2-delete-link');del.href='/delete-account/';if(new URLSearchParams(location.search).get('embedded')==='1')del.target='_top';root.append(del);container.append(root);
 }
 export function mountPatronProfile(container,{account,name,data,onSave,connected=true}){
  const p=data||{},root=el('div',undefined,'v2-profile root-patron-profile');

@@ -12,3 +12,48 @@
 .report-key{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.report-key span,.report-code{display:inline-block;padding:4px 9px;border-radius:6px;font-weight:700;color:#174334;background:#e8efeb}.report-code[data-code=P]{background:#d7f3e2;color:#126039}.report-code[data-code=L]{background:#fff1bf;color:#705507}.report-code[data-code=E]{background:#e2edff;color:#294c8e}.report-code[data-code=A]{background:#fce1e1;color:#9a2828}.report-code[data-code=U]{background:#ececf0;color:#55555d}
 .report-table-wrap{overflow-x:auto}.management-report table{width:100%;border-collapse:collapse;white-space:nowrap}.management-report th,.management-report td{text-align:left;padding:10px;border-bottom:1px solid #cddbd6}.management-report th{background:#e9f2ed;color:#174334}.management-report h3{font-family:Georgia,serif;margin:0 0 8px}
 .audition-status-steps{list-style:none;padding:0;display:grid;gap:7px}.audition-status-steps li{padding:9px 13px;border-left:4px solid #b9cfc2}.audition-status-steps li.current{background:#f9e7ab;color:#143c2d;border-color:#c29527;border-radius:5px;font-weight:700}
+
+/* Personalized member portal — shared by browser, PWA and Android WebView. */
+body.member .member-personal-dashboard,body.member .personal-profile-v5{display:grid;gap:15px;min-width:0}
+body.member .member-personal-hero,body.member .personal-profile-hero{display:flex;align-items:center;justify-content:flex-start;gap:clamp(13px,3vw,30px);min-width:0;padding:clamp(16px,3vw,30px);border:1px solid var(--portal-border);border-left:1px solid var(--portal-border);border-radius:17px;background:var(--portal-paper)!important;color:var(--portal-ink)!important;box-shadow:var(--portal-shadow)}
+body.member .member-personal-hero .v2-profile-avatar,body.member .personal-profile-hero .v2-profile-avatar{width:clamp(76px,21vw,134px);height:clamp(76px,21vw,134px);border:3px solid var(--portal-gold);font-size:clamp(22px,6vw,36px);flex-shrink:0}
+body.member .member-personal-hero .member-id-info{flex:1;min-width:0}
+body.member .member-personal-hero h1,body.member .personal-profile-hero h1{font:700 clamp(20px,4vw,34px)/1.19 Georgia,serif;margin:0 0 6px;color:var(--portal-ink)!important;overflow-wrap:anywhere}
+body.member .member-personal-hero .member-id-number,body.member .personal-profile-hero .member-id-number{font-size:clamp(11px,2.6vw,14px);margin:0 0 8px;color:var(--portal-muted)!important}
+body.member .member-personal-hero button{margin-top:4px;border:2px solid var(--portal-gold)!important;background:transparent!important;color:var(--portal-ink)!important;font-weight:750;min-height:39px;padding:7px 15px;white-space:normal}
+body.member .member-identity-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;min-width:0}
+body.member .member-identity-tile{--member-tone:var(--portal-accent);display:flex;flex-direction:column;justify-content:center;gap:9px;border:1px solid var(--portal-border);border-top:3px solid var(--member-tone);border-radius:14px;padding:12px 14px;background:var(--portal-paper)!important;min-width:0;box-shadow:var(--portal-shadow)}
+body.member .member-identity-tile:nth-child(2){--member-tone:var(--portal-blue)}
+body.member .member-identity-tile:nth-child(3){--member-tone:var(--portal-gold)}
+body.member .member-identity-label{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--portal-muted)!important;font-weight:650;min-width:0}
+body.member .member-identity-icon{display:grid;place-items:center;height:30px;width:30px;flex:none;font-size:18px;border-radius:9px;background:color-mix(in srgb,var(--member-tone) 14%,var(--portal-paper));color:var(--member-tone)}
+body.member .member-identity-tile strong{font:700 clamp(15px,2.7vw,25px)/1.22 Georgia,serif;color:var(--portal-ink)!important;overflow-wrap:anywhere}
+body.member .member-personal-metrics{grid-template-columns:repeat(2,minmax(0,1fr));margin:0}
+body.member .member-personal-metrics .member-metric{flex-direction:row;align-items:flex-start;min-height:112px;padding:15px}
+body.member .member-personal-metrics .member-metric-icon{flex:none}
+body.member .member-personal-metrics .member-metric-sub{display:block;color:var(--portal-muted)!important;font-size:11px;margin-top:4px;font-weight:400}
+body.member .member-personal-dashboard .member-quick-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+body.member .member-personal-dashboard .member-quick-grid button{min-height:77px}
+body.member .personal-profile-v5>.v2-profile-layout{gap:12px}
+body.member .personal-profile-v5>.v2-profile-layout .v2-profile-row{grid-template-columns:minmax(90px,1fr) minmax(0,1.3fr)}
+body.member .personal-profile-v5>.v2-profile-layout .v2-profile-row dd{text-align:right}
+body.member .personal-profile-v5>details summary{cursor:pointer;color:var(--portal-ink)!important;font-weight:750;line-height:1.4}
+body.member .personal-profile-v5>details summary small{display:block;color:var(--portal-muted)!important;font-weight:400;font-size:12px;padding-top:4px}
+body.member .personal-profile-v5>details>section{margin-top:12px;border:none;box-shadow:none;padding:0;border-radius:0;background:transparent!important}
+body.member .personal-profile-v5>button[data-member-edit]{width:100%;min-height:46px;font-weight:750;background:#0b573f;color:#fff}
+:root[data-portal-theme=dark] body.member .personal-profile-v5>button[data-member-edit]{background:#e8bb53;color:#172e27}
+body.member .personal-profile-v5 .v2-profile-hero .v2-verified{margin-top:3px}
+@media(max-width:760px){
+ body.member .member-personal-dashboard,body.member .personal-profile-v5{gap:12px}
+ body.member .member-personal-hero,body.member .personal-profile-hero{padding:17px 13px}
+ body.member .member-identity-grid{gap:7px}
+ body.member .member-identity-tile{padding:9px 8px;gap:7px;min-height:86px}
+ body.member .member-identity-label{gap:5px;font-size:11px;flex-wrap:wrap}
+ body.member .member-identity-icon{width:25px;height:25px;font-size:15px}
+ body.member .member-personal-metrics .member-metric{padding:12px 9px;gap:8px;min-height:104px}
+ body.member .member-personal-metrics .member-metric-copy{overflow-wrap:anywhere}
+ body.member .member-personal-metrics .member-metric-copy strong{font-size:25px}
+ body.member .member-personal-dashboard .member-quick-grid button{font-size:11px;min-height:75px}
+ body.member .personal-profile-v5>.v2-profile-layout{grid-template-columns:1fr}
+}
+@media(max-width:340px){body.member .member-identity-tile{padding:8px 5px}body.member .member-personal-metrics .member-metric{flex-direction:column}body.member .member-personal-hero h1{font-size:18px}}
