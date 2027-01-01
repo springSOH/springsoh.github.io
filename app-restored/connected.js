@@ -83,19 +83,22 @@ if($('musicSearch')){
  window.addEventListener('soh-metrics-change',renderPopular);
  window.addEventListener('pageshow',renderPopular);
  const render=()=>{
- const query=$('musicSearch').value.trim().toLowerCase(),featured=tab==='featured'&&!query;
+ const query=$('musicSearch').value.trim().toLowerCase(),searching=Boolean(query),featured=tab==='featured'&&!searching;
+ document.body.classList.toggle('soh-music-search-active',searching);
  all('[data-music-tab]').forEach(b=>{let active=b.dataset.musicTab===tab;b.classList.toggle('active',active);b.setAttribute('aria-pressed',active)});
  const search=s=>[s.title,s.album,s.lyrics,'Spring of Hope Choir BRICOSS'].some(v=>String(v||'').toLowerCase().includes(query));
  let list=tab==='albums'?albums.filter(a=>a.name.toLowerCase().includes(query)||songs.some(s=>s.album===a.name&&search(s))):(tab==='new'?releases:songs).filter(s=>search(s)&&(tab!=='videos'||!!youtubeId(s.youtube))&&(tab!=='favourites'||fav.includes(s.title))&&(tab!=='coming'||(s.date&&s.date>now))&&(tab==='coming'||!s.date||s.date<=now));
- show('newReleasesSection',featured&&releases.length>0);show('popularSection',featured&&releasedSongs.length>0);show('sohComingSoonSection',false);show('musicHero',carousel.length>0);show('musicResultsSection',!featured);
+ show('newReleasesSection',featured&&releases.length>0);show('popularSection',featured&&releasedSongs.length>0);show('sohComingSoonSection',false);show('musicHero',!searching&&carousel.length>0);show('musicResultsSection',!featured);
  if(!$('featurePrev'))renderHero();schedule();
  fill('newReleaseSongs',releases.slice(0,expanded?releases.length:4).map(songCard).join(''));
  renderPopular();
- text('musicResultTitle',({featured:'Songs',songs:'All Songs',new:'New Releases',albums:'Albums',videos:'Music Videos',coming:'Coming Soon',favourites:'Favourites'})[tab]);
- text('musicCount',list.length);fill('musicResults',list.map(tab==='albums'?albumCard:songCard).join('')||empty(tab==='coming'?'No upcoming music releases are currently listed.':tab==='favourites'?'Save songs to favourites from their song pages.':'No matching results.'));
+ text('musicResultTitle',searching?'Search results':({featured:'Songs',songs:'All Songs',new:'New Releases',albums:'Albums',videos:'Music Videos',coming:'Coming Soon',favourites:'Favourites'})[tab]);
+ text('musicCount',list.length);fill('musicResults',list.map(tab==='albums'?albumCard:songCard).join('')||empty(searching?'No matching results.':tab==='coming'?'No upcoming music releases are currently listed.':tab==='favourites'?'Save songs to favourites from their song pages.':'No matching results.'));
  };
  all('[data-music-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.musicTab;render();const u=new URL(location.href);u.searchParams.set('tab',tab);history.replaceState(null,'',u)});
- $('musicSearch').oninput=render;if(q.has('search'))$('musicSearch').focus();
+ $('musicSearch').oninput=render;
+ $('musicSearch').addEventListener('keydown',e=>{if(e.key==='Escape'&&$('musicSearch').value){e.preventDefault();$('musicSearch').value='';render()}});
+ if(q.has('search'))$('musicSearch').focus();
  $('seeAllReleases').onclick=()=>{tab='new';render()};$('seeAllPopular').onclick=()=>{topExpanded=!topExpanded;const b=$('seeAllPopular');b.setAttribute('aria-expanded',String(topExpanded));b.textContent=topExpanded?'Show less ‹':'See All ›';renderPopular()};
  $('musicRefresh').onclick=()=>location.reload();$('requestMissingSong').onclick=()=>location.href='/music.html#music-support';render();
 }

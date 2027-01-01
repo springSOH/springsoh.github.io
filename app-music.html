@@ -229,7 +229,12 @@ html body.sohapp-body.soh-music-mockup[data-app-page="music"] #popularSongs .con
 html body.sohapp-body.soh-music-mockup[data-app-page="music"] #popularSongs .connected-card .popular-views{color:var(--music-gold,#f5d16a)!important;display:block!important;font-weight:600!important}
 html body.sohapp-body.soh-music-mockup[data-app-page="music"] .popular-view-note{font-size:11px!important;color:var(--music-muted,#c2d3c7)!important;margin:6px 0 0!important}
 </style>
-<link rel="stylesheet" href="/app-restored/app-review-v1.css?v=1"><script type="module" src="/app-restored/app-review-v1.mjs?v=1"></script><meta name="soh-web-revision" content="2026-12-30.6"><link rel="stylesheet" href="/app-restored/app-updates.css?v=2"><script defer src="/app-restored/app-updates.js?v=8"></script></head>
+<link rel="stylesheet" href="/app-restored/app-review-v1.css?v=1"><script type="module" src="/app-restored/app-review-v1.mjs?v=1"></script><meta name="soh-web-revision" content="2026-12-30.6"><link rel="stylesheet" href="/app-restored/app-updates.css?v=2"><script defer src="/app-restored/app-updates.js?v=8"></script><style id="soh-music-results-focus">
+html body.sohapp-body.soh-music-mockup.soh-music-search-active[data-app-page="music"] .music-app-main > :not(.music-search-field):not(#musicResultsSection),
+html body.sohapp-body.soh-music-mockup.soh-music-search-active[data-app-page="music"] #sohHelpDock{display:none!important}
+html body.sohapp-body.soh-music-mockup.soh-music-search-active[data-app-page="music"] #musicResultKicker{display:none!important}
+html body.sohapp-body.soh-music-mockup.soh-music-search-active[data-app-page="music"] #musicResultsSection{margin:0!important}
+</style></head>
 <body class="sohapp-body soh-music-mockup" data-app-page="music">
 <!-- SOH_FROSTED_STARTUP_V1: same official logo as website header -->
 
@@ -284,7 +289,7 @@ html body.sohapp-body.soh-music-mockup[data-app-page="music"] .popular-view-note
   <section class="sohapp-section music-catalogue" id="musicResultsSection">
     <div class="sohapp-section-head music-section-head">
       <div><p id="musicResultKicker">CATALOGUE</p><h2 id="musicResultTitle">All Songs</h2></div>
-      <span id="musicCount" class="sohapp-count-badge" aria-label="Number of results"></span>
+      <span id="musicCount" class="sohapp-count-badge" aria-label="Number of results" aria-live="polite"></span>
     </div>
     <div id="musicResults" class="sohapp-list"></div>
   </section>
@@ -347,7 +352,7 @@ html body.sohapp-body.soh-music-mockup[data-app-page="music"] .popular-view-note
 
 <!-- SOH_UNIFIED_PUBLIC_NAV_20261031: common public nav -->
 
-<script src="/original-design/music-catalog.js?v=7"></script><script src="/original-design/events-catalog.js?v=1"></script><script src="/app-restored/connected.js?v=6"></script><script>
+<script src="/original-design/music-catalog.js?v=7"></script><script src="/original-design/events-catalog.js?v=1"></script><script src="/app-restored/connected.js?v=7"></script><script>
 (()=>{const tabs=document.querySelector('.music-category-tabs');const order=['featured','songs','albums','videos','favourites','new','coming'];order.forEach(k=>{const b=tabs.querySelector('[data-music-tab="'+k+'"]');if(b)tabs.append(b)});const sync=()=>{const k=tabs.querySelector('.active')?.dataset.musicTab||new URLSearchParams(location.search).get('tab')||'featured';document.body.dataset.catalogLayout=['albums','videos','new','coming'].includes(k)?'art':'compact';document.body.dataset.catalogVideo=['videos'].includes(k)?'yes':'no'};new MutationObserver(sync).observe(tabs,{subtree:true,attributes:true,attributeFilter:['class']});sync()})();
 </script><script id="soh-music-dialog-2027">(()=>{'use strict';
 const dialog=document.getElementById('musicInquiryDialog'),trigger=document.getElementById('requestMissingSong'),form=document.getElementById('musicInquiryForm'),status=document.getElementById('musicInquiryStatus'),submit=form.querySelector('button[type=submit]'),cancel=dialog.querySelector('.music-inquiry-cancel'),fallback=document.getElementById('musicInquiryFallback');
