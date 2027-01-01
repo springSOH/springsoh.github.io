@@ -1,0 +1,9 @@
+{
+  "name": "soh-whatsapp-worker",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test *.test.mjs", "start": "node scheduler.mjs" },
+  "engines": { "node": ">=22" },
+  "optionalDependencies": { "@whiskeysockets/baileys": "7.4.0" }
+}
