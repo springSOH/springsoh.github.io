@@ -1,0 +1,13 @@
+// Add inside match /databases/{database}/documents in the main choir project's live rules.
+// Uses the existing verified official administrator function. Published 2027-01-01.
+match /publicChoirSettings/support {
+  allow get: if true;
+  allow list, delete: if false;
+  allow create, update: if admin()
+    && request.resource.data.keys().hasAll(['playEnabled','knowledge','updatedAt'])
+    && request.resource.data.keys().hasOnly(['playEnabled','knowledge','updatedAt'])
+    && request.resource.data.playEnabled is bool
+    && request.resource.data.knowledge is string
+    && request.resource.data.knowledge.size() <= 16000
+    && request.resource.data.updatedAt == request.time;
+}

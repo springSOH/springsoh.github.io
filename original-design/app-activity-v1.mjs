@@ -69,7 +69,7 @@ export function mountDownloadStats(){
   finally{pending--;if(!pending){refresh();if(failedClick)status.textContent='Click not confirmed · retry if needed'}}
  }
  for(const [id,k] of [['officialDownload','officialApkClicks'],['retryDownload','officialApkClicks'],['playStoreDownload','googlePlayClicks']]){
-  document.getElementById(id)?.addEventListener('click',()=>click(k));
+  document.getElementById(id)?.addEventListener('click',e=>click(id==='playStoreDownload'&&e.currentTarget.hasAttribute('download')?'officialApkClicks':k));
  }
  // Prepare the SDK; sign in anonymously only when recording activity.
  context().catch(()=>{});

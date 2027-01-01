@@ -106,3 +106,5 @@ function init(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
+/* Public search and help: separate from the native update check. */
+(()=>{if(window.top!==window||document.getElementById('soh-help-loader'))return;const s=document.createElement('script');s.id='soh-help-loader';s.src='/app-restored/choir-help-v2.js?v=1';s.defer=true;document.head.append(s)})();

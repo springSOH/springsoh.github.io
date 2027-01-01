@@ -200,6 +200,20 @@ async function modulePage(container,section){
  }
 }
 function openSidebar(open){document.querySelector('.sidebar').classList.toggle('open',open);$('menutoggle').setAttribute('aria-expanded',String(open));$('nav-backdrop').hidden=!open}
+async function mountPublicSupportSettings(container,section){
+ const c=card(section==='settings'?'Public app download settings':'Public assistant knowledge'),f=el('form'),note=el('p','Loading published settings…');
+ c.append(el('p',section==='settings'?'Keep the official APK active until the app is publicly available in Google Play.':'Add approved public questions and answers. Never enter student records, passwords, private contact details or other confidential information.'),f,note);container.append(c);
+ const ref=doc(db,'publicChoirSettings','support');let data={playEnabled:false,knowledge:''};
+ try{const snap=await getDocFromServer(ref);if(snap.exists())data={...data,...snap.data()};}catch{note.textContent='Cannot read the shared settings. Check your connection and the Firebase rules.';return;}
+ const check=el('input');check.type='checkbox';check.checked=data.playEnabled===true;
+ const label=el('label',' Enable public Google Play download');label.prepend(check);
+ const knowledge=el('textarea');knowledge.rows=9;knowledge.maxLength=16000;knowledge.value=data.knowledge||'';knowledge.placeholder='Question | Approved answer (one per line)';knowledge.setAttribute('aria-label','Public questions and answers');
+ const submit=el('button','Save public settings');submit.type='submit';submit.className='primary';
+ if(section==='settings')f.append(label);else f.append(el('p','One question and answer per line, separated by |. The assistant uses this content on both the website and app.'),knowledge);
+ f.append(submit);note.textContent='Changes are public and shared across the website and app.';
+ f.onsubmit=async e=>{e.preventDefault();if(!await permitted()){note.textContent='Administrator access required.';return}submit.disabled=true;try{const patch=section==='settings'?{playEnabled:check.checked}:{knowledge:knowledge.value.trim()};await runTransaction(db,async tx=>{const snap=await tx.get(ref),prior=snap.exists()?snap.data():{playEnabled:false,knowledge:''};tx.set(ref,{playEnabled:prior.playEnabled===true,knowledge:String(prior.knowledge||''),...patch,updatedAt:serverTimestamp()})});note.textContent='Published. Visitors will see the new settings when they reopen the website or app.';}catch{note.textContent='Not saved. Verify the public settings Firebase rules, then try again.';}finally{submit.disabled=false;}};
+}
+
 async function navigate(section){
  if(!Object.hasOwn(labels,section))section='dashboard';const ticket=++epoch;current=section;view.replaceChildren(el('p','Loading…'));status();
  nav.forEach(b=>{b.classList.toggle('active',b.dataset.section===section);if(b.dataset.section===section)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
@@ -208,6 +222,7 @@ async function navigate(section){
   if(!await permitted()){lock('Your account is not authorized. Return to sign in.');return}
   const pane=el('div'),refresh=()=>navigate(section);if(section!=='dashboard'||!admin)pane.append(intro(section));
   if(section==='dashboard')await dashboard(pane);
+  else if(admin&&['settings','faqknowledge'].includes(section)){await mountPublicSupportSettings(pane,section);if(section==='faqknowledge')pane.append(panel('Public FAQ','Open or review the public help centre.',[link('Open public FAQ','faq.html')]));else await modulePage(pane,section);}
   else if(admin&&section==='reviews')await mountReviewAdmin(pane,user);
   else if(section==='profile')await profiles(pane,refresh);
   else if(admin&&section==='auditions'){const {mountAuditionsAdmin}=await import('./auditions-admin.mjs?v=1');await mountAuditionsAdmin(pane,{db,run,refresh,status,permitted});}
