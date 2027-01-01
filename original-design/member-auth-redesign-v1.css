@@ -1,0 +1,58 @@
+/* Shared choir-branded account experience, based on the approved login and registration mockups. */
+html body.soh-auth-redesign-web{margin:0!important;background:#102c23!important;color:#f5f4ee!important;min-height:100vh;color-scheme:dark}
+.soh-auth-redesign-web>.soh81-topbar,.soh-auth-redesign-web>.soh81-header,.soh-auth-redesign-web>.soh-updates-strip,.soh-auth-redesign-web>.soh-site-footer{display:none!important}
+html body.soh-auth-redesign-web main.svc{max-width:none!important;width:100%!important;padding:clamp(16px,3vw,48px)!important;margin:0!important;min-height:100vh;display:grid;align-items:center;background:radial-gradient(ellipse at 15% 12%,#335244,#142d25 58%,#0a2118)!important;box-sizing:border-box}
+html body.soh-auth-redesign-web .svc-login{width:100%;max-width:1250px!important;margin:auto!important;display:grid;grid-template-columns:minmax(0,49fr) minmax(0,51fr);border-radius:20px;overflow:hidden;min-height:min(870px,calc(100vh - 64px));box-shadow:0 24px 65px #0004;border:1px solid #52675a}
+html body.soh-auth-redesign-web .svc-login-brand{position:relative;overflow:hidden;display:flex;flex-direction:column;padding:clamp(28px,3.3vw,48px)!important;background:radial-gradient(ellipse at 20% 6%,#225443,#154536 35%,#0b2d25 70%,#09261e)!important;color:#f5f4ee!important;min-width:0}
+.svc-login-brand:after{content:'';position:absolute;width:410px;height:410px;border:1px solid #a1b57e25;border-radius:50%;right:-260px;top:-170px;box-shadow:0 0 0 35px #b2c38a0b,0 0 0 72px #b2c38a09;pointer-events:none}
+.soh-auth-brandmark{display:flex;gap:14px;align-items:center;z-index:1}
+.soh-auth-brandmark img{height:55px!important;width:55px!important;object-fit:cover;border-radius:50%!important;background:white;border:2px solid #dabb61;margin:0!important;flex:none}
+.soh-auth-brandmark strong{display:block;font:700 22px/1.13 Georgia,serif;color:#fffdf4}
+.soh-auth-brandmark small{display:block;margin-top:6px;color:#f3ce7b;font:700 10px/1.25 Arial,sans-serif;letter-spacing:2.3px}
+html body.soh-auth-redesign-web .svc-login-brand h1{font:700 clamp(48px,5vw,70px)/.99 Georgia,serif!important;letter-spacing:-2px;margin:46px 0 17px!important;color:#f5f4ee!important}
+html body.soh-auth-redesign-web .svc-login-brand h1 em{font:italic 700 1em/.99 Georgia,serif!important;color:#f3ce75!important}
+html body.soh-auth-redesign-web .svc-login-brand p{font:16px/1.55 Arial,sans-serif;color:#d4dfd5!important;max-width:420px;margin:0 0 25px!important}
+.soh-auth-choir-photo{height:252px;position:relative;border-radius:11px;overflow:hidden;border:1px solid #e3c46b56;background:#1f493a;box-shadow:0 8px 28px #051f1640;margin:0}
+html body.soh-auth-redesign-web .soh-auth-choir-photo img{width:100%!important;height:100%;object-fit:cover;object-position:50% 47%;border-radius:0!important;margin:0!important;display:block}
+.soh-auth-choir-photo:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#05291a58,transparent 38%);pointer-events:none}
+html body.soh-auth-redesign-web .svc-login-brand ul{list-style:none;padding:0;margin:27px 0 30px;display:grid;gap:15px}
+html body.soh-auth-redesign-web .svc-login-brand li{display:flex;align-items:center;gap:12px;font:14px/1.4 Arial,sans-serif;color:#e4ebe3;margin:0}
+.soh-auth-check{width:19px;height:19px;flex:none;border:1px solid #d4b16180;border-radius:50%;display:grid;place-items:center;color:#e8ca83;font-size:12px}
+.soh-auth-brandfooter{margin-top:auto;display:flex;flex-wrap:wrap;gap:18px;font:12px/1.5 Arial,sans-serif;border-top:1px solid #ffffff18;padding-top:18px}
+.soh-auth-brandfooter a,.soh-auth-back,.soh-auth-foot a{color:#bfcfc2!important;text-decoration:none!important}
+.soh-auth-brandfooter a:hover,.soh-auth-back:hover,.soh-auth-foot a:hover{text-decoration:underline!important}
+html body.soh-auth-redesign-web .svc-login .soh-auth-panel{position:relative;display:flex;flex-direction:column;justify-content:center;background:radial-gradient(ellipse at 78% 4%,#182e26,#0c211b 48%,#081e18)!important;padding:72px clamp(28px,4vw,55px) 57px!important;border:0!important;border-radius:0!important;box-shadow:none!important;min-width:0;color:#f5f4ee!important}
+.soh-auth-back{position:absolute;top:24px;right:32px;font-size:13px}
+.soh-auth-foot{text-align:center;color:#a1b4a6!important;font:11px/1.5 Arial,sans-serif!important;margin:22px 0 0!important}
+.soh-auth-kicker{font:700 10px/1.4 Arial,sans-serif;letter-spacing:1.9px;color:#cfb773!important;margin:0 0 10px!important}
+.soh-auth-formbox{width:100%;max-width:430px;margin:auto}
+html body .soh-auth-panel #auth-heading{font:700 clamp(30px,3vw,38px)/1.1 Georgia,serif!important;color:#f5f4ee!important;letter-spacing:-.55px;margin:0 0 9px!important}
+html body .soh-auth-panel #auth-intro{color:#a8bab0!important;font:14px/1.5 Arial,sans-serif!important;margin:0 0 20px!important}
+html body .soh-auth-panel h3{color:#f5f4ee!important}
+html body .soh-auth-panel label{color:#e3e9e0!important;font:700 13px/1.4 Arial,sans-serif!important;margin:13px 0 7px!important;display:block}
+html body .soh-auth-panel input:not([type=checkbox]):not([type=radio]){width:100%;box-sizing:border-box;min-height:46px;border:1px solid #465b50!important;border-radius:9px!important;background:#0a1c16!important;color:#f5f4ee!important;padding:12px 14px;font:14px/1.3 Arial,sans-serif!important;box-shadow:none!important;color-scheme:dark}
+html body .soh-auth-panel input::placeholder{color:#90a599!important}
+html body .soh-auth-panel input:autofill{box-shadow:0 0 0 1000px #102d22 inset!important;-webkit-text-fill-color:#f5f4ee!important}
+html body .soh-auth-panel .auth-switch{display:flex;border:1px solid #435b50!important;background:#0a1d18!important;border-radius:10px!important;gap:3px;padding:4px;margin:0 0 17px!important}
+html body .soh-auth-panel .auth-switch button{flex:1;min-width:0;border:0!important;background:transparent!important;color:#b3c1b7!important;border-radius:7px;font:700 13px/1.2 Arial,sans-serif!important;padding:11px 5px;box-shadow:none!important}
+html body .soh-auth-panel .auth-switch button[aria-pressed=true]{color:#f2d88f!important;background:#294538!important;box-shadow:inset 0 0 0 1px #9e8d4c77!important}
+html body .soh-auth-panel .auth-primary{border:0!important;color:#102b20!important;background:linear-gradient(110deg,#f3d488,#e2b858)!important;min-height:46px;border-radius:9px!important;font:750 15px/1.3 Arial,sans-serif!important;box-shadow:0 4px 15px #c8a14718!important}
+html body .soh-auth-panel .auth-google,html body .soh-auth-panel .auth-outline{border:1px solid #52665b!important;background:#142c23!important;color:#f1f2ec!important;min-height:46px;border-radius:9px!important;font:650 14px/1.3 Arial,sans-serif!important}
+html body .soh-auth-panel .auth-link,html body .soh-auth-panel a:not(.soh-auth-back){color:#f0d082!important}
+html body .soh-auth-panel .auth-eye{color:#b6c9bc!important}
+html body .soh-auth-panel #auth-forgot{font-size:12px;padding:8px 0 0!important}
+html body .soh-auth-panel .auth-divider{color:#96a69a!important;margin:19px 0!important}
+html body .soh-auth-panel small,html body .soh-auth-panel .auth-note{color:#a8bab0!important;font:12px/1.5 Arial,sans-serif!important}
+html body .soh-auth-panel .auth-new{margin:15px 0 0!important;text-align:center}
+html body .soh-auth-panel .auth-new button{margin:auto;font-size:13px}
+html body .soh-auth-panel .auth-status{background:#1b3b2b!important;border:1px solid #64754d!important;color:#e1d0a5!important}
+html body .soh-auth-panel .auth-status[data-error=true]{background:#482c24!important;border-color:#b27055!important;color:#ffe1cc!important}
+html body .soh-auth-panel :focus-visible{outline:2px solid #f0d082!important;outline-offset:2px}
+html body .soh-auth-panel [hidden]{display:none!important}
+html body .soh-auth-panel button:disabled{opacity:.6;cursor:wait}
+html body .soh-auth-panel #auth-issued,html body .soh-auth-panel .auth-record{background:#122f23!important;color:#e3e9e0!important;border-color:#465b50!important}
+html body.members-native #membersAuth .soh-auth-panel{padding:20px 15px 30px!important;background:radial-gradient(ellipse at 10% 0%,#1b503e,#102c23 32%,#081e18 68%)!important;border:0!important;border-radius:12px!important;box-shadow:none!important;color:#f5f4ee}
+html body.members-native #membersAuth .soh-auth-formbox{max-width:405px}
+html body.members-native #membersAuth .soh-auth-foot{margin-top:24px!important}
+@media(max-width:780px){html body.soh-auth-redesign-web main.svc{padding:0!important;display:block}html body.soh-auth-redesign-web .svc-login{display:block;border-radius:0;border:0;box-shadow:none;min-height:100dvh}html body.soh-auth-redesign-web .svc-login-brand{padding:22px 20px 12px!important;background:#102c23!important}html body.soh-auth-redesign-web .svc-login-brand h1,html body.soh-auth-redesign-web .svc-login-brand p,.soh-auth-choir-photo,html body.soh-auth-redesign-web .svc-login-brand ul,.soh-auth-brandfooter{display:none!important}html body.soh-auth-redesign-web .svc-login .soh-auth-panel{padding:50px 23px 30px!important;min-height:calc(100dvh - 89px);justify-content:flex-start}.soh-auth-back{right:23px;top:16px}.soh-auth-formbox{margin:0 auto}.soh-auth-brandmark strong{font-size:19px}.soh-auth-brandmark img{height:44px!important;width:44px!important}}
+@media(max-width:380px){html body .soh-auth-panel .auth-switch button{font-size:11px!important;padding:9px 3px}}

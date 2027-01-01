@@ -27,8 +27,8 @@ function send(payload){
 form.addEventListener('submit',async e=>{
  e.preventDefault();if(busy||!form.reportValidity())return;
  const payload=Object.fromEntries(new FormData(form));busy=true;submit.disabled=true;submit.textContent='Subscribing…';showStatus('Sending your subscription to the choir service…');
- try{const response=await send({...payload,action:'subscribe'});form.reset();showStatus('✓ '+(response.message||'Your subscription has been confirmed.'),'success')}
- catch(err){showStatus(err.message||'Unable to confirm your subscription. Please try again.','error')}
+ try{const response=await send({...payload,action:'subscribe'});form.reset();showStatus('✓ '+(response.message||'Your subscription is active.'),'success')}
+ catch(err){showStatus(err.message||'Unable to activate your subscription. Please try again.','error')}
  finally{busy=false;submit.disabled=false;submit.textContent='Subscribe for Updates'}
 });
 })();
