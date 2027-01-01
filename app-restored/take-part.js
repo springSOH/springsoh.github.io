@@ -1,8 +1,11 @@
 (()=>{'use strict';
-const downloadUrl='https://springofhopechoir.site/get-our-app.html?share=20261231';
+const downloadUrl='https://springofhopechoir.site/get-our-app.html?share=app';
 const shareTitle='Spring of Hope Choir BRICOSS',defaultMessage='Discover Spring of Hope Choir BRICOSS! Enjoy our gospel music, videos, events and ministry updates. Get the app and share the hope with your friends.';
 const service='https://script.google.com/macros/s/AKfycbwdQphPsy7h1YX7buRAciiE0HKWAXLhmCY1c2jkXugO-hW5-ffUwcVy3NFPKY1nnwmD/exec';
 let prayer,share,trigger,busy=false;
+const metrics=()=>import('/original-design/app-activity-v1.mjs?v=3');
+const recordShare=()=>{metrics().then(m=>m.recordAppActivity('appShares')).catch(()=>{});};
+if(document.querySelector('[data-soh-app-share-count]'))metrics().then(m=>m.mountAppShareCount()).catch(()=>{});
 function createDialog(id,title,subtitle,icon,body){
  const el=document.createElement('dialog');el.id=id;el.className='soh-take-dialog';el.setAttribute('aria-labelledby',id+'-title');
  el.innerHTML='<header class="soh-take-header"><span class="soh-take-icon" aria-hidden="true">'+icon+'</span><div><h2 id="'+id+'-title">'+title+'</h2><p>'+subtitle+'</p></div><button type="button" class="soh-take-close" aria-label="Close '+title+'">×</button></header><div class="soh-take-body">'+body+'</div>';
@@ -81,14 +84,15 @@ function createShare(){
  }
  function note(text,kind=''){status.textContent=text;status.dataset.kind=kind}
  async function copy(text,fallback){try{await navigator.clipboard.writeText(text);return true}catch(_){const input=document.createElement('textarea');input.value=text;input.setAttribute('readonly','');input.style.cssText='position:fixed;left:-9999px;top:0';share.append(input);input.select();let done=false;try{done=document.execCommand('copy')}catch{}input.remove();if(!done){fallback.focus();fallback.select()}return done}}
- share.querySelector('#soh-copy-app').onclick=async()=>note(await copy(downloadUrl,link)?'App link copied.':'Select and copy the link above.','success');
- share.querySelector('#soh-copy-message').onclick=async()=>{const copied=await copy(full(),message);note(copied?'Message and app link copied.':'Copy your message and the app link separately.',copied?'success':'')};
+ share.querySelector('#soh-copy-app').onclick=async()=>{const copied=await copy(downloadUrl,link);if(copied)recordShare();note(copied?'App link copied.':'Select and copy the link above.',copied?'success':'')};
+ share.querySelector('#soh-copy-message').onclick=async()=>{const copied=await copy(full(),message);if(copied)recordShare();note(copied?'Message and app link copied.':'Copy your message and the app link separately.',copied?'success':'')};
+ for(const [name] of targets)el(name).addEventListener('click',e=>{if(!e.defaultPrevented)recordShare()});
  // Facebook and LinkedIn accept a URL; users can paste their own message when composing.
  for(const name of ['facebook','linkedin'])el(name).addEventListener('click',()=>note('This destination shares the link. Use Copy message and link to include your personal message.'));
  message.addEventListener('input',()=>{updateLinks();note('')});updateLinks();
- if(navigator.share&&navigator.canShare){fetch('/assets/share-v2/choir-app.jpg').then(r=>{if(!r.ok)throw Error();return r.blob()}).then(b=>{const file=new File([b],'spring-of-hope-choir-app.jpg',{type:'image/jpeg'});const btn=share.querySelector('#soh-share-app-art');if(!btn||!navigator.canShare({files:[file]}))return;btn.hidden=false;btn.onclick=async()=>{try{await navigator.share({files:[file],title:shareTitle,text:full()});note('')}catch(e){if(e.name!=='AbortError')note('Download the artwork and attach it with the copied message.')}}}).catch(()=>{})}
+ if(navigator.share&&navigator.canShare){fetch('/assets/share-v2/choir-app.jpg').then(r=>{if(!r.ok)throw Error();return r.blob()}).then(b=>{const file=new File([b],'spring-of-hope-choir-app.jpg',{type:'image/jpeg'});const btn=share.querySelector('#soh-share-app-art');if(!btn||!navigator.canShare({files:[file]}))return;btn.hidden=false;btn.onclick=async()=>{try{await navigator.share({files:[file],title:shareTitle,text:full()});recordShare();note('')}catch(e){if(e.name!=='AbortError')note('Download the artwork and attach it with the copied message.')}}}).catch(()=>{})}
  if(typeof navigator.share==='function'&&(!navigator.canShare||navigator.canShare(data()))){
-  device.hidden=false;device.onclick=async()=>{try{await navigator.share(data());note('')}catch(e){if(e.name!=='AbortError')note('Choose a destination below, or copy your message and link.')}};
+  device.hidden=false;device.onclick=async()=>{try{await navigator.share(data());recordShare();note('')}catch(e){if(e.name!=='AbortError')note('Choose a destination below, or copy your message and link.')}};
  }
 }
 
@@ -96,7 +100,7 @@ document.addEventListener('click',e=>{
  const el=e.target.closest?.('[data-soh-prayer],[data-soh-share-app]');if(!el||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
  e.preventDefault();e.stopImmediatePropagation();
  if(el.hasAttribute('data-soh-prayer')){if(!prayer)createPrayer();show(prayer,el)}
- else{if(!share)createShare();show(share,el)}
+ else{if(!share)createShare();show(share,el);metrics().then(m=>m.prepareAppShare()).catch(()=>{})}
 },true);
 const back=document.querySelector('[data-soh-join-back]');if(back&&new URLSearchParams(location.search).get('from')==='more')back.href='/app-more.html';
 const origin=new URLSearchParams(location.search).get('from')==='more'?'more':'home';

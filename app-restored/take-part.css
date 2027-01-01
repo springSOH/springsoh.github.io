@@ -57,3 +57,7 @@ html body.sohapp-join-body .join-app-content :is(details,.join-privacy-note){bac
 html body.sohapp-join-body .join-app-content summary{color:#f7f4e8!important}
 html body.sohapp-join-body .join-app-content .join-steps li>span{background:#f3d37c!important;color:#10291b!important}
 html body.sohapp-join-body .sohapp-bottom-nav{width:min(100%,680px)!important;max-width:680px!important;background:#0a382b!important}
+
+/* Integrated share count; keep the existing card and action. */
+html body.sohapp-body .home-about-copy .soh-app-share-count{display:flex;align-items:center;gap:6px;margin:9px 0 0!important;padding-top:9px;border-top:1px solid #ffffff20;color:#c9dbd1!important;font-size:12px!important;line-height:1.4}
+.soh-app-share-count strong{color:#f5d579;font-size:17px;font-variant-numeric:tabular-nums}
