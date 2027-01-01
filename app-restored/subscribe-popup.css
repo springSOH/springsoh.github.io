@@ -21,3 +21,5 @@ body.soh-home .soh-app-subscription-dialog:not([open]){display:none!important}
 .soh-app-subscription-dialog .soh-app-subscribe-submit:disabled{opacity:.65;cursor:wait}
 .soh-app-subscription-dialog #sohAppSubscribeStatus{font-size:13px;color:#d9e2d9;line-height:1.5;margin:0;overflow-wrap:anywhere}.soh-app-subscription-dialog #sohAppSubscribeStatus:empty{display:none}.soh-app-subscription-dialog #sohAppSubscribeStatus[data-kind=success]{color:#b7e9b8}.soh-app-subscription-dialog #sohAppSubscribeStatus[data-kind=error]{color:#ffbcb3}
 .soh-app-subscription-dialog :is(input,button):focus-visible{outline:2px solid #f6d46e;outline-offset:2px}
+
+.soh-app-subscription-dialog [hidden]{display:none!important}.soh-app-subscription-dialog .soh-app-channel-link{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;background:#176344!important;color:#fff!important;border:1px solid #74b193;line-height:1.4;padding:10px 14px;box-sizing:border-box}.soh-app-subscription-dialog a:focus-visible{outline:2px solid #f6d46e;outline-offset:2px}

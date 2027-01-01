@@ -3,7 +3,12 @@ const toggle=document.getElementById('sohAppSubscribeToggle'),dialog=document.ge
 if(!toggle||!dialog||!form||!status)return;
 const submit=form.querySelector('button[type=submit]'),close=document.getElementById('sohAppSubscribeClose');
 const service='https://script.google.com/macros/s/AKfycbwdQphPsy7h1YX7buRAciiE0HKWAXLhmCY1c2jkXugO-hW5-ffUwcVy3NFPKY1nnwmD/exec';
-let busy=false;
+let busy=false, emailSaved=false;
+const channelLink=document.getElementById('sohAppChannelLink'),channelNote=document.getElementById('sohAppChannelNote');
+function selected(){return form.querySelector('input[name=channel]:checked').value}
+function updateMode(){const mode=selected(),email=mode!=='whatsapp';form.querySelectorAll('[data-email-only]').forEach(el=>{el.hidden=!email;el.querySelectorAll('input').forEach(input=>input.disabled=!email||busy)});channelNote.hidden=mode==='email';channelLink.hidden=!(mode==='whatsapp'||(mode==='both'&&emailSaved));submit.hidden=!email||(mode==='both'&&emailSaved);submit.textContent=mode==='both'?'Subscribe by Email & Continue':'Subscribe for Updates';form.querySelectorAll('input[name=channel]').forEach(input=>input.disabled=busy)}
+form.querySelectorAll('input[name=channel]').forEach(input=>input.addEventListener('change',()=>{emailSaved=false;showStatus('');updateMode()}));
+updateMode();
 function showStatus(message,kind=''){status.textContent=message;status.dataset.kind=kind}
 function open(){if(dialog.open)return;dialog.showModal();toggle.setAttribute('aria-expanded','true');document.body.classList.add('soh-app-subscribe-open')}
 function dismiss(){dialog.close()}
@@ -25,10 +30,10 @@ function send(payload){
  });
 }
 form.addEventListener('submit',async e=>{
- e.preventDefault();if(busy||!form.reportValidity())return;
- const payload=Object.fromEntries(new FormData(form));busy=true;submit.disabled=true;submit.textContent='Subscribing…';showStatus('Sending your subscription to the choir service…');
- try{const response=await send({...payload,action:'subscribe'});form.reset();showStatus('✓ '+(response.message||'Your subscription is active.'),'success')}
+ e.preventDefault();if(busy||selected()==='whatsapp'||emailSaved||!form.reportValidity())return;
+ const mode=selected(),payload=Object.fromEntries(new FormData(form));payload.channel='email';busy=true;updateMode();submit.disabled=true;submit.textContent='Subscribing…';showStatus('Sending your subscription to the choir service…');
+ try{const response=await send({...payload,action:'subscribe'});if(mode==='both'){emailSaved=true;showStatus('✓ '+(response.message||'Your email subscription is active.')+' Now open WhatsApp and tap Follow.','success')}else{form.reset();showStatus('✓ '+(response.message||'Your subscription is active.'),'success')}}
  catch(err){showStatus(err.message||'Unable to activate your subscription. Please try again.','error')}
- finally{busy=false;submit.disabled=false;submit.textContent='Subscribe for Updates'}
+ finally{busy=false;submit.disabled=false;updateMode()}
 });
 })();

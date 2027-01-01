@@ -72,3 +72,5 @@ body.community-page{background:#f8f5eb;color:#143b2e}
 #soh-community .cm-review-note{text-align:center}
 #soh-community .cm-story{min-height:0}.cm-story .cm-empty{min-height:70px!important}
 #soh-community .cm-form-card .cm-status{color:#f5cd77!important}
+
+#soh-community #cm-result [hidden],#soh-community #cm-channel-link[hidden]{display:none!important}#cm-result #cm-result-channel{display:inline-flex;align-items:center;justify-content:center;background:#07533e;color:white;border-radius:8px;padding:12px 18px;text-decoration:none;font-weight:700;margin:8px 0}#cm-result #cm-result-channel[hidden]{display:none!important}

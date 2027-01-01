@@ -184,7 +184,7 @@ html body.sohapp-body.soh-home[data-app-page="home"] .sohapp-shell > .sohapp-top
   width:100%!important;box-sizing:border-box!important;
 }
 </style>
-<link rel="stylesheet" href="/app-restored/subscribe-popup.css?v=1">
+<link rel="stylesheet" href="/app-restored/subscribe-popup.css?v=2">
 <link rel="stylesheet" href="/app-restored/take-part.css?v=2"><link rel="stylesheet" href="/app-restored/app-share-destinations-v2.css?v=1"><style>[data-soh-audition-promo][hidden],[data-soh-audition-current-video][hidden],[data-aud-apply][hidden],[data-aud-new][hidden],[data-aud-cont][hidden]{display:none!important}</style><script src="/original-design/audition-season.js?v=1"></script><style id="soh-home-release-spacing">
 /* Keep the featured card at its natural content height rather than the loading placeholder height. */
 html body.sohapp-body.soh-home[data-app-page="home"] #sohappFeatured:not([hidden]){min-height:0!important;min-block-size:0!important;height:auto!important;margin-bottom:0!important;padding-bottom:0!important}
@@ -300,14 +300,16 @@ html body.sohapp-body.soh-home[data-app-page="home"] #sohappFeatured:not([hidden
   <dialog class="soh-app-subscription-dialog" id="sohAppSubscribeDialog" aria-labelledby="sohAppSubscribeTitle">
     <div class="soh-app-subscribe-header"><span class="soh-app-mail-icon" aria-hidden="true">✉</span><div><h2 id="sohAppSubscribeTitle">Choir Updates</h2><p>Stay connected to new music, upcoming events and ministry news.</p></div><button type="button" id="sohAppSubscribeClose" aria-label="Close subscription form">×</button></div>
     <form id="sohAppSubscribeForm">
-      <label>Your name (optional)<input name="name" autocomplete="name" maxlength="100" placeholder="Your name"></label>
-      <fieldset><legend>Delivery method</legend><label class="soh-app-subscribe-check"><input type="radio" name="channel" value="email" checked> Email</label><label class="soh-app-subscribe-check"><input type="radio" name="channel" value="whatsapp" disabled> WhatsApp (not yet connected)</label><label class="soh-app-subscribe-check"><input type="radio" name="channel" value="both" disabled> Both (not yet connected)</label></fieldset>
-      <label>Email address<input name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required></label>
-      <p class="soh-app-subscribe-note">Your subscription starts immediately. No email confirmation is needed. Only public choir updates are included; private member information and prayer requests are never included.</p>
-      <label class="soh-app-subscribe-check soh-app-subscribe-consent"><input type="checkbox" name="consent" required> <span>I agree to receive public choir emails. I can unsubscribe at any time.</span></label>
+      <fieldset><legend>Delivery method</legend><label class="soh-app-subscribe-check"><input type="radio" name="channel" value="email" checked> Email</label><label class="soh-app-subscribe-check"><input type="radio" name="channel" value="whatsapp"> WhatsApp Channel</label><label class="soh-app-subscribe-check"><input type="radio" name="channel" value="both"> Both (email + WhatsApp Channel)</label></fieldset>
+      <label data-email-only>Your name (optional)<input name="name" autocomplete="name" maxlength="100" placeholder="Your name"></label>
+      <label data-email-only>Email address<input name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required></label>
+      <p class="soh-app-subscribe-note" data-email-only>Your email subscription starts immediately. No email confirmation is needed. Only public choir updates are included.</p>
+      <p class="soh-app-subscribe-note" id="sohAppChannelNote" hidden>Follow the official choir channel in WhatsApp to receive public posts. Tap Follow and enable the bell if you want notifications. Direct automated WhatsApp messages are not connected.</p>
+      <label class="soh-app-subscribe-check soh-app-subscribe-consent" data-email-only><input type="checkbox" name="consent" required> <span>I agree to receive public choir emails. I can unsubscribe at any time.</span></label>
       <div hidden aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
       <button class="soh-app-subscribe-submit" type="submit">Subscribe for Updates</button>
       <p id="sohAppSubscribeStatus" role="status" aria-live="polite"></p>
+      <a class="soh-app-subscribe-submit soh-app-channel-link" id="sohAppChannelLink" href="https://whatsapp.com/channel/0029Vb6pzN64CrfoNPyJOU2s" target="_blank" rel="noopener noreferrer" hidden>Open WhatsApp Channel</a>
     </form>
   </dialog>
 
@@ -342,7 +344,7 @@ const valid=raw=>{if(typeof raw!=='string'||!raw)return '';if(/^data:image\/(?:w
 const ready=()=>{const ok=!!expected&&art.src===expected&&art.complete&&art.naturalWidth>1;link.classList.toggle('soh-thumb-ready',ok);if(ok)link.removeAttribute('data-cover-message')};
 const update=()=>{const song=window.SOH_CATALOG?.songs?.find(s=>s.title===title.textContent.trim());if(!song)return;const source=valid(song.cover);if(!source){link.dataset.coverMessage='Artwork unavailable';return}if(expected!==source||art.src!==source){expected=source;link.classList.remove('soh-thumb-ready');link.dataset.coverMessage='Loading artwork…';art.alt=song.title+' artwork';art.src=source}ready()};
 art.addEventListener('load',ready);art.addEventListener('error',()=>{link.classList.remove('soh-thumb-ready');link.dataset.coverMessage='Artwork unavailable'});new MutationObserver(update).observe(title,{childList:true,subtree:true,characterData:true});Promise.resolve(window.SOH_CATALOG_READY).then(update,()=>{});update();
-})();</script><script defer src="/app-restored/booking-popup.js?v=1"></script><script defer src="/app-restored/subscribe-popup.js?v=2"></script><script defer src="/app-restored/take-part.js?v=4"></script><script defer src="/app-restored/app-notification-invite-v1.js?v=2"></script></body>
+})();</script><script defer src="/app-restored/booking-popup.js?v=1"></script><script defer src="/app-restored/subscribe-popup.js?v=3"></script><script defer src="/app-restored/take-part.js?v=4"></script><script defer src="/app-restored/app-notification-invite-v1.js?v=2"></script></body>
 </html>
 
 
