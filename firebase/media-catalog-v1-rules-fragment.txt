@@ -1,0 +1,15 @@
+// Public media metadata/artwork, published only by the verified choir administrator.
+match /publicMediaCatalogV1/current {
+  allow get: if true;
+  allow list,delete: if false;
+  function validMediaCatalogV1() {
+    let d=request.resource.data;
+    return d.keys().hasAll(['schema','revision','payload','updatedAt'])
+      && d.keys().hasOnly(['schema','revision','payload','updatedAt'])
+      && d.schema == 1 && d.revision is int && d.revision >= 1
+      && d.payload is string && d.payload.size() <= 650000
+      && d.updatedAt == request.time;
+  }
+  allow create: if admin() && validMediaCatalogV1() && request.resource.data.revision == 1;
+  allow update: if admin() && validMediaCatalogV1() && request.resource.data.revision == resource.data.revision + 1;
+}
