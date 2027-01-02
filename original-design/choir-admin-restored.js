@@ -1,3 +1,4 @@
+import {polishAdminPane} from './admin-workspace-design-v1.mjs?v=1';
 import {mountPatronProfile,mountPositionReview} from './portal-profile-v2.mjs?v=2';
 import {mountReviewSummary,mountReviewAdmin,refreshReviewIndicator,renderReviewIndicator,resetReviewIndicator} from './app-review-admin-v1.mjs?v=1';
 import {mountContactSummary,refreshContactIndicator,renderContactIndicator,resetContactIndicator} from './contact-admin-inbox.mjs?v=1';
@@ -241,7 +242,7 @@ async function navigate(section){
   else if(shared.includes(section)){await manage(content(section),labels[section]+' · private portal',pane,refresh);if(section==='events'){await assignments(pane,'tasks',refresh);publicEvents(pane)}}
   else if(section==='attendance')await assignments(pane,'attendance',refresh);
   else await modulePage(pane,section);
-  if(ticket===epoch){view.replaceChildren(pane);window.scrollTo(0,0);if(admin){renderContactIndicator();refreshContactIndicator(user);renderReviewIndicator();refreshReviewIndicator(user);}}
+  if(ticket===epoch){if(admin)polishAdminPane(pane,section);view.replaceChildren(pane);window.scrollTo(0,0);if(admin){renderContactIndicator();refreshContactIndicator(user);renderReviewIndicator();refreshReviewIndicator(user);}}
  }catch(e){if(ticket!==epoch)return;if(e.code==='permission-denied')lock('Access could not be verified. Return to sign in.');else view.replaceChildren(intro(section),el('p','Unable to load this section. Check your connection and try again.'),button('Retry',()=>navigate(section)));}
 }
 nav.forEach(b=>b.onclick=()=>{location.hash=b.dataset.section;if(current===b.dataset.section)navigate(current)});
