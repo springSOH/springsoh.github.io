@@ -1,0 +1,61 @@
+// Add inside the existing database match only. No access to old or unrelated collections.
+function leadershipApprovedV1(uid) {
+  let m = /databases/$(database)/documents/choirMembers/$(uid);
+  let p = /databases/$(database)/documents/memberProfilesV2/$(uid);
+  let a = /databases/$(database)/documents/memberPositionApprovalsV2/$(uid);
+  return exists(m) && exists(p) && exists(a)
+    && get(invite(get(m).data.inviteKey)).data.active == true
+    && get(invite(get(m).data.inviteKey)).data.claimedBy == uid
+    && get(a).data.position == get(p).data.choirPosition
+    && get(a).data.position in ['President','Vice President','Secretary','Assistant Secretary','Uniform Manager','Assistant Uniform Manager Boys','Assistant Uniform Manager Girls','Welfare','Mobilizer Girls','Mobilizer Boys'];
+}
+function leadershipSelfV1() {
+  return admin() || (verified() && profileV2Owner(request.auth.uid) && leadershipApprovedV1(request.auth.uid));
+}
+function leadershipRecipientV1(uid) {
+  let a = /databases/$(database)/documents/leadershipAdminContactV1/current;
+  return leadershipApprovedV1(uid) || (exists(a) && get(a).data.uid == uid);
+}
+function leadershipThreadV1(threadId) {
+  return /databases/$(database)/documents/leadershipThreadsV1/$(threadId);
+}
+function leadershipMessageV1() {
+  let d = request.resource.data;
+  return d.keys().hasAll(['sender','body','createdAt'])
+    && d.keys().hasOnly(['sender','body','createdAt'])
+    && d.sender == request.auth.uid && d.body is string
+    && d.body.size() > 0 && d.body.size() <= 2000
+    && d.createdAt == request.time;
+}
+match /leadershipAdminContactV1/current {
+  allow get: if leadershipSelfV1();
+  allow create, update: if admin() && request.resource.data.keys().hasOnly(['uid']) && request.resource.data.uid == request.auth.uid;
+  allow list, delete: if false;
+}
+match /leadershipGroupV1/current/messages/{messageId} {
+  allow get, list: if leadershipSelfV1();
+  allow create: if leadershipSelfV1() && leadershipMessageV1();
+  allow update, delete: if false;
+}
+match /leadershipThreadsV1/{threadId} {
+  function newThreadValid() {
+    let p = request.resource.data.participants;
+    return request.resource.data.keys().hasOnly(['participants']) && p is list && p.size() == 2
+      && p[0] is string && p[1] is string && p[0] != p[1]
+      && request.auth.uid in p && threadId == p[0] + '_' + p[1]
+      && leadershipRecipientV1(p[0] == request.auth.uid ? p[1] : p[0]);
+  }
+  allow get, list: if leadershipSelfV1() && request.auth.uid in resource.data.participants;
+  allow create: if leadershipSelfV1() && newThreadValid();
+  allow update, delete: if false;
+  match /messages/{messageId} {
+    function participates() { return request.auth.uid in get(leadershipThreadV1(threadId)).data.participants; }
+    function otherParticipant() {
+      let p = get(leadershipThreadV1(threadId)).data.participants;
+      return p[0] == request.auth.uid ? p[1] : p[0];
+    }
+    allow get, list: if leadershipSelfV1() && participates();
+    allow create: if leadershipSelfV1() && participates() && leadershipRecipientV1(otherParticipant()) && leadershipMessageV1();
+    allow update, delete: if false;
+  }
+}

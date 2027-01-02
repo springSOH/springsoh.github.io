@@ -1,0 +1,45 @@
+// Add inside existing database match. Registered member elections; no temporary credential bypass.
+function electionsMemberV1() { return verified() && profileV2Owner(request.auth.uid); }
+function electionV1(id) { return /databases/$(database)/documents/choirElectionsV1/$(id); }
+function categoryV1(id,cat) { return /databases/$(database)/documents/choirElectionsV1/$(id)/categories/$(cat); }
+function electionVisibleV1(id) { return get(electionV1(id)).data.state in ['open','closed']; }
+function electionVotingV1(id) {
+  let d = get(electionV1(id)).data;
+  return d.state == 'open' && request.time >= d.startAt && request.time < d.endAt;
+}
+function electionShapeV1(d) {
+  return d.keys().hasAll(['name','startAt','endAt','state','createdAt','updatedAt'])
+    && d.keys().hasOnly(['name','startAt','endAt','state','createdAt','updatedAt'])
+    && d.name is string && d.name.size() > 0 && d.name.size() <= 150
+    && d.startAt is timestamp && d.endAt is timestamp && d.endAt > d.startAt
+    && d.createdAt is timestamp && d.updatedAt == request.time;
+}
+match /choirElectionsV1/{id} {
+  allow get,list: if admin() || (electionsMemberV1() && resource.data.state in ['open','closed']);
+  allow create: if admin() && electionShapeV1(request.resource.data) && request.resource.data.state == 'draft' && request.resource.data.createdAt == request.time;
+  allow update: if admin() && electionShapeV1(request.resource.data) && request.resource.data.createdAt == resource.data.createdAt
+    && ((resource.data.state == 'draft' && request.resource.data.state in ['draft','open'])
+      || (resource.data.state == 'open' && request.resource.data.state == 'closed'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['state','updatedAt'])));
+  allow delete: if false;
+  match /categories/{cat} {
+    function validCategory() {
+      let d = request.resource.data;
+      return d.keys().hasAll(['label','choices','updatedAt']) && d.keys().hasOnly(['label','choices','updatedAt'])
+        && d.label is string && d.label.size() > 0 && d.label.size() <= 120
+        && d.choices is map && d.choices.size() >= 2 && d.choices.size() <= 20 && d.updatedAt == request.time;
+    }
+    allow get,list: if admin() || (electionsMemberV1() && electionVisibleV1(id));
+    allow create,update: if admin() && get(electionV1(id)).data.state == 'draft' && validCategory();
+    allow delete: if false;
+    match /votes/{uid} {
+      allow get: if admin() || (electionsMemberV1() && request.auth.uid == uid);
+      allow list: if admin();
+      allow create: if electionsMemberV1() && request.auth.uid == uid && electionVotingV1(id)
+        && request.resource.data.keys().hasAll(['choice','castAt']) && request.resource.data.keys().hasOnly(['choice','castAt'])
+        && request.resource.data.choice is string && request.resource.data.choice in get(categoryV1(id,cat)).data.choices.keys()
+        && request.resource.data.castAt == request.time;
+      allow update,delete: if false;
+    }
+  }
+}
