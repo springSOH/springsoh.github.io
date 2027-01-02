@@ -132,3 +132,12 @@ body.admin-restored .zip-dashboard .zip-kpi{transition:box-shadow .15s ease,tran
 body.admin-restored .zip-dashboard .zip-kpi:hover{box-shadow:0 6px 18px #193a4f19}
 body.admin-restored .zip-dashboard .soh-contact-summary{gap:12px;padding:14px 18px}
 @media(max-width:420px){body.admin-restored .zip-dashboard .soh-contact-summary{align-items:flex-start;flex-direction:column}body.admin-restored .zip-dashboard .soh-contact-summary button{width:100%}}
+
+/* The archived stylesheet forced every non-overview admin page to light mode.
+   Override that rule only where this new authenticated workspace is mounted. */
+:root[data-portal-theme=dark] body.admin-restored[data-role="admin"] .main:has(.soh-admin-workspace){background:var(--ad-bg)!important;color:var(--ad-ink)!important;color-scheme:dark}
+:root[data-portal-theme=dark] body.admin-restored[data-role="admin"] .soh-admin-workspace{color-scheme:dark}
+:root[data-portal-theme=dark] body.admin-restored[data-role="admin"] .soh-admin-workspace :is(.section-head,.portal-section-head,.ea-head,.school-admin-pagehead,.mm-title) :is(h1,h2,h3){color:var(--ad-ink)!important}
+:root[data-portal-theme=dark] body.admin-restored[data-role="admin"] .soh-admin-workspace :is(.section-head,.portal-section-head,.ea-head,.school-admin-pagehead,.mm-title) :is(p,span):not([class*="pill"]):not([class*="badge"]){color:var(--ad-muted)!important}
+:root[data-portal-theme=dark] body.admin-restored[data-role="admin"] .soh-admin-workspace :is(.legacy-module .evt-toolbar,.legacy-module .reh-toolbar-panel,.legacy-module .ann-toolbar,.legacy-module .res-toolbar,.legacy-module .school-admin-toolbar,.legacy-module .ea-panel,.legacy-module .ea-toolbar,.legacy-module .v6-editor-topbar,.legacy-module .v6-preview-head,.legacy-module .v6-tools-heading,.legacy-module .v6-selected-card,.legacy-module .v6-bottom-actions,.legacy-module .ea-grid>section){background:var(--ad-paper)!important;color:var(--ad-ink)!important;border-color:var(--ad-line)!important}
+:root[data-portal-theme=dark] body.admin-restored[data-role="admin"] .soh-admin-workspace :is(.legacy-module .v6-selected-card,.legacy-module .v6-empty-state,.legacy-module .v6-visibility-note){background:var(--ad-soft)!important;color:var(--ad-muted)!important;border-color:var(--ad-line)!important}
