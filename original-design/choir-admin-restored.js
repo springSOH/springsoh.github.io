@@ -1,4 +1,4 @@
-import {polishAdminPane} from './admin-workspace-design-v1.mjs?v=1';
+import {polishAdminPane} from './admin-workspace-design-v2.mjs?v=1';
 import {mountPatronProfile,mountPositionReview} from './portal-profile-v2.mjs?v=2';
 import {mountReviewSummary,mountReviewAdmin,refreshReviewIndicator,renderReviewIndicator,resetReviewIndicator} from './app-review-admin-v1.mjs?v=1';
 import {mountContactSummary,refreshContactIndicator,renderContactIndicator,resetContactIndicator} from './contact-admin-inbox.mjs?v=1';
@@ -260,4 +260,5 @@ setInterval(async()=>{if(user&&!$('portal').hidden)try{if(!await permitted())loc
 
 // Refresh only the verified administrator's unread badge while the dashboard is active.
 if(admin)setInterval(()=>{if(user&&!$('portal').hidden&&!document.hidden){refreshContactIndicator(user);refreshReviewIndicator(user);}},60000);
+
 

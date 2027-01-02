@@ -1,0 +1,147 @@
+/* Design Studio palettes — all 29 existing, authenticated sections. */
+.admin-restored[data-role="admin"] .soh-design-v2[data-admin-section="dashboard"]{--studio-color:#08775e;--studio-dark:#13423f;--studio-hero:#08775e;--studio-tint:#e0f3ec}
+.admin-restored[data-role="admin"] .soh-design-v2[data-admin-section="profile"]{--studio-color:#196c91;--studio-dark:#244467;--studio-hero:#196c91;--studio-tint:#deedf7}
+.admin-restored[data-role="admin"] .soh-design-v2[data-admin-section="members"]{--studio-color:#087b69;--studio-dark:#194d48;--studio-hero:#087b69;--studio-tint:#def4ed}
+.admin-restored[data-role="admin"] .soh-design-v2[data-admin-section="auditions"]{--studio-color:#7650b0;--studio-dark:#3c356d;--studio-hero:#7650b0;--studio-tint:#efe5fa}
+.admin-restored[data-role="admin"] .soh-design-v2[data-admin-section="applications"]{--studio-color:#2569ad;--studio-dark:#263e72;--studio-hero:#2569ad;--studio-tint:#e4edff}
+.admin-restored[data-role="admin"] .soh-design-v2[data-admin-section="admissions"]{--studio-color:#3578a0;--studio-dark:#213f63;--studio-hero:#326f97;--studio-tint:#dceef8}
+.admin-restored[data-role="admin"] .soh-design-v2[data-admin-section="attendance"]{--studio-color:#147e78;--studio-dark:#15514e;--studio-hero:#147772;--studio-tint:#e0f5f2}
+.admin-restored[data-role="admin"] .soh-design-v2[data-admin-section="rehearsals"]{--studio-color:#15764d;--studio-dark:#143e36;--studio-hero:#15764d;--studio-tint:#e2f4e7}
+.admin-restored[data-role="admin"] .soh-design-v2[data-admin-section="events"]{--studio-color:#bc692d;--studio-dark:#6b4427;--studio-hero:#9d5a2a;--studio-tint:#fbe9da}
+.admin-restored[data-role="admin"] .soh-design-v2[data-admin-section="elections"]{--studio-color:#a35285;--studio-dark:#643859;--studio-hero:#a35285;--studio-tint:#f6e5f1}
+.admin-restored[data-role="admin"] .soh-design-v2[data-admin-section="uniforms"]{--studio-color:#967132;--studio-dark:#57472c;--studio-hero:#856630;--studio-tint:#f8eed7}
+.admin-restored[data-role="admin"] .soh-design-v2[data-admin-section="music"]{--studio-color:#7855b1;--studio-dark:#3d326f;--studio-hero:#7855b1;--studio-tint:#efe7fa}
+.admin-restored[data-role="admin"] .soh-design-v2[data-admin-section="lyrics"]{--studio-color:#8b559c;--studio-dark:#53376d;--studio-hero:#8b559c;--studio-tint:#f2e8f7}
+.admin-restored[data-role="admin"] .soh-design-v2[data-admin-section="media"]{--studio-color:#237ca0;--studio-dark:#26496c;--studio-hero:#237498;--studio-tint:#e1f0f8}
+.admin-restored[data-role="admin"] .soh-design-v2[data-admin-section="resources"]{--studio-color:#277d82;--studio-dark:#154e60;--studio-hero:#24767d;--studio-tint:#dcf1f1}
+.admin-restored[data-role="admin"] .soh-design-v2[data-admin-section="content"]{--studio-color:#3664b1;--studio-dark:#273b76;--studio-hero:#3664b1;--studio-tint:#e1eaff}
+.admin-restored[data-role="admin"] .soh-design-v2[data-admin-section="website"]{--studio-color:#5077b9;--studio-dark:#304570;--studio-hero:#476aa5;--studio-tint:#e5edfc}
+.admin-restored[data-role="admin"] .soh-design-v2[data-admin-section="bookings"]{--studio-color:#bc7134;--studio-dark:#684526;--studio-hero:#9b5f2e;--studio-tint:#fbead7}
+.admin-restored[data-role="admin"] .soh-design-v2[data-admin-section="donations"]{--studio-color:#a44d6b;--studio-dark:#67334e;--studio-hero:#a44d6b;--studio-tint:#f9e5ec}
+.admin-restored[data-role="admin"] .soh-design-v2[data-admin-section="announcements"]{--studio-color:#b17b2e;--studio-dark:#674c31;--studio-hero:#8e652e;--studio-tint:#fff0d5}
+.admin-restored[data-role="admin"] .soh-design-v2[data-admin-section="notifications"]{--studio-color:#097c68;--studio-dark:#134d49;--studio-hero:#097c68;--studio-tint:#dff5ed}
+.admin-restored[data-role="admin"] .soh-design-v2[data-admin-section="reviews"]{--studio-color:#c29330;--studio-dark:#775728;--studio-hero:#8b672b;--studio-tint:#fff2d7}
+.admin-restored[data-role="admin"] .soh-design-v2[data-admin-section="leadership"]{--studio-color:#277b9b;--studio-dark:#274661;--studio-hero:#277392;--studio-tint:#def0fa}
+.admin-restored[data-role="admin"] .soh-design-v2[data-admin-section="reports"]{--studio-color:#266bb2;--studio-dark:#263e6b;--studio-hero:#266bb2;--studio-tint:#e2ecfc}
+.admin-restored[data-role="admin"] .soh-design-v2[data-admin-section="social"]{--studio-color:#5364ad;--studio-dark:#313b70;--studio-hero:#5364ad;--studio-tint:#e9ebfb}
+.admin-restored[data-role="admin"] .soh-design-v2[data-admin-section="roles"]{--studio-color:#4c697f;--studio-dark:#2a4158;--studio-hero:#4c697f;--studio-tint:#e5edf2}
+.admin-restored[data-role="admin"] .soh-design-v2[data-admin-section="faqknowledge"]{--studio-color:#087c88;--studio-dark:#1c4d61;--studio-hero:#0b7582;--studio-tint:#dff2f4}
+.admin-restored[data-role="admin"] .soh-design-v2[data-admin-section="settings"]{--studio-color:#546981;--studio-dark:#2c4058;--studio-hero:#546981;--studio-tint:#e5ecf3}
+.admin-restored[data-role="admin"] .soh-design-v2[data-admin-section="audit"]{--studio-color:#657889;--studio-dark:#35465b;--studio-hero:#5e7082;--studio-tint:#e7edf2}
+/* The original modules own all records and actions. This layer only changes appearance. */
+body.admin-restored[data-role=admin]{--studio-radius:17px;--studio-shadow:0 4px 18px #16324b0e}
+body.admin-restored[data-role=admin] .main{padding:clamp(16px,2.25vw,30px)!important}
+body.admin-restored[data-role=admin] .sidebar{background:linear-gradient(158deg,#103c3b 0%,#14263b 100%)!important}
+body.admin-restored[data-role=admin] .brand{min-height:84px;padding:15px 18px}
+body.admin-restored[data-role=admin] .brand img{width:48px;height:48px}
+body.admin-restored[data-role=admin] .brand strong{font:800 13px/1.3 system-ui,sans-serif!important;letter-spacing:.035em}
+body.admin-restored[data-role=admin] .brand small{font:600 11px/1.3 system-ui,sans-serif!important;letter-spacing:.045em}
+.soh-admin-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.soh-admin-search{display:flex;align-items:center;gap:7px;flex:none;margin:12px 13px 4px;padding:0 10px;min-height:42px;border:1px solid #ffffff29;border-radius:10px;color:#b7d1cd;background:#ffffff08}
+.soh-admin-search input{min-width:0;width:100%;border:0!important;background:transparent!important;color:#fff!important;outline:0;padding:9px 1px!important;font:14px/1.4 system-ui,sans-serif}
+.soh-admin-search input::placeholder{color:#c0d3d6;opacity:1}
+.soh-admin-search:focus-within{outline:2px solid #e8c76b;outline-offset:2px}
+body.admin-restored[data-role=admin] .nav .soh-design-search-hidden{display:none!important}
+body.admin-restored[data-role=admin] .nav button{font:600 13px/1.35 system-ui,sans-serif;min-height:44px;border-radius:9px;padding:9px 12px}
+body.admin-restored[data-role=admin] .nav button.active{background:linear-gradient(105deg,#f4d782,#e7b951)!important;color:#182b2b!important;box-shadow:none!important}
+body.admin-restored[data-role=admin] .nav button.active .nav-icon{color:#243835!important}
+body.admin-restored[data-role=admin] .nav button:not(.active):hover{background:#ffffff15!important;box-shadow:none}
+body.admin-restored[data-role=admin] .portal-nav-group{letter-spacing:.09em;font-size:10px}
+body.admin-restored[data-role=admin] .topbar{background:var(--ad-paper)!important;color:var(--ad-ink)!important;border-bottom:1px solid var(--ad-line)!important;box-shadow:none!important;min-height:68px}
+body.admin-restored[data-role=admin] .topbar :is(strong,small,.identity,.website-link){color:var(--ad-ink)!important}
+body.admin-restored[data-role=admin] .topbar small,body.admin-restored[data-role=admin] .topbar .identity{color:var(--ad-muted)!important}
+body.admin-restored[data-role=admin] .topbar-title strong{font:750 clamp(17px,1.5vw,21px)/1.2 system-ui,sans-serif!important}
+body.admin-restored[data-role=admin] .topbar :is(.portal-theme-toggle,.menu-toggle,.zip-notify){background:var(--ad-soft)!important;color:var(--ad-ink)!important;border:1px solid var(--ad-line)!important}
+body.admin-restored[data-role=admin] .soh-design-v2{--ad-accent:var(--studio-hero,#08775e);--ad-radius:var(--studio-radius);--ad-shadow:var(--studio-shadow);--studio-ink:var(--studio-hero);--studio-soft:var(--studio-tint)}
+:root[data-portal-theme=dark] body.admin-restored[data-role=admin] .soh-design-v2{--studio-ink:color-mix(in srgb,var(--studio-color) 35%,white);--studio-soft:color-mix(in srgb,var(--studio-hero) 32%,var(--ad-paper));--ad-accent:var(--studio-ink);--studio-shadow:none}
+body.admin-restored[data-role=admin] .soh-design-v2 .section-intro,
+body.admin-restored[data-role=admin] .soh-design-dashboard-hero{
+ position:relative;isolation:isolate;overflow:hidden;display:flex!important;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;
+ min-height:150px;padding:clamp(22px,2.6vw,35px)!important;border:0!important;border-radius:var(--studio-radius)!important;
+ background:linear-gradient(116deg,var(--studio-hero),var(--studio-dark))!important;color:#fff!important;box-shadow:0 6px 18px #172f4021!important;
+}
+body.admin-restored[data-role=admin] .soh-design-v2 .section-intro::before,
+body.admin-restored[data-role=admin] .soh-design-dashboard-hero::before{content:"";position:absolute;z-index:-1;right:-50px;top:-104px;width:240px;height:240px;border:36px solid #ffffff0d;border-radius:50%;box-shadow:0 0 0 25px #ffffff09;pointer-events:none}
+body.admin-restored[data-role=admin] .soh-design-v2 .section-intro>div,.soh-design-hero-copy{flex:1 1 300px;min-width:0}
+body.admin-restored[data-role=admin] .soh-design-v2 .section-intro h1,
+body.admin-restored[data-role=admin] .soh-design-dashboard-hero h1{color:#fff!important;font:780 clamp(26px,2.85vw,38px)/1.12 system-ui,sans-serif!important;letter-spacing:-.035em;margin:0 0 9px!important;overflow-wrap:anywhere}
+body.admin-restored[data-role=admin] .soh-design-v2 .section-intro p,
+body.admin-restored[data-role=admin] .soh-design-dashboard-hero p{color:#fff!important;opacity:.9;font:400 15px/1.55 system-ui,sans-serif!important;max-width:67ch;margin:0!important}
+body.admin-restored[data-role=admin] .soh-design-v2 .section-intro .mode{border-radius:10px!important;box-shadow:0 2px 6px #0001;padding:9px 12px!important;font-size:12px!important;max-width:100%}
+.soh-design-hero-actions{display:flex;gap:9px;flex-wrap:wrap;flex:none}
+body.admin-restored[data-role=admin] .soh-design-dashboard-hero button{border-radius:10px!important;padding:11px 15px!important;min-height:44px!important;font:700 13px/1.3 system-ui,sans-serif!important}
+body.admin-restored[data-role=admin] .soh-design-hero-primary{background:#fff!important;color:#163d35!important;border:1px solid #fff!important}
+body.admin-restored[data-role=admin] .soh-design-hero-secondary{background:#ffffff14!important;color:#fff!important;border:1px solid #ffffff5c!important}
+body.admin-restored[data-role=admin] .soh-design-dashboard{display:grid;gap:17px;min-width:0}
+body.admin-restored[data-role=admin] .soh-design-dashboard>.zip-dashboard{display:grid;gap:16px;min-width:0}
+body.admin-restored[data-role=admin] .soh-design-dashboard>.zip-dashboard>*{margin-top:0!important}
+body.admin-restored[data-role=admin] .soh-design-dashboard .zip-kpi-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+body.admin-restored[data-role=admin] .soh-design-dashboard .zip-kpi{grid-template-columns:1fr!important;min-height:137px;padding:17px!important;gap:8px!important;border-radius:var(--studio-radius)!important;border-top:1px solid var(--ad-line)!important}
+body.admin-restored[data-role=admin] .soh-design-dashboard .zip-kpi-icon{width:40px;height:40px;border-radius:10px}
+body.admin-restored[data-role=admin] .soh-design-dashboard .zip-kpi small{font-size:13px!important}
+body.admin-restored[data-role=admin] .soh-design-dashboard .zip-kpi strong{font-size:28px!important;line-height:1.12}
+body.admin-restored[data-role=admin] .soh-design-dashboard .zip-kpi em{font-size:12px!important}
+body.admin-restored[data-role=admin] .soh-design-dashboard .portal-quick-actions{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:20px!important;scroll-margin-top:90px}
+body.admin-restored[data-role=admin] .soh-design-dashboard .portal-quick-actions button{display:flex!important;align-items:flex-start!important;justify-content:flex-start;text-align:left!important;min-height:94px!important;padding:14px!important;gap:8px!important;border-radius:12px!important}
+body.admin-restored[data-role=admin] .soh-design-dashboard .portal-quick-actions button span:first-child{display:grid;place-items:center;background:var(--studio-soft);border-radius:8px;width:34px;height:34px;font-size:18px!important;color:var(--studio-ink)!important}
+body.admin-restored[data-role=admin] .soh-design-dashboard .portal-quick-actions button span:nth-child(2){font-weight:700;font-size:13px}
+body.admin-restored[data-role=admin] .soh-design-dashboard .zip-dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px}
+body.admin-restored[data-role=admin] .soh-design-dashboard .portal-attendance{grid-row:span 2}
+body.admin-restored[data-role=admin] .soh-design-dashboard .zip-card{padding:20px!important;border-radius:var(--studio-radius)!important}
+body.admin-restored[data-role=admin] .soh-design-dashboard .zip-date-toolbar{min-height:50px}
+body.admin-restored[data-role=admin] .soh-design-dashboard .zip-manage-grid button{border-radius:12px!important}
+body.admin-restored[data-role=admin] .soh-design-v2 .soh-admin-stat{border-top:1px solid var(--ad-line)!important;min-height:118px;padding:16px!important}
+body.admin-restored[data-role=admin] .soh-design-v2 .soh-admin-stat:before{content:"";width:34px;height:34px;background:var(--studio-soft);border-radius:9px;border:1px solid color-mix(in srgb,var(--studio-color) 18%,transparent)}
+body.admin-restored[data-role=admin] .soh-design-v2 .soh-admin-stat:nth-child(4n+2):before{background:color-mix(in srgb,#3479b6 13%,var(--ad-paper))}
+body.admin-restored[data-role=admin] .soh-design-v2 .soh-admin-stat:nth-child(4n+3):before{background:color-mix(in srgb,#b07b2f 15%,var(--ad-paper))}
+body.admin-restored[data-role=admin] .soh-design-v2 .soh-admin-stat:nth-child(4n+4):before{background:color-mix(in srgb,#8953b5 14%,var(--ad-paper))}
+body.admin-restored[data-role=admin] .soh-design-v2 .soh-admin-stat>strong{font-size:27px!important}
+body.admin-restored[data-role=admin] .soh-design-v2 .soh-admin-stat>span{font-size:13px!important}
+body.admin-restored[data-role=admin] .soh-design-v2.soh-admin-workspace :is(button.primary,button.primary-btn,.portal-btn:not(.gold):not(.mini),.att-btn.primary){background:var(--studio-hero)!important;color:white!important;border-color:var(--studio-hero)!important}
+body.admin-restored[data-role=admin] .soh-design-v2.soh-admin-workspace .soh-admin-notice-tab[aria-selected=true]{background:var(--studio-soft)!important;color:var(--studio-ink)!important;border-color:transparent!important}
+body.admin-restored[data-role=admin] .soh-design-v2.soh-admin-workspace :is(.evt-tab.active,.reh-filter-btn.active,.attendance-tab.active,.ann-filter.active,.res-filter.active,.mm-tabs .active,.ea-tabs .active,.v6-editor-tabs .active){background:var(--studio-hero)!important;color:#fff!important;border-color:var(--studio-hero)!important}
+body.admin-restored[data-role=admin] .soh-design-v2.soh-admin-workspace :is(.card,.portal-panel,.ea-card,.mm-card,.v2-profile-section)>:is(h2,h3){font-size:clamp(18px,1.55vw,21px)!important}
+body.admin-restored[data-role=admin] .soh-design-v2.soh-admin-workspace :is(.data-table,.att-table,.management-report table) th{font-size:12px!important;letter-spacing:.035em}
+body.admin-restored[data-role=admin] .soh-design-v2.soh-admin-workspace :is(.data-table,.att-table,.management-report table) td{font-size:14px}
+body.admin-restored[data-role=admin] .soh-design-v2 .soh-admin-media-grid>.card{border-top:4px solid var(--studio-color)!important}
+body.admin-restored[data-role=admin] .soh-design-v2 .soh-admin-media-grid>.card:nth-child(2){border-top-color:#7650b0!important}
+body.admin-restored[data-role=admin] .soh-design-v2 .soh-admin-media-grid>.card:nth-child(3){border-top-color:#bc7134!important}
+body.admin-restored[data-role=admin] .soh-design-v2 .soh-admin-media-grid>.card:nth-child(4){border-top-color:#087b69!important}
+body.admin-restored[data-role=admin] .soh-design-v2[data-admin-section=music] .music-admin-album{overflow:hidden}
+body.admin-restored[data-role=admin] .soh-design-v2[data-admin-section=music] .music-admin-album:hover{border-color:var(--studio-color)!important}
+body.admin-restored[data-role=admin] .soh-design-v2[data-admin-section=notifications] .soh-admin-wa-schedule .v46-form-grid>.card{border-left:4px solid var(--studio-color)!important}
+body.admin-restored[data-role=admin] .soh-design-v2[data-admin-section=notifications] .soh-admin-wa-schedule .v46-form-grid>.card:nth-child(2){border-left-color:#3578a0!important}
+body.admin-restored[data-role=admin] .soh-design-v2[data-admin-section=leadership] .leadership-chat-top{border-top:3px solid var(--studio-color)!important}
+body.admin-restored[data-role=admin] .soh-design-v2[data-admin-section=rehearsals] .rehearsal-hero{background:linear-gradient(120deg,var(--studio-hero),var(--studio-dark))!important;color:#fff!important}
+body.admin-restored[data-role=admin] .soh-design-v2[data-admin-section=rehearsals] .rehearsal-hero :is(h2,p,small){color:#fff!important}
+@media(min-width:1650px){body.admin-restored[data-role=admin] .soh-design-dashboard .zip-kpi-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:850px){
+ body.admin-restored[data-role=admin] .soh-design-dashboard .zip-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.admin-restored[data-role=admin] .soh-design-dashboard .zip-dashboard-grid{grid-template-columns:minmax(0,1fr)!important}
+ body.admin-restored[data-role=admin] .soh-design-dashboard .portal-attendance{grid-row:auto}
+ body.admin-restored[data-role=admin] .soh-design-dashboard .portal-quick-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:520px){
+ body.admin-restored[data-role=admin] .main{padding:12px!important}
+ body.admin-restored[data-role=admin] .soh-design-dashboard-hero,body.admin-restored[data-role=admin] .soh-design-v2 .section-intro{min-height:0;padding:21px 17px!important;gap:12px}
+ body.admin-restored[data-role=admin] .soh-design-dashboard-hero h1,body.admin-restored[data-role=admin] .soh-design-v2 .section-intro h1{font-size:26px!important}
+ body.admin-restored[data-role=admin] .soh-design-dashboard-hero p,body.admin-restored[data-role=admin] .soh-design-v2 .section-intro p{font-size:14px!important}
+ .soh-design-hero-actions{flex:1 1 100%;gap:8px}
+ .soh-design-hero-actions button{flex:1;min-width:0}
+ body.admin-restored[data-role=admin] .soh-design-dashboard .zip-kpi{padding:12px!important;min-height:130px}
+ body.admin-restored[data-role=admin] .soh-design-dashboard .zip-kpi strong{font-size:23px!important}
+ body.admin-restored[data-role=admin] .soh-design-dashboard .zip-card{padding:15px!important}
+ body.admin-restored[data-role=admin] .soh-design-dashboard .portal-quick-actions button{min-height:86px!important;padding:11px!important}
+ body.admin-restored[data-role=admin] .soh-design-v2 .soh-admin-stat{min-height:100px;padding:12px!important}
+}
+@media print{
+ body.admin-restored .soh-design-dashboard-hero,body.admin-restored .soh-design-v2 .section-intro{color:#111!important;background:#fff!important;border:1px solid #bbb!important;box-shadow:none!important}
+ body.admin-restored .soh-design-dashboard-hero :is(h1,p),body.admin-restored .soh-design-v2 .section-intro :is(h1,p){color:#111!important}
+ .soh-design-hero-actions,.soh-admin-search{display:none!important}
+}
+/* Compact accent marks identify metric cards without adding empty icon placeholders. */
+body.admin-restored[data-role=admin] .soh-design-v2 .soh-admin-stat:before{width:29px;height:5px;border:0;border-radius:8px;background:var(--studio-color)}
+body.admin-restored[data-role=admin] .soh-design-v2 .soh-admin-stat:nth-child(4n+2):before{background:#3479b6}
+body.admin-restored[data-role=admin] .soh-design-v2 .soh-admin-stat:nth-child(4n+3):before{background:#b07b2f}
+body.admin-restored[data-role=admin] .soh-design-v2 .soh-admin-stat:nth-child(4n+4):before{background:#8953b5}
+:root[data-portal-theme=dark] body.admin-restored[data-role=admin] .soh-design-v2 :is(.card,.portal-panel,.ea-card,.mm-card,.v2-profile-section)>:is(p,small){color:var(--ad-muted)!important}
