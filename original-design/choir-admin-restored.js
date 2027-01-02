@@ -69,7 +69,7 @@ const descriptions={
  faqknowledge:'Manage FAQ and support knowledge.',settings:'Review website and operational settings.',audit:'Review administrative activity and audit history.'
 };
 const liveSections=new Set(['reviews','dashboard','profile','members','auditions','attendance','rehearsals','events','uniforms','announcements','resources','roles']);
-const partialSections=new Set(['music','lyrics','website','reports','content','notifications','faqknowledge','media']);
+const partialSections=new Set(['music','lyrics','website','reports','content','notifications','faqknowledge','media','bookings','donations','elections','audit']);
 function intro(section){const h=el('header',undefined,'section-intro'),copy=el('div');copy.append(el('h1',section==='dashboard'?'Administration Dashboard':labels[section]),el('p',descriptions[section]||''));const mode=el('span',liveSections.has(section)?'Private portal':partialSections.has(section)?'Available tools':'Reconnection required','mode'+(liveSections.has(section)||partialSections.has(section)?'':' pending'));h.append(copy,mode);return h}
 function link(label,href){const a=el('a',label,'admin-link');a.href=href;return a}
 function go(section,label=labels[section]){return button(label,()=>{if(location.hash.slice(1)===section) return navigate(section);location.hash=section},true)}
@@ -233,7 +233,7 @@ async function navigate(section){
   else if(admin&&section==='auditions'){const {mountAuditionsAdmin}=await import('./auditions-admin.mjs?v=2');await mountAuditionsAdmin(pane,{db,run,refresh,status,permitted});}
   else if(admin&&['members','roles'].includes(section)){const {mountAdminMembers}=await import('./member-management-v3.mjs?v=4');await mountAdminMembers(pane,{db,user,permitted,status,initialTab:section==='roles'?'roles':'register'});}
   else if(admin&&['elections','applications','admissions','attendance','rehearsals','events','media','bookings','uniforms','donations','announcements','resources','leadership','website','notifications'].includes(section)){
-   const {mountOriginalModule}=await import('./admin-original-modules.mjs?v=10');
+   const {mountOriginalModule}=await import('./admin-original-modules.mjs?v=11');
    await mountOriginalModule(pane,section,{db,user,content,personal,items,getDocsFromServer,collection,doc,addDoc,updateDoc,writeBatch,serverTimestamp,run,status,refresh,register,manage});if(section==='notifications')mountReviewSummary(pane);
    if(section==='members')await mountPositionReview(pane,{permitted,readProfiles:async()=>{const q=await getDocsFromServer(collection(db,'memberProfilesV2'));return q.docs.map(s=>({uid:s.id,data:s.data()}))},readApproval:async uid=>(await getDocFromServer(doc(db,'memberPositionApprovalsV2',uid))).data(),approve:async (uid,position)=>{if(!await permitted())throw new Error('Not authorized');await setDoc(doc(db,'memberPositionApprovalsV2',uid),{position,reviewedAt:serverTimestamp()})}});
 
