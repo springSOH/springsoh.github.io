@@ -1,0 +1,44 @@
+// Review and merge ONLY into the existing main choir project's Firestore rules,
+// inside match /databases/{database}/documents. Do not replace existing rules.
+// The fragment denies every non-verified/non-official user access to these records.
+function operationalAdminV1() {
+  return request.auth != null
+    && request.auth.token.email_verified == true
+    && request.auth.token.email == 'springofhopechoirbricoss@gmail.com'
+    && request.auth.token.firebase.sign_in_provider in ['google.com','password'];
+}
+function operationalCommonV1(d) {
+  return d.title is string && d.title.size() > 0 && d.title.size() <= 200
+    && d.date is string && d.date.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}')
+    && d.notes is string && d.notes.size() <= 3000
+    && d.updatedAt == request.time && d.updatedBy == request.auth.uid;
+}
+function operationalRecordV1(section,d) {
+  return operationalCommonV1(d) && (
+    (section == 'bookings' && d.keys().hasOnly(['title','date','contact','venue','status','notes','updatedAt','updatedBy'])
+      && d.contact is string && d.contact.size() <= 200 && d.venue is string && d.venue.size() <= 200
+      && d.status in ['Received','Under review','Accepted','Declined','Completed'])
+    || (section == 'donations' && d.keys().hasOnly(['title','date','amount','method','status','notes','updatedAt','updatedBy'])
+      && d.amount is int && d.amount > 0 && d.amount <= 100000000000
+      && d.method in ['Cash','Mobile money','Bank transfer','Other'] && d.status in ['Pending verification','Received','Cancelled'])
+    || (section == 'uniforms' && d.keys().hasOnly(['title','date','member','item','status','notes','updatedAt','updatedBy'])
+      && d.member is string && d.member.size() > 0 && d.member.size() <= 200 && d.item is string && d.item.size() <= 200
+      && d.status in ['Issued','Returned','Outstanding','Damaged / lost'])
+    || (section == 'elections' && d.keys().hasOnly(['title','date','status','notes','updatedAt','updatedBy'])
+      && d.status in ['Completed','Cancelled'])
+  );
+}
+match /adminOperationalV1/{section}/records/{recordId} {
+  allow get,list: if operationalAdminV1() && section in ['bookings','donations','uniforms','elections'];
+  allow create,update: if operationalAdminV1() && operationalRecordV1(section,request.resource.data);
+  allow delete: if false;
+}
+match /adminOperationalAuditV1/{logId} {
+  allow get,list: if operationalAdminV1();
+  allow create: if operationalAdminV1() && request.resource.data.keys().hasOnly(['section','recordId','action','at','actor'])
+    && request.resource.data.section in ['bookings','donations','uniforms','elections']
+    && request.resource.data.recordId is string && request.resource.data.recordId.size() <= 150
+    && request.resource.data.action in ['created','updated']
+    && request.resource.data.actor == request.auth.uid && request.resource.data.at == request.time;
+  allow update,delete: if false;
+}
