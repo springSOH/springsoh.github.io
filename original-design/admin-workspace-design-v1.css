@@ -1,0 +1,134 @@
+/* Admin workspace design layer. Scoped to the verified admin interface, never the public/member pages.
+   All state, permissions, action handlers and existing disabled states remain controlled by the original modules. */
+body.admin-restored[data-role="admin"]{--ad-paper:var(--portal-paper,#fff);--ad-bg:var(--portal-bg,#f2f5fa);--ad-soft:var(--portal-soft,#f6f8fc);--ad-line:var(--portal-border,#dce4ec);--ad-ink:var(--portal-ink,#182738);--ad-muted:var(--portal-muted,#53667b);--ad-accent:var(--portal-accent,#09674f);--ad-gold:var(--portal-gold,#e5ae34);--ad-radius:16px;--ad-shadow:0 3px 18px #1d3c5010;}
+body.admin-restored[data-role="admin"] .main{max-width:1800px!important;margin-inline:auto;padding:clamp(16px,2.15vw,32px)!important;min-width:0}
+body.admin-restored .soh-admin-workspace{display:grid;gap:18px;min-width:0;max-width:100%;font-size:14px;line-height:1.5;color:var(--ad-ink)}
+body.admin-restored .soh-admin-workspace>*{min-width:0;max-width:100%}
+body.admin-restored .soh-admin-workspace .section-intro{position:relative;overflow:hidden;background:var(--ad-paper)!important;border:1px solid var(--ad-line);border-left:5px solid var(--ad-accent);border-radius:var(--ad-radius);padding:22px 24px;margin:0;display:flex;align-items:center;gap:18px;box-shadow:var(--ad-shadow)}
+body.admin-restored .soh-admin-workspace .section-intro h1{color:var(--ad-ink)!important;letter-spacing:-.035em;font:750 clamp(23px,2.3vw,31px)/1.18 system-ui,sans-serif;margin:0 0 7px}
+body.admin-restored .soh-admin-workspace .section-intro p{color:var(--ad-muted)!important;margin:0;font-size:14px;max-width:75ch;line-height:1.55}
+body.admin-restored .soh-admin-workspace .section-intro .mode{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border:1px solid #cce4d8;background:#e8f5ed!important;color:#176044!important;font-size:11px;font-weight:700;line-height:1.3;white-space:normal;flex:none}
+body.admin-restored .soh-admin-workspace .mode::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+body.admin-restored .soh-admin-workspace .mode[data-connection="partial"],body.admin-restored .soh-admin-workspace .mode[data-connection="reconnect"]{background:#fff3d6!important;color:#794d0a!important;border-color:#ebd29b}
+body.admin-restored .soh-admin-workspace .legacy-module{display:grid;gap:16px;min-width:0;max-width:100%}
+body.admin-restored .soh-admin-workspace .legacy-module>.legacy-notice,body.admin-restored .soh-admin-workspace>.notice{margin:0!important;padding:13px 16px!important;border:1px solid #ead29d!important;border-left:4px solid #d5a94d!important;border-radius:12px!important;background:#fff6e4!important;color:#68460d!important;font-size:13px;line-height:1.5;box-shadow:none}
+body.admin-restored .soh-admin-workspace>.notice strong{display:block;margin-bottom:3px}
+body.admin-restored .soh-admin-workspace .legacy-module :is(.section-head,.portal-section-head,.ea-head,.school-admin-pagehead){display:flex!important;align-items:center!important;justify-content:space-between!important;gap:14px!important;margin:0 0 18px!important;padding:0!important;flex-wrap:wrap!important;min-width:0}
+body.admin-restored .soh-admin-workspace .legacy-module :is(.section-head,.portal-section-head,.ea-head,.school-admin-pagehead)>div:first-child{flex:1 1 270px;min-width:0}
+body.admin-restored .soh-admin-workspace .legacy-module :is(.section-head,.portal-section-head,.ea-head,.school-admin-pagehead) :is(h1,h2){font:700 clamp(20px,1.7vw,25px)/1.23 system-ui,sans-serif!important;letter-spacing:-.025em;color:var(--ad-ink)!important;margin:0 0 5px!important}
+body.admin-restored .soh-admin-workspace .legacy-module :is(.section-head,.portal-section-head,.ea-head,.school-admin-pagehead) p{max-width:80ch!important;color:var(--ad-muted)!important;font-size:13px!important;line-height:1.55!important;margin:0!important}
+body.admin-restored .soh-admin-workspace .legacy-module .section-head .eyebrow{display:none}
+body.admin-restored .soh-admin-workspace .soh-admin-repeat-title{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;margin:0!important;padding:0!important}
+body.admin-restored .soh-admin-workspace :is(.card,.portal-panel,.ea-card,.v6-preview-card,.v6-tools-card,.school-admin-list-pane,.school-admin-detail-pane,.management-report,.mm-person,.mm-card,.v2-profile-section,.soh-inquiry-record,.legacy-record,.v46-form){border:1px solid var(--ad-line)!important;border-radius:var(--ad-radius)!important;background:var(--ad-paper)!important;color:var(--ad-ink)!important;box-shadow:var(--ad-shadow)!important;min-width:0;max-width:100%}
+body.admin-restored .soh-admin-workspace :is(.card,.portal-panel,.ea-card,.school-admin-list-pane,.school-admin-detail-pane,.mm-card,.legacy-record,.v46-form){padding:clamp(14px,1.6vw,21px)!important}
+body.admin-restored .soh-admin-workspace>.card,body.admin-restored .soh-admin-workspace>.subgrid>*{margin:0!important}
+body.admin-restored .soh-admin-workspace :is(h2,h3,h4):not(.rehearsal-hero h2){font-family:system-ui,-apple-system,"Segoe UI",sans-serif!important;letter-spacing:-.015em;color:var(--ad-ink)!important;line-height:1.3}
+body.admin-restored .soh-admin-workspace :is(.card,.portal-panel,.ea-card,.mm-card,.v2-profile-section) > :is(h2,h3){font-size:19px!important;font-weight:720!important;margin:0 0 12px!important}
+body.admin-restored .soh-admin-workspace :is(.muted,.member-muted,.legacy-empty,.empty,.meta,.kpi-note){color:var(--ad-muted)!important;line-height:1.5}
+body.admin-restored .soh-admin-workspace :is(.legacy-empty,.empty){padding:24px 12px!important;text-align:center!important;min-height:56px;background:var(--ad-soft)!important;border-radius:10px}
+body.admin-restored .soh-admin-workspace .subgrid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))!important;gap:16px!important;margin:0!important}
+body.admin-restored .soh-admin-workspace :is(.evt-summary-grid,.res-summary-grid,.attendance-summary,.rehearsal-stats,.v46-donation-cards,.mm-metrics,.metric-grid,.ea-kpis){display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr))!important;gap:12px!important;margin:12px 0 18px!important}
+body.admin-restored .soh-admin-workspace :is(.soh-admin-stat,.evt-summary-grid>.portal-stat,.res-summary-grid>.portal-stat,.attendance-summary>.att-card,.rehearsal-stats>.rehearsal-stat,.v46-donation-cards>.v46-donation-card,.mm-metrics>div,.metric-grid>.metric){display:flex!important;flex-direction:column;align-items:flex-start!important;justify-content:flex-start!important;text-align:left!important;gap:5px!important;min-width:0;min-height:108px;border:1px solid var(--ad-line)!important;border-top:3px solid var(--ad-accent)!important;border-radius:13px!important;padding:15px!important;background:var(--ad-paper)!important;color:var(--ad-ink)!important;box-shadow:var(--ad-shadow)!important}
+body.admin-restored .soh-admin-workspace .soh-admin-stat:nth-child(4n+2){border-top-color:var(--portal-blue,#225ca7)!important}
+body.admin-restored .soh-admin-workspace .soh-admin-stat:nth-child(4n+3){border-top-color:var(--portal-orange,#9b5b15)!important}
+body.admin-restored .soh-admin-workspace .soh-admin-stat:nth-child(4n){border-top-color:var(--portal-purple,#7044a2)!important}
+body.admin-restored .soh-admin-workspace :is(.soh-admin-stat,.portal-stat,.att-card,.rehearsal-stat,.v46-donation-card,.mm-metrics>div)>strong{display:block!important;font:750 27px/1.12 system-ui,sans-serif!important;color:var(--ad-ink)!important;font-variant-numeric:tabular-nums;margin:4px 0!important;overflow-wrap:anywhere}
+body.admin-restored .soh-admin-workspace :is(.soh-admin-stat,.portal-stat,.att-card,.rehearsal-stat,.v46-donation-card)>span{display:block!important;color:var(--ad-muted)!important;font-size:12px;line-height:1.4}
+body.admin-restored .soh-admin-workspace .legacy-module .att-notice:empty{display:none!important}
+body.admin-restored .soh-admin-workspace .legacy-module .rehearsal-layout{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(220px,.46fr)!important;gap:16px!important}
+body.admin-restored .soh-admin-workspace .legacy-module .rehearsal-panel-head{display:flex!important;flex-direction:column;align-items:flex-start!important;gap:9px!important}
+body.admin-restored .soh-admin-workspace .legacy-module .rehearsal-panel-head>div:first-child{width:100%}
+body.admin-restored .soh-admin-workspace .legacy-module .rehearsal-hero{border-radius:var(--ad-radius)!important;padding:22px!important;margin:0 0 16px!important}
+body.admin-restored .soh-admin-workspace .legacy-module :is(.evt-tabs,.evt-manager-counts,.reh-filter,.attendance-tabs,.ann-filter-row,.res-filter-row,.ea-tabs,.v6-editor-tabs,.mm-tabs){display:flex!important;gap:7px!important;flex-wrap:wrap!important;align-items:center!important;min-width:0}
+body.admin-restored .soh-admin-workspace :is(.evt-head-actions,.reh-toolbar,.ann-search-row,.res-search-row,.v44-application-head-actions,.v46-inline-search,.school-admin-toolbar,.music-section-tools,.music-publish-actions,.soh-inquiry-actions,.mm-actions){gap:10px!important;flex-wrap:wrap;min-width:0}
+body.admin-restored .soh-admin-workspace :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),select,textarea){border:1px solid var(--ad-line)!important;border-radius:9px!important;background:var(--ad-soft)!important;color:var(--ad-ink)!important;min-width:0;max-width:100%;font:inherit}
+body.admin-restored .soh-admin-workspace :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),select){min-height:42px;padding:9px 11px}
+body.admin-restored .soh-admin-workspace textarea{padding:10px 12px;resize:vertical}
+body.admin-restored .soh-admin-workspace :is(input,textarea)::placeholder{color:var(--ad-muted);opacity:.82}
+body.admin-restored .soh-admin-workspace label{line-height:1.45}
+body.admin-restored .soh-admin-workspace :is(.v46-form-grid,.music-edit-grid,.create-activity-grid,.mm-filters,.evt-form,.ann-form,.res-form,.school-admin-layout){min-width:0;gap:13px!important}
+body.admin-restored .soh-admin-workspace :is(.v46-form-grid,.music-edit-grid)>*{min-width:0}
+body.admin-restored .soh-admin-workspace :is(button,.admin-link,.outline-btn,.portal-btn){border-radius:9px!important;min-height:39px;max-width:100%;font-weight:650;line-height:1.3}
+body.admin-restored .soh-admin-workspace :is(button.secondary,.admin-link,.outline-btn){background:var(--ad-soft)!important;color:var(--ad-accent)!important;border:1px solid var(--ad-line)!important;text-decoration:none!important}
+body.admin-restored .soh-admin-workspace :is(button.primary,button.primary-btn,.portal-btn:not(.gold):not(.mini),.att-btn.primary){background:#09674f!important;color:white!important;border:1px solid #09674f!important}
+body.admin-restored .soh-admin-workspace :is(.portal-btn.gold,.att-btn.gold){background:#edc367!important;color:#243b2d!important;border:1px solid #e2b650!important}
+body.admin-restored .soh-admin-workspace :is(button,a):focus-visible{outline:3px solid var(--ad-gold)!important;outline-offset:2px}
+body.admin-restored .soh-admin-workspace button:disabled{opacity:.55!important;cursor:not-allowed!important;box-shadow:none!important}
+body.admin-restored .soh-admin-workspace :is(input,select,textarea):disabled{opacity:.65!important;cursor:not-allowed}
+body.admin-restored .soh-admin-workspace :is(.data-table-wrap,.v46-table-wrap,.att-table-wrap,.report-table-wrap){overflow:auto!important;max-width:100%;border:1px solid var(--ad-line)!important;border-radius:12px!important;scrollbar-width:thin}
+body.admin-restored .soh-admin-workspace :is(.data-table,.att-table,.management-report table){width:100%;border-collapse:separate!important;border-spacing:0!important;font-size:13px;color:var(--ad-ink)!important;background:var(--ad-paper)!important}
+body.admin-restored .soh-admin-workspace :is(.data-table,.att-table,.management-report table) th{background:var(--ad-soft)!important;color:var(--ad-ink)!important;padding:12px!important;font-weight:700;white-space:nowrap}
+body.admin-restored .soh-admin-workspace :is(.data-table,.att-table,.management-report table) td{padding:12px!important;color:var(--ad-ink)!important;border-bottom:1px solid var(--ad-line)!important;vertical-align:top}
+body.admin-restored .soh-admin-workspace .data-table tbody tr:hover td{background:var(--ad-soft)}
+body.admin-restored .soh-admin-workspace :is(.legacy-record,.soh-inquiry-record,.mm-person) p{overflow-wrap:anywhere}
+body.admin-restored .soh-admin-workspace .soh-admin-media-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+body.admin-restored .soh-admin-workspace .soh-admin-media-grid>.card{min-height:170px;margin:0!important;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:7px;border-top:3px solid var(--ad-accent)!important}
+body.admin-restored .soh-admin-workspace .soh-admin-media-grid>.card:nth-child(2){border-top-color:var(--portal-blue)!important}
+body.admin-restored .soh-admin-workspace .soh-admin-media-grid>.card:nth-child(3){border-top-color:var(--portal-orange)!important}
+body.admin-restored .soh-admin-workspace .soh-admin-media-grid>.card:nth-child(4){border-top-color:var(--portal-purple)!important}
+body.admin-restored .soh-admin-workspace .soh-admin-media-grid>.admin-link{grid-column:1/-1;justify-self:start}
+body.admin-restored .soh-admin-workspace .soh-admin-notice-tabs{display:flex;flex-wrap:wrap;gap:6px;border:1px solid var(--ad-line);padding:6px;border-radius:13px;background:var(--ad-paper);margin:0 0 16px;box-shadow:var(--ad-shadow)}
+body.admin-restored .soh-admin-workspace .soh-admin-notice-tab{flex:1 1 160px;color:var(--ad-muted)!important;border:1px solid transparent!important;background:transparent!important;box-shadow:none!important;padding:10px 12px;min-height:42px;text-align:center}
+body.admin-restored .soh-admin-workspace .soh-admin-notice-tab[aria-selected=true]{background:#09674f!important;color:#fff!important;border-color:#09674f!important}
+body.admin-restored .soh-admin-workspace .soh-admin-notice-pane[hidden]{display:none!important}
+body.admin-restored .soh-admin-workspace .soh-admin-notice-pane .soh-contact-inbox{margin-top:0!important}
+body.admin-restored .soh-admin-workspace .soh-admin-wa-reminders{border-left:4px solid var(--ad-accent)!important}
+body.admin-restored .soh-admin-workspace .soh-admin-wa-schedule .v46-form-grid>.card{margin:0!important;box-shadow:none!important;background:var(--ad-soft)!important}
+body.admin-restored .soh-admin-workspace .soh-admin-wa-queue>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+body.admin-restored .soh-admin-workspace .soh-admin-wa-queue .legacy-record{margin:0!important;background:var(--ad-soft)!important;box-shadow:none!important}
+body.admin-restored .soh-admin-workspace .soh-admin-wa-queue .legacy-record h3{margin:0 0 5px;font-size:15px}
+body.admin-restored .soh-admin-workspace .soh-admin-wa-queue .legacy-record small{color:var(--ad-muted)}
+body.admin-restored .soh-admin-workspace .mm-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:start;gap:12px}
+body.admin-restored .soh-admin-workspace .mm-person{padding:16px!important}
+body.admin-restored .soh-admin-workspace .music-admin-album-grid{gap:14px!important}
+body.admin-restored .soh-admin-workspace .music-publish-bar{border-radius:var(--ad-radius)!important}
+body.admin-restored .soh-admin-workspace .music-admin-album{border:1px solid var(--ad-line)!important;border-radius:var(--ad-radius)!important;background:var(--ad-paper)!important;color:var(--ad-ink)!important}
+body.admin-restored .soh-admin-workspace .music-admin-album img{border-radius:10px;object-fit:cover}
+body.admin-restored .soh-admin-workspace .legacy-module #panel-website .v6-editor-topbar{border-radius:var(--ad-radius)!important}
+body.admin-restored .soh-admin-workspace .legacy-module #panel-website .v6-editor-shell{gap:16px!important}
+body.admin-restored .soh-admin-workspace .legacy-module #section-leadership-chat .leadership-chat-app{min-height:440px!important;height:min(660px,calc(100dvh - 220px));padding:0!important}
+body.admin-restored .soh-admin-workspace .legacy-module #section-leadership-chat :is(.leadership-chat-sidebar,.leadership-chat-main,.leadership-chat-top,.leadership-chat-messages,.leadership-chat-form){background:var(--ad-paper)!important;color:var(--ad-ink)!important;border-color:var(--ad-line)!important}
+body.admin-restored .soh-admin-workspace .legacy-module #section-leadership-chat .leadership-conversation{background:var(--ad-soft)!important;color:var(--ad-ink)!important}
+body.admin-restored .soh-admin-workspace .soh-inquiry-toolbar{gap:12px}
+body.admin-restored .soh-admin-workspace .soh-inquiry-message{background:var(--ad-soft)!important;color:var(--ad-ink)!important;border:1px solid var(--ad-line)}
+/* Theme harmonization: retain semantic warning colors, but make all primary surfaces and readable text follow the chosen theme. */
+:root[data-portal-theme=dark] body.admin-restored .soh-admin-workspace :is(.legacy-module,.portal-section,.admin-panel,.ea-shell,.school-admin-shell){color:var(--ad-ink)!important}
+:root[data-portal-theme=dark] body.admin-restored .soh-admin-workspace :is(.legacy-notice,.notice){background:#3e3220!important;border-color:#755d2d!important;color:#ffe1a3!important}
+:root[data-portal-theme=dark] body.admin-restored .soh-admin-workspace :is(.mode[data-connection="partial"],.mode[data-connection="reconnect"]){background:#3e3220!important;border-color:#755d2d!important;color:#ffe1a3!important}
+:root[data-portal-theme=dark] body.admin-restored .soh-admin-workspace :is(.mode[data-connection="available"]){background:#1c4136!important;color:#b3f2d3!important;border-color:#376852!important}
+:root[data-portal-theme=dark] body.admin-restored .soh-admin-workspace :is(.legacy-module .portal-stat,.legacy-module .rehearsal-stat,.legacy-module .att-card,.legacy-module .v46-donation-card,.legacy-module .ea-kpis>div,.legacy-module .school-admin-toolbar,.legacy-module .v46-inline-search,.legacy-module .v6-editor-tabs,.legacy-module .rehearsal-side-card){background:var(--ad-paper)!important;color:var(--ad-ink)!important;border-color:var(--ad-line)!important}
+:root[data-portal-theme=dark] body.admin-restored .soh-admin-workspace :is(.legacy-module .reh-filter-btn:not(.active),.legacy-module .evt-tab:not(.active),.legacy-module [data-event-view]:not(.active),.legacy-module .attendance-tab:not(.active),.legacy-module .ann-filter:not(.active),.legacy-module .res-filter:not(.active)){background:var(--ad-soft)!important;color:var(--ad-ink)!important;border-color:var(--ad-line)!important}
+:root[data-portal-theme=dark] body.admin-restored .soh-admin-workspace :is(.legacy-module .card,.legacy-module .portal-panel,.legacy-module .ea-card,.legacy-module .school-admin-list-pane,.legacy-module .school-admin-detail-pane) :is(p,small,label,span):not(.rehearsal-hero *,button *,a *,[class*="badge"],[class*="pill"],.report-code){color:var(--ad-muted)}
+/* Existing dialogs are kept intact; this only improves viewport fit and focus. */
+body.admin-restored :is(dialog.management-dialog,dialog.music-edit-dialog,dialog.mm-history,dialog.v2-profile-dialog){max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);border-radius:16px}
+body.admin-restored :is(dialog.management-dialog,dialog.music-edit-dialog,dialog.mm-history,dialog.v2-profile-dialog)::backdrop{background:#071d2bb0}
+@media(max-width:1100px){body.admin-restored .soh-admin-workspace .legacy-module .rehearsal-layout{grid-template-columns:1fr!important}body.admin-restored .soh-admin-workspace .legacy-module #section-leadership-chat .leadership-chat-app{height:560px}}
+@media(max-width:760px){
+ body.admin-restored[data-role="admin"] .main{padding:14px 12px 28px!important}
+ body.admin-restored .soh-admin-workspace{gap:13px}
+ body.admin-restored .soh-admin-workspace .section-intro{padding:17px 15px;align-items:flex-start;flex-direction:column;gap:9px}
+ body.admin-restored .soh-admin-workspace .section-intro h1{font-size:23px}
+ body.admin-restored .soh-admin-workspace .section-intro p{font-size:13px}
+ body.admin-restored .soh-admin-workspace :is(.evt-summary-grid,.res-summary-grid,.attendance-summary,.rehearsal-stats,.v46-donation-cards,.mm-metrics,.metric-grid,.ea-kpis){grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+ body.admin-restored .soh-admin-workspace .soh-admin-stat{min-height:100px;padding:12px!important}
+ body.admin-restored .soh-admin-workspace .soh-admin-stat>strong{font-size:24px!important}
+ body.admin-restored .soh-admin-workspace :is(.soh-admin-media-grid,.soh-admin-wa-queue>div,.subgrid,.v46-form-grid,.school-admin-layout,.mm-list,.music-edit-grid){grid-template-columns:minmax(0,1fr)!important}
+ body.admin-restored .soh-admin-workspace .soh-admin-notice-tab{flex:1 1 calc(50% - 6px);font-size:12px;padding:9px 6px}
+ body.admin-restored .soh-admin-workspace .legacy-module :is(.section-head,.portal-section-head,.ea-head,.school-admin-pagehead){gap:9px!important;align-items:flex-start!important}
+ body.admin-restored .soh-admin-workspace .legacy-module :is(.section-head,.portal-section-head,.ea-head,.school-admin-pagehead)>div:first-child{flex-basis:100%}
+ body.admin-restored .soh-admin-workspace .legacy-module #panel-website .v6-editor-shell{grid-template-columns:minmax(0,1fr)!important}
+ body.admin-restored .soh-admin-workspace :is(.mm-actions,.music-row-actions,.soh-inquiry-actions)>button{min-height:42px}
+}
+@media(prefers-reduced-motion:reduce){body.admin-restored .soh-admin-workspace *{scroll-behavior:auto!important;transition-duration:0s!important}}
+/* Printing is handled by each existing attendance/report module; avoid adding print shadows. */
+@media print{body.admin-restored .soh-admin-workspace :is(.card,.portal-panel,.management-report,.soh-admin-stat){box-shadow:none!important}}
+
+/* Preserve the existing overview while bringing its spacing and card rhythm in line. */
+body.admin-restored[data-role="admin"] #view{min-width:0;max-width:100%}
+body.admin-restored .soh-admin-workspace{grid-template-columns:minmax(0,1fr)}
+body.admin-restored .zip-dashboard :is(.zip-card,.zip-kpi,.zip-date-toolbar,.soh-contact-summary){border-radius:var(--ad-radius)!important}
+body.admin-restored .zip-dashboard .zip-card h3{font-family:system-ui,-apple-system,"Segoe UI",sans-serif!important;font-size:19px!important;font-weight:720;letter-spacing:-.02em}
+body.admin-restored .zip-dashboard .zip-kpi{transition:box-shadow .15s ease,transform .15s ease}
+body.admin-restored .zip-dashboard .zip-kpi:hover{box-shadow:0 6px 18px #193a4f19}
+body.admin-restored .zip-dashboard .soh-contact-summary{gap:12px;padding:14px 18px}
+@media(max-width:420px){body.admin-restored .zip-dashboard .soh-contact-summary{align-items:flex-start;flex-direction:column}body.admin-restored .zip-dashboard .soh-contact-summary button{width:100%}}
