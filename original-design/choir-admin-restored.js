@@ -1,6 +1,6 @@
 import {polishAdminPane} from './admin-workspace-design-v2.mjs?v=1';
 import {mountPatronProfile,mountPositionReview} from './portal-profile-v2.mjs?v=2';
-import {mountReviewSummary,mountReviewAdmin,refreshReviewIndicator,renderReviewIndicator,resetReviewIndicator} from './app-review-admin-v1.mjs?v=1';
+import {mountReviewSummary,mountReviewAdmin,refreshReviewIndicator,renderReviewIndicator,resetReviewIndicator} from './app-review-admin-v1.mjs?v=2';
 import {mountContactSummary,refreshContactIndicator,renderContactIndicator,resetContactIndicator} from './contact-admin-inbox.mjs?v=1';
 import {aliasAvailable,aliasRequest} from './member-alias-client-v1.mjs?v=1';
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js';
@@ -178,11 +178,11 @@ async function modulePage(container,section){
  panels(container,[['Notification Centre','Compose and deliver member notifications after reconnection. Private announcements remain available.',[go('announcements','Open Announcements')]],['Password Recovery Requests','Review and process requests through the secure account-recovery service when reconnected.']]);
  statusTable(container,'Recovery requests',['Request date','Account','Status']);return;
  case 'content':
- await (await import('./admin-insights-v1.mjs')).mountInsights(container,{db,collection,getDocsFromServer,items,content,personal,go,mode:'content'});
+ await (await import('./admin-insights-v1.mjs?v=2')).mountInsights(container,{db,collection,getDocsFromServer,items,content,personal,go,mode:'content'});
  container.append(panel('Promotion Control Centre','Review the public website and app. Campaign scheduling and editing are not connected.',[go('website','Website Editor'),link('Open public app','app.html')]));
  panels(container,[['Current Campaign','Campaign records are unavailable until the original campaign service is reconnected.'],['Community Submissions','Public submissions review requires the original service.',[link('View community page','community.html')]],['Song Comments & Reports','Review reports and music inquiries through the existing secure Music Support tool. Comment moderation is not part of that tool.',[link('Open Music Support','song-reports-admin.html')]],['Public Content Editing','Open the restored website editor preview.',[go('website','Edit Public Website')]]]);return;
  case 'reports':{
- await (await import('./admin-insights-v1.mjs')).mountInsights(container,{db,collection,getDocsFromServer,items,content,personal,go,mode:'reports'});
+ await (await import('./admin-insights-v1.mjs?v=2')).mountInsights(container,{db,collection,getDocsFromServer,items,content,personal,go,mode:'reports'});
  return;}
  case 'social':
  pending(container,'Direct YouTube and TikTok analytics require an authorized data connection. No account metrics are available from the old server.');
