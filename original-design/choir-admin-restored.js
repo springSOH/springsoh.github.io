@@ -69,7 +69,7 @@ const descriptions={
  faqknowledge:'Manage FAQ and support knowledge.',settings:'Review website and operational settings.',audit:'Review administrative activity and audit history.'
 };
 const liveSections=new Set(['reviews','dashboard','profile','members','auditions','attendance','rehearsals','events','uniforms','announcements','resources','roles']);
-const partialSections=new Set(['music','lyrics','website','reports','content','notifications','faqknowledge','media','bookings','donations','elections','audit']);
+const partialSections=new Set(['music','lyrics','website','reports','content','notifications','faqknowledge','media','bookings','donations','elections','audit','leadership']);
 function intro(section){const h=el('header',undefined,'section-intro'),copy=el('div');copy.append(el('h1',section==='dashboard'?'Administration Dashboard':labels[section]),el('p',descriptions[section]||''));const mode=el('span',liveSections.has(section)?'Private portal':partialSections.has(section)?'Available tools':'Reconnection required','mode'+(liveSections.has(section)||partialSections.has(section)?'':' pending'));h.append(copy,mode);return h}
 function link(label,href){const a=el('a',label,'admin-link');a.href=href;return a}
 function go(section,label=labels[section]){return button(label,()=>{if(location.hash.slice(1)===section) return navigate(section);location.hash=section},true)}
@@ -228,6 +228,8 @@ async function navigate(section){
   const pane=el('div'),refresh=()=>navigate(section);if(section!=='dashboard'||!admin)pane.append(intro(section));
   if(section==='dashboard')await dashboard(pane);
   else if(admin&&['settings','faqknowledge'].includes(section)){await mountPublicSupportSettings(pane,section);if(section==='faqknowledge')pane.append(panel('Public FAQ','Open or review the public help centre.',[link('Open public FAQ','faq.html')]));else await modulePage(pane,section);}
+  else if(admin&&section==='elections'){const {mountChoirElections}=await import('./choir-elections-v1.mjs?v=1');await mountChoirElections(pane,{db,user,admin:true});const {mountPrivateLedger}=await import('./admin-operational-records-v1.mjs');const history=el('div');pane.append(history);await mountPrivateLedger(history,{db,user,collection,doc,getDocsFromServer,writeBatch,serverTimestamp,run,status},'elections');}
+  else if(admin&&section==='leadership'){const {mountLeadershipChat}=await import('./leadership-chat-v1.mjs?v=1');await mountLeadershipChat(pane,{db,user,admin:true});}
   else if(admin&&section==='reviews')await mountReviewAdmin(pane,user);
   else if(section==='profile')await profiles(pane,refresh);
   else if(admin&&section==='auditions'){const {mountAuditionsAdmin}=await import('./auditions-admin.mjs?v=2');await mountAuditionsAdmin(pane,{db,run,refresh,status,permitted});}
@@ -246,7 +248,7 @@ async function navigate(section){
   else if(shared.includes(section)){await manage(content(section),labels[section]+' · private portal',pane,refresh);if(section==='events'){await assignments(pane,'tasks',refresh);publicEvents(pane)}}
   else if(section==='attendance')await assignments(pane,'attendance',refresh);
   else await modulePage(pane,section);
-  if(ticket===epoch){if(admin)polishAdminPane(pane,section);view.replaceChildren(pane);window.scrollTo(0,0);if(admin){renderContactIndicator();refreshContactIndicator(user);renderReviewIndicator();refreshReviewIndicator(user);}}
+  if(ticket===epoch){if(admin){polishAdminPane(pane,section);if(['elections','leadership'].includes(section)&&pane.querySelector('[data-connected="true"]')){const m=pane.querySelector('.mode');if(m){m.textContent=section==='elections'?'Registered-member voting':'Leadership access';m.dataset.connection='available';}}}view.replaceChildren(pane);window.scrollTo(0,0);if(admin){renderContactIndicator();refreshContactIndicator(user);renderReviewIndicator();refreshReviewIndicator(user);}}
  }catch(e){if(ticket!==epoch)return;if(e.code==='permission-denied')lock('Access could not be verified. Return to sign in.');else view.replaceChildren(intro(section),el('p','Unable to load this section. Check your connection and try again.'),button('Retry',()=>navigate(section)));}
 }
 nav.forEach(b=>b.onclick=()=>{location.hash=b.dataset.section;if(current===b.dataset.section)navigate(current)});
