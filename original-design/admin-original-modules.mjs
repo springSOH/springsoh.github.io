@@ -84,7 +84,7 @@ async function portalSection(root,section,ctx){
 }
 async function taskModule(root,ctx,events){
  const all=registered(await invites(ctx)),taskForm=q(root,'#taskForm'),panel=q(root,'#taskManagement'),host=q(root,'#allTaskList'),my=q(root,'#myTaskList'),buttons=qa(root,'[data-evt-tab]'),views={events:q(root,'#eventsView'),tasks:q(root,'#tasksView'),alltasks:q(root,'#allTasksView')};
- for(const [k,n] of Object.entries(views))show(n,k==='events');buttons.forEach(b=>enable(b,()=>{buttons.forEach(x=>x.classList.toggle('active',x===b));Object.entries(views).forEach(([k,n])=>{show(n,k===b.dataset.evtTab);n.classList.toggle('active',k===b.dataset.evtTab)})}));
+ for(const [k,n] of Object.entries(views))show(n,k==='events');buttons.forEach(b=>enable(b,()=>{buttons.forEach(x=>x.classList.toggle('active',x===b));Object.entries(views).forEach(([k,n])=>{show(n,k===b.dataset.evtTab);n?.classList.toggle('active',k===b.dataset.evtTab)})}));
  const list=await Promise.all(all.map(async s=>({member:s.data(),rows:await ctx.items(ctx.personal(s.data().claimedBy,'tasks'))})));
  const total=list.flatMap(x=>x.rows);fill(root,'taskPendingCount',total.filter(s=>s.data().status!=='Completed').length);fill(root,'taskCompletedCount',total.filter(s=>s.data().status==='Completed').length);fill(root,'taskDueWeekCount',total.filter(s=>s.data().date>=today()&&(Date.parse(s.data().date)-Date.parse(today()))/86400000<7).length);
  if(my)empty(my,'Tasks assigned to registered members appear under All Tasks.');
