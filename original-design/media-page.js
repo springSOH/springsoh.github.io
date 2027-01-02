@@ -40,7 +40,8 @@ window.addEventListener('hashchange',restoreFromHash);
 window.addEventListener('popstate',restoreFromHash);
 activatePanel(hashPanel()||'videos');
 
-const archive=window.SOH_MEDIA_ARCHIVE;
+const {loadPublicMedia}=await import('./media-catalog-v1.mjs?v=1');
+const archive=await loadPublicMedia();
 const appMode=document.documentElement.classList.contains('soh-app-content');
 if(appMode&&window.SOH_CATALOG_READY)await window.SOH_CATALOG_READY;
 const catalogueToday=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Kampala',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).filter(x=>x.type!=='literal').reduce((a,x)=>(a[x.type]=x.value,a),{});
@@ -50,7 +51,7 @@ const songPage=s=>(appMode?'app-song.html':'soh-web-song.html')+'?song='+encodeU
 const el=(tag,cls,txt)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(txt!==undefined)node.textContent=txt;return node};
 function image(src,alt){const img=el('img');img.src=src||'assets/logo.webp';img.alt=alt||'';img.loading='lazy';img.onerror=()=>{img.onerror=null;img.src='assets/logo.webp'};return img}
 const icons={'YouTube':['▶','#e5001d'],'TikTok':['♪','#101014'],'Facebook':['f','#1877f2'],'Instagram':['◎','#c13584'],'Spotify':['≋','#158d46'],'Mdundo':['♫','#d27b00'],'Howwe':['H','#e95628'],'Apple Music':['♫','#e93654'],'Amazon Music':['a','#1275a8'],'LinkedIn':['in','#0a66c2'],'Music In Africa':['M','#477b40'],'Ettendo':['e','#075e4b'],'WhatsApp':['◉','#168643'],'X':['𝕏','#111'],'Telegram':['➤','#2082b6']};
-const platforms=[...archive.platforms,{title:'WhatsApp',description:'Join the choir group',link:'https://chat.whatsapp.com/L7pwKLh89t63piaUSo8TVe?s=cl&p=a&mlu=4&ilr=4&iam=2'},{title:'X',description:'Choir news & updates',link:'https://x.com/springofhope01'},{title:'Telegram',description:'Join our community',link:'https://t.me/springofhopechoir'}];
+const platforms=archive.platforms;
 for(const p of platforms){const a=el('a','v67-platform');a.href=p.link;a.target='_blank';a.rel='noopener noreferrer';const [symbol,color]=icons[p.title]||['↗','#444'];const icon=el('span','media-platform-icon',symbol);icon.style.setProperty('--platform-color',color);icon.setAttribute('aria-hidden','true');const label=el('span');label.append(el('b','',p.title),el('small','',p.description));a.append(icon,label);$('#v68PlatformGrid').append(a)}
 const videos=songs.filter(s=>/^https:\/\/(?:www\.)?(?:youtube\.com|youtu\.be)\//i.test(s.youtube||'')).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
 function videoThumbnail(s){const clip=String(s.youtube||'').match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);const img=image(clip?'https://i.ytimg.com/vi/'+clip[1]+'/hqdefault.jpg':s.cover,s.title);if(clip)img.onerror=()=>{img.onerror=null;img.src=s.cover||'assets/logo.webp'};return img}
@@ -72,11 +73,7 @@ function renderVideos(){
 }
 search?.addEventListener('input',renderVideos);renderVideos();
 const find=title=>songs.find(s=>s.title.toLowerCase()===title.toLowerCase())||({'Boogere':'Bogere','Bright Comprehensive':'Bright Comprehensive Maddu'}[title]&&songs.find(s=>s.title===({'Boogere':'Bogere','Bright Comprehensive':'Bright Comprehensive Maddu'}[title])));
-const galleryData=[
-{id:'choir-family',title:'Choir Family',description:'Photographs from the choir’s journey.',photos:[['assets/choir.jpg','Spring of Hope Choir BRICOSS'],['assets/about.webp','A choir ministry moment']]},
-{id:'music-releases',title:'Music Releases',description:'Official artwork from our albums and song releases.',photos:songs.filter(s=>s.cover).map(s=>[s.cover,s.title+' · '+s.album])},
-{id:'ministry-outreach',title:'Ministry & Outreach',description:'Archived ministry and event announcements.',photos:[['assets/event-matuga-2026.webp','Matuga Special Ministration · Event announcement'],['assets/event-kireka-2026.webp','Kireka Camp Meeting · Event announcement']]}
-];
+const galleryData=archive.galleries.map(g=>({...g,photos:g.automatic?songs.filter(s=>s.cover).map(s=>[s.cover,s.title+' · '+s.album]):g.photos}));
 const galleryDialog=$('#mediaGalleryDialog'),playlistDialog=$('#mediaPlaylistDialog');let activeGallery=null,photoIndex=0;
 function showDialog(dialog){if(dialog.open)return;dialog.showModal()}
 function renderPhoto(){const [src,caption]=activeGallery.photos[photoIndex];const img=$('#mediaViewerImg');img.src=src;img.alt=caption;img.onerror=()=>{img.onerror=null;img.src='assets/logo.webp'};$('#mediaViewerCaption').textContent=caption;$('#mediaViewerCounter').textContent=(photoIndex+1)+' / '+activeGallery.photos.length;$('#mediaPrev').disabled=photoIndex===0;$('#mediaNext').disabled=photoIndex===activeGallery.photos.length-1}
@@ -89,7 +86,7 @@ galleryDialog.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDe
 let touchX;$('#mediaViewerImg').addEventListener('touchstart',e=>touchX=e.changedTouches[0].clientX,{passive:true});$('#mediaViewerImg').addEventListener('touchend',e=>{if(touchX===undefined)return;const dx=e.changedTouches[0].clientX-touchX;if(Math.abs(dx)>50)movePhoto(dx>0?-1:1);touchX=undefined},{passive:true});
 const playlists=archive.playlists.filter(p=>p.active!==false).map(p=>({...p,entries:p.id==='new-releases'?songs.filter(s=>s.release).sort((a,b)=>(b.date||'').localeCompare(a.date||'')):p.songs.map(find).filter(Boolean)}));
 function openPlaylist(p){$('#mediaPlaylistTitle').textContent=p.title;$('#mediaPlaylistDescription').textContent=p.description;const list=$('#mediaPlaylistList');list.replaceChildren();for(const s of p.entries){const a=el('a');a.href=songPage(s);const label=el('span');label.append(el('strong','',s.title),el('small','',s.album));a.append(image(s.cover,''),label,el('span','media-playlist-arrow','▶'));list.append(a)}showDialog(playlistDialog)}
-for(const p of playlists){const fallback=p.entries[0]?.cover||'assets/logo.webp';$('#mediaPlaylistGrid').append(cardButton('media-playlist-card',p.title,p.description,fallback,p.entries.length+' songs · Open playlist',()=>openPlaylist(p)))}
+for(const p of playlists){const fallback=p.cover||p.entries[0]?.cover||'assets/logo.webp';$('#mediaPlaylistGrid').append(cardButton('media-playlist-card',p.title,p.description,fallback,p.entries.length+' songs · Open playlist',()=>openPlaylist(p)))}
 for(const dialog of [galleryDialog,playlistDialog]){dialog.querySelector('.media-close').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});}
 
 /* Use the same catalogues as the Music and Events pages. */
