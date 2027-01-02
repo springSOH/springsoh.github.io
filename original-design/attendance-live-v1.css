@@ -22,3 +22,5 @@
 .legacy-attendance .attendance-summary .att-card:nth-child(6){border-top:3px solid #71818a}
 .legacy-attendance .report-table-wrap td{overflow-wrap:anywhere;min-width:48px}
 @media(max-width:650px){.legacy-attendance .att-register-filter,.legacy-attendance .create-activity-grid{grid-template-columns:1fr}.legacy-attendance .create-activity-grid .full{grid-column:auto}.legacy-attendance .att-status-options .att-status-button{padding:9px!important}}
+
+.legacy-attendance .management-dialog-head h2{color:#fff!important}
