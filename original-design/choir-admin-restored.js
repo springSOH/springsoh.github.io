@@ -196,7 +196,8 @@ async function modulePage(container,section){
  panels(container,[['Website Appearance','Review the current website through the editor preview.',[go('website','Website Editor')]],['Account Recovery','Review the recovery module’s connection status.',[go('notifications','Recovery Requests')]],['Public Engagement Counts','Device-local engagement totals cannot be reset centrally.'],['Join Choir Application & Form Requirements','Review current public form.',[link('View join form','join-choir.html')]],['Member Positions','Role and position editing is unavailable. Existing Member ID access is managed in Users & Roles.',[go('roles','Users & Roles')]],['Website-wide Operational Controls','Legacy feature and operational settings are unavailable.'],['Manage Structured Website Content','Review currently available panels.',[go('music','Music & Albums'),go('events','Schedule & Events'),go('media','Media Gallery'),go('bookings','Bookings'),go('donations','Donations')]],['Reset & Maintenance','Destructive reset tools are intentionally unavailable until a secure backend and backups are verified.']]);return;
  case 'audit':
  pending(container,'The original administrative audit log database is not connected. Export and clear controls are unavailable; no historical entries are fabricated.');
- statusTable(container,'Administrative Audit Logs',['Time','Administrator','Action','Module','Details']);return;
+ statusTable(container,'Historical Administrative Audit Logs',['Time','Administrator','Action','Module','Details']);
+ await (await import('./admin-operational-records-v1.mjs')).mountOperationalAudit(container,{db,collection,getDocsFromServer});return;
  default:container.append(notice('Not connected','No management service is available for this section.'));
  }
 }
