@@ -178,12 +178,12 @@ async function modulePage(container,section){
  panels(container,[['Notification Centre','Compose and deliver member notifications after reconnection. Private announcements remain available.',[go('announcements','Open Announcements')]],['Password Recovery Requests','Review and process requests through the secure account-recovery service when reconnected.']]);
  statusTable(container,'Recovery requests',['Request date','Account','Status']);return;
  case 'content':
+ await (await import('./admin-insights-v1.mjs')).mountInsights(container,{db,collection,getDocsFromServer,items,content,personal,go,mode:'content'});
  container.append(panel('Promotion Control Centre','Review the public website and app. Campaign scheduling and editing are not connected.',[go('website','Website Editor'),link('Open public app','app.html')]));
  panels(container,[['Current Campaign','Campaign records are unavailable until the original campaign service is reconnected.'],['Community Submissions','Public submissions review requires the original service.',[link('View community page','community.html')]],['Song Comments & Reports','Review reports and music inquiries through the existing secure Music Support tool. Comment moderation is not part of that tool.',[link('Open Music Support','song-reports-admin.html')]],['Public Content Editing','Open the restored website editor preview.',[go('website','Edit Public Website')]]]);return;
  case 'reports':{
- try{const m=await import('./app-activity-v1.mjs?v=3');m.mountAdminAppActivity(container)}catch{}
- const metrics=await getMetrics(),g=el('div',undefined,'grid');g.append(noteMetric('Registered members',metrics.registered,'Active registrations'),noteMetric('Available Member IDs',metrics.available,'Awaiting registration'),noteMetric('Rehearsal notices',metrics.reh.length,'Private portal'),noteMetric('Event notices',metrics.events.length,'Private portal'),noteMetric('Announcements',metrics.ann.length,'Private portal'));container.append(g);
- panels(container,[['Attendance Reports','Individual attendance records are available in Attendance. Aggregate reporting is not connected.',[go('attendance','Open Attendance')]],['Music Reports & Inquiries','Read and manage real reports in the protected Music Support centre.',[link('Open Music Support','song-reports-admin.html')]],['Public Engagement Counts','Song reactions, views and downloads on the website are tracked locally on each visitor’s device. Site-wide totals are not available here.'],['Social Media Analytics','Direct analytics service requires reconnection.',[go('social','Open social analytics')]]]);return;}
+ await (await import('./admin-insights-v1.mjs')).mountInsights(container,{db,collection,getDocsFromServer,items,content,personal,go,mode:'reports'});
+ return;}
  case 'social':
  pending(container,'Direct YouTube and TikTok analytics require an authorized data connection. No account metrics are available from the old server.');
  panels(container,[['YouTube','Channel subscribers, views, watch time and video performance are unavailable.'],['TikTok','Followers, video views and engagement are unavailable.'],['Date range & reports','Daily and custom-date reports will be available only when analytics are connected.']]);return;
@@ -210,9 +210,12 @@ async function mountPublicSupportSettings(container,section){
  const label=el('label',' Enable public Google Play download');label.prepend(check);
  const knowledge=el('textarea');knowledge.rows=9;knowledge.maxLength=16000;knowledge.value=data.knowledge||'';knowledge.placeholder='Question | Approved answer (one per line)';knowledge.setAttribute('aria-label','Public questions and answers');
  const submit=el('button','Save public settings');submit.type='submit';submit.className='primary';
- if(section==='settings')f.append(label);else f.append(el('p','One question and answer per line, separated by |. The assistant uses this content on both the website and app.'),knowledge);
+ if(section==='settings')f.append(label);else {
+ const editor=el('div'),renderRows=()=>{editor.replaceChildren();const entries=knowledge.value.split('\n').filter(Boolean);entries.forEach((line,i)=>{const split=line.indexOf('|'),question=el('input'),answer=el('textarea'),row=el('div',undefined,'card');question.value=(split<0?line:line.slice(0,split)).trim();answer.value=split<0?'':line.slice(split+1).trim();question.placeholder='Question';answer.placeholder='Approved answer';question.setAttribute('aria-label','Question '+(i+1));answer.setAttribute('aria-label','Answer '+(i+1));const sync=()=>{entries[i]=question.value.replace(/[|\r\n]/g,' ').trim()+' | '+answer.value.replace(/[\r\n]/g,' ').trim();knowledge.value=entries.join('\n')};question.oninput=answer.oninput=sync;row.append(question,answer,button('Remove question',()=>{entries.splice(i,1);knowledge.value=entries.join('\n');renderRows()},true));editor.append(row)});};
+ knowledge.hidden=true;f.append(editor,knowledge,button('+ Add question',()=>{knowledge.value=(knowledge.value.trim()+'\n | ').trimStart();renderRows()},true));renderRows();
+ }
  f.append(submit);note.textContent='Changes are public and shared across the website and app.';
- f.onsubmit=async e=>{e.preventDefault();if(!await permitted()){note.textContent='Administrator access required.';return}submit.disabled=true;try{const patch=section==='settings'?{playEnabled:check.checked}:{knowledge:knowledge.value.trim()};await runTransaction(db,async tx=>{const snap=await tx.get(ref),prior=snap.exists()?snap.data():{playEnabled:false,knowledge:''};tx.set(ref,{playEnabled:prior.playEnabled===true,knowledge:String(prior.knowledge||''),...patch,updatedAt:serverTimestamp()})});note.textContent='Published. Visitors will see the new settings when they reopen the website or app.';}catch{note.textContent='Not saved. Verify the public settings Firebase rules, then try again.';}finally{submit.disabled=false;}};
+ f.onsubmit=async e=>{e.preventDefault();if(!await permitted()){note.textContent='Administrator access required.';return}submit.disabled=true;try{const patch=section==='settings'?{playEnabled:check.checked}:{knowledge:knowledge.value.split('\n').filter(line=>line.includes('|')&&line.split('|')[0].trim()&&line.slice(line.indexOf('|')+1).trim()).join('\n').trim()};if(patch.knowledge?.length>16000)throw Error('Knowledge too long');await runTransaction(db,async tx=>{const snap=await tx.get(ref),prior=snap.exists()?snap.data():{playEnabled:false,knowledge:''};tx.set(ref,{playEnabled:prior.playEnabled===true,knowledge:String(prior.knowledge||''),...patch,updatedAt:serverTimestamp()})});note.textContent='Published. Visitors will see the new settings when they reopen the website or app.';}catch{note.textContent='Not saved. Verify the public settings Firebase rules, then try again.';}finally{submit.disabled=false;}};
 }
 
 async function navigate(section){
@@ -229,7 +232,7 @@ async function navigate(section){
   else if(admin&&section==='auditions'){const {mountAuditionsAdmin}=await import('./auditions-admin.mjs?v=2');await mountAuditionsAdmin(pane,{db,run,refresh,status,permitted});}
   else if(admin&&['members','roles'].includes(section)){const {mountAdminMembers}=await import('./member-management-v3.mjs?v=4');await mountAdminMembers(pane,{db,user,permitted,status,initialTab:section==='roles'?'roles':'register'});}
   else if(admin&&['elections','applications','admissions','attendance','rehearsals','events','media','bookings','uniforms','donations','announcements','resources','leadership','website','notifications'].includes(section)){
-   const {mountOriginalModule}=await import('./admin-original-modules.mjs?v=9');
+   const {mountOriginalModule}=await import('./admin-original-modules.mjs?v=10');
    await mountOriginalModule(pane,section,{db,user,content,personal,items,getDocsFromServer,collection,doc,addDoc,updateDoc,writeBatch,serverTimestamp,run,status,refresh,register,manage});if(section==='notifications')mountReviewSummary(pane);
    if(section==='members')await mountPositionReview(pane,{permitted,readProfiles:async()=>{const q=await getDocsFromServer(collection(db,'memberProfilesV2'));return q.docs.map(s=>({uid:s.id,data:s.data()}))},readApproval:async uid=>(await getDocFromServer(doc(db,'memberPositionApprovalsV2',uid))).data(),approve:async (uid,position)=>{if(!await permitted())throw new Error('Not authorized');await setDoc(doc(db,'memberPositionApprovalsV2',uid),{position,reviewedAt:serverTimestamp()})}});
 
@@ -260,6 +263,7 @@ setInterval(async()=>{if(user&&!$('portal').hidden)try{if(!await permitted())loc
 
 // Refresh only the verified administrator's unread badge while the dashboard is active.
 if(admin)setInterval(()=>{if(user&&!$('portal').hidden&&!document.hidden){refreshContactIndicator(user);refreshReviewIndicator(user);}},60000);
+
 
 
 
