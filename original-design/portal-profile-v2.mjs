@@ -127,9 +127,15 @@ function memberEditor(container,{data,account,member,onSave,required=false,admin
  fields.guardianName=field(contact,'Parent / guardian name','guardianName',initial.guardianName,'text',{full:true});
  fields.guardianPhone=field(contact,'Parent / guardian phone','guardianPhone',initial.guardianPhone,'tel',{max:25,full:true});
  form.append(contact,el('p','Your contact number is stored for choir use. Changing it here does not change your registered sign-in phone number.','v2-profile-note'));
- form.append(makeSection('Account access',[['Member ID',mask(member.memberId)],['System access','Member'],['Verified email',account.email]],'v2-security'));
+ const security=makeSection('Account access',[['Member ID',mask(member.memberId)],['System access','Member'],[create?'Registration email (unverified)':'Verified email',account.email]],'v2-security');form.append(security);
+ let previewId='',previewEmail='';
+ if(create&&adminMode){
+  const hint=el('p','Enter a valid registration email to generate the Member ID. It becomes active only after saving.','v2-profile-note');emailField.parentElement.append(hint);
+  const values=security.querySelectorAll('dd');values[0].style.overflowWrap='anywhere';values[0].setAttribute('aria-live','polite');
+  const syncId=()=>{const mail=emailField.value.trim().toLowerCase();const valid=mail.length<=254&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)&&mail!=='springofhopechoirbricoss@gmail.com';if(!valid){previewId='';previewEmail='';values[0].textContent='Not assigned';values[2].textContent='Not provided';hint.textContent='Enter a valid registration email to generate the Member ID.';return;}if(mail!==previewEmail||!previewId){previewId='SOH-'+Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,'0')).join('').toUpperCase();previewEmail=mail;}values[0].textContent=previewId;values[2].textContent=mail;hint.textContent='Member ID generated. Scroll to Account access to view it. Save to activate.';};emailField.addEventListener('input',syncId);emailField.addEventListener('change',syncId);syncId();
+ }
  let dialog;
- setupSave(form,async()=>{const p=Object.fromEntries(Object.entries(fields).map(([k,v])=>[k,v.value.trim()]));p.photo=photo;if(!validMemberProfile(p,allowNoPhoto))throw{safeMessage:'Complete all required details and use valid phone numbers and dates.'};await onSave(p,emailField.value.trim().toLowerCase());if(dialog?.open)dialog.close();},required?'Complete registration':create?'Add member':'Save profile',required?null:()=>dialog?.close());
+ setupSave(form,async()=>{const p=Object.fromEntries(Object.entries(fields).map(([k,v])=>[k,v.value.trim()]));p.photo=photo;if(!validMemberProfile(p,allowNoPhoto))throw{safeMessage:'Complete all required details and use valid phone numbers and dates.'};await onSave(p,emailField.value.trim().toLowerCase(),create?previewId:undefined);if(dialog?.open)dialog.close();},required?'Complete registration':create?'Add member':'Save profile',required?null:()=>dialog?.close());
  if(required){container.append(append(el('section',undefined,'v2-profile-section v2-onboarding'),el('h1','Complete your member profile'),el('p','Your email and Member ID have been verified. Fill in the full registration form to finish setting up your member account.'),form));}
  else dialog=formDialog(create?'Add member':'Edit member profile',form);
 }
